@@ -36,3 +36,14 @@
 - [ ] Les images restent nettes en grand écran et visibles en thème sombre.
 - [ ] Crédits : plus de mention Fluent ; « illustrations dessinées pour Alif Ba ».
 - [ ] Hors connexion, les illustrations s'affichent.
+
+## v0.5 — Accueil enfant (14/12/2026)
+Remplace : la grille des lettres de l'accueil (v0.1) devient « Mes lettres » ; le bouton cadeau, Installer et Crédits passent dans le coin des parents ; le jeu (v0.3) devient une tuile.
+- [ ] L'accueil n'affiche que de grandes tuiles (Continuer, Mes lettres, une par jeu), sans texte à lire indispensable ; aucun défilement horizontal.
+- [ ] Le haut-parleur jaune dit la consigne en français ; la Maison (en haut à gauche) ramène toujours à l'accueil et redit la consigne.
+- [ ] « Continuer » montre et ouvre la première lettre pas encore écoutée, dans l'ordre d'apprentissage.
+- [ ] « Mes lettres » : les 28 lettres sur un chemin, niveau 1 puis niveau 2 ; la prochaine brille ; les étoiles restent après rechargement.
+- [ ] Fiche : grosse lettre (son au toucher), flèches lettre suivante / précédente et ← →, bouton chemin.
+- [ ] Fiche : 3 mots-images par lettre ; on glisse du doigt (de droite à gauche) ou avec les flèches ; chaque image dit son mot quand elle arrive, un toucher le répète ; les points montrent l'image affichée.
+- [ ] Coin des parents : un appui court ne fait rien, un appui de 2 s l'ouvre (anneau qui se remplit) ; il contient Nouveautés (v0.5), Installer, Crédits et l'aide.
+- [ ] Hors connexion : les 56 nouvelles images s'affichent.
