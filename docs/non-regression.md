@@ -84,6 +84,15 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] Lettre posée : forme liée (début/milieu/fin), son de la lettre. Mauvaise case : la lettre tremble et revient, sans croix.
 - [ ] Mot fini : lecture syllabe par syllabe (en rouge), puis mot entier, image qui saute, étoile ; 8 réussites du premier coup débloquent le niveau suivant (alifba.mots_niveau, max 4).
 - [ ] Écran Bravo, Rejouer, Accueil, Échap ; aucun défilement aux 6 tailles ; hors connexion OK.
+
+## v0.8 — Arrose la lettre (14/12/2026)
+- [ ] Tuile bleu-vert « Arrose la lettre » (pistolet à eau) sur l'accueil, sans défilement (3 colonnes en paysage) ; ouvre le jeu, aide auto au 1er lancement (entrée HELP am).
+- [ ] La lettre est dite ; 3 fleurs fanées (4 au niveau 2) se balancent, jamais deux lettres de même forme ni de doublon.
+- [ ] Toucher une fleur : le pistolet pivote vers elle et tire un jet ; vibration courte si l'appareil le permet.
+- [ ] Bonne fleur : se redresse, colorée, sourit, confettis, étoile ; mauvaise : secoue la tête, la lettre est redite.
+- [ ] 3 réussites du premier coup d'affilée : jet arc-en-ciel plus large.
+- [ ] 10 manches puis Bravo (étoiles, Maison, Rejouer) ; niveau 2 si ≥ 8 du premier coup (clé alifba.arrose_niveau).
+- [ ] Les fleurs s'arrêtent pendant l'aide ; aucun défilement aux 6 tailles ; mouvement coupé si « réduire les animations ».
 ## v0.9 — Voyelle magique
 - [ ] Tuile rose « Voyelle magique » (#play5) sur l'accueil, sans défilement ; les autres tuiles sont toujours là.
 - [ ] Jeu libre : toucher ou glisser une voyelle sur la lettre pose la voyelle (couleur de la voyelle), joue audio/syllabe_NN_{a,i,ou,soukoun}.mp3 et change la bouche.
