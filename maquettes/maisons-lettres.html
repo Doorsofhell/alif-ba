@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La maison des lettres</title>
+<meta name="claude:search" content="Maquette d'un jeu pour enfants : une voix dit une lettre arabe, l'enfant touche la maison dont la porte porte cette lettre et un petit bonhomme y marche le long d'un chemin. Village coloré, portes qui s'ouvrent, fenêtres qui s'allument. Jeu éducatif d'alphabet arabe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e4,#1b1830);--ink:light-dark(#2a1f3d,#fff3dc);--card:light-dark(#fff,#2a2547);--sky:light-dark(#bfe6ff,#24305e);--grass:light-dark(#8fd77a,#2d5a3c);--road:light-dark(#f3d9a4,#8c7650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:600 17px/1.3 "Baloo Bhaijaan 2",system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-weight:700}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b{width:52px;height:52px;border-radius:18px;background:var(--card);box-shadow:0 5px 0 rgba(0,0,0,.12);display:grid;place-items:center;flex:none}
+.b:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.b svg{width:28px;height:28px}
+.b:focus-visible,g[role=button]:focus-visible{outline:4px solid #2f8cff;outline-offset:3px}
+#ear{background:#ffc23a;width:64px;height:64px;border-radius:50%}
+#vil{flex:1;display:flex;justify-content:center;gap:4px}
+#vil svg{width:min(26px,6vw);height:auto}
+main{flex:1;min-height:0;position:relative;background:linear-gradient(var(--sky) 38%,var(--grass) 38%)}
+#sc{position:absolute;inset:0;width:100%;height:100%}
+.door{transform-box:fill-box;transform-origin:left center;transition:transform .5s}
+.open .door{transform:scaleX(.15)}
+.win{transition:fill .4s}
+.lit .win{fill:#ffe27a}
+.shake{animation:sh .45s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.house{cursor:pointer}
+#kid .legs{animation:none}
+.walk #kid .l1{animation:st .3s infinite alternate}.walk #kid .l2{animation:st .3s infinite alternate-reverse}
+@keyframes st{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+#kid .l1,#kid .l2{transform-box:fill-box;transform-origin:top center}
+#bub{position:absolute;left:50%;top:10px;translate:-50% 0;background:var(--card);border-radius:22px;padding:6px 18px;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.1);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#bub.on{opacity:1}
+#bub b{font-size:34px;vertical-align:middle}
+#end{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.35)}
+#end.on{display:grid}
+#end div{background:var(--card);border-radius:30px;padding:24px 28px;text-align:center;font-size:30px;font-weight:800}
+#end button{margin:12px 6px 0;padding:12px 22px;border-radius:20px;background:#20b486;color:#fff;font-size:20px;box-shadow:0 5px 0 #13805f}
+#help{position:absolute;inset:auto 12px 12px;background:var(--card);border-radius:22px;padding:14px 18px;font-size:17px;box-shadow:0 6px 20px rgba(0,0,0,.2);display:none}
+#help.on{display:block}
+.note{position:absolute;right:8px;bottom:6px;font-size:13px;opacity:.75;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+<button class="b" id="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="#ff6b5b"/></svg></button>
+<div id="vil" aria-label="Village"></div>
+<button class="b" id="hlp" aria-label="Aide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#8a5cf6"/><text x="12" y="17" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="system-ui">?</text></svg></button>
+<button class="b" id="ear" aria-label="Réécouter"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
+</header>
+<main>
+<svg id="sc" aria-label="Village et chemins"></svg>
+<div id="bub"></div>
+<div id="help"><b>Écoute la lettre</b>, puis touche la maison qui a cette lettre sur sa porte. Le bonhomme y va tout seul !</div>
+<div id="end"><div>Bravo !<br><span id="sc2"></span><br><button id="again">Rejouer</button><button id="home2" style="background:#2f8cff;box-shadow:0 5px 0 #1c64c4">Accueil</button></div></div>
+<span class="note">Maquette : voix de synthèse à la place des enregistrements</span>
+</main>
+<script>
+{
+const L=[["ب","بَيْت"],["ت","تُفَّاحَة"],["ج","جَمَل"],["د","دُبّ"],["ر","رُمَّان"],["س","سَمَكَة"],["ف","فِيل"],["ق","قِطّ"],["م","مَوْز"],["ن","نَحْلَة"],["ك","كَلْب"],["ل","لَيْمُون"],["ع","عَيْن"],["و","وَرْدَة"]];
+const FAM=["بتثنی","جحخ","دذ","رز","سش","صض","طظ","عغ","فق"];
+const COL=["#ff6b5b","#2f8cff","#8a5cf6","#ff4f9a"];
+const $=id=>document.getElementById(id),sc=$("sc"),NS="http://www.w3.org/2000/svg";
+let W,H,P,round=0,ok=0,first=true,busy=false,cur,opts;
+const fam=a=>FAM.find(f=>f.includes(a))||a;
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+const bub=(h,ms=1600)=>{const b=$("bub");b.innerHTML=h;b.classList.add("on");clearTimeout(bub.t);bub.t=setTimeout(()=>b.classList.remove("on"),ms)};
+const vil=()=>$("vil").innerHTML=Array.from({length:10},(_,i)=>`<svg viewBox="0 0 20 20"><path d="M2 9l8-7 8 7v10H2z" fill="${i<ok?"#ffc23a":"#c9bfd6"}"/><rect x="8" y="12" width="4" height="7" fill="${i<ok?"#ff6b5b":"#a99fb8"}"/></svg>`).join("");
+function layout(){const r=sc.getBoundingClientRect(),land=r.width>r.height;W=land?1000:600;H=land?600:860;
+ P=land?{s:[500,560],h:[[170,250],[500,200],[830,250]]}:{s:[300,800],h:[[150,330],[450,330],[300,110]]}}
+const house=(x,y,a,k)=>`<g class="house" role="button" tabindex="0" aria-label="Maison ${k+1}" data-k="${k}" transform="translate(${x-80} ${y-150})">
+ <g class="hb"><rect x="10" y="70" width="140" height="110" rx="10" fill="${COL[k]}"/><path d="M0 78L80 6l80 72z" fill="#7a4a2c"/>
+ <rect class="win" x="22" y="90" width="32" height="30" rx="5" fill="#2a1f3d" opacity=".9"/><rect class="win" x="106" y="90" width="32" height="30" rx="5" fill="#2a1f3d" opacity=".9"/>
+ <rect x="52" y="104" width="56" height="76" rx="26" fill="#3d2a1c"/>
+ <g class="door"><rect x="52" y="104" width="56" height="76" rx="26" fill="#fff4dc"/><text x="80" y="160" text-anchor="middle" font-size="50" class="ar" fill="#2a1f3d">${a}</text></g></g></g>`;
+const kid=`<g id="kid"><g class="l1"><rect x="-9" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g><g class="l2"><rect x="2" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g>
+ <rect x="-15" y="-56" width="30" height="38" rx="12" fill="#ffc23a"/><circle cy="-74" r="18" fill="#f2c29b"/><path d="M-18 -78a18 18 0 0136 0z" fill="#20b486"/>
+ <circle cx="-6" cy="-72" r="2.6" fill="#2a1f3d"/><circle cx="6" cy="-72" r="2.6" fill="#2a1f3d"/><path d="M-6 -64q6 5 12 0" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></g>`;
+const road=([x,y])=>{const[sx,sy]=P.s;return`M${sx} ${sy}C${sx} ${(sy+y)/2},${x} ${(sy+y)/2+60},${x} ${y+30}`};
+function draw(){layout();sc.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ const n=opts.length,hs=P.h.slice(0,n);
+ sc.innerHTML=`<circle cx="${W-70}" cy="60" r="34" fill="#ffd34d"/>`+
+ hs.map(h=>`<path id="r${hs.indexOf(h)}" d="${road(h)}" fill="none" stroke="var(--road)" stroke-width="46" stroke-linecap="round"/>`).join("")+
+ hs.map(h=>`<path d="${road(h)}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round" opacity=".7"/>`).join("")+
+ opts.map((o,k)=>house(hs[k][0],hs[k][1],o[0],k)).join("")+`<g id="kg" transform="translate(${P.s[0]} ${P.s[1]})">${kid}</g>`;
+ sc.querySelectorAll(".house").forEach(g=>{g.onclick=()=>pick(+g.dataset.k);g.onkeydown=e=>{if(e.key=="Enter"||e.key==" ")pick(+g.dataset.k)}})}
+function walk(k,back){return new Promise(res=>{const p=$("r"+k),len=p.getTotalLength(),kg=$("kg"),t0=performance.now(),d=1100;sc.classList.add("walk");
+ const f=t=>{let q=Math.min(1,(t-t0)/d);if(back)q=1-q;const pt=p.getPointAtLength(len*q*.92);kg.setAttribute("transform",`translate(${pt.x} ${pt.y}) scale(${1-.25*q})`);
+ if((t-t0)<d)requestAnimationFrame(f);else{sc.classList.remove("walk");res()}};requestAnimationFrame(f)})}
+function next(){if(round==10){$("sc2").textContent=ok+" maisons sur 10";$("end").classList.add("on");return}
+ round++;first=true;busy=false;cur=L[Math.random()*L.length|0];
+ const d=L.filter(l=>l!==cur&&!fam(l[0]).includes(cur[0])).sort(()=>Math.random()-.5).slice(0,2);
+ opts=[cur,...d].sort(()=>Math.random()-.5);draw();setTimeout(()=>say(cur[0]),350)}
+async function pick(k){if(busy)return;busy=true;const g=sc.querySelector(`[data-k="${k}"]`),o=opts[k];
+ await walk(k);
+ if(o===cur){g.classList.add("open");setTimeout(()=>{$("kg").style.opacity=0;g.classList.add("lit");bub(`<b class="ar">${o[1]}</b>`,1800);say(o[1])},450);
+  if(first)ok++;vil();setTimeout(next,2400)}
+ else{bub("Toc toc !",1200);g.querySelector(".hb").classList.add("shake");setTimeout(()=>{say(o[0]);g.querySelector(".hb").classList.remove("shake")},500);first=false;
+  await walk(k,true);busy=false}}
+$("ear").onclick=()=>cur&&say(cur[0]);
+$("hlp").onclick=()=>{$("help").classList.toggle("on");say("")};
+$("again").onclick=()=>{$("end").classList.remove("on");round=0;ok=0;vil();next()};
+$("home").onclick=$("home2").onclick=()=>bub("Retour à l'accueil (maquette)");
+new ResizeObserver(()=>opts&&draw()).observe(sc);
+vil();next();$("help").classList.add("on");setTimeout(()=>$("help").classList.remove("on"),4000);
+}
+</script></body></html>

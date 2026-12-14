@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.10 — 15 décembre 2026
+- Nouveau jeu « La maison des lettres » : la voix dit une lettre, on touche la maison qui a cette lettre sur sa porte et le petit bonhomme y entre.
+- La bonne maison s'allume et montre le mot de la lettre ; le village se remplit de maisons dorées ; 4 maisons au niveau 2.
+
 ## v0.9 — 15 décembre 2026
 - Nouveau jeu « Voyelle magique » : pose une voyelle de couleur (fatha, kasra, damma, soukoun) sur une lettre, et le son change à chaque fois.
 - La lettre a un visage : sa bouche prend la forme du son. Une étoile quand les 4 voyelles ont été essayées.
