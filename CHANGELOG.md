@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.10.1 — 15 décembre 2026
+- Écoute et touche tient entièrement sur un téléphone tenu en largeur : le haut-parleur se place à côté des cartes.
+
 ## v0.10 — 15 décembre 2026
 - Nouveau jeu « La maison des lettres » : la voix dit une lettre, on touche la maison qui a cette lettre sur sa porte et le petit bonhomme y entre.
 - La bonne maison s'allume et montre le mot de la lettre ; le village se remplit de maisons dorées ; 4 maisons au niveau 2.
