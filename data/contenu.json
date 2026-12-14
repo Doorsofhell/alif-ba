@@ -1,0 +1,1093 @@
+{
+  "app": "Alif Ba",
+  "version": "1",
+  "langue": "arabe classique (fusha)",
+  "public": "francophones, dès 6 ans",
+  "lettres": [
+    {
+      "id": 1,
+      "lettre": "ا",
+      "nom": "alif",
+      "translitteration": "a/â",
+      "son_enfant": "Il porte la voyelle : souvent un « a » long, comme dans « papa ».",
+      "niveau": 1,
+      "se_lie_a_gauche": false,
+      "formes": {
+        "seule": "ا",
+        "debut": "ا",
+        "milieu": "ـا",
+        "fin": "ـا"
+      },
+      "mot": {
+        "arabe": "أَرْنَب",
+        "translitteration": "arnab",
+        "francais": "lapin",
+        "image": "img/01.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_01.mp3",
+        "mot": "audio/mot_01.mp3"
+      }
+    },
+    {
+      "id": 2,
+      "lettre": "ب",
+      "nom": "bâ'",
+      "translitteration": "b",
+      "son_enfant": "« b » comme bateau.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ب",
+        "debut": "بـ",
+        "milieu": "ـبـ",
+        "fin": "ـب"
+      },
+      "mot": {
+        "arabe": "بَطَّة",
+        "translitteration": "baṭṭa",
+        "francais": "canard",
+        "image": "img/02.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_02.mp3",
+        "mot": "audio/mot_02.mp3"
+      }
+    },
+    {
+      "id": 3,
+      "lettre": "ت",
+      "nom": "tâ'",
+      "translitteration": "t",
+      "son_enfant": "« t » comme tomate.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ت",
+        "debut": "تـ",
+        "milieu": "ـتـ",
+        "fin": "ـت"
+      },
+      "mot": {
+        "arabe": "تُفَّاحَة",
+        "translitteration": "touffâḥa",
+        "francais": "pomme",
+        "image": "img/03.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_03.mp3",
+        "mot": "audio/mot_03.mp3"
+      }
+    },
+    {
+      "id": 4,
+      "lettre": "ث",
+      "nom": "thâ'",
+      "translitteration": "th",
+      "son_enfant": "Un « s » avec le bout de la langue entre les dents, comme un petit serpent qui tire la langue.",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ث",
+        "debut": "ثـ",
+        "milieu": "ـثـ",
+        "fin": "ـث"
+      },
+      "mot": {
+        "arabe": "ثَعْلَب",
+        "translitteration": "thaʿlab",
+        "francais": "renard",
+        "image": "img/04.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_04.mp3",
+        "mot": "audio/mot_04.mp3"
+      }
+    },
+    {
+      "id": 5,
+      "lettre": "ج",
+      "nom": "djîm",
+      "translitteration": "dj",
+      "son_enfant": "« dj » comme djembé.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ج",
+        "debut": "جـ",
+        "milieu": "ـجـ",
+        "fin": "ـج"
+      },
+      "mot": {
+        "arabe": "جَمَل",
+        "translitteration": "djamal",
+        "francais": "chameau",
+        "image": "img/05.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_05.mp3",
+        "mot": "audio/mot_05.mp3"
+      }
+    },
+    {
+      "id": 6,
+      "lettre": "ح",
+      "nom": "ḥâ'",
+      "translitteration": "ḥ",
+      "son_enfant": "Un « h » soufflé fort du fond de la gorge, comme quand on fait de la buée sur une vitre : « hhha ».",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ح",
+        "debut": "حـ",
+        "milieu": "ـحـ",
+        "fin": "ـح"
+      },
+      "mot": {
+        "arabe": "حِصَان",
+        "translitteration": "ḥiṣân",
+        "francais": "cheval",
+        "image": "img/06.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_06.mp3",
+        "mot": "audio/mot_06.mp3"
+      }
+    },
+    {
+      "id": 7,
+      "lettre": "خ",
+      "nom": "khâ'",
+      "translitteration": "kh",
+      "son_enfant": "Un son qui gratte au fond de la gorge, comme quand on ronfle doucement.",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "خ",
+        "debut": "خـ",
+        "milieu": "ـخـ",
+        "fin": "ـخ"
+      },
+      "mot": {
+        "arabe": "خَرُوف",
+        "translitteration": "kharoûf",
+        "francais": "mouton",
+        "image": "img/07.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_07.mp3",
+        "mot": "audio/mot_07.mp3"
+      }
+    },
+    {
+      "id": 8,
+      "lettre": "د",
+      "nom": "dâl",
+      "translitteration": "d",
+      "son_enfant": "« d » comme dauphin.",
+      "niveau": 1,
+      "se_lie_a_gauche": false,
+      "formes": {
+        "seule": "د",
+        "debut": "د",
+        "milieu": "ـد",
+        "fin": "ـد"
+      },
+      "mot": {
+        "arabe": "دُبّ",
+        "translitteration": "doubb",
+        "francais": "ours",
+        "image": "img/08.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_08.mp3",
+        "mot": "audio/mot_08.mp3"
+      }
+    },
+    {
+      "id": 9,
+      "lettre": "ذ",
+      "nom": "dhâl",
+      "translitteration": "dh",
+      "son_enfant": "Un « z » avec le bout de la langue entre les dents.",
+      "niveau": 2,
+      "se_lie_a_gauche": false,
+      "formes": {
+        "seule": "ذ",
+        "debut": "ذ",
+        "milieu": "ـذ",
+        "fin": "ـذ"
+      },
+      "mot": {
+        "arabe": "ذِئْب",
+        "translitteration": "dhi'b",
+        "francais": "loup",
+        "image": "img/09.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_09.mp3",
+        "mot": "audio/mot_09.mp3"
+      }
+    },
+    {
+      "id": 10,
+      "lettre": "ر",
+      "nom": "râ'",
+      "translitteration": "r",
+      "son_enfant": "Un « r » roulé avec le bout de la langue, comme un moteur : « rrrr ».",
+      "niveau": 1,
+      "se_lie_a_gauche": false,
+      "formes": {
+        "seule": "ر",
+        "debut": "ر",
+        "milieu": "ـر",
+        "fin": "ـر"
+      },
+      "mot": {
+        "arabe": "رُمَّان",
+        "translitteration": "roummân",
+        "francais": "grenade",
+        "image": "img/10.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_10.mp3",
+        "mot": "audio/mot_10.mp3"
+      }
+    },
+    {
+      "id": 11,
+      "lettre": "ز",
+      "nom": "zây",
+      "translitteration": "z",
+      "son_enfant": "« z » comme zèbre.",
+      "niveau": 1,
+      "se_lie_a_gauche": false,
+      "formes": {
+        "seule": "ز",
+        "debut": "ز",
+        "milieu": "ـز",
+        "fin": "ـز"
+      },
+      "mot": {
+        "arabe": "زَرَافَة",
+        "translitteration": "zarâfa",
+        "francais": "girafe",
+        "image": "img/11.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_11.mp3",
+        "mot": "audio/mot_11.mp3"
+      }
+    },
+    {
+      "id": 12,
+      "lettre": "س",
+      "nom": "sîn",
+      "translitteration": "s",
+      "son_enfant": "« s » comme serpent.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "س",
+        "debut": "سـ",
+        "milieu": "ـسـ",
+        "fin": "ـس"
+      },
+      "mot": {
+        "arabe": "سَمَكَة",
+        "translitteration": "samaka",
+        "francais": "poisson",
+        "image": "img/12.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_12.mp3",
+        "mot": "audio/mot_12.mp3"
+      }
+    },
+    {
+      "id": 13,
+      "lettre": "ش",
+      "nom": "chîn",
+      "translitteration": "ch",
+      "son_enfant": "« ch » comme chat.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ش",
+        "debut": "شـ",
+        "milieu": "ـشـ",
+        "fin": "ـش"
+      },
+      "mot": {
+        "arabe": "شَمْس",
+        "translitteration": "chams",
+        "francais": "soleil",
+        "image": "img/13.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_13.mp3",
+        "mot": "audio/mot_13.mp3"
+      }
+    },
+    {
+      "id": 14,
+      "lettre": "ص",
+      "nom": "ṣâd",
+      "translitteration": "ṣ",
+      "son_enfant": "Un « s » gros et grave, la langue bien basse, comme un gros serpent.",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ص",
+        "debut": "صـ",
+        "milieu": "ـصـ",
+        "fin": "ـص"
+      },
+      "mot": {
+        "arabe": "صَقْر",
+        "translitteration": "ṣaqr",
+        "francais": "faucon",
+        "image": "img/14.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_14.mp3",
+        "mot": "audio/mot_14.mp3"
+      }
+    },
+    {
+      "id": 15,
+      "lettre": "ض",
+      "nom": "ḍâd",
+      "translitteration": "ḍ",
+      "son_enfant": "Un « d » gros et grave, la bouche bien ronde.",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ض",
+        "debut": "ضـ",
+        "milieu": "ـضـ",
+        "fin": "ـض"
+      },
+      "mot": {
+        "arabe": "ضِفْدَع",
+        "translitteration": "ḍifdaʿ",
+        "francais": "grenouille",
+        "image": "img/15.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_15.mp3",
+        "mot": "audio/mot_15.mp3"
+      }
+    },
+    {
+      "id": 16,
+      "lettre": "ط",
+      "nom": "ṭâ'",
+      "translitteration": "ṭ",
+      "son_enfant": "Un « t » gros et grave, comme un tambour.",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ط",
+        "debut": "طـ",
+        "milieu": "ـطـ",
+        "fin": "ـط"
+      },
+      "mot": {
+        "arabe": "طَائِرَة",
+        "translitteration": "ṭâ'ira",
+        "francais": "avion",
+        "image": "img/16.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_16.mp3",
+        "mot": "audio/mot_16.mp3"
+      }
+    },
+    {
+      "id": 17,
+      "lettre": "ظ",
+      "nom": "ẓâ'",
+      "translitteration": "ẓ",
+      "son_enfant": "Le son de ذ, mais gros et grave.",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ظ",
+        "debut": "ظـ",
+        "milieu": "ـظـ",
+        "fin": "ـظ"
+      },
+      "mot": {
+        "arabe": "ظَرْف",
+        "translitteration": "ẓarf",
+        "francais": "enveloppe",
+        "image": "img/17.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_17.mp3",
+        "mot": "audio/mot_17.mp3"
+      }
+    },
+    {
+      "id": 18,
+      "lettre": "ع",
+      "nom": "ʿayn",
+      "translitteration": "ʿ",
+      "son_enfant": "Un « a » serré tout au fond de la gorge. Le son le plus difficile : on écoute et on imite.",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ع",
+        "debut": "عـ",
+        "milieu": "ـعـ",
+        "fin": "ـع"
+      },
+      "mot": {
+        "arabe": "عَيْن",
+        "translitteration": "ʿayn",
+        "francais": "œil",
+        "image": "img/18.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_18.mp3",
+        "mot": "audio/mot_18.mp3"
+      }
+    },
+    {
+      "id": 19,
+      "lettre": "غ",
+      "nom": "ghayn",
+      "translitteration": "gh",
+      "son_enfant": "Le « r » français de Paris.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "غ",
+        "debut": "غـ",
+        "milieu": "ـغـ",
+        "fin": "ـغ"
+      },
+      "mot": {
+        "arabe": "غَزَال",
+        "translitteration": "ghazâl",
+        "francais": "gazelle",
+        "image": "img/19.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_19.mp3",
+        "mot": "audio/mot_19.mp3"
+      }
+    },
+    {
+      "id": 20,
+      "lettre": "ف",
+      "nom": "fâ'",
+      "translitteration": "f",
+      "son_enfant": "« f » comme fusée.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ف",
+        "debut": "فـ",
+        "milieu": "ـفـ",
+        "fin": "ـف"
+      },
+      "mot": {
+        "arabe": "فِيل",
+        "translitteration": "fîl",
+        "francais": "éléphant",
+        "image": "img/20.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_20.mp3",
+        "mot": "audio/mot_20.mp3"
+      }
+    },
+    {
+      "id": 21,
+      "lettre": "ق",
+      "nom": "qâf",
+      "translitteration": "q",
+      "son_enfant": "Un « k » qui vient de tout au fond de la gorge, comme le bruit d'une goutte qui tombe.",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ق",
+        "debut": "قـ",
+        "milieu": "ـقـ",
+        "fin": "ـق"
+      },
+      "mot": {
+        "arabe": "قِطّ",
+        "translitteration": "qiṭṭ",
+        "francais": "chat",
+        "image": "img/21.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_21.mp3",
+        "mot": "audio/mot_21.mp3"
+      }
+    },
+    {
+      "id": 22,
+      "lettre": "ك",
+      "nom": "kâf",
+      "translitteration": "k",
+      "son_enfant": "« k » comme kangourou.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ك",
+        "debut": "كـ",
+        "milieu": "ـكـ",
+        "fin": "ـك"
+      },
+      "mot": {
+        "arabe": "كَلْب",
+        "translitteration": "kalb",
+        "francais": "chien",
+        "image": "img/22.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_22.mp3",
+        "mot": "audio/mot_22.mp3"
+      }
+    },
+    {
+      "id": 23,
+      "lettre": "ل",
+      "nom": "lâm",
+      "translitteration": "l",
+      "son_enfant": "« l » comme lune.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ل",
+        "debut": "لـ",
+        "milieu": "ـلـ",
+        "fin": "ـل"
+      },
+      "mot": {
+        "arabe": "لَيْمُون",
+        "translitteration": "laymoûn",
+        "francais": "citron",
+        "image": "img/23.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_23.mp3",
+        "mot": "audio/mot_23.mp3"
+      }
+    },
+    {
+      "id": 24,
+      "lettre": "م",
+      "nom": "mîm",
+      "translitteration": "m",
+      "son_enfant": "« m » comme maman.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "م",
+        "debut": "مـ",
+        "milieu": "ـمـ",
+        "fin": "ـم"
+      },
+      "mot": {
+        "arabe": "مَوْز",
+        "translitteration": "mawz",
+        "francais": "banane",
+        "image": "img/24.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_24.mp3",
+        "mot": "audio/mot_24.mp3"
+      }
+    },
+    {
+      "id": 25,
+      "lettre": "ن",
+      "nom": "noûn",
+      "translitteration": "n",
+      "son_enfant": "« n » comme nez.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ن",
+        "debut": "نـ",
+        "milieu": "ـنـ",
+        "fin": "ـن"
+      },
+      "mot": {
+        "arabe": "نَحْلَة",
+        "translitteration": "naḥla",
+        "francais": "abeille",
+        "image": "img/25.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_25.mp3",
+        "mot": "audio/mot_25.mp3"
+      }
+    },
+    {
+      "id": 26,
+      "lettre": "ه",
+      "nom": "hâ'",
+      "translitteration": "h",
+      "son_enfant": "Un petit souffle léger, comme quand on rit : « ha ha ».",
+      "niveau": 2,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ه",
+        "debut": "هـ",
+        "milieu": "ـهـ",
+        "fin": "ـه"
+      },
+      "mot": {
+        "arabe": "هِلَال",
+        "translitteration": "hilâl",
+        "francais": "croissant de lune",
+        "image": "img/26.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_26.mp3",
+        "mot": "audio/mot_26.mp3"
+      }
+    },
+    {
+      "id": 27,
+      "lettre": "و",
+      "nom": "wâw",
+      "translitteration": "w/oû",
+      "son_enfant": "« w » comme wagon (dit « ouagon »), ou un « ou » long.",
+      "niveau": 1,
+      "se_lie_a_gauche": false,
+      "formes": {
+        "seule": "و",
+        "debut": "و",
+        "milieu": "ـو",
+        "fin": "ـو"
+      },
+      "mot": {
+        "arabe": "وَرْدَة",
+        "translitteration": "warda",
+        "francais": "rose",
+        "image": "img/27.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_27.mp3",
+        "mot": "audio/mot_27.mp3"
+      }
+    },
+    {
+      "id": 28,
+      "lettre": "ي",
+      "nom": "yâ'",
+      "translitteration": "y/î",
+      "son_enfant": "« y » comme yaourt, ou un « i » long.",
+      "niveau": 1,
+      "se_lie_a_gauche": true,
+      "formes": {
+        "seule": "ي",
+        "debut": "يـ",
+        "milieu": "ـيـ",
+        "fin": "ـي"
+      },
+      "mot": {
+        "arabe": "يَد",
+        "translitteration": "yad",
+        "francais": "main",
+        "image": "img/28.png"
+      },
+      "audio": {
+        "lettre": "audio/lettre_28.mp3",
+        "mot": "audio/mot_28.mp3"
+      }
+    }
+  ],
+  "signes": [
+    {
+      "id": "fatha",
+      "signe": "َ",
+      "position": "au-dessus",
+      "son": "a",
+      "explication": "La bouche s'ouvre : « a ».",
+      "couleur": "rouge",
+      "exemple": "بَ",
+      "lecture": "ba"
+    },
+    {
+      "id": "kasra",
+      "signe": "ِ",
+      "position": "en dessous",
+      "son": "i",
+      "explication": "La bouche sourit : « i ».",
+      "couleur": "bleu",
+      "exemple": "بِ",
+      "lecture": "bi"
+    },
+    {
+      "id": "damma",
+      "signe": "ُ",
+      "position": "au-dessus",
+      "son": "ou",
+      "explication": "La bouche fait un bisou : « ou ».",
+      "couleur": "vert",
+      "exemple": "بُ",
+      "lecture": "bou"
+    },
+    {
+      "id": "soukoun",
+      "signe": "ْ",
+      "position": "au-dessus",
+      "son": "",
+      "explication": "Stop ! Pas de voyelle, on dit juste la lettre.",
+      "couleur": "gris",
+      "exemple": "أَبْ",
+      "lecture": "ab"
+    },
+    {
+      "id": "chadda",
+      "signe": "ّ",
+      "position": "au-dessus",
+      "son": "lettre doublée",
+      "explication": "On dit la lettre deux fois, en appuyant.",
+      "couleur": "orange",
+      "exemple": "بَّ",
+      "lecture": "bba"
+    },
+    {
+      "id": "tanwin",
+      "signe": [
+        "ً",
+        "ٍ",
+        "ٌ"
+      ],
+      "position": "au-dessus ou en dessous",
+      "son": "an / in / oun",
+      "explication": "On ajoute un petit « n » à la fin du mot.",
+      "couleur": "violet",
+      "exemple": [
+        "بًا",
+        "بٍ",
+        "بٌ"
+      ],
+      "lecture": [
+        "ban",
+        "bin",
+        "boun"
+      ]
+    }
+  ],
+  "syllabes": [
+    {
+      "lettre": "ب",
+      "syllabes": [
+        {
+          "arabe": "بَ",
+          "lecture": "ba",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "بِ",
+          "lecture": "bi",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "بُ",
+          "lecture": "bou",
+          "voyelle": "ou"
+        }
+      ]
+    },
+    {
+      "lettre": "م",
+      "syllabes": [
+        {
+          "arabe": "مَ",
+          "lecture": "ma",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "مِ",
+          "lecture": "mi",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "مُ",
+          "lecture": "mou",
+          "voyelle": "ou"
+        }
+      ]
+    },
+    {
+      "lettre": "ت",
+      "syllabes": [
+        {
+          "arabe": "تَ",
+          "lecture": "ta",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "تِ",
+          "lecture": "ti",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "تُ",
+          "lecture": "tou",
+          "voyelle": "ou"
+        }
+      ]
+    },
+    {
+      "lettre": "ن",
+      "syllabes": [
+        {
+          "arabe": "نَ",
+          "lecture": "na",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "نِ",
+          "lecture": "ni",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "نُ",
+          "lecture": "nou",
+          "voyelle": "ou"
+        }
+      ]
+    },
+    {
+      "lettre": "ل",
+      "syllabes": [
+        {
+          "arabe": "لَ",
+          "lecture": "la",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "لِ",
+          "lecture": "li",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "لُ",
+          "lecture": "lou",
+          "voyelle": "ou"
+        }
+      ]
+    },
+    {
+      "lettre": "د",
+      "syllabes": [
+        {
+          "arabe": "دَ",
+          "lecture": "da",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "دِ",
+          "lecture": "di",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "دُ",
+          "lecture": "dou",
+          "voyelle": "ou"
+        }
+      ]
+    },
+    {
+      "lettre": "س",
+      "syllabes": [
+        {
+          "arabe": "سَ",
+          "lecture": "sa",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "سِ",
+          "lecture": "si",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "سُ",
+          "lecture": "sou",
+          "voyelle": "ou"
+        }
+      ]
+    },
+    {
+      "lettre": "ر",
+      "syllabes": [
+        {
+          "arabe": "رَ",
+          "lecture": "ra",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "رِ",
+          "lecture": "ri",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "رُ",
+          "lecture": "rou",
+          "voyelle": "ou"
+        }
+      ]
+    },
+    {
+      "lettre": "ف",
+      "syllabes": [
+        {
+          "arabe": "فَ",
+          "lecture": "fa",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "فِ",
+          "lecture": "fi",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "فُ",
+          "lecture": "fou",
+          "voyelle": "ou"
+        }
+      ]
+    },
+    {
+      "lettre": "ك",
+      "syllabes": [
+        {
+          "arabe": "كَ",
+          "lecture": "ka",
+          "voyelle": "a"
+        },
+        {
+          "arabe": "كِ",
+          "lecture": "ki",
+          "voyelle": "i"
+        },
+        {
+          "arabe": "كُ",
+          "lecture": "kou",
+          "voyelle": "ou"
+        }
+      ]
+    }
+  ],
+  "mots_signes": [
+    {
+      "signe": "soukoun",
+      "arabe": "كَلْب",
+      "decoupe": "kal-b",
+      "francais": "chien"
+    },
+    {
+      "signe": "soukoun",
+      "arabe": "شَمْس",
+      "decoupe": "cham-s",
+      "francais": "soleil"
+    },
+    {
+      "signe": "soukoun",
+      "arabe": "نَحْلَة",
+      "decoupe": "naḥ-la",
+      "francais": "abeille"
+    },
+    {
+      "signe": "chadda",
+      "arabe": "بَطَّة",
+      "decoupe": "baṭ-ṭa",
+      "francais": "canard"
+    },
+    {
+      "signe": "chadda",
+      "arabe": "رُمَّان",
+      "decoupe": "roum-mân",
+      "francais": "grenade"
+    },
+    {
+      "signe": "chadda",
+      "arabe": "قِطّ",
+      "decoupe": "qiṭ-ṭ",
+      "francais": "chat"
+    },
+    {
+      "signe": "tanwin",
+      "arabe": "كَلْبٌ",
+      "decoupe": "kal-boun",
+      "francais": "un chien"
+    },
+    {
+      "signe": "tanwin",
+      "arabe": "قِطٌّ",
+      "decoupe": "qiṭ-ṭoun",
+      "francais": "un chat"
+    },
+    {
+      "signe": "tanwin",
+      "arabe": "فِيلٌ",
+      "decoupe": "fî-loun",
+      "francais": "un éléphant"
+    }
+  ],
+  "petits_mots": [
+    {
+      "arabe": "بَابَا",
+      "lecture": "bâbâ",
+      "francais": "papa"
+    },
+    {
+      "arabe": "مَامَا",
+      "lecture": "mâmâ",
+      "francais": "maman"
+    },
+    {
+      "arabe": "دَرَسَ",
+      "lecture": "darasa",
+      "francais": "il a étudié"
+    },
+    {
+      "arabe": "كَتَبَ",
+      "lecture": "kataba",
+      "francais": "il a écrit"
+    }
+  ],
+  "ordre_apprentissage": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    10,
+    11,
+    12,
+    13,
+    19,
+    20,
+    22,
+    23,
+    24,
+    25,
+    27,
+    28,
+    4,
+    6,
+    7,
+    9,
+    14,
+    15,
+    16,
+    17,
+    18,
+    21,
+    26
+  ],
+  "audio_source": "synthese (prototype), enregistrements natifs plus tard"
+}
