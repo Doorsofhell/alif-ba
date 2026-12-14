@@ -1,5 +1,14 @@
 # Nouveautés
 
+## v0.11 — 15 décembre 2026
+- Nouvelle aventure : l'accueil devient une carte « Le jardin des lettres » en 7 étapes, avec l'étape du moment qui brille (« À toi ! ») et le renard compagnon.
+- Un seul gros bouton Commencer puis Continuer choisit la bonne activité : étape suivante, consolidation si c'était difficile, ou petite révision des lettres à revoir.
+- Chapitre 1 : ب م ل ج, le petit trait fatha, les formes des lettres qui se donnent la main, puis on assemble et on lit جَمَل et جَبَل en choisissant le bon dessin.
+- Les jeux s'enchaînent tout seuls dans chaque étape ; écran de réussite avec le prénom, des étoiles selon le résultat et la suite proposée.
+- Profils Amir et Iyed (en haut à droite), chacun avec sa progression.
+- Un bouton Jeux ouvre tous les jeux libres ; Construis le mot se joue aussi en touchant les lettres.
+- Coin des parents : découvertes, acquis, lettres à revoir, aides, confusions, sons non joués, ajout d'un enfant, effacement protégé.
+
 ## v0.10.1 — 15 décembre 2026
 - Écoute et touche tient entièrement sur un téléphone tenu en largeur : le haut-parleur se place à côté des cartes.
 

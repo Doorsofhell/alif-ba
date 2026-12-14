@@ -402,14 +402,15 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 .dlg h2{margin:0 0 12px}#pfl{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 #pfl button{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:22px;min-width:110px;padding:10px;border-radius:24px;background:var(--bg);box-shadow:0 5px 0 var(--line)}#pfl .av{width:80px;height:80px;font-size:40px}
 #bkc{position:absolute;top:12px;right:12px}#bkp img{width:min(220px,40dvh)}#bkp .ar{font-size:56px;line-height:1.8;font-weight:800;display:block}
-#pst{text-align:left;font-size:15px;line-height:1.5;margin-bottom:10px}#pst p{margin:4px 0}#pst .ar{font-size:20px}#pst .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#pst{text-align:left;font-size:15px;line-height:1.5;margin-bottom:10px}#pst p{margin:4px 0}#pst .ar{font-size:20px;line-height:1}#pst .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 #pst button{background:var(--bg);border-radius:14px;padding:6px 12px;min-height:48px;font-weight:700;box-shadow:0 3px 0 var(--line)}#pst input{font:inherit;min-height:48px;border-radius:14px;border:2px solid var(--line);padding:0 10px;width:9em;background:var(--card);color:var(--ink)}
-#pst button.dz{color:#c0392b}
+#pst button.dz{color:#c0392b}#pst summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}#pst p{margin:2px 0}
 @media(orientation:landscape) and (max-height:600px){
 header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:48px}.av{width:38px;height:38px}
 #home{grid-template-columns:minmax(0,1fr) clamp(190px,26vw,260px);grid-template-rows:auto minmax(0,1fr)}#chap{grid-area:1/1}#map{grid-area:2/1}#hbot{grid-area:1/2/3/3;align-content:end}
 #nav{grid-template-columns:1fr}#nav button{flex-direction:row;gap:8px;min-height:50px}
 .cnv{width:48px;height:48px}#chap h2{font-size:20px}
+#pp .box{max-width:min(940px,96vw);padding:12px 18px}#pp h2{margin:0}#pst{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;font-size:14px;line-height:1.35}#pst .r,#pst details{grid-column:1/-1}#pst .r{margin-top:2px}#pp .pl{display:flex;gap:10px}#pp .pl>*{flex:1;margin:0}
 #stz{padding:0 16px}#stq{font-size:19px}#stf{position:absolute;inset:auto 0 0 0;pointer-events:none}#stf>*{pointer-events:auto}
 .wb{display:grid;grid-template-columns:auto 1fr;column-gap:20px;max-width:760px;text-align:left}.wb .fox{grid-row:1/4}.wb>*:not(.fox){grid-column:2}.wb .row{justify-content:flex-start}
 }
@@ -647,6 +648,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.11",d:"15 décembre 2026",n:["Nouvelle aventure : l'accueil devient une carte « Le jardin des lettres » en 7 étapes, avec l'étape du moment qui brille (« À toi ! ») et le renard compagnon.", "Un seul gros bouton Commencer puis Continuer choisit la bonne activité : étape suivante, consolidation si c'était difficile, ou petite révision des lettres à revoir.", "Chapitre 1 : ب م ل ج, le petit trait fatha, les formes des lettres qui se donnent la main, puis on assemble et on lit جَمَل et جَبَل en choisissant le bon dessin.", "Les jeux s'enchaînent tout seuls dans chaque étape ; écran de réussite avec le prénom, des étoiles selon le résultat et la suite proposée.", "Profils Amir et Iyed (en haut à droite), chacun avec sa progression.", "Un bouton Jeux ouvre tous les jeux libres ; Construis le mot se joue aussi en touchant les lettres.", "Coin des parents : découvertes, acquis, lettres à revoir, aides, confusions, sons non joués, ajout d'un enfant, effacement protégé."]},
  {v:"0.10.1",d:"15 décembre 2026",n:["Écoute et touche tient entièrement sur un téléphone tenu en largeur : le haut-parleur se place à côté des cartes."]},
  {v:"0.10",d:"15 décembre 2026",n:["Nouveau jeu « La maison des lettres » : la voix dit une lettre, on touche la maison qui a cette lettre sur sa porte et le petit bonhomme y entre.","À chaque bonne maison, la fenêtre s'allume et montre le mot de la lettre ; le village se remplit de maisons dorées."]},
  {v:"0.9",d:"15 décembre 2026",n:["Nouveau jeu « Voyelle magique » : pose une voyelle de couleur sur une lettre, et le son change à chaque fois.","La lettre a un visage : sa bouche prend la forme du son.","Une étoile quand on a essayé les 4 voyelles sur une lettre.","Bouton Défi : la voix dit un son, pose la bonne voyelle (10 manches)."]},
@@ -1224,15 +1226,15 @@ function openBook(){const g=CH.page;$("bkp").innerHTML=`<img src="${esc(g.img)}"
 $("bkc").onclick=()=>{$("bk").hidden=true};$("bk").onclick=e=>{if(e.target.id==="bk")$("bk").hidden=true};
 /* coin des parents : suivi */
 function ppFill(){const x=prof();if(!x||!P){$("pst").innerHTML=`<p>Aucun enfant choisi.</p>`;return}
-  const L=id=>`<span class="ar" lang="ar">${esc(byId[id].lettre)}</span>`,by={entrainement:[],acquis:[],revoir:[]};
+  const L=id=>`<bdi class="ar" lang="ar">${esc(byId[id].lettre)}</bdi>`,by={entrainement:[],acquis:[],revoir:[]};
   CH.L.forEach(id=>{const s=stat(P.it["L"+id]);if(by[s])by[s].push(L(id))});
   const vu=P.vu.filter(id=>!P.it["L"+id]).map(L),done=CH.s.filter((_,i)=>sDone(i)).length,nx=nextAct(),na=actStep(nx);
-  const cf=Object.entries(P.cf).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>{const[a,b]=k.slice(1).split(">");return L(+a)+" ↔ "+L(+b)+` (${v})`}).join(", ");
+  const cf=Object.entries(P.cf).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>{const[a,b]=k.slice(1).split(">");return `<bdi dir="ltr">${L(+a)} ↔ ${L(+b)}</bdi> (${v}×)`}).join(", ");
   $("pst").innerHTML=`<p><b>${esc(x.nom)}</b> · ${esc(CH.t)} : ${done}/${CH.s.length} étapes</p>
 <p>Prochaine activité conseillée : <b>${esc(na.n)}</b>${nx.t==="c"?" (consolidation)":nx.t==="r"?" (révision)":""}</p>
 <p>Découvertes : ${vu.join(" ")||"–"}<br>En entraînement : ${by.entrainement.join(" ")||"–"}<br>Acquises : ${by.acquis.join(" ")||"–"}<br>À revoir : ${by.revoir.join(" ")||"–"}</p>
 <p>Réussites avec aide : ${P.aide} · Confusions : ${cf||"–"} · Sons non joués : ${P.son}</p>
-<p style="font-size:13px;color:var(--soft)">Règle actuelle (simple et réglable, non validée scientifiquement) : une lettre est « acquise » après 3 réussites sans aide, sur au moins 2 jours. Une erreur sur une lettre acquise la remet « à revoir ». Les étoiles sont une récompense de jeu, pas une mesure de maîtrise.</p>
+<details><summary>Règles du suivi</summary><p style="font-size:13px;color:var(--soft)">Règle actuelle (simple et réglable, non validée scientifiquement) : une lettre est « acquise » après 3 réussites sans aide, sur au moins 2 jours. Une erreur sur une lettre acquise la remet « à revoir ». Les étoiles sont une récompense de jeu, pas une mesure de maîtrise.</p></details>
 <div class="r"><button id="pch">Changer d'enfant</button><input id="pnew" placeholder="Prénom" maxlength="16" aria-label="Prénom du nouvel enfant"><button id="padd">Ajouter</button><button id="prz" class="dz">Effacer la progression de ${esc(x.nom)}</button></div>`;
   $("pch").onclick=()=>pfOpen(false);
   $("padd").onclick=()=>{const n=$("pnew").value.trim();if(!n)return $("pnew").focus();let id=n.toLowerCase().replace(/[^a-z0-9]/g,"")||"e";while(PRO.some(p=>p.id===id))id+="1";PRO.push({id,nom:n,c:PRO.length});store.set("profils",PRO);$("pnew").value="";pfOpen(false)};

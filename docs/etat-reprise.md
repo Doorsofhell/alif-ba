@@ -1,14 +1,33 @@
 # État de reprise
 
-En ligne : v0.10 (15/12/2026), https://doorsofhell.github.io/alif-ba/
+Mis à jour : 15/12/2026 · fil « Construire le parcours d'aventure Alif Ba »
+
+En ligne : voir le dernier run Pages ; dernière version livrée : v0.11 (PR à venir sur main).
 
 | Version | Contenu | État |
 |---|---|---|
-| v0.7 | Construis le mot | livrée |
-| v0.8 | Arrose la lettre | livrée |
-| v0.9 | Voyelle magique | livrée |
-| v0.10 | La maison des lettres | livrée (PR #12) |
+| v0.7 à v0.10 | Construis le mot, Arrose la lettre, Voyelle magique, Maison des lettres | livrées |
+| v0.10.1 | Écoute et touche tient en paysage téléphone | livrée (PR #14) |
+| v0.11 | Parcours d'aventure, chapitre 1 « Le jardin des lettres » | voir PR |
 
-À reprendre :
-- Corrigé en v0.10.1 : débordement de 21 px d'Écoute et touche en paysage téléphone.
-- Suite prévue au catalogue : récompenses + défi du jour, vrai/faux, loto, lettres qui tombent, profils + tableau parent.
+## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
+- CHAP : chapitre 1 = ب م ل ج, 7 étapes (découverte, Écoute et touche, Arrose, Maison, fatha + Ballons en mode lettres, formes + Construis niv. 1, assemblage niv. 3, lecture + sens par image). Chapitre 2 « Le village des voyelles » affiché « Bientôt ».
+- Mode étape : variable ST ; les jeux lisent ST.L (lettres), ST.W (mots), ST.nv, ROUNDS ; xEnd → stNext ; xClose → stQuit.
+- Suivi par profil : alifba.profils, alifba.profil, alifba.p.<id> = {s étapes, it items L<id>/S<id><voy>/W<mot>/R<mot>, cf confusions, vu, son, aide, pg}.
+- Règles : acquis = 3 réussites sans aide sur ≥ 2 jours ; à revoir = erreur sur acquis ou e ≥ 3 et e > o ; étape réussie si ≥ 60 % du premier coup ; étoiles 3/2/1 à 90/70 %.
+- Build : tools/build.py injecte désormais formes et se_lie_a_gauche.
+
+## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
+- Chapitre 1 joué de bout en bout (7 étapes, enchaînements, réussite, page du livre, carte finale).
+- Affichage sans défilement ni contenu coupé : 5 tailles × clair/sombre (carte, Jeux, étape, réussite, parents) ; 7 jeux libres inchangés.
+- Jeux libres : fin, niveaux, retour à Jeux ; toucher-poser dans Construis le mot ; suivi par profil.
+
+## Reste
+- Chapitre 2 (village des voyelles : kasra, damma, voyelles longues), puis soukoun/chadda, atelier des mots, bibliothèque.
+- Animation des raccords dans Construis le mot ; lettres non liantes ا د ذ ر ز و (chapitre 2).
+- Audio : جَبَل et 74 autres mots en synthèse vocale ; à enregistrer. Conseils ح ص ض ع, ضِرْس « molaire » non traités.
+- Niveaux des jeux libres encore communs à tous les profils.
+- Test sur Android réel et avec les enfants : à faire par Youssef.
+
+## Blocages
+- Aucun. Le site github.io n'est pas joignable depuis Claude : vérification par l'API des déploiements.
