@@ -4,6 +4,19 @@
 - Nouveau jeu « La maison des lettres » : la voix dit une lettre, on touche la maison qui a cette lettre sur sa porte et le petit bonhomme y entre.
 - La bonne maison s'allume et montre le mot de la lettre ; le village se remplit de maisons dorées ; 4 maisons au niveau 2.
 
+## v0.8 — 14 décembre 2026
+- Nouveau jeu « Arrose la lettre » : une lettre est dite, touche la bonne fleur et le pistolet à eau l'arrose.
+- La bonne fleur se réveille, prend ses couleurs et sourit ; une mauvaise secoue la tête et la lettre est redite.
+- Trois bonnes réponses d'affilée : le jet devient arc-en-ciel.
+- Après une partie avec 8 réussites du premier coup : 4 fleurs, plus rapides, et les 28 lettres.
+- Accueil en paysage : les tuiles de jeux sur 3 colonnes.
+
+## v0.7 — 14 décembre 2026
+- Nouveau jeu « Construis le mot » (tuile rose) : regarde l'image, écoute le mot, fais glisser les lettres dans les cases.
+- 4 niveaux : une lettre manquante (modèle en pointillé), mots de 2 lettres, mots de 3 lettres avec lettres sœurs, voyelles à poser.
+- Les lettres posées prennent leur forme liée ; à la fin, le mot est lu syllabe par syllabe et l'image saute.
+- Zéro échec : une lettre mal placée tremble et revient.
+
 ## v0.6.3 — 14 décembre 2026
 - Chaque jeu a un bouton « ? » : une petite fenêtre explique comment jouer, à voix haute et en gros texte.
 - Elle s'ouvre toute seule la première fois qu'on lance un jeu ; les ballons attendent pendant l'aide.

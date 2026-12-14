@@ -77,6 +77,23 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] La fenêtre tient dans l'écran sans défilement aux 6 tailles de la v0.6.1.
 - [ ] Tout nouveau jeu ajoute son entrée dans HELP (titre, icône de sa tuile, 3 consignes) et son bouton « ? ».
 
+## v0.7 — Jeu « Construis le mot » (14/12/2026)
+- [ ] La tuile rose « Construis le mot » lance une partie de 10 mots ; l'aide « ? » s'ouvre au premier lancement ; au retour, l'accueil est à jour.
+- [ ] Image du mot en haut (un toucher redit le mot), cases de droite à gauche, lettres à glisser en bas (≥ 56 px).
+- [ ] Niveau 1 : une case vide avec modèle en pointillé, aucune lettre en trop. Niveau 2 : mots de 2 lettres, ou 2 cases vides, 1 lettre en trop. Niveau 3 : mots de 3 lettres, 2 en trop dont une lettre sœur. Niveau 4 : lettres posées, glisser fatha/kasra/damma/soukoun (son de la syllabe).
+- [ ] Lettre posée : forme liée (début/milieu/fin), son de la lettre. Mauvaise case : la lettre tremble et revient, sans croix.
+- [ ] Mot fini : lecture syllabe par syllabe (en rouge), puis mot entier, image qui saute, étoile ; 8 réussites du premier coup débloquent le niveau suivant (alifba.mots_niveau, max 4).
+- [ ] Écran Bravo, Rejouer, Accueil, Échap ; aucun défilement aux 6 tailles ; hors connexion OK.
+
+## v0.8 — Arrose la lettre (14/12/2026)
+- [ ] Tuile bleu-vert « Arrose la lettre » (pistolet à eau) sur l'accueil, sans défilement (3 colonnes en paysage) ; ouvre le jeu, aide auto au 1er lancement (entrée HELP am).
+- [ ] La lettre est dite ; 3 fleurs fanées (4 au niveau 2) se balancent, jamais deux lettres de même forme ni de doublon.
+- [ ] Toucher une fleur : le pistolet pivote vers elle et tire un jet ; vibration courte si l'appareil le permet.
+- [ ] Bonne fleur : se redresse, colorée, sourit, confettis, étoile ; mauvaise : secoue la tête, la lettre est redite.
+- [ ] 3 réussites du premier coup d'affilée : jet arc-en-ciel plus large.
+- [ ] 10 manches puis Bravo (étoiles, Maison, Rejouer) ; niveau 2 si ≥ 8 du premier coup (clé alifba.arrose_niveau).
+- [ ] Les fleurs s'arrêtent pendant l'aide ; aucun défilement aux 6 tailles ; mouvement coupé si « réduire les animations ».
+
 ## v0.10 — La maison des lettres (15/12/2026)
 - [ ] Tuile « La maison des lettres » (maison corail) sur l'accueil ; l'accueil tient toujours sans défilement aux 6 tailles.
 - [ ] Une lettre est dite ; 3 maisons (4 au niveau 2), une lettre sur chaque porte, jamais deux lettres de forme proche ; le haut-parleur jaune répète.

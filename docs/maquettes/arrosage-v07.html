@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arrose la lettre, maquette</title>
+<meta name="claude:search" content="Maquette jouable d'un jeu pour enfants : une voix dit une lettre arabe, l'enfant touche la bonne fleur et un pistolet à eau l'arrose pour la faire fleurir. Jardin ensoleillé, fleurs fanées qui se balancent, pistolet jaune en bas. Jeu éducatif d'alphabet arabe.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffc23a;--coral:#ff6b5b;--sky:#2f8cff;--leaf:#20b486;--grape:#8a5cf6;--rose:#ff4f9a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100dvh;overflow:hidden;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif}
+body{background:linear-gradient(#bfe6ff 0 62%,#7fd36b 62% 100%) fixed;background:linear-gradient(#bfe6ff 0 var(--h,62%),#7fd36b var(--h,62%) 100%);display:flex;flex-direction:column;user-select:none;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+header button{width:56px;height:56px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 #0002;font-size:26px;font-weight:800;color:#335;display:grid;place-items:center}
+header button svg{width:30px;height:30px}
+#stars{flex:1;display:flex;justify-content:center;gap:2px;flex-wrap:wrap}
+#stars i{width:clamp(14px,3.6vw,24px);aspect-ratio:1;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:#fff8}
+#stars i.on{background:var(--sun)}
+#sun{position:absolute;top:70px;right:6%;width:12vmin;aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2vmin #ffc23a55;pointer-events:none}
+#garden{flex:1;position:relative;display:flex;justify-content:space-around;align-items:flex-end;padding:0 4% 2dvh}
+.fl{position:relative;width:min(31vw,30dvh,220px);animation:sway 6s ease-in-out infinite alternate;cursor:pointer;border:0;background:none;padding:0}
+.fl:nth-child(2){animation-delay:-2s;animation-duration:7s}.fl:nth-child(3){animation-delay:-4s;animation-duration:5.5s}
+.fast .fl{animation-duration:3.5s}
+@keyframes sway{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.fl svg{width:100%;overflow:visible}
+.head{transform-origin:100px 150px;transform:translateY(22px) scale(.9);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.pet{fill:#b9b2a8;transition:fill .5s}
+.face{opacity:0;transition:opacity .4s}
+.ok .head{transform:none}.ok .pet{fill:var(--p)}.ok .face{opacity:1}
+.no .head{animation:shake .5s}
+@keyframes shake{0%,100%{transform:translateY(22px) scale(.9)}25%{transform:translateY(22px) scale(.9) rotate(-12deg)}75%{transform:translateY(22px) scale(.9) rotate(12deg)}}
+.lt{font:800 92px 'Baloo Bhaijaan 2',serif;fill:#334;text-anchor:middle;dominant-baseline:central}
+#gun{position:relative;height:clamp(90px,17dvh,150px);display:flex;justify-content:center;align-items:flex-end}
+#gun svg{height:100%;transform-origin:50% 85%;transition:transform .25s}
+#jet{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#jet path{fill:none;stroke-width:14;stroke-linecap:round;stroke-dasharray:1 2000;opacity:.9}
+#bravo{position:fixed;inset:0;background:#0006;display:none;place-items:center}
+#bravo div{background:#fff;border-radius:32px;padding:28px;text-align:center;font-size:34px;font-weight:800;color:#335}
+#bravo button{margin:10px 6px 0;font:800 22px inherit;font-family:inherit;border:0;border-radius:20px;padding:12px 20px;background:var(--leaf);color:#fff;box-shadow:0 5px 0 #0003}
+#help{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border-radius:24px;padding:14px 18px;font-size:18px;color:#335;box-shadow:0 6px 0 #0002;display:none}
+.note{position:fixed;left:0;right:0;top:70px;text-align:center;margin:0;color:#335;font-size:12px;color:#fff;opacity:.85;pointer-events:none}
+@media(orientation:portrait){body{--h:50%}#garden{align-items:center}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+</style></head><body>
+<header>
+<button id="home" aria-label="Maison"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#ff6b5b"/></svg></button>
+<div id="stars"></div>
+<button id="again" aria-label="Réécouter"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2f8cff"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" stroke="#2f8cff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+<button id="aide" aria-label="Aide">?</button>
+</header>
+<div id="sun"></div>
+<main id="garden"></main>
+<div id="gun"><svg viewBox="0 0 120 150"><rect x="48" y="0" width="24" height="44" rx="8" fill="#2f8cff"/><rect x="30" y="34" width="60" height="64" rx="22" fill="#ffc23a"/><circle cx="60" cy="62" r="16" fill="#bfe6ff" stroke="#fff" stroke-width="4"/><circle cx="55" cy="57" r="4" fill="#fff"/><rect x="44" y="92" width="32" height="54" rx="12" fill="#ff6b5b"/></svg></div>
+<svg id="jet"><defs><linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="800"><stop offset="0" stop-color="#ff4f9a"/><stop offset=".25" stop-color="#ffc23a"/><stop offset=".5" stop-color="#20b486"/><stop offset=".75" stop-color="#2f8cff"/><stop offset="1" stop-color="#8a5cf6"/></linearGradient></defs><path id="water"/></svg>
+<div id="bravo"><div>Bravo !<br><span id="score"></span><br><button id="replay">Rejouer</button><button id="out" style="background:var(--coral)">Maison</button></div></div>
+<div id="help">Écoute la lettre, puis touche la bonne fleur : le pistolet à eau l'arrose et elle fleurit.</div>
+<p class="note">Maquette : voix de synthèse ; dans l'app, ce seront les enregistrements des lettres.</p>
+<script>{
+const L=[['ب','ba'],['ت','ta'],['م','mim'],['ن','noun'],['ل','lam'],['س','sin'],['ف','fa'],['ك','kaf'],['د','dal'],['ر','ra']];
+const FAM=['بتثني','جحخ','دذ','رز','سش','صض','طظ','عغ','فق'];
+const PET=['#ff4f9a','#ffc23a','#8a5cf6','#ff6b5b'];
+const $=s=>document.querySelector(s),G=$('#garden'),W=$('#water'),GUN=$('#gun svg');
+let round,good,streak,target,first,busy;
+const fam=c=>FAM.find(f=>f.includes(c))||c;
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar';u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+const flower=(c,i)=>`<button class="fl" style="--p:${PET[i%4]}" data-c="${c}"><svg viewBox="0 0 200 330">
+<path d="M100 320V150" stroke="#20b486" stroke-width="10"/><path d="M100 250q-40-10-50-40q40 0 50 30M100 270q40-10 50-40q-40 0-50 30" fill="#20b486"/>
+<g class="head">${[0,60,120,180,240,300].map(a=>`<ellipse class="pet" cx="100" cy="40" rx="34" ry="46" transform="rotate(${a} 100 100)"/>`).join('')}
+<circle cx="100" cy="100" r="68" fill="#fff6d6"/><text class="lt" x="100" y="92">${c}</text>
+<g class="face"><circle cx="78" cy="128" r="5" fill="#334"/><circle cx="122" cy="128" r="5" fill="#334"/><path d="M86 140q14 12 28 0" stroke="#334" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>
+<path d="M58 300h84l-10 30H68z" fill="#d9714a"/></svg></button>`;
+function stars(){$('#stars').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<good?'on':''}"></i>`).join('')}
+function next(){
+ if(round==10){$('#score').textContent=good+' étoiles sur 10';$('#bravo').style.display='grid';return}
+ round++;first=true;busy=false;
+ target=L[Math.floor(Math.random()*L.length)];
+ const opts=[target];
+ while(opts.length<3){const o=L[Math.floor(Math.random()*L.length)];if(!opts.some(x=>x[0]==o[0]||fam(x[0])==fam(o[0])))opts.push(o)}
+ opts.sort(()=>Math.random()-.5);
+ G.innerHTML=opts.map((o,i)=>flower(o[0],i)).join('');
+ setTimeout(()=>say(target[1]),300);
+}
+function shoot(el,ok){
+ const g=GUN.getBoundingClientRect(),r=el.getBoundingClientRect();
+ const x0=g.left+g.width/2,y0=g.top+8,x1=r.left+r.width/2,y1=r.top+r.height*.3;
+ GUN.style.transform=`rotate(${Math.atan2(x1-x0,y0-y1)}rad)`;
+ const mx=(x0+x1)/2,my=Math.min(y0,y1)-80;
+ W.setAttribute('d',`M${x0} ${y0}Q${mx} ${my} ${x1} ${y1}`);
+ W.style.stroke=streak>=2&&ok?'url(#rb)':'#2f8cff';
+ navigator.vibrate?.(30);
+ W.animate([{strokeDasharray:'1 2000'},{strokeDasharray:'2000 0'},{strokeDasharray:'2000 0',opacity:0}],{duration:700,easing:'ease-out'});
+}
+G.onclick=e=>{
+ const el=e.target.closest('.fl');if(!el||busy)return;
+ const ok=el.dataset.c==target[0];shoot(el,ok);
+ setTimeout(()=>{
+  if(ok){busy=true;el.classList.add('ok');if(first)good++,streak++;else streak=0;stars();setTimeout(next,1500)}
+  else{first=false;streak=0;el.classList.remove('no');void el.offsetWidth;el.classList.add('no');setTimeout(()=>say(target[1]),500)}
+ },450);
+};
+$('#again').onclick=()=>say(target[1]);
+$('#aide').onclick=()=>{const h=$('#help');h.style.display=h.style.display=='block'?'none':'block';say('')};
+$('#help').onclick=()=>$('#help').style.display='none';
+const start=()=>{round=0;good=0;streak=0;stars();$('#bravo').style.display='none';next()};
+$('#replay').onclick=start;$('#out').onclick=$('#home').onclick=start;
+start();
+}</script></body></html>
