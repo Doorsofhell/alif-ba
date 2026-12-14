@@ -76,3 +76,12 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] Pendant l'aide, les ballons s'arrêtent de monter.
 - [ ] La fenêtre tient dans l'écran sans défilement aux 6 tailles de la v0.6.1.
 - [ ] Tout nouveau jeu ajoute son entrée dans HELP (titre, icône de sa tuile, 3 consignes) et son bouton « ? ».
+
+## v0.10 — La maison des lettres (15/12/2026)
+- [ ] Tuile « La maison des lettres » (maison corail) sur l'accueil ; l'accueil tient toujours sans défilement aux 6 tailles.
+- [ ] Une lettre est dite ; 3 maisons (4 au niveau 2), une lettre sur chaque porte, jamais deux lettres de forme proche ; le haut-parleur jaune répète.
+- [ ] Toucher une maison (ou Entrée au clavier) : le bonhomme marche seul sur le chemin jusqu'à la porte.
+- [ ] Bonne maison : la porte s'ouvre, le bonhomme entre, les fenêtres s'allument, confettis, étoile, image et mot de la lettre affichés et dits.
+- [ ] Mauvaise maison : elle tremble et dit sa lettre, le bonhomme revient, la maison devient grise ; la lettre cherchée est redite.
+- [ ] Progression en 10 petites maisons qui deviennent dorées ; écran Bravo (Rejouer, Accueil) ; ≥ 8 réussites du premier coup → niveau 2 (clé alifba.maisons_niveau).
+- [ ] Bouton « ? » (aide ouverte seule au 1er lancement), Échap ou Maison quittent le jeu ; aucune maison coupée ni défilement aux 6 tailles.

@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.10 — 15 décembre 2026
+- Nouveau jeu « La maison des lettres » : la voix dit une lettre, on touche la maison qui a cette lettre sur sa porte et le petit bonhomme y entre.
+- La bonne maison s'allume et montre le mot de la lettre ; le village se remplit de maisons dorées ; 4 maisons au niveau 2.
+
 ## v0.6.3 — 14 décembre 2026
 - Chaque jeu a un bouton « ? » : une petite fenêtre explique comment jouer, à voix haute et en gros texte.
 - Elle s'ouvre toute seule la première fois qu'on lance un jeu ; les ballons attendent pendant l'aide.
