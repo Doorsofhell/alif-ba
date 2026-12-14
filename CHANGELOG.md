@@ -1,5 +1,12 @@
 # Nouveautés
 
+## v0.8 — 14 décembre 2026
+- Nouveau jeu « Arrose la lettre » : une lettre est dite, touche la bonne fleur et le pistolet à eau l'arrose.
+- La bonne fleur se réveille, prend ses couleurs et sourit ; une mauvaise secoue la tête et la lettre est redite.
+- Trois bonnes réponses d'affilée : le jet devient arc-en-ciel.
+- Après une partie avec 8 réussites du premier coup : 4 fleurs, plus rapides, et les 28 lettres.
+- Accueil en paysage : les tuiles de jeux sur 3 colonnes.
+
 ## v0.7 — 14 décembre 2026
 - Nouveau jeu « Construis le mot » (tuile rose) : regarde l'image, écoute le mot, fais glisser les lettres dans les cases.
 - 4 niveaux : une lettre manquante (modèle en pointillé), mots de 2 lettres, mots de 3 lettres avec lettres sœurs, voyelles à poser.
