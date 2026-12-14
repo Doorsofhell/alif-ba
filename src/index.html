@@ -174,6 +174,48 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 .pop{animation:pop .35s}
+/* v0.6.1 : tout tient sur un écran, sans défilement */
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;height:100dvh}
+header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
+#home{flex:1;min-height:0;width:100%;max-width:900px;display:flex;flex-direction:column;padding-bottom:max(16px,2dvh)}
+.say{margin-bottom:min(14px,1.5dvh)}
+.tiles{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);padding-bottom:8px}
+.tile{aspect-ratio:auto;min-height:0;container-type:size}
+.tile .pic{width:auto;height:min(58cqh,62cqw);flex:none}
+.tile .pic b{font-size:min(40cqh,44cqw)}
+.tile.wide{min-height:0}.tile.wide .pic{width:auto;height:min(76cqh,40cqw)}
+@media(max-height:520px){.tile{flex-direction:row;font-size:18px}.tile .pic{height:min(76cqh,40cqw)}}
+.ov{overflow:hidden}
+.bar{flex:none;padding-top:10px;padding-bottom:6px}
+#lvs{flex:1;min-height:0;max-width:none;padding:0 12px 14px;container-type:size;display:grid;place-items:center}
+#lvs .path{--c:4;--r:7;--g:min(10px,1.4cqh);--s:min(calc((100cqw - 3*var(--g))/4),calc((100cqh - 6*var(--g))/7) - 6px,120px);display:grid;grid-template-columns:repeat(4,var(--s));grid-auto-rows:var(--s);gap:var(--g);direction:rtl;padding:6px}
+@media(min-aspect-ratio:4/5){#lvs .path{--s:min(calc((100cqw - 6*var(--g))/7),calc((100cqh - 3*var(--g))/4) - 6px,120px);grid-template-columns:repeat(7,var(--s))}}
+#lvs .t{width:auto;height:auto;translate:none;align-self:stretch}
+#lvs .t b{font-size:calc(var(--s)*.58)}
+#lvs .t svg{width:calc(var(--s)*.34);height:calc(var(--s)*.34);top:-4px;right:-4px}
+#lvs .t.n2{box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 6px 0 color-mix(in srgb,var(--c) 70%,#000)}
+#big{min-height:0;gap:min(14px,1.6dvh);padding:0 16px max(12px,1.5dvh);justify-content:space-evenly}
+#bl{width:min(60vw,26dvh,320px);border-radius:min(44px,4dvh);container-type:size}
+#bl b{font-size:72cqh}
+#bl .spk{width:min(64px,7dvh);height:min(64px,7dvh);bottom:calc(min(64px,7dvh)*-.35)}
+#nm{margin-top:min(16px,2dvh);font-size:min(22px,2.6dvh)}
+#car{margin-top:0;flex:none}
+.sl{padding:4px 0 10px}
+.wc{padding:min(16px,1.6dvh);width:min(74vw,300px,40dvh)}
+.wc img{width:auto;height:min(19dvh,200px)}
+.wc .ar{font-size:min(44px,5dvh)}
+.cnav .rb{width:min(64px,7.5dvh);height:min(64px,7.5dvh)}
+#tip{font-size:13px}
+@media(max-height:700px){#tip{display:none}}
+#gbody{min-height:0}
+#gend .stars svg{width:min(44px,5dvh);height:min(44px,5dvh)}
+#nv .box,#cv .box,#pp .box{max-height:calc(100dvh - 32px)}
+@media(orientation:landscape) and (max-height:600px){
+#big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;place-items:center;align-content:stretch}
+#bl{grid-area:1/1;width:min(38vw,56dvh)}#nm{grid-area:2/1;margin:0}#car{grid-area:1/2;align-self:center}.cnav{grid-area:2/2}
+.wc{width:min(40vw,62dvh)}.wc img{height:min(34dvh,200px)}
+#pp .hint,#voice{display:none!important}#nvl>li:nth-child(n+2){display:none}}
 </style>
 </head>
 <body>
@@ -288,6 +330,7 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 <script>
 {
 const VERSIONS=[
+ {v:"0.6.1",d:"14 décembre 2026",n:["Chaque écran tient en entier sur l'écran, sans rien à faire défiler, sur téléphone comme sur ordinateur.","« Mes lettres » : les 28 lettres tiennent sur un seul écran."]},
  {v:"0.6",d:"14 décembre 2026",n:["Nouveau jeu « Ballons de syllabes » : une syllabe est dite, éclate le bon ballon.","Chaque ballon a la couleur de sa voyelle : rouge pour « a », bleu pour « i », vert pour « ou ».","Quand on a bien réussi une partie, le soukoun et les lettres nouvelles arrivent."]},
  {v:"0.5",d:"14 décembre 2026",n:["Nouvel accueil pour les enfants : de grandes images à toucher, sans rien à lire.","« Continuer » ouvre directement la prochaine lettre à apprendre.","« Mes lettres » : les 28 lettres sur un chemin, la prochaine brille.","Sur chaque lettre, plusieurs mots-images : fais glisser du doigt pour les entendre.","Le bouton Maison est toujours en haut à gauche, et une petite voix explique quoi faire.","Nouveautés, Crédits et Installer sont dans le coin des parents (garder le doigt appuyé 2 secondes)."]},
  {v:"0.4",d:"14 décembre 2026",n:["Nouvelles images dessinées pour Alif Ba, toutes dans le même style, à la place des émoticônes.","La grenade a enfin son image.","Les images des mots sont un peu plus grandes."]},
@@ -310,12 +353,11 @@ let cur=0;
 
 $("vno").textContent="v"+CUR;$("vno2").textContent="v"+CUR;
 $("ndot").hidden=store.get("vue","")===CUR;
-$("nvl").innerHTML=VERSIONS.map(x=>`<li><span class="v">v${esc(x.v)}</span><span class="d">${esc(x.d)}</span><ul>${x.n.map(t=>`<li style="background:none;padding:0">${esc(t)}</li>`).join("")}</ul></li>`).join("");
+$("nvl").innerHTML=VERSIONS.slice(0,2).map(x=>`<li><span class="v">v${esc(x.v)}</span><span class="d">${esc(x.d)}</span><ul>${x.n.map(t=>`<li style="background:none;padding:0">${esc(t)}</li>`).join("")}</ul></li>`).join("");
 
-const lvTitle=n=>`<h2>${STAR.repeat(n)}${n===1?"Sons que tu connais déjà":"Sons nouveaux"}</h2>`;
-const tile=(l,i)=>`<button class="t" data-i="${i}" style="--c:${COLS[i%COLS.length]};--x:${Math.round(Math.sin(i/1.6)*120)}" aria-label="${esc(l.nom)}"><b class="ar" lang="ar">${esc(l.lettre)}</b><span data-s="${l.id}" ${heard.has(l.id)?"":"hidden"}>${STAR}</span></button>`;
+const tile=(l,i)=>`<button class="t${l.niveau===2?" n2":""}" data-i="${i}" style="--c:${COLS[i%COLS.length]}" aria-label="${esc(l.nom)}"><b class="ar" lang="ar">${esc(l.lettre)}</b><span data-s="${l.id}" ${heard.has(l.id)?"":"hidden"}>${STAR}</span></button>`;
 function grid(){
-  $("lvs").innerHTML=[1,2].map(n=>`${lvTitle(n)}<div class="path">${order.map((l,i)=>l.niveau===n?tile(l,i):"").join("")}</div>`).join("");
+  $("lvs").innerHTML=`<div class="path">${order.map(tile).join("")}</div>`;
 }
 grid();
 const nextI=()=>{const i=order.findIndex(l=>!heard.has(l.id));return i<0?0:i};

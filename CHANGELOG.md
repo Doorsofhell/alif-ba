@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.6.1 — 14 décembre 2026
+- Chaque écran tient en entier sur l'écran, sans défilement, sur téléphone (debout ou couché) comme sur ordinateur.
+- « Mes lettres » : les 28 lettres sur une seule grille ; fiche en deux colonnes en paysage.
+
 ## v0.6 — 14 décembre 2026
 - Nouveau jeu « Ballons de syllabes » : une syllabe est dite, on éclate le bon ballon (10 manches, écran Bravo).
 - Ballons à la couleur de la voyelle ; niveau 2 avec soukoun et les 28 lettres (sauf alif) après une partie réussie.

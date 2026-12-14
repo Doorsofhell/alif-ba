@@ -54,3 +54,11 @@ Remplace : la grille des lettres de l'accueil (v0.1) devient « Mes lettres » ;
 - [ ] Mauvais ballon : gris, désactivé, syllabe répétée ; bon ballon : éclate, confettis, étoile vers le compteur.
 - [ ] Niveau 1 : 17 lettres, 3 ballons ; après une partie avec au moins 8 réussites du premier coup : 28 lettres, 4 ballons avec soukoun.
 - [ ] Écran « Bravo ! », Rejouer et Accueil ; Échap ou la maison quittent le jeu ; hors connexion, les syllabes sont entendues.
+
+## v0.6.1 — Tout sur un écran (14/12/2026)
+Règle permanente (Youssef) : aucun écran ne défile, ni en haut ni en bas.
+- [ ] Accueil, Mes lettres, fiche d'une lettre, Écoute et touche (et écran Bravo), Ballons de syllabes, coin des parents, Nouveautés et Crédits tiennent entièrement dans l'écran, sans barre de défilement, à 360×640, 390×844, 844×390 (paysage), 768×1024, 1200×800 et 1366×650.
+- [ ] Mes lettres : les 28 lettres sur une grille (4 colonnes debout, 7 en paysage), de droite à gauche ; les lettres du niveau 2 ont un anneau blanc ; la prochaine brille.
+- [ ] Fiche en paysage : lettre à gauche, mots-images à droite.
+- [ ] Nouveautés n'affiche que les 2 dernières versions (1 en paysage sur téléphone).
+- [ ] Tout nouvel écran (nouveau jeu compris) respecte cette règle avant livraison.
