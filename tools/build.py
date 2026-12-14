@@ -6,7 +6,7 @@ import json, pathlib, re, shutil
 root = pathlib.Path(__file__).resolve().parent.parent
 dist = root / "dist"
 d = json.loads((root / "data/contenu.json").read_text(encoding="utf-8"))
-keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niveau": l["niveau"], "son_enfant": l["son_enfant"],
+keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niveau": l["niveau"], "son_enfant": l["son_enfant"], "formes": l["formes"], "se_lie_a_gauche": l["se_lie_a_gauche"],
                      "mot": l["mot"], "mots_plus": [m for m in l.get("mots_plus", []) if (root / "public" / m["image"]).exists()], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot"), "syllabes": l["audio"].get("syllabes")}} for l in d["lettres"]],
         "ordre_apprentissage": d["ordre_apprentissage"]}
 src = (root / "src/index.html").read_text(encoding="utf-8")
