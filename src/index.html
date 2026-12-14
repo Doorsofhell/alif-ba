@@ -83,6 +83,43 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 #cv p{margin:10px 0 0;font-size:15px}#cv a{color:var(--sky)}
 #nv ul{margin:6px 0 0;padding-left:20px}
 #nv .ver{color:var(--soft);font-size:14px;margin:0}
+/* jeu Écoute et touche */
+#play{display:flex;align-items:center;gap:14px;width:calc(100% - 2*max(16px,4vw));max-width:1068px;margin:8px auto 4px;padding:12px 18px;border-radius:28px;background:var(--sun);color:#2a1f3d;box-shadow:0 6px 0 #d79b16;font-weight:800;font-size:22px;text-align:left}
+#play:active{transform:translateY(4px);box-shadow:0 2px 0 #d79b16}
+#play .ic{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+#play .ic svg{width:40px;height:40px}
+#play small{display:block;font-size:14px;font-weight:600;opacity:.8}
+#gm{background:linear-gradient(var(--bg),color-mix(in srgb,var(--sun) 18%,var(--bg)))}
+#gpr{display:flex;gap:6px;align-items:center}
+#gpr i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+#gpr i.ok{background:var(--leaf)}#gpr i.now{background:var(--sun);transform:scale(1.3)}
+#gst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}
+#gst svg{width:34px;height:34px}
+#gbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,6vh,56px);padding:0 16px 32px}
+#gsp{width:clamp(110px,30vw,150px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 8px 0 #d79b16;display:grid;place-items:center}
+#gsp svg{width:60%;height:60%}
+#gsp:active{transform:translateY(5px);box-shadow:0 3px 0 #d79b16}
+#gsp.pulse{animation:pulse 1s ease-in-out 2}
+#gch{display:flex;gap:clamp(12px,4vw,28px);direction:rtl}
+.gc{width:clamp(96px,27vw,170px);aspect-ratio:1;border-radius:32px;background:var(--c);color:#fff;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 70%,#000);display:grid;place-items:center;transition:transform .12s,opacity .3s,filter .3s}
+.gc b{font-size:clamp(60px,17vw,110px);line-height:1;margin-top:-.15em;font-weight:800}
+.gc:active{transform:translateY(5px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.gc.no{filter:grayscale(1);opacity:.35;animation:shake .4s}
+.gc.yes{animation:win .6s;box-shadow:0 0 0 8px var(--leaf),0 8px 0 color-mix(in srgb,var(--c) 70%,#000)}
+#gend{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+#gend[hidden],#gbody[hidden]{display:none}
+#gend h2{margin:0;font-size:56px;line-height:1}
+#gend .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}
+#gend .stars svg{width:44px;height:44px;animation:win .5s backwards}
+#gend .row{display:flex;gap:20px}
+#gend .rb{width:88px;height:88px}#gend .rb svg{width:48px;height:48px}
+#gend .again{background:var(--leaf);box-shadow:0 5px 0 #138a66;color:#fff}
+.cf{position:fixed;top:0;left:0;width:12px;height:16px;border-radius:3px;pointer-events:none;z-index:20;animation:fall var(--t) cubic-bezier(.2,.6,.4,1) forwards}
+.fly{position:fixed;width:64px;height:64px;pointer-events:none;z-index:21;transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .8s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes win{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes fall{0%{transform:translate(var(--x0),var(--y0)) rotate(0)}100%{transform:translate(var(--x1),var(--y1)) rotate(var(--r));opacity:0}}
 @media(max-width:460px){#news .lbl,#inst .lbl{display:none}header h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -101,6 +138,7 @@ header h1 .ar{color:var(--coral);font-size:.95em}
   </button>
 </header>
 <div id="voice" hidden><p>Pour les parents : les lettres ont leur propre voix enregistrée, mais certains mots utilisent la voix du navigateur, qui n'a pas d'arabe ici. Sur téléphone, ajoutez la langue « arabe » dans les réglages de synthèse vocale, ou essayez Chrome ou Safari.</p></div>
+<button id="play" aria-label="Jouer à Écoute et touche"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20a10 10 0 0120 0c0 6-6 8-6 14a6 6 0 01-11 3" fill="none" stroke="#ff6b5b" stroke-width="4.5" stroke-linecap="round"/><path d="M20 20a4 4 0 018 0c0 3-3 3-3 6" fill="none" stroke="#ff6b5b" stroke-width="4" stroke-linecap="round"/></svg></span><span>Écoute et touche<small>Le jeu : trouve la lettre que tu entends</small></span></button>
 <main id="lvs"></main>
 <p class="hint">Pour les parents : touchez une lettre pour l'entendre, puis écoutez le mot. Une étoile apparaît sur chaque lettre déjà écoutée (gardée sur cet appareil). Les lettres sont rangées des sons faciles aux sons nouveaux, de droite à gauche comme en arabe. <button id="cr" class="lk">Crédits</button></p>
 
@@ -118,6 +156,26 @@ header h1 .ar{color:var(--coral);font-size:.95em}
     <button id="wd" aria-label="Écouter le mot"><span class="spk"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></span><img id="wim" alt="" width="72" height="72"><span class="fr" id="wfr"></span><span class="ar" lang="ar" dir="rtl" id="war"></span></button>
     <p id="tip"></p>
   </div>
+</section>
+
+<section class="ov" id="gm" hidden aria-label="Écoute et touche">
+  <div class="bar" style="align-items:center">
+    <button class="rb" id="gcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
+    <div id="gpr" aria-hidden="true"></div>
+    <div id="gst" aria-live="polite"></div>
+  </div>
+  <div id="gbody">
+    <button id="gsp" aria-label="Réécouter la lettre"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div id="gch"></div>
+  </div>
+  <div id="gbody2" style="flex:1;display:grid;place-items:center;padding:0 16px 32px"><div id="gend" hidden>
+    <h2>Bravo !</h2>
+    <div class="stars" id="gsts"></div>
+    <div class="row">
+      <button class="rb" id="ghm" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
+      <button class="rb again" id="gag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div></div>
 </section>
 
 <div id="nv" hidden role="dialog" aria-modal="true" aria-labelledby="nvt">
@@ -143,6 +201,7 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 {
 const VERSIONS=[
  {v:"0.4",d:"14 décembre 2026",n:["Nouvelles images dessinées pour Alif Ba, toutes dans le même style, à la place des émoticônes.","La grenade a enfin son image.","Les images des mots sont un peu plus grandes."]},
+ {v:"0.3",d:"14 décembre 2026",n:["Nouveau jeu « Écoute et touche » : une lettre est dite, trouve-la parmi 3 cartes.","Confettis et une étoile à chaque bonne réponse, et un écran Bravo à la fin.","Les 17 lettres faciles d'abord ; les lettres nouvelles arrivent quand on a bien réussi une partie."]},
  {v:"0.2",d:"14 décembre 2026",n:["Alif Ba a sa propre adresse : on peut l'ouvrir dans n'importe quel navigateur, sans Claude.","On peut l'installer sur l'écran d'accueil du téléphone ou de l'ordinateur, avec son icône.","Une fois ouverte une première fois, l'application marche aussi sans connexion.","Les lettres sont dites par une vraie voix arabe, et certains mots aussi.","Chaque mot a son image.","Nouvelle page Crédits."]},
  {v:"0.1",d:"14 décembre 2026",n:["Première version à tester : les 28 lettres de l'alphabet arabe.","Touche une lettre pour entendre son nom en arabe, puis écoute un mot qui commence par cette lettre.","Une étoile marque les lettres déjà écoutées.","Cette section Nouveautés, avec le numéro de version."]}
 ];
@@ -219,6 +278,64 @@ $("cvc").onclick=()=>{$("cv").hidden=true;$("cr").focus()};
 $("cv").onclick=e=>{if(e.target.id==="cv")$("cvc").click()};
 $("nvc").onclick=()=>{$("nv").hidden=true;$("news").focus()};
 $("nv").onclick=e=>{if(e.target.id==="nv")$("nvc").click()};
+/* jeu Écoute et touche */
+const FAM=[[2,3,4,25,28],[5,6,7],[8,9],[10,11],[12,13],[14,15],[16,17],[18,19],[20,21]];
+const fam=id=>{const f=FAM.findIndex(f=>f.includes(id));return f<0?"x"+id:f};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ROUNDS=10;
+let G=null,actx=null;
+function chime(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[523,659,784,1047].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.08);g.gain.linearRampToValueAtTime(.18,t+i*.08+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.08+.35);o.connect(g).connect(actx.destination);o.start(t+i*.08);o.stop(t+i*.08+.4)})}catch(e){}}
+const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(el){
+  if(calm())return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const C=["#ff6b5b","#2f8cff","#20b486","#8a5cf6","#ff4f9a","#ffc23a"];
+  for(let i=0;i<40;i++){const p=document.createElement("i");p.className="cf";const a=Math.random()*Math.PI*2,d=80+Math.random()*180;
+    p.style.cssText=`background:${C[i%6]};--x0:${cx}px;--y0:${cy}px;--x1:${cx+Math.cos(a)*d}px;--y1:${cy+Math.sin(a)*d+160}px;--r:${Math.random()*720-360}deg;--t:${.9+Math.random()*.6}s`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1600)}
+}
+function flyStar(el){
+  const r=el.getBoundingClientRect(),to=$("gst").getBoundingClientRect(),s=document.createElement("div");s.className="fly";s.innerHTML=STAR;
+  s.style.left=(r.left+r.width/2-32)+"px";s.style.top=(r.top+r.height/2-32)+"px";document.body.appendChild(s);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translate(${to.right-r.left-r.width/2-20}px,${to.top-r.top-r.height/2+4}px) scale(.5)`;s.style.opacity=".2"}));
+  setTimeout(()=>s.remove(),850);
+}
+function pool(){const n2=store.get("jeu_niveau",1)>=2;return order.filter(l=>l.niveau===1||n2)}
+function gStart(){
+  const p=pool();let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
+  G={t:t.slice(0,ROUNDS),i:0,stars:0,first:0,miss:false,busy:false};
+  $("gm").hidden=false;$("gend").hidden=true;$("gbody").hidden=false;$("gbody2").style.display="none";gRound();
+}
+function gRound(){
+  const l=G.t[G.i];G.miss=false;G.busy=false;
+  const others=shuf(order.filter(o=>fam(o.id)!==fam(l.id)&&o.id!==l.id&&(l.niveau===2||o.niveau===1)));
+  const d=[];for(const o of others){if(d.length===2)break;if(!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}
+  const c=shuf([l,...d]),cols=shuf(COLS);
+  $("gch").innerHTML=c.map((o,k)=>`<button class="gc" data-id="${o.id}" style="--c:${cols[k]}" aria-label="Lettre ${k+1}"><b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("");
+  $("gpr").innerHTML=G.t.map((_,k)=>`<i class="${k<G.i?"ok":k===G.i?"now":""}"></i>`).join("");
+  $("gst").innerHTML=STAR+G.stars;
+  gSay();
+}
+function gSay(){const l=G.t[G.i];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("gsp"))}
+function gEnd(){
+  $("gpr").innerHTML=G.t.map(()=>`<i class="ok"></i>`).join("");$("gbody").hidden=true;$("gbody2").style.display="grid";$("gend").hidden=false;
+  $("gsts").innerHTML=Array.from({length:G.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
+  if(G.first>=8&&store.get("jeu_niveau",1)<2)store.set("jeu_niveau",2);
+  chime();confetti($("gend"));$("gag").focus();
+}
+$("gch").addEventListener("click",e=>{
+  const b=e.target.closest(".gc");if(!b||!G||G.busy||b.classList.contains("no"))return;
+  const l=G.t[G.i];
+  if(+b.dataset.id===l.id){
+    G.busy=true;G.stars++;if(!G.miss)G.first++;b.classList.add("yes");chime();confetti(b);flyStar(b);mark(l);
+    setTimeout(()=>{$("gst").innerHTML=STAR+G.stars;bump($("gst"))},800);
+    setTimeout(()=>{if($("gm").hidden)return;G.i++;G.i<ROUNDS?gRound():gEnd()},1600);
+  }else{G.miss=true;b.classList.add("no");b.disabled=true}
+});
+$("gsp").onclick=gSay;
+$("play").onclick=gStart;
+$("gag").onclick=gStart;
+function gClose(){$("gm").hidden=true;G=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play").focus()}
+$("gcl").onclick=gClose;$("ghm").onclick=gClose;
 /* installation (version publiée hors de Claude) */
 let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
@@ -228,6 +345,7 @@ if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){na
 document.addEventListener("keydown",e=>{
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
   if(!$("cv").hidden){if(e.key==="Escape")$("cvc").click();return}
+  if(!$("gm").hidden){if(e.key==="Escape")gClose();return}
   if($("ov").hidden)return;
   if(e.key==="Escape")close();
   else if(e.key==="ArrowLeft")show(cur+1);
