@@ -243,6 +243,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;place-items:center;align-content:stretch}
 #bl{grid-area:1/1;width:min(38vw,56dvh)}#nm{grid-area:2/1;margin:0}#car{grid-area:1/2;align-self:center}.cnav{grid-area:2/2}
 .wc{width:min(40vw,62dvh)}.wc img{height:min(34dvh,200px)}
+#gbody{flex-direction:row;padding-bottom:12px}.gc{max-height:62dvh}
 #pp .hint,#voice{display:none!important}#nvl>li:nth-child(n+2){display:none}}
 /* aide des jeux (v0.6.2) */
 .bl2{display:flex;gap:10px}
@@ -542,6 +543,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 <script>
 {
 const VERSIONS=[
+ {v:"0.10.1",d:"15 décembre 2026",n:["Écoute et touche tient entièrement sur un téléphone tenu en largeur : le haut-parleur se place à côté des cartes."]},
  {v:"0.10",d:"15 décembre 2026",n:["Nouveau jeu « La maison des lettres » : la voix dit une lettre, on touche la maison qui a cette lettre sur sa porte et le petit bonhomme y entre.","À chaque bonne maison, la fenêtre s'allume et montre le mot de la lettre ; le village se remplit de maisons dorées."]},
  {v:"0.9",d:"15 décembre 2026",n:["Nouveau jeu « Voyelle magique » : pose une voyelle de couleur sur une lettre, et le son change à chaque fois.","La lettre a un visage : sa bouche prend la forme du son.","Une étoile quand on a essayé les 4 voyelles sur une lettre.","Bouton Défi : la voix dit un son, pose la bonne voyelle (10 manches)."]},
  {v:"0.8",d:"14 décembre 2026",n:["Nouveau jeu « Arrose la lettre » : une lettre est dite, touche la bonne fleur et le pistolet à eau l'arrose.","La bonne fleur se réveille, prend ses couleurs et sourit.","Trois bonnes réponses d'affilée : le jet devient arc-en-ciel !","Quand on a bien réussi une partie, une 4e fleur et les lettres nouvelles arrivent."]},
