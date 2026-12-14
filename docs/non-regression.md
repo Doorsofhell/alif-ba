@@ -93,3 +93,12 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] 3 réussites du premier coup d'affilée : jet arc-en-ciel plus large.
 - [ ] 10 manches puis Bravo (étoiles, Maison, Rejouer) ; niveau 2 si ≥ 8 du premier coup (clé alifba.arrose_niveau).
 - [ ] Les fleurs s'arrêtent pendant l'aide ; aucun défilement aux 6 tailles ; mouvement coupé si « réduire les animations ».
+## v0.9 — Voyelle magique
+- [ ] Tuile rose « Voyelle magique » (#play5) sur l'accueil, sans défilement ; les autres tuiles sont toujours là.
+- [ ] Jeu libre : toucher ou glisser une voyelle sur la lettre pose la voyelle (couleur de la voyelle), joue audio/syllabe_NN_{a,i,ou,soukoun}.mp3 et change la bouche.
+- [ ] Flèches ‹ › et touches ← → changent de lettre (17 faciles, 27 au niveau 2 ; pas d'alif) ; toucher la lettre rejoue le son.
+- [ ] Étoile sur la lettre après les 4 voyelles (clé alifba.voyelle_lettres).
+- [ ] Défi : 10 manches, voix + haut-parleur jaune, bonne voyelle = saut + confettis + étoile, erreur = la voyelle revient et le son est redit ; étincelle après 3 réussites d'affilée ; Bravo, Rejouer, Maison.
+- [ ] ≥ 8 réussites du premier coup = niveau 2 (soukoun + 11 lettres, clé alifba.voyelle_niveau).
+- [ ] Aide « ? » (HELP.vm) ouverte seule au premier lancement ; Échap ferme le jeu.
+- [ ] Aucun débordement aux 6 tailles de la v0.6.1, thème sombre lisible.
