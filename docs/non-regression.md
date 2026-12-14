@@ -67,3 +67,12 @@ Règle permanente (Youssef) : aucun écran ne défile, ni en haut ni en bas.
 - [ ] Chaque carte du jeu montre l'image du mot de sa lettre (rond blanc) au-dessus de la lettre.
 - [ ] Toucher n'importe quelle carte dit le nom de sa lettre (voix enregistrée), bonne ou mauvaise.
 - [ ] Les 3 cartes tiennent sans défilement, de 360×640 à l'ordinateur et en paysage.
+
+## v0.6.3 — Aide de chaque jeu (14/12/2026)
+Règle permanente (Youssef) : chaque jeu a son aide.
+- [ ] Dans chaque jeu, à côté de la Maison, un bouton bleu « ? » ouvre une petite fenêtre : icône du jeu, titre, 3 consignes courtes numérotées en gros texte (17 px minimum), lues à voix haute.
+- [ ] La fenêtre a un haut-parleur (relire) et un gros bouton vert ✓ (fermer) ; Échap ou un toucher hors de la fenêtre la ferme ; à la fermeture, le son de la manche est rejoué.
+- [ ] La fenêtre s'ouvre toute seule au premier lancement de chaque jeu (clé alifba.aide_vue), plus ensuite.
+- [ ] Pendant l'aide, les ballons s'arrêtent de monter.
+- [ ] La fenêtre tient dans l'écran sans défilement aux 6 tailles de la v0.6.1.
+- [ ] Tout nouveau jeu ajoute son entrée dans HELP (titre, icône de sa tuile, 3 consignes) et son bouton « ? ».
