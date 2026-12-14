@@ -7,7 +7,7 @@ licence **Creative Commons Attribution 4.0 International (CC BY 4.0)** : http://
 Modifications : silences coupés, volume normalisé, conversion WAV vers MP3 mono 64 kb/s, fichiers renommés.
 
 ## Images (dossier img/)
-**Fluent Emoji** de Microsoft (https://github.com/microsoft/fluentui-emoji), licence **MIT**, © Microsoft Corporation.
+Illustrations dessinées pour Alif Ba (SVG originaux, style « autocollant »), sous la même licence que le projet.
 
 ## Polices (dossier fonts/)
 - **Baloo Bhaijaan 2** (Ek Type), SIL Open Font License 1.1 : fonts/OFL-BalooBhaijaan2.txt

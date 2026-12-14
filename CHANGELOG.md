@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.4 — 14 décembre 2026
+- Nouvelles illustrations dessinées pour Alif Ba (style « autocollant », SVG) à la place des emojis Fluent.
+- La grenade (رُمَّان) a son image.
+- Images des mots agrandies (72 px).
+
 ## v0.2 — 14 décembre 2026
 - Alif Ba a sa propre adresse (GitHub Pages) : on peut l'ouvrir dans n'importe quel navigateur, sans Claude.
 - Installable sur l'écran d'accueil (téléphone ou ordinateur), avec son icône.

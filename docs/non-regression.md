@@ -22,3 +22,9 @@
 - [ ] Chaque mot affiche son image (sauf رُمَّان, sans image pour l'instant).
 - [ ] Le lien « Crédits » ouvre les crédits (Antura CC BY 4.0, Fluent Emoji MIT, police OFL) ; Échap ou ✕ les ferme.
 - [ ] Une nouvelle version publiée remplace l'ancienne au rechargement suivant (le cache change de nom).
+
+## v0.4 — Illustrations maison (14/12/2026)
+- [ ] Les 28 mots affichent une illustration au même style (contour foncé, pastille de couleur), grenade comprise ; plus aucun emoji Fluent.
+- [ ] Les images restent nettes en grand écran et visibles en thème sombre.
+- [ ] Crédits : plus de mention Fluent ; « illustrations dessinées pour Alif Ba ».
+- [ ] Hors connexion, les illustrations s'affichent.

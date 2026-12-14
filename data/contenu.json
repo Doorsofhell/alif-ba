@@ -22,7 +22,7 @@
         "arabe": "أَرْنَب",
         "translitteration": "arnab",
         "francais": "lapin",
-        "image": "img/01.png"
+        "image": "img/01.svg"
       },
       "audio": {
         "lettre": "audio/lettre_01.mp3",
@@ -53,7 +53,7 @@
         "arabe": "بَطَّة",
         "translitteration": "baṭṭa",
         "francais": "canard",
-        "image": "img/02.png"
+        "image": "img/02.svg"
       },
       "audio": {
         "lettre": "audio/lettre_02.mp3",
@@ -84,7 +84,7 @@
         "arabe": "تُفَّاحَة",
         "translitteration": "touffâḥa",
         "francais": "pomme",
-        "image": "img/03.png"
+        "image": "img/03.svg"
       },
       "audio": {
         "lettre": "audio/lettre_03.mp3",
@@ -115,7 +115,7 @@
         "arabe": "ثَعْلَب",
         "translitteration": "thaʿlab",
         "francais": "renard",
-        "image": "img/04.png"
+        "image": "img/04.svg"
       },
       "audio": {
         "lettre": "audio/lettre_04.mp3",
@@ -146,7 +146,7 @@
         "arabe": "جَمَل",
         "translitteration": "djamal",
         "francais": "chameau",
-        "image": "img/05.png"
+        "image": "img/05.svg"
       },
       "audio": {
         "lettre": "audio/lettre_05.mp3",
@@ -177,7 +177,7 @@
         "arabe": "حِصَان",
         "translitteration": "ḥiṣân",
         "francais": "cheval",
-        "image": "img/06.png"
+        "image": "img/06.svg"
       },
       "audio": {
         "lettre": "audio/lettre_06.mp3",
@@ -208,7 +208,7 @@
         "arabe": "خَرُوف",
         "translitteration": "kharoûf",
         "francais": "mouton",
-        "image": "img/07.png"
+        "image": "img/07.svg"
       },
       "audio": {
         "lettre": "audio/lettre_07.mp3",
@@ -239,7 +239,7 @@
         "arabe": "دُبّ",
         "translitteration": "doubb",
         "francais": "ours",
-        "image": "img/08.png"
+        "image": "img/08.svg"
       },
       "audio": {
         "lettre": "audio/lettre_08.mp3",
@@ -270,7 +270,7 @@
         "arabe": "ذِئْب",
         "translitteration": "dhi'b",
         "francais": "loup",
-        "image": "img/09.png"
+        "image": "img/09.svg"
       },
       "audio": {
         "lettre": "audio/lettre_09.mp3",
@@ -301,7 +301,7 @@
         "arabe": "رُمَّان",
         "translitteration": "roummân",
         "francais": "grenade",
-        "image": null
+        "image": "img/10.svg"
       },
       "audio": {
         "lettre": "audio/lettre_10.mp3",
@@ -332,7 +332,7 @@
         "arabe": "زَرَافَة",
         "translitteration": "zarâfa",
         "francais": "girafe",
-        "image": "img/11.png"
+        "image": "img/11.svg"
       },
       "audio": {
         "lettre": "audio/lettre_11.mp3",
@@ -363,7 +363,7 @@
         "arabe": "سَمَكَة",
         "translitteration": "samaka",
         "francais": "poisson",
-        "image": "img/12.png"
+        "image": "img/12.svg"
       },
       "audio": {
         "lettre": "audio/lettre_12.mp3",
@@ -394,7 +394,7 @@
         "arabe": "شَمْس",
         "translitteration": "chams",
         "francais": "soleil",
-        "image": "img/13.png"
+        "image": "img/13.svg"
       },
       "audio": {
         "lettre": "audio/lettre_13.mp3",
@@ -425,7 +425,7 @@
         "arabe": "صَقْر",
         "translitteration": "ṣaqr",
         "francais": "faucon",
-        "image": "img/14.png"
+        "image": "img/14.svg"
       },
       "audio": {
         "lettre": "audio/lettre_14.mp3",
@@ -456,7 +456,7 @@
         "arabe": "ضِفْدَع",
         "translitteration": "ḍifdaʿ",
         "francais": "grenouille",
-        "image": "img/15.png"
+        "image": "img/15.svg"
       },
       "audio": {
         "lettre": "audio/lettre_15.mp3",
@@ -487,7 +487,7 @@
         "arabe": "طَائِرَة",
         "translitteration": "ṭâ'ira",
         "francais": "avion",
-        "image": "img/16.png"
+        "image": "img/16.svg"
       },
       "audio": {
         "lettre": "audio/lettre_16.mp3",
@@ -518,7 +518,7 @@
         "arabe": "ظَرْف",
         "translitteration": "ẓarf",
         "francais": "enveloppe",
-        "image": "img/17.png"
+        "image": "img/17.svg"
       },
       "audio": {
         "lettre": "audio/lettre_17.mp3",
@@ -549,7 +549,7 @@
         "arabe": "عَيْن",
         "translitteration": "ʿayn",
         "francais": "œil",
-        "image": "img/18.png"
+        "image": "img/18.svg"
       },
       "audio": {
         "lettre": "audio/lettre_18.mp3",
@@ -580,7 +580,7 @@
         "arabe": "غَزَال",
         "translitteration": "ghazâl",
         "francais": "gazelle",
-        "image": "img/19.png"
+        "image": "img/19.svg"
       },
       "audio": {
         "lettre": "audio/lettre_19.mp3",
@@ -611,7 +611,7 @@
         "arabe": "فِيل",
         "translitteration": "fîl",
         "francais": "éléphant",
-        "image": "img/20.png"
+        "image": "img/20.svg"
       },
       "audio": {
         "lettre": "audio/lettre_20.mp3",
@@ -642,7 +642,7 @@
         "arabe": "قِطّ",
         "translitteration": "qiṭṭ",
         "francais": "chat",
-        "image": "img/21.png"
+        "image": "img/21.svg"
       },
       "audio": {
         "lettre": "audio/lettre_21.mp3",
@@ -673,7 +673,7 @@
         "arabe": "كَلْب",
         "translitteration": "kalb",
         "francais": "chien",
-        "image": "img/22.png"
+        "image": "img/22.svg"
       },
       "audio": {
         "lettre": "audio/lettre_22.mp3",
@@ -704,7 +704,7 @@
         "arabe": "لَيْمُون",
         "translitteration": "laymoûn",
         "francais": "citron",
-        "image": "img/23.png"
+        "image": "img/23.svg"
       },
       "audio": {
         "lettre": "audio/lettre_23.mp3",
@@ -735,7 +735,7 @@
         "arabe": "مَوْز",
         "translitteration": "mawz",
         "francais": "banane",
-        "image": "img/24.png"
+        "image": "img/24.svg"
       },
       "audio": {
         "lettre": "audio/lettre_24.mp3",
@@ -766,7 +766,7 @@
         "arabe": "نَحْلَة",
         "translitteration": "naḥla",
         "francais": "abeille",
-        "image": "img/25.png"
+        "image": "img/25.svg"
       },
       "audio": {
         "lettre": "audio/lettre_25.mp3",
@@ -797,7 +797,7 @@
         "arabe": "هِلَال",
         "translitteration": "hilâl",
         "francais": "croissant de lune",
-        "image": "img/26.png"
+        "image": "img/26.svg"
       },
       "audio": {
         "lettre": "audio/lettre_26.mp3",
@@ -828,7 +828,7 @@
         "arabe": "وَرْدَة",
         "translitteration": "warda",
         "francais": "rose",
-        "image": "img/27.png"
+        "image": "img/27.svg"
       },
       "audio": {
         "lettre": "audio/lettre_27.mp3",
@@ -859,7 +859,7 @@
         "arabe": "يَد",
         "translitteration": "yad",
         "francais": "main",
-        "image": "img/28.png"
+        "image": "img/28.svg"
       },
       "audio": {
         "lettre": "audio/lettre_28.mp3",
