@@ -22,3 +22,12 @@
 - [ ] Chaque mot affiche son image (sauf رُمَّان, sans image pour l'instant).
 - [ ] Le lien « Crédits » ouvre les crédits (Antura CC BY 4.0, Fluent Emoji MIT, police OFL) ; Échap ou ✕ les ferme.
 - [ ] Une nouvelle version publiée remplace l'ancienne au rechargement suivant (le cache change de nom).
+
+## v0.3 — Jeu « Écoute et touche » (14/12/2026)
+- [ ] Le gros bouton jaune 👂 « Écoute et touche » sur l'accueil lance une partie de 10 manches.
+- [ ] À chaque manche, la lettre est dite par la voix enregistrée ; le bouton haut-parleur la répète.
+- [ ] 3 cartes d'au moins 80 px, jamais deux lettres de la même famille de forme (ب ت ث ن ي, ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ, ف ق).
+- [ ] Mauvaise carte : elle tremble et devient grise, on peut réessayer ; bonne carte : confettis, son joyeux, étoile qui vole vers le compteur.
+- [ ] Les points de progression avancent ; après 10 manches, écran « Bravo ! » avec les étoiles, boutons Rejouer et Accueil ; Échap ou la maison quittent le jeu.
+- [ ] Niveau 1 (17 lettres) seulement, jusqu'à une partie avec au moins 8 réussites du premier coup ; ensuite les 28 lettres.
+- [ ] Le jeu marche hors connexion ; animations coupées si « réduire les animations » est actif.
