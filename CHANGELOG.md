@@ -4,6 +4,11 @@
 - Nouveau jeu « Voyelle magique » : pose une voyelle de couleur (fatha, kasra, damma, soukoun) sur une lettre, et le son change à chaque fois.
 - La lettre a un visage : sa bouche prend la forme du son. Une étoile quand les 4 voyelles ont été essayées.
 - Bouton Défi : la voix dit un son, pose la bonne voyelle (10 manches, le soukoun arrive au 2e niveau).
+## v0.7 — 14 décembre 2026
+- Nouveau jeu « Construis le mot » (tuile rose) : regarde l'image, écoute le mot, fais glisser les lettres dans les cases.
+- 4 niveaux : une lettre manquante (modèle en pointillé), mots de 2 lettres, mots de 3 lettres avec lettres sœurs, voyelles à poser.
+- Les lettres posées prennent leur forme liée ; à la fin, le mot est lu syllabe par syllabe et l'image saute.
+- Zéro échec : une lettre mal placée tremble et revient.
 
 ## v0.6.3 — 14 décembre 2026
 - Chaque jeu a un bouton « ? » : une petite fenêtre explique comment jouer, à voix haute et en gros texte.

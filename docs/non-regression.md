@@ -77,6 +77,13 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] La fenêtre tient dans l'écran sans défilement aux 6 tailles de la v0.6.1.
 - [ ] Tout nouveau jeu ajoute son entrée dans HELP (titre, icône de sa tuile, 3 consignes) et son bouton « ? ».
 
+## v0.7 — Jeu « Construis le mot » (14/12/2026)
+- [ ] La tuile rose « Construis le mot » lance une partie de 10 mots ; l'aide « ? » s'ouvre au premier lancement ; au retour, l'accueil est à jour.
+- [ ] Image du mot en haut (un toucher redit le mot), cases de droite à gauche, lettres à glisser en bas (≥ 56 px).
+- [ ] Niveau 1 : une case vide avec modèle en pointillé, aucune lettre en trop. Niveau 2 : mots de 2 lettres, ou 2 cases vides, 1 lettre en trop. Niveau 3 : mots de 3 lettres, 2 en trop dont une lettre sœur. Niveau 4 : lettres posées, glisser fatha/kasra/damma/soukoun (son de la syllabe).
+- [ ] Lettre posée : forme liée (début/milieu/fin), son de la lettre. Mauvaise case : la lettre tremble et revient, sans croix.
+- [ ] Mot fini : lecture syllabe par syllabe (en rouge), puis mot entier, image qui saute, étoile ; 8 réussites du premier coup débloquent le niveau suivant (alifba.mots_niveau, max 4).
+- [ ] Écran Bravo, Rejouer, Accueil, Échap ; aucun défilement aux 6 tailles ; hors connexion OK.
 ## v0.9 — Voyelle magique
 - [ ] Tuile rose « Voyelle magique » (#play5) sur l'accueil, sans défilement ; les autres tuiles sont toujours là.
 - [ ] Jeu libre : toucher ou glisser une voyelle sur la lettre pose la voyelle (couleur de la voyelle), joue audio/syllabe_NN_{a,i,ou,soukoun}.mp3 et change la bouche.
