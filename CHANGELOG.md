@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.3 — 14 décembre 2026
+- Nouveau jeu « Écoute et touche » : une lettre est dite, trouve-la parmi 3 cartes.
+- Confettis, son joyeux et une étoile à chaque bonne réponse ; écran Bravo à la fin de la partie.
+- Les 17 lettres faciles d'abord ; les lettres nouvelles arrivent après une partie bien réussie.
+
 ## v0.2 — 14 décembre 2026
 - Alif Ba a sa propre adresse (GitHub Pages) : on peut l'ouvrir dans n'importe quel navigateur, sans Claude.
 - Installable sur l'écran d'accueil (téléphone ou ordinateur), avec son icône.
