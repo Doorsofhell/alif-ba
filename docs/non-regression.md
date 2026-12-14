@@ -76,3 +76,12 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] Pendant l'aide, les ballons s'arrêtent de monter.
 - [ ] La fenêtre tient dans l'écran sans défilement aux 6 tailles de la v0.6.1.
 - [ ] Tout nouveau jeu ajoute son entrée dans HELP (titre, icône de sa tuile, 3 consignes) et son bouton « ? ».
+
+## v0.8 — Arrose la lettre (14/12/2026)
+- [ ] Tuile rose « Arrose la lettre » (pistolet à eau) sur l'accueil, sans défilement ; ouvre le jeu, aide auto au 1er lancement (entrée HELP am).
+- [ ] La lettre est dite ; 3 fleurs fanées (4 au niveau 2) se balancent, jamais deux lettres de même forme ni de doublon.
+- [ ] Toucher une fleur : le pistolet pivote vers elle et tire un jet ; vibration courte si l'appareil le permet.
+- [ ] Bonne fleur : se redresse, colorée, sourit, confettis, étoile ; mauvaise : secoue la tête, la lettre est redite.
+- [ ] 3 réussites du premier coup d'affilée : jet arc-en-ciel plus large.
+- [ ] 10 manches puis Bravo (étoiles, Maison, Rejouer) ; niveau 2 si ≥ 8 du premier coup (clé alifba.arrose_niveau).
+- [ ] Les fleurs s'arrêtent pendant l'aide ; aucun défilement aux 6 tailles ; mouvement coupé si « réduire les animations ».
