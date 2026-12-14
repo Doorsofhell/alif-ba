@@ -1,8 +1,12 @@
 # Nouveautés
 
-## v0.6.2 — 14 décembre 2026
+## v0.6.3 — 14 décembre 2026
 - Chaque jeu a un bouton « ? » : une petite fenêtre explique comment jouer, à voix haute et en gros texte.
 - Elle s'ouvre toute seule la première fois qu'on lance un jeu ; les ballons attendent pendant l'aide.
+
+## v0.6.2 — 14 décembre 2026
+- « Écoute et touche » : chaque carte montre l'image de son mot, comme dans le parcours des lettres.
+- Toucher une carte dit le nom de sa lettre.
 
 ## v0.6.1 — 14 décembre 2026
 - Chaque écran tient en entier sur l'écran, sans défilement, sur téléphone (debout ou couché) comme sur ordinateur.
