@@ -36,3 +36,10 @@
 - [ ] Les images restent nettes en grand écran et visibles en thème sombre.
 - [ ] Crédits : plus de mention Fluent ; « illustrations dessinées pour Alif Ba ».
 - [ ] Hors connexion, les illustrations s'affichent.
+## v0.6 — Jeu « Ballons de syllabes » (14/12/2026)
+- [ ] Le bouton bleu « Ballons de syllabes » lance une partie de 10 manches (tuile du menu Jeux une fois la v0.5 en place).
+- [ ] À chaque manche, une syllabe est dite par la voix enregistrée ; le haut-parleur la répète ; le bon ballon porte toujours la syllabe entendue.
+- [ ] Ballons d'au moins 80 px, couleur de la voyelle (rouge a, bleu i, vert ou, gris soukoun), qui montent sans fin ni chrono ; jamais l'alif.
+- [ ] Mauvais ballon : gris, désactivé, syllabe répétée ; bon ballon : éclate, confettis, étoile vers le compteur.
+- [ ] Niveau 1 : 17 lettres, 3 ballons ; après une partie avec au moins 8 réussites du premier coup : 28 lettres, 4 ballons avec soukoun.
+- [ ] Écran « Bravo ! », Rejouer et Accueil ; Échap ou la maison quittent le jeu ; hors connexion, les syllabes sont entendues.

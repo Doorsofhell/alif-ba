@@ -7,7 +7,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 dist = root / "dist"
 d = json.loads((root / "data/contenu.json").read_text(encoding="utf-8"))
 keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niveau": l["niveau"], "son_enfant": l["son_enfant"],
-                     "mot": l["mot"], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot")}} for l in d["lettres"]],
+                     "mot": l["mot"], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot"), "syllabes": l["audio"].get("syllabes")}} for l in d["lettres"]],
         "ordre_apprentissage": d["ordre_apprentissage"]}
 src = (root / "src/index.html").read_text(encoding="utf-8")
 assert "/*DATA*/null" in src
@@ -29,6 +29,9 @@ for l in keep["lettres"]:
         if f:
             assert (dist / f).exists(), f"fichier manquant : {f}"
             pre.append("./" + f)
+    for f in (l["audio"].get("syllabes") or {}).values():
+        assert (dist / f).exists(), f"fichier manquant : {f}"
+        pre.append("./" + f)
 sw = (root / "src/sw.js").read_text(encoding="utf-8").replace("__VERSION__", version)
 sw = re.sub(r"const FILES = \[.*?\];", "const FILES = " + json.dumps(pre) + ";", sw, flags=re.S)
 (dist / "sw.js").write_text(sw, encoding="utf-8")
