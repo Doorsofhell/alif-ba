@@ -1,0 +1,36 @@
+"""Construit dist/ : la page (contenu de data/contenu.json injecté), le manifeste, le service worker et les ressources.
+
+Le même dossier dist/ sert pour l'artifact Claude et pour GitHub Pages.
+"""
+import json, pathlib, re, shutil
+root = pathlib.Path(__file__).resolve().parent.parent
+dist = root / "dist"
+d = json.loads((root / "data/contenu.json").read_text(encoding="utf-8"))
+keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niveau": l["niveau"], "son_enfant": l["son_enfant"],
+                     "mot": l["mot"], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot")}} for l in d["lettres"]],
+        "ordre_apprentissage": d["ordre_apprentissage"]}
+src = (root / "src/index.html").read_text(encoding="utf-8")
+assert "/*DATA*/null" in src
+version = re.search(r'VERSIONS=\[\s*\{v:"([^"]+)"', src)[1]
+html = src.replace("/*DATA*/null", json.dumps(keep, ensure_ascii=False).replace("</", "<\\/"))
+
+if dist.exists():
+    shutil.rmtree(dist)
+shutil.copytree(root / "public", dist)
+shutil.copytree(root / "src/icons", dist / "icons")
+shutil.copy(root / "src/manifest.webmanifest", dist)
+(dist / "index.html").write_text(html, encoding="utf-8")
+
+# fichiers mis en cache dès l'installation (hors connexion)
+pre = ["./", "./index.html", "./manifest.webmanifest", "./fonts/BalooBhaijaan2-variable.ttf"]
+pre += ["./icons/" + p.name for p in sorted((dist / "icons").iterdir())]
+for l in keep["lettres"]:
+    for f in (l["audio"]["lettre"], l["audio"]["mot"], l["mot"].get("image")):
+        if f:
+            assert (dist / f).exists(), f"fichier manquant : {f}"
+            pre.append("./" + f)
+sw = (root / "src/sw.js").read_text(encoding="utf-8").replace("__VERSION__", version)
+sw = re.sub(r"const FILES = \[.*?\];", "const FILES = " + json.dumps(pre) + ";", sw, flags=re.S)
+(dist / "sw.js").write_text(sw, encoding="utf-8")
+(dist / ".nojekyll").write_text("")
+print(f"dist/ v{version} : index.html {len(html.encode())} octets, {len(pre)} fichiers pré-cachés")

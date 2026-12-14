@@ -1,0 +1,35 @@
+# Alif Ba — أَلِف بَاء
+
+Application web très simple pour apprendre les lettres de l'arabe classique (fusha), pour les francophones, utilisable par un enfant de 6 ans : gros boutons, couleurs, sons, aucune lecture obligatoire.
+
+## Adresse
+https://doorsofhell.github.io/alif-ba/ (publiée automatiquement à chaque fusion sur `main`, voir `.github/workflows/pages.yml`).
+Pour l'installer : bouton « Installer » (Chrome, Edge) ou Partager > Sur l'écran d'accueil (Safari iPhone).
+
+## Version actuelle : v0.2
+- Installable (manifeste + service worker), marche hors connexion.
+- Voix arabe enregistrée pour les lettres et certains mots, images des mots, page Crédits.
+- Écran des 28 lettres, des sons faciles aux sons nouveaux.
+- Toucher une lettre = entendre son nom en arabe, puis un mot qui commence par elle.
+- Étoile sur les lettres déjà écoutées (gardée dans le navigateur).
+- Section « Nouveautés » avec le numéro de version.
+
+Sons : enregistrements du jeu Antura (CC BY 4.0) ; ce qui manque passe par la synthèse vocale du navigateur. Crédits complets : `public/CREDITS.md`.
+
+## Organisation
+- `data/contenu.json` : contenu pédagogique (lettres, mots, signes, syllabes, ordre d'apprentissage).
+- `src/index.html` : l'application (HTML, CSS et JavaScript dans un seul fichier).
+- `src/manifest.webmanifest`, `src/sw.js`, `src/icons/` : installation et hors connexion.
+- `public/` : sons, images, polices et crédits, copiés tels quels.
+- `tools/build.py` : injecte le contenu dans la page et produit le dossier `dist/` (même dossier pour GitHub Pages et l'artifact Claude).
+- `docs/non-regression.md` : tests à rejouer avant chaque livraison.
+- `CHANGELOG.md` : notes de version (les mêmes que la section « Nouveautés »).
+
+## Construire
+```
+python3 tools/build.py
+```
+Puis servir le dossier : `python3 -m http.server -d dist` et ouvrir http://localhost:8000.
+
+## Versionnage
+Chaque version livrée : numéro incrémenté dans `VERSIONS` (en tête du script de `src/index.html`), entrée dans `CHANGELOG.md`, liste de non-régression rejouée.
