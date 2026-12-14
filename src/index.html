@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alif Ba</title>
-<meta name="claude:search" content="Alif Ba est une petite application pour apprendre les lettres de l'alphabet arabe, pensée pour les enfants francophones dès 6 ans. On touche une grosse lettre colorée pour entendre son nom en arabe, puis on écoute un mot qui commence par cette lettre. Une section Nouveautés montre le numéro de version et ce qui a changé. C'est un abécédaire arabe sonore, façon jeu de cartes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Alif Ba est une petite application pour apprendre les lettres de l'alphabet arabe, pensée pour les enfants francophones dès 6 ans. On touche une grosse lettre colorée pour entendre son nom en arabe, puis on écoute un mot illustré qui commence par cette lettre. Elle s'installe sur l'écran d'accueil et marche hors connexion. Une section Nouveautés montre le numéro de version et ce qui a changé. C'est un abécédaire arabe sonore, façon jeu de cartes.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff6b5b">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alif Ba">
 <style>
+@font-face{font-family:"Baloo Bhaijaan 2";src:url(fonts/BalooBhaijaan2-variable.ttf) format("truetype");font-weight:400 800;font-display:swap}
 :root{color-scheme:light dark;
 --bg:light-dark(#fff6e4,#1b1830);--ink:light-dark(#2a1f3d,#fff3dc);--soft:light-dark(#7a6a8c,#bfb3d6);
 --card:light-dark(#ffffff,#2a2547);--line:light-dark(#f1dfbd,#3b3560);
@@ -16,7 +20,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 .ar{font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic","Geeza Pro","Arial",sans-serif}
@@ -24,6 +28,7 @@ header{display:flex;align-items:center;gap:12px;padding:14px max(16px,4vw) 6px;m
 header h1{margin:0;white-space:nowrap;font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:800;display:flex;align-items:baseline;gap:10px}
 header h1 .ar{color:var(--coral);font-size:.95em}
 .sp{flex:1}
+#inst{display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 14px;border-radius:999px;background:var(--sky);color:#fff;font-weight:700;font-size:15px;box-shadow:0 3px 0 #1f64bd}#inst[hidden]{display:none}#inst svg{width:24px;height:24px}
 #news{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--card);box-shadow:0 3px 0 var(--line);font-weight:700;font-size:15px;position:relative}
 #news svg{width:32px;height:32px}
 #news .dot{position:absolute;top:4px;left:30px;width:12px;height:12px;border-radius:50%;background:var(--rose);border:2px solid var(--card)}
@@ -58,24 +63,27 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 #nm{font-size:22px;font-weight:700;margin-top:16px;color:var(--soft)}
 #wd{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 20px;border-radius:999px;background:var(--card);box-shadow:0 5px 0 var(--line);min-height:72px}
 #wd .ar{font-size:40px;line-height:1.2;font-weight:800}
+#wim{width:56px;height:56px;flex:none}#wim[hidden]{display:none}
 #wd .fr{font-size:16px;color:var(--soft)}
 #wd .spk{width:52px;height:52px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
 #wd .spk svg{width:30px;height:30px}
 #wd:active{transform:translateY(3px)}
 #tip{max-width:460px;text-align:center;font-size:14px;color:var(--soft);margin:0}
 /* nouveautés */
-#nv{position:fixed;inset:0;background:rgba(20,14,40,.55);display:grid;place-items:center;padding:16px;z-index:9}
-#nv[hidden]{display:none}
-#nv .box{background:var(--card);border-radius:28px;max-width:520px;width:100%;max-height:90%;overflow:auto;padding:20px 22px 24px;position:relative}
-#nv h2{margin:0 0 4px;font-size:30px;line-height:1.1}
-#nv .rb{position:absolute;top:12px;right:12px;width:52px;height:52px;box-shadow:none;background:var(--bg)}
+.lk{text-decoration:underline;color:var(--ink);font-size:14px;padding:10px 4px;min-height:44px}
+#nv,#cv{position:fixed;inset:0;background:rgba(20,14,40,.55);display:grid;place-items:center;padding:16px;z-index:9}
+#nv[hidden],#cv[hidden]{display:none}
+#nv .box,#cv .box{background:var(--card);border-radius:28px;max-width:520px;width:100%;max-height:90%;overflow:auto;padding:20px 22px 24px;position:relative}
+#nv h2,#cv h2{margin:0 0 4px;font-size:30px;line-height:1.1}
+#nv .rb,#cv .rb{position:absolute;top:12px;right:12px;width:52px;height:52px;box-shadow:none;background:var(--bg)}
 #nv ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}
 #nv li{border-radius:18px;background:var(--bg);padding:12px 16px}
 #nv .v{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:0 12px;font-weight:800}
 #nv .d{color:var(--soft);font-size:14px;margin-left:8px}
+#cv p{margin:10px 0 0;font-size:15px}#cv a{color:var(--sky)}
 #nv ul{margin:6px 0 0;padding-left:20px}
 #nv .ver{color:var(--soft);font-size:14px;margin:0}
-@media(max-width:460px){#news .lbl{display:none}header h1{font-size:30px}}
+@media(max-width:460px){#news .lbl,#inst .lbl{display:none}header h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 .pop{animation:pop .35s}
@@ -85,15 +93,16 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 <header>
   <h1><span class="ar" lang="ar">أَلِف بَاء</span><span>Alif Ba</span></h1>
   <span class="sp"></span>
+  <button id="inst" hidden aria-label="Installer l'application"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Installer</span></button>
   <button id="news" aria-label="Nouveautés">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="24" height="16" rx="3" fill="#ff6b5b"/><rect x="2" y="9" width="28" height="7" rx="2.5" fill="#ff8a7d"/><rect x="14" y="9" width="4" height="20" fill="#ffc23a"/><path d="M16 9c-3-6-9-5-8-1s6 2 8 1zm0 0c3-6 9-5 8-1s-6 2-8 1z" fill="#ffc23a"/></svg>
     <span><span class="lbl">Nouveautés · </span><span id="vno"></span></span>
     <span class="dot" id="ndot" hidden></span>
   </button>
 </header>
-<div id="voice" hidden><p>Pour les parents : ce navigateur n'a pas de voix arabe installée, le son peut être absent ou mal prononcé. Sur téléphone, ajoutez la langue « arabe » dans les réglages de synthèse vocale, ou essayez Chrome ou Safari.</p></div>
+<div id="voice" hidden><p>Pour les parents : les lettres ont leur propre voix enregistrée, mais certains mots utilisent la voix du navigateur, qui n'a pas d'arabe ici. Sur téléphone, ajoutez la langue « arabe » dans les réglages de synthèse vocale, ou essayez Chrome ou Safari.</p></div>
 <main id="lvs"></main>
-<p class="hint">Pour les parents : touchez une lettre pour l'entendre, puis écoutez le mot. Une étoile apparaît sur chaque lettre déjà écoutée (gardée sur cet appareil). Les lettres sont rangées des sons faciles aux sons nouveaux, de droite à gauche comme en arabe.</p>
+<p class="hint">Pour les parents : touchez une lettre pour l'entendre, puis écoutez le mot. Une étoile apparaît sur chaque lettre déjà écoutée (gardée sur cet appareil). Les lettres sont rangées des sons faciles aux sons nouveaux, de droite à gauche comme en arabe. <button id="cr" class="lk">Crédits</button></p>
 
 <section class="ov" id="ov" hidden aria-label="Lettre">
   <div class="bar">
@@ -106,7 +115,7 @@ header h1 .ar{color:var(--coral);font-size:.95em}
   <div id="big">
     <button id="bl" aria-label="Écouter la lettre"><b class="ar" lang="ar" id="blt"></b><span class="spk"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></span></button>
     <div id="nm"></div>
-    <button id="wd" aria-label="Écouter le mot"><span class="spk"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></span><span class="fr" id="wfr"></span><span class="ar" lang="ar" dir="rtl" id="war"></span></button>
+    <button id="wd" aria-label="Écouter le mot"><span class="spk"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></span><img id="wim" alt="" width="56" height="56"><span class="fr" id="wfr"></span><span class="ar" lang="ar" dir="rtl" id="war"></span></button>
     <p id="tip"></p>
   </div>
 </section>
@@ -120,9 +129,20 @@ header h1 .ar{color:var(--coral);font-size:.95em}
   </div>
 </div>
 
+<div id="cv" hidden role="dialog" aria-modal="true" aria-labelledby="cvt">
+  <div class="box">
+    <button class="rb" id="cvc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <h2 id="cvt">Crédits</h2>
+    <p><b>Sons</b> : enregistrements du jeu <a href="https://github.com/vgwb/Antura_arabic">Antura and the Letters</a>, © TH Köln / Cologne Game Lab, Video Games Without Borders &amp; Wixel Studios, licence <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Modifications : silences coupés, volume normalisé, conversion en MP3, fichiers renommés. Les sons manquants sont dits par la voix de synthèse du navigateur.</p>
+    <p><b>Images</b> : <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a> de Microsoft, licence MIT, © Microsoft Corporation.</p>
+    <p><b>Police</b> : Baloo Bhaijaan 2 (Ek Type), SIL Open Font License 1.1.</p>
+  </div>
+</div>
+
 <script>
 {
 const VERSIONS=[
+ {v:"0.2",d:"14 décembre 2026",n:["Alif Ba a sa propre adresse : on peut l'ouvrir dans n'importe quel navigateur, sans Claude.","On peut l'installer sur l'écran d'accueil du téléphone ou de l'ordinateur, avec son icône.","Une fois ouverte une première fois, l'application marche aussi sans connexion.","Les lettres sont dites par une vraie voix arabe, et certains mots aussi.","Chaque mot a son image.","Nouvelle page Crédits."]},
  {v:"0.1",d:"14 décembre 2026",n:["Première version à tester : les 28 lettres de l'alphabet arabe.","Touche une lettre pour entendre son nom en arabe, puis écoute un mot qui commence par cette lettre.","Une étoile marque les lettres déjà écoutées.","Cette section Nouveautés, avec le numéro de version."]}
 ];
 const DATA=/*DATA*/null;
@@ -159,6 +179,12 @@ function say(t){
   if(!hasTTS)return;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=ar?ar.lang:"ar-SA";if(ar)u.voice=ar;u.rate=.75;speechSynthesis.speak(u)}catch(e){}
 }
+let snd=null;
+function play(src,fallback){
+  try{if(hasTTS)speechSynthesis.cancel();if(snd){snd.pause();snd=null}}catch(e){}
+  if(!src){say(fallback);return}
+  snd=new Audio(src);snd.play().catch(()=>say(fallback));
+}
 function mark(l){if(!heard.has(l.id)){heard.add(l.id);store.set("entendues",[...heard]);const s=document.querySelector(`[data-s="${l.id}"]`);if(s)s.hidden=false}}
 
 function show(i){
@@ -169,27 +195,38 @@ function show(i){
   $("nm").textContent=l.nom;
   $("war").textContent=l.mot.arabe;
   $("wfr").textContent=l.mot.francais;
+  if(l.mot.image){$("wim").src=l.mot.image;$("wim").hidden=false}else{$("wim").hidden=true;$("wim").removeAttribute("src")}
   $("tip").textContent="Pour les parents : "+l.son_enfant;
   $("bl").setAttribute("aria-label","Écouter la lettre "+l.nom);
   $("wd").setAttribute("aria-label","Écouter le mot "+l.mot.francais);
   playLetter();
 }
 function bump(el){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
-function playLetter(){const l=order[cur];say(NOMS_AR[l.id-1]);mark(l);bump($("bl"))}
+function playLetter(){const l=order[cur];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);mark(l);bump($("bl"))}
 function open(i){$("ov").hidden=false;show(i);$("bl").focus({preventScroll:true})}
 function close(){$("ov").hidden=true;if(hasTTS)speechSynthesis.cancel();document.querySelector(`.t[data-i="${cur}"]`)?.focus()}
 
 $("lvs").addEventListener("click",e=>{const b=e.target.closest(".t");if(b)open(+b.dataset.i)});
 $("bl").onclick=playLetter;
-$("wd").onclick=()=>{say(order[cur].mot.arabe);bump($("wd"))};
+$("wd").onclick=()=>{const l=order[cur];play(l.audio&&l.audio.mot,l.mot.arabe);bump($("wd"))};
 $("cl").onclick=close;
 $("nx").onclick=()=>show(cur+1);
 $("pv").onclick=()=>show(cur-1);
 $("news").onclick=()=>{$("nv").hidden=false;store.set("vue",CUR);$("ndot").hidden=true;$("nvc").focus()};
+$("cr").onclick=()=>{$("cv").hidden=false;$("cvc").focus()};
+$("cvc").onclick=()=>{$("cv").hidden=true;$("cr").focus()};
+$("cv").onclick=e=>{if(e.target.id==="cv")$("cvc").click()};
 $("nvc").onclick=()=>{$("nv").hidden=true;$("news").focus()};
 $("nv").onclick=e=>{if(e.target.id==="nv")$("nvc").click()};
+/* installation (version publiée hors de Claude) */
+let ask=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
+window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
+$("inst").onclick=async()=>{if(!ask)return;ask.prompt();try{await ask.userChoice}catch(e){}ask=null;$("inst").hidden=true};
+if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 document.addEventListener("keydown",e=>{
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
+  if(!$("cv").hidden){if(e.key==="Escape")$("cvc").click();return}
   if($("ov").hidden)return;
   if(e.key==="Escape")close();
   else if(e.key==="ArrowLeft")show(cur+1);

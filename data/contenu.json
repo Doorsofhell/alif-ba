@@ -26,7 +26,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_01.mp3",
-        "mot": "audio/mot_01.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_01_a.mp3",
+          "i": "audio/syllabe_01_i.mp3",
+          "ou": "audio/syllabe_01_ou.mp3",
+          "soukoun": "audio/syllabe_01_soukoun.mp3"
+        }
       }
     },
     {
@@ -51,7 +57,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_02.mp3",
-        "mot": "audio/mot_02.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_02_a.mp3",
+          "i": "audio/syllabe_02_i.mp3",
+          "ou": "audio/syllabe_02_ou.mp3",
+          "soukoun": "audio/syllabe_02_soukoun.mp3"
+        }
       }
     },
     {
@@ -76,7 +88,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_03.mp3",
-        "mot": "audio/mot_03.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_03_a.mp3",
+          "i": "audio/syllabe_03_i.mp3",
+          "ou": "audio/syllabe_03_ou.mp3",
+          "soukoun": "audio/syllabe_03_soukoun.mp3"
+        }
       }
     },
     {
@@ -101,7 +119,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_04.mp3",
-        "mot": "audio/mot_04.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_04_a.mp3",
+          "i": "audio/syllabe_04_i.mp3",
+          "ou": "audio/syllabe_04_ou.mp3",
+          "soukoun": "audio/syllabe_04_soukoun.mp3"
+        }
       }
     },
     {
@@ -126,7 +150,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_05.mp3",
-        "mot": "audio/mot_05.mp3"
+        "mot": "audio/mot_05.mp3",
+        "syllabes": {
+          "a": "audio/syllabe_05_a.mp3",
+          "i": "audio/syllabe_05_i.mp3",
+          "ou": "audio/syllabe_05_ou.mp3",
+          "soukoun": "audio/syllabe_05_soukoun.mp3"
+        }
       }
     },
     {
@@ -151,7 +181,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_06.mp3",
-        "mot": "audio/mot_06.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_06_a.mp3",
+          "i": "audio/syllabe_06_i.mp3",
+          "ou": "audio/syllabe_06_ou.mp3",
+          "soukoun": "audio/syllabe_06_soukoun.mp3"
+        }
       }
     },
     {
@@ -176,7 +212,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_07.mp3",
-        "mot": "audio/mot_07.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_07_a.mp3",
+          "i": "audio/syllabe_07_i.mp3",
+          "ou": "audio/syllabe_07_ou.mp3",
+          "soukoun": "audio/syllabe_07_soukoun.mp3"
+        }
       }
     },
     {
@@ -201,7 +243,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_08.mp3",
-        "mot": "audio/mot_08.mp3"
+        "mot": "audio/mot_08.mp3",
+        "syllabes": {
+          "a": "audio/syllabe_08_a.mp3",
+          "i": "audio/syllabe_08_i.mp3",
+          "ou": "audio/syllabe_08_ou.mp3",
+          "soukoun": "audio/syllabe_08_soukoun.mp3"
+        }
       }
     },
     {
@@ -226,7 +274,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_09.mp3",
-        "mot": "audio/mot_09.mp3"
+        "mot": "audio/mot_09.mp3",
+        "syllabes": {
+          "a": "audio/syllabe_09_a.mp3",
+          "i": "audio/syllabe_09_i.mp3",
+          "ou": "audio/syllabe_09_ou.mp3",
+          "soukoun": "audio/syllabe_09_soukoun.mp3"
+        }
       }
     },
     {
@@ -247,11 +301,17 @@
         "arabe": "رُمَّان",
         "translitteration": "roummân",
         "francais": "grenade",
-        "image": "img/10.png"
+        "image": null
       },
       "audio": {
         "lettre": "audio/lettre_10.mp3",
-        "mot": "audio/mot_10.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_10_a.mp3",
+          "i": "audio/syllabe_10_i.mp3",
+          "ou": "audio/syllabe_10_ou.mp3",
+          "soukoun": "audio/syllabe_10_soukoun.mp3"
+        }
       }
     },
     {
@@ -276,7 +336,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_11.mp3",
-        "mot": "audio/mot_11.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_11_a.mp3",
+          "i": "audio/syllabe_11_i.mp3",
+          "ou": "audio/syllabe_11_ou.mp3",
+          "soukoun": "audio/syllabe_11_soukoun.mp3"
+        }
       }
     },
     {
@@ -301,7 +367,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_12.mp3",
-        "mot": "audio/mot_12.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_12_a.mp3",
+          "i": "audio/syllabe_12_i.mp3",
+          "ou": "audio/syllabe_12_ou.mp3",
+          "soukoun": "audio/syllabe_12_soukoun.mp3"
+        }
       }
     },
     {
@@ -326,7 +398,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_13.mp3",
-        "mot": "audio/mot_13.mp3"
+        "mot": "audio/mot_13.mp3",
+        "syllabes": {
+          "a": "audio/syllabe_13_a.mp3",
+          "i": "audio/syllabe_13_i.mp3",
+          "ou": "audio/syllabe_13_ou.mp3",
+          "soukoun": "audio/syllabe_13_soukoun.mp3"
+        }
       }
     },
     {
@@ -351,7 +429,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_14.mp3",
-        "mot": "audio/mot_14.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_14_a.mp3",
+          "i": "audio/syllabe_14_i.mp3",
+          "ou": "audio/syllabe_14_ou.mp3",
+          "soukoun": "audio/syllabe_14_soukoun.mp3"
+        }
       }
     },
     {
@@ -376,7 +460,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_15.mp3",
-        "mot": "audio/mot_15.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_15_a.mp3",
+          "i": "audio/syllabe_15_i.mp3",
+          "ou": "audio/syllabe_15_ou.mp3",
+          "soukoun": "audio/syllabe_15_soukoun.mp3"
+        }
       }
     },
     {
@@ -401,7 +491,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_16.mp3",
-        "mot": "audio/mot_16.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_16_a.mp3",
+          "i": "audio/syllabe_16_i.mp3",
+          "ou": "audio/syllabe_16_ou.mp3",
+          "soukoun": "audio/syllabe_16_soukoun.mp3"
+        }
       }
     },
     {
@@ -426,7 +522,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_17.mp3",
-        "mot": "audio/mot_17.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_17_a.mp3",
+          "i": "audio/syllabe_17_i.mp3",
+          "ou": "audio/syllabe_17_ou.mp3",
+          "soukoun": "audio/syllabe_17_soukoun.mp3"
+        }
       }
     },
     {
@@ -451,7 +553,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_18.mp3",
-        "mot": "audio/mot_18.mp3"
+        "mot": "audio/mot_18.mp3",
+        "syllabes": {
+          "a": "audio/syllabe_18_a.mp3",
+          "i": "audio/syllabe_18_i.mp3",
+          "ou": "audio/syllabe_18_ou.mp3",
+          "soukoun": "audio/syllabe_18_soukoun.mp3"
+        }
       }
     },
     {
@@ -476,7 +584,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_19.mp3",
-        "mot": "audio/mot_19.mp3"
+        "mot": "audio/mot_19.mp3",
+        "syllabes": {
+          "a": "audio/syllabe_19_a.mp3",
+          "i": "audio/syllabe_19_i.mp3",
+          "ou": "audio/syllabe_19_ou.mp3",
+          "soukoun": "audio/syllabe_19_soukoun.mp3"
+        }
       }
     },
     {
@@ -501,7 +615,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_20.mp3",
-        "mot": "audio/mot_20.mp3"
+        "mot": "audio/mot_20.mp3",
+        "syllabes": {
+          "a": "audio/syllabe_20_a.mp3",
+          "i": "audio/syllabe_20_i.mp3",
+          "ou": "audio/syllabe_20_ou.mp3",
+          "soukoun": "audio/syllabe_20_soukoun.mp3"
+        }
       }
     },
     {
@@ -526,7 +646,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_21.mp3",
-        "mot": "audio/mot_21.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_21_a.mp3",
+          "i": "audio/syllabe_21_i.mp3",
+          "ou": "audio/syllabe_21_ou.mp3",
+          "soukoun": "audio/syllabe_21_soukoun.mp3"
+        }
       }
     },
     {
@@ -551,7 +677,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_22.mp3",
-        "mot": "audio/mot_22.mp3"
+        "mot": "audio/mot_22.mp3",
+        "syllabes": {
+          "a": "audio/syllabe_22_a.mp3",
+          "i": "audio/syllabe_22_i.mp3",
+          "ou": "audio/syllabe_22_ou.mp3",
+          "soukoun": "audio/syllabe_22_soukoun.mp3"
+        }
       }
     },
     {
@@ -576,7 +708,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_23.mp3",
-        "mot": "audio/mot_23.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_23_a.mp3",
+          "i": "audio/syllabe_23_i.mp3",
+          "ou": "audio/syllabe_23_ou.mp3",
+          "soukoun": "audio/syllabe_23_soukoun.mp3"
+        }
       }
     },
     {
@@ -601,7 +739,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_24.mp3",
-        "mot": "audio/mot_24.mp3"
+        "mot": "audio/mot_24.mp3",
+        "syllabes": {
+          "a": "audio/syllabe_24_a.mp3",
+          "i": "audio/syllabe_24_i.mp3",
+          "ou": "audio/syllabe_24_ou.mp3",
+          "soukoun": "audio/syllabe_24_soukoun.mp3"
+        }
       }
     },
     {
@@ -626,7 +770,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_25.mp3",
-        "mot": "audio/mot_25.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_25_a.mp3",
+          "i": "audio/syllabe_25_i.mp3",
+          "ou": "audio/syllabe_25_ou.mp3",
+          "soukoun": "audio/syllabe_25_soukoun.mp3"
+        }
       }
     },
     {
@@ -651,7 +801,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_26.mp3",
-        "mot": "audio/mot_26.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_26_a.mp3",
+          "i": "audio/syllabe_26_i.mp3",
+          "ou": "audio/syllabe_26_ou.mp3",
+          "soukoun": "audio/syllabe_26_soukoun.mp3"
+        }
       }
     },
     {
@@ -676,7 +832,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_27.mp3",
-        "mot": "audio/mot_27.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_27_a.mp3",
+          "i": "audio/syllabe_27_i.mp3",
+          "ou": "audio/syllabe_27_ou.mp3",
+          "soukoun": "audio/syllabe_27_soukoun.mp3"
+        }
       }
     },
     {
@@ -701,7 +863,13 @@
       },
       "audio": {
         "lettre": "audio/lettre_28.mp3",
-        "mot": "audio/mot_28.mp3"
+        "mot": null,
+        "syllabes": {
+          "a": "audio/syllabe_28_a.mp3",
+          "i": "audio/syllabe_28_i.mp3",
+          "ou": "audio/syllabe_28_ou.mp3",
+          "soukoun": "audio/syllabe_28_soukoun.mp3"
+        }
       }
     }
   ],
@@ -714,7 +882,8 @@
       "explication": "La bouche s'ouvre : « a ».",
       "couleur": "rouge",
       "exemple": "بَ",
-      "lecture": "ba"
+      "lecture": "ba",
+      "audio": "audio/signe_fathah.mp3"
     },
     {
       "id": "kasra",
@@ -724,7 +893,8 @@
       "explication": "La bouche sourit : « i ».",
       "couleur": "bleu",
       "exemple": "بِ",
-      "lecture": "bi"
+      "lecture": "bi",
+      "audio": "audio/signe_kasrah.mp3"
     },
     {
       "id": "damma",
@@ -734,7 +904,8 @@
       "explication": "La bouche fait un bisou : « ou ».",
       "couleur": "vert",
       "exemple": "بُ",
-      "lecture": "bou"
+      "lecture": "bou",
+      "audio": "audio/signe_dammah.mp3"
     },
     {
       "id": "soukoun",
@@ -744,7 +915,8 @@
       "explication": "Stop ! Pas de voyelle, on dit juste la lettre.",
       "couleur": "gris",
       "exemple": "أَبْ",
-      "lecture": "ab"
+      "lecture": "ab",
+      "audio": "audio/signe_sukun.mp3"
     },
     {
       "id": "chadda",
@@ -754,7 +926,8 @@
       "explication": "On dit la lettre deux fois, en appuyant.",
       "couleur": "orange",
       "exemple": "بَّ",
-      "lecture": "bba"
+      "lecture": "bba",
+      "audio": "audio/signe_shaddah.mp3"
     },
     {
       "id": "tanwin",
@@ -776,7 +949,8 @@
         "ban",
         "bin",
         "boun"
-      ]
+      ],
+      "audio": null
     }
   ],
   "syllabes": [
@@ -786,17 +960,20 @@
         {
           "arabe": "بَ",
           "lecture": "ba",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_02_a.mp3"
         },
         {
           "arabe": "بِ",
           "lecture": "bi",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_02_i.mp3"
         },
         {
           "arabe": "بُ",
           "lecture": "bou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_02_ou.mp3"
         }
       ]
     },
@@ -806,17 +983,20 @@
         {
           "arabe": "مَ",
           "lecture": "ma",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_24_a.mp3"
         },
         {
           "arabe": "مِ",
           "lecture": "mi",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_24_i.mp3"
         },
         {
           "arabe": "مُ",
           "lecture": "mou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_24_ou.mp3"
         }
       ]
     },
@@ -826,17 +1006,20 @@
         {
           "arabe": "تَ",
           "lecture": "ta",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_03_a.mp3"
         },
         {
           "arabe": "تِ",
           "lecture": "ti",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_03_i.mp3"
         },
         {
           "arabe": "تُ",
           "lecture": "tou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_03_ou.mp3"
         }
       ]
     },
@@ -846,17 +1029,20 @@
         {
           "arabe": "نَ",
           "lecture": "na",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_25_a.mp3"
         },
         {
           "arabe": "نِ",
           "lecture": "ni",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_25_i.mp3"
         },
         {
           "arabe": "نُ",
           "lecture": "nou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_25_ou.mp3"
         }
       ]
     },
@@ -866,17 +1052,20 @@
         {
           "arabe": "لَ",
           "lecture": "la",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_23_a.mp3"
         },
         {
           "arabe": "لِ",
           "lecture": "li",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_23_i.mp3"
         },
         {
           "arabe": "لُ",
           "lecture": "lou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_23_ou.mp3"
         }
       ]
     },
@@ -886,17 +1075,20 @@
         {
           "arabe": "دَ",
           "lecture": "da",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_08_a.mp3"
         },
         {
           "arabe": "دِ",
           "lecture": "di",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_08_i.mp3"
         },
         {
           "arabe": "دُ",
           "lecture": "dou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_08_ou.mp3"
         }
       ]
     },
@@ -906,17 +1098,20 @@
         {
           "arabe": "سَ",
           "lecture": "sa",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_12_a.mp3"
         },
         {
           "arabe": "سِ",
           "lecture": "si",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_12_i.mp3"
         },
         {
           "arabe": "سُ",
           "lecture": "sou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_12_ou.mp3"
         }
       ]
     },
@@ -926,17 +1121,20 @@
         {
           "arabe": "رَ",
           "lecture": "ra",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_10_a.mp3"
         },
         {
           "arabe": "رِ",
           "lecture": "ri",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_10_i.mp3"
         },
         {
           "arabe": "رُ",
           "lecture": "rou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_10_ou.mp3"
         }
       ]
     },
@@ -946,17 +1144,20 @@
         {
           "arabe": "فَ",
           "lecture": "fa",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_20_a.mp3"
         },
         {
           "arabe": "فِ",
           "lecture": "fi",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_20_i.mp3"
         },
         {
           "arabe": "فُ",
           "lecture": "fou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_20_ou.mp3"
         }
       ]
     },
@@ -966,17 +1167,20 @@
         {
           "arabe": "كَ",
           "lecture": "ka",
-          "voyelle": "a"
+          "voyelle": "a",
+          "audio": "audio/syllabe_22_a.mp3"
         },
         {
           "arabe": "كِ",
           "lecture": "ki",
-          "voyelle": "i"
+          "voyelle": "i",
+          "audio": "audio/syllabe_22_i.mp3"
         },
         {
           "arabe": "كُ",
           "lecture": "kou",
-          "voyelle": "ou"
+          "voyelle": "ou",
+          "audio": "audio/syllabe_22_ou.mp3"
         }
       ]
     }
@@ -1089,5 +1293,10 @@
     21,
     26
   ],
-  "audio_source": "synthese (prototype), enregistrements natifs plus tard"
+  "audio_source": "Voix arabe native du jeu Antura (CC BY 4.0, voir CREDITS.md). Quand un audio vaut null (19 mots, tanwin) : synthese vocale arabe du navigateur pour le prototype (decision de Youssef du 14/12), a remplacer plus tard par une vraie voix.",
+  "polices": {
+    "interface_et_lettres": "fonts/BalooBhaijaan2-variable.ttf",
+    "voyelles": "fonts/Amiri-Regular.ttf"
+  },
+  "credits": "CREDITS.md"
 }
