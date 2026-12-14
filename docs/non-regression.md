@@ -47,3 +47,10 @@ Remplace : la grille des lettres de l'accueil (v0.1) devient « Mes lettres » ;
 - [ ] Fiche : 3 mots-images par lettre ; on glisse du doigt (de droite à gauche) ou avec les flèches ; chaque image dit son mot quand elle arrive, un toucher le répète ; les points montrent l'image affichée.
 - [ ] Coin des parents : un appui court ne fait rien, un appui de 2 s l'ouvre (anneau qui se remplit) ; il contient Nouveautés (v0.5), Installer, Crédits et l'aide.
 - [ ] Hors connexion : les 56 nouvelles images s'affichent.
+## v0.6 — Jeu « Ballons de syllabes » (14/12/2026)
+- [ ] La tuile violette « Ballons de syllabes » de l'accueil lance une partie de 10 manches ; au retour, Continuer et le chemin sont à jour.
+- [ ] À chaque manche, une syllabe est dite par la voix enregistrée ; le haut-parleur la répète ; le bon ballon porte toujours la syllabe entendue.
+- [ ] Ballons d'au moins 80 px, couleur de la voyelle (rouge a, bleu i, vert ou, gris soukoun), qui montent sans fin ni chrono ; jamais l'alif.
+- [ ] Mauvais ballon : gris, désactivé, syllabe répétée ; bon ballon : éclate, confettis, étoile vers le compteur.
+- [ ] Niveau 1 : 17 lettres, 3 ballons ; après une partie avec au moins 8 réussites du premier coup : 28 lettres, 4 ballons avec soukoun.
+- [ ] Écran « Bravo ! », Rejouer et Accueil ; Échap ou la maison quittent le jeu ; hors connexion, les syllabes sont entendues.

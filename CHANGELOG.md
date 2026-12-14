@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.6 — 14 décembre 2026
+- Nouveau jeu « Ballons de syllabes » : une syllabe est dite, on éclate le bon ballon (10 manches, écran Bravo).
+- Ballons à la couleur de la voyelle ; niveau 2 avec soukoun et les 28 lettres (sauf alif) après une partie réussie.
+- Les 112 syllabes enregistrées sont mises en cache pour le mode hors connexion.
+
 ## v0.5 — 14 décembre 2026
 - Nouvel accueil pour les enfants : grandes tuiles à toucher (Continuer, Mes lettres, jeux), consigne dite à voix haute.
 - « Mes lettres » : chemin des 28 lettres, la prochaine brille.
