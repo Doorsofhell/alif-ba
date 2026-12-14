@@ -111,3 +111,16 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] Mauvaise maison : elle tremble et dit sa lettre, le bonhomme revient, la maison devient grise ; la lettre cherchée est redite.
 - [ ] Progression en 10 petites maisons qui deviennent dorées ; écran Bravo (Rejouer, Accueil) ; ≥ 8 réussites du premier coup → niveau 2 (clé alifba.maisons_niveau).
 - [ ] Bouton « ? » (aide ouverte seule au 1er lancement), Échap ou Maison quittent le jeu ; aucune maison coupée ni défilement aux 6 tailles.
+
+## v0.11 — Parcours d'aventure, chapitre 1 (15/12/2026)
+- [ ] 1er lancement : « Qui joue ? » (Amir, Iyed) ; puis carte du chapitre, bouton « Commencer ».
+- [ ] Carte : 7 étapes + petit livre, étape du moment en corail avec halo, drapeau « À toi ! » et renard ; étapes réussies vertes avec étoiles ; à consolider jaunes ↻ ; futures en pointillé (toucher = message, pas d'ouverture).
+- [ ] Continuer : étape suivante ; consolidation si réussite < 60 % ; révision si une lettre est « à revoir » (une fois par séance).
+- [ ] Chaque étape enchaîne ses activités sans revenir au catalogue ; carte (retour au parcours), « ? » et haut-parleur toujours présents.
+- [ ] Écran de réussite : prénom, message selon le résultat, 1 à 3 étoiles, « Ensuite : … », Continuer / Rejouer / Parcours ; page du petit livre à la fin du chapitre.
+- [ ] Données construites : formes des lettres présentes dans dist (tools/build.py).
+- [ ] Jeux libres via Jeux : fin « Bravo » et niveaux inchangés ; Maison revient à l'écran Jeux.
+- [ ] Construis le mot : toucher une lettre la pose dans la première case vide.
+- [ ] Profils séparés (alifba.p.<id>) ; anciennes étoiles « entendues » conservées, jamais converties en acquis.
+- [ ] Coin des parents (appui 2 s sur Parents) : suivi, ajout d'un enfant, effacement en 2 touchers.
+- [ ] Aucun défilement ni contenu coupé : 390×844, 844×390, 768×1024, 1280×800, 360×640, clair et sombre.
