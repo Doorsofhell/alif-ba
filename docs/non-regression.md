@@ -76,3 +76,13 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] Pendant l'aide, les ballons s'arrêtent de monter.
 - [ ] La fenêtre tient dans l'écran sans défilement aux 6 tailles de la v0.6.1.
 - [ ] Tout nouveau jeu ajoute son entrée dans HELP (titre, icône de sa tuile, 3 consignes) et son bouton « ? ».
+
+## v0.9 — Voyelle magique
+- [ ] Tuile rose « Voyelle magique » (#play5) sur l'accueil, sans défilement ; les autres tuiles sont toujours là.
+- [ ] Jeu libre : toucher ou glisser une voyelle sur la lettre pose la voyelle (couleur de la voyelle), joue audio/syllabe_NN_{a,i,ou,soukoun}.mp3 et change la bouche.
+- [ ] Flèches ‹ › et touches ← → changent de lettre (17 faciles, 27 au niveau 2 ; pas d'alif) ; toucher la lettre rejoue le son.
+- [ ] Étoile sur la lettre après les 4 voyelles (clé alifba.voyelle_lettres).
+- [ ] Défi : 10 manches, voix + haut-parleur jaune, bonne voyelle = saut + confettis + étoile, erreur = la voyelle revient et le son est redit ; étincelle après 3 réussites d'affilée ; Bravo, Rejouer, Maison.
+- [ ] ≥ 8 réussites du premier coup = niveau 2 (soukoun + 11 lettres, clé alifba.voyelle_niveau).
+- [ ] Aide « ? » (HELP.vm) ouverte seule au premier lancement ; Échap ferme le jeu.
+- [ ] Aucun débordement aux 6 tailles de la v0.6.1, thème sombre lisible.

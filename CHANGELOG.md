@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.9 — 15 décembre 2026
+- Nouveau jeu « Voyelle magique » : pose une voyelle de couleur (fatha, kasra, damma, soukoun) sur une lettre, et le son change à chaque fois.
+- La lettre a un visage : sa bouche prend la forme du son. Une étoile quand les 4 voyelles ont été essayées.
+- Bouton Défi : la voix dit un son, pose la bonne voyelle (10 manches, le soukoun arrive au 2e niveau).
+
 ## v0.6.3 — 14 décembre 2026
 - Chaque jeu a un bouton « ? » : une petite fenêtre explique comment jouer, à voix haute et en gros texte.
 - Elle s'ouvre toute seule la première fois qu'on lance un jeu ; les ballons attendent pendant l'aide.
