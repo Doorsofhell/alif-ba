@@ -5,6 +5,12 @@
 - Ballons à la couleur de la voyelle ; niveau 2 avec soukoun et les 28 lettres (sauf alif) après une partie réussie.
 - Les 112 syllabes enregistrées sont mises en cache pour le mode hors connexion.
 
+## v0.5 — 14 décembre 2026
+- Nouvel accueil pour les enfants : grandes tuiles à toucher (Continuer, Mes lettres, jeux), consigne dite à voix haute.
+- « Mes lettres » : chemin des 28 lettres, la prochaine brille.
+- Fiche d'une lettre : 3 mots-images à faire glisser (56 nouveaux mots illustrés), chaque mot est dit à l'arrivée.
+- Bouton Maison toujours au même endroit ; coin des parents (appui long 2 s) avec Nouveautés, Installer, Crédits.
+
 ## v0.4 — 14 décembre 2026
 - Nouvelles illustrations dessinées pour Alif Ba (style « autocollant », SVG) à la place des emojis Fluent.
 - La grenade (رُمَّان) a son image.

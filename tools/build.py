@@ -7,7 +7,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 dist = root / "dist"
 d = json.loads((root / "data/contenu.json").read_text(encoding="utf-8"))
 keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niveau": l["niveau"], "son_enfant": l["son_enfant"],
-                     "mot": l["mot"], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot"), "syllabes": l["audio"].get("syllabes")}} for l in d["lettres"]],
+                     "mot": l["mot"], "mots_plus": [m for m in l.get("mots_plus", []) if (root / "public" / m["image"]).exists()], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot"), "syllabes": l["audio"].get("syllabes")}} for l in d["lettres"]],
         "ordre_apprentissage": d["ordre_apprentissage"]}
 src = (root / "src/index.html").read_text(encoding="utf-8")
 assert "/*DATA*/null" in src
@@ -25,7 +25,7 @@ shutil.copy(root / "src/manifest.webmanifest", dist)
 pre = ["./", "./index.html", "./manifest.webmanifest", "./fonts/BalooBhaijaan2-variable.ttf"]
 pre += ["./icons/" + p.name for p in sorted((dist / "icons").iterdir())]
 for l in keep["lettres"]:
-    for f in (l["audio"]["lettre"], l["audio"]["mot"], l["mot"].get("image")):
+    for f in (l["audio"]["lettre"], l["audio"]["mot"], l["mot"].get("image"), *[m["image"] for m in l["mots_plus"]]):
         if f:
             assert (dist / f).exists(), f"fichier manquant : {f}"
             pre.append("./" + f)

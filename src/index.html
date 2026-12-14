@@ -24,28 +24,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo Bhaija
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 .ar{font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic","Geeza Pro","Arial",sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:14px max(16px,4vw) 6px;max-width:1100px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;padding:14px max(16px,4vw) 6px;max-width:720px;margin:0 auto}
 header h1{margin:0;white-space:nowrap;font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:800;display:flex;align-items:baseline;gap:10px}
 header h1 .ar{color:var(--coral);font-size:.95em}
 .sp{flex:1}
-#inst{display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 14px;border-radius:999px;background:var(--sky);color:#fff;font-weight:700;font-size:15px;box-shadow:0 3px 0 #1f64bd}#inst[hidden]{display:none}#inst svg{width:24px;height:24px}
-#news{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--card);box-shadow:0 3px 0 var(--line);font-weight:700;font-size:15px;position:relative}
-#news svg{width:32px;height:32px}
-#news .dot{position:absolute;top:4px;left:30px;width:12px;height:12px;border-radius:50%;background:var(--rose);border:2px solid var(--card)}
-#news .dot[hidden]{display:none}
-.lv{max-width:1100px;margin:0 auto;padding:6px max(16px,4vw) 18px}
-.lv h2{display:flex;align-items:center;gap:8px;margin:10px 0 10px;font-size:18px;font-weight:700;color:var(--soft)}
-.lv h2 i{display:inline-flex;gap:2px}
-.lv h2 svg{width:22px;height:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px;direction:rtl}
 .t{position:relative;aspect-ratio:1;border-radius:24px;background:var(--c);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000);display:grid;place-items:center;transition:transform .12s}
 .t:active,.t.on{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 70%,#000)}
 .t b{font-size:clamp(46px,9vw,64px);line-height:1;font-weight:800;margin-top:-.12em;text-shadow:0 2px 0 rgba(0,0,0,.12)}
 .t svg{position:absolute;top:6px;right:6px;width:20px;height:20px}
 .t svg[hidden]{display:none}
-.hint{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw) 28px;color:var(--soft);font-size:14px}
-#voice{margin:0 auto 6px;max-width:1100px;padding:0 max(16px,4vw)}
-#voice p{margin:0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--sun) 30%,var(--card));font-size:14px}
 /* fiche lettre */
 .ov{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5;overflow:auto}
 .ov[hidden]{display:none}
@@ -61,13 +48,6 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 #bl .spk svg{width:36px;height:36px}
 #bl:active{transform:translateY(6px);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000)}
 #nm{font-size:22px;font-weight:700;margin-top:16px;color:var(--soft)}
-#wd{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 20px;border-radius:999px;background:var(--card);box-shadow:0 5px 0 var(--line);min-height:72px}
-#wd .ar{font-size:40px;line-height:1.2;font-weight:800}
-#wim{width:72px;height:72px;flex:none}#wim[hidden]{display:none}
-#wd .fr{font-size:16px;color:var(--soft)}
-#wd .spk{width:52px;height:52px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
-#wd .spk svg{width:30px;height:30px}
-#wd:active{transform:translateY(3px)}
 #tip{max-width:460px;text-align:center;font-size:14px;color:var(--soft);margin:0}
 /* nouveautés */
 .lk{text-decoration:underline;color:var(--ink);font-size:14px;padding:10px 4px;min-height:44px}
@@ -84,11 +64,61 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 #nv ul{margin:6px 0 0;padding-left:20px}
 #nv .ver{color:var(--soft);font-size:14px;margin:0}
 /* jeu Écoute et touche */
-#play,#play2{display:flex;align-items:center;gap:14px;width:calc(100% - 2*max(16px,4vw));max-width:1068px;margin:8px auto 4px;padding:12px 18px;border-radius:28px;background:var(--sun);color:#2a1f3d;box-shadow:0 6px 0 #d79b16;font-weight:800;font-size:22px;text-align:left}
-#play:active,#play2:active{transform:translateY(4px);box-shadow:0 2px 0 #d79b16}
-#play .ic,#play2 .ic{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-#play .ic svg,#play2 .ic svg{width:40px;height:40px}
-#play small,#play2 small{display:block;font-size:14px;font-weight:600;opacity:.8}
+/* v0.5 accueil enfant */
+#home{max-width:720px;margin:0 auto;padding:4px max(16px,4vw) 32px}
+.say{width:56px;height:56px;border-radius:50%;background:var(--sun);box-shadow:0 4px 0 #d79b16;display:grid;place-items:center;flex:none;margin:0 0 14px}
+.say svg{width:32px;height:32px}
+.say:active{transform:translateY(3px);box-shadow:0 1px 0 #d79b16}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,20px)}
+.tile{position:relative;border-radius:32px;background:var(--c);color:#fff;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 68%,#000);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;font-weight:800;font-size:clamp(18px,4.6vw,24px);line-height:1.15;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.tile:active{transform:translateY(5px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 68%,#000)}
+.tile .pic{width:62%;aspect-ratio:1;display:grid;place-items:center;background:#fff;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.tile .pic svg{width:72%;height:72%}
+.tile .pic b{font-size:clamp(56px,15vw,96px);line-height:1;color:var(--c);text-shadow:none;margin-top:-.12em}
+.tile.wide{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;justify-content:flex-start;gap:18px;padding:16px 22px;min-height:140px;font-size:clamp(24px,6vw,32px)}
+.tile.wide .pic{width:108px;flex:none}
+header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{width:28px;height:28px}
+#par .ring{position:absolute;inset:-3px;width:62px;height:62px;pointer-events:none}
+#par .ring circle{fill:none;stroke:var(--sky);stroke-width:5;stroke-dasharray:170;stroke-dashoffset:170;transform:rotate(-90deg);transform-origin:center}
+#par.hold{opacity:1}#par.hold .ring circle{transition:stroke-dashoffset 2s linear!important;stroke-dashoffset:0}
+.home{background:var(--sun)!important;box-shadow:0 4px 0 #d79b16!important}
+#pth .bar{align-items:center}
+#lvs{max-width:560px;width:100%;margin:0 auto;padding:0 16px 40px}
+#lvs h2{display:flex;align-items:center;gap:8px;margin:18px 0 6px;font-size:17px;font-weight:700;color:var(--soft)}
+#lvs h2 svg{width:22px;height:22px}
+.path{display:flex;flex-direction:column;gap:8px}
+.t{align-self:center;translate:calc(var(--x)*1%) 0;width:88px;height:88px;border-radius:50%;background:var(--c);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000);display:grid;place-items:center;position:relative;transition:transform .12s}
+.t:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.t b{font-size:52px;line-height:1;font-weight:800;margin-top:-.14em}
+.t svg{position:absolute;top:-6px;right:-6px;width:30px;height:30px}
+.t [hidden]{display:none}
+.t.next{outline:6px solid var(--sun);outline-offset:4px;animation:glow 1.4s infinite}
+@keyframes glow{50%{outline-offset:9px}}
+#car{width:100%;max-width:520px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:10px}
+#car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;padding:6px 0 14px}
+.wc{width:min(74vw,300px);border-radius:36px;background:var(--card);box-shadow:0 8px 0 var(--line);padding:16px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wc img{width:68%;aspect-ratio:1;height:auto}
+.wc .ar{font-size:44px;line-height:1.3;font-weight:800}
+.wc small{color:var(--soft);font-size:15px}
+.wc:active{transform:translateY(4px)}
+.cnav{display:flex;align-items:center;justify-content:center;gap:18px}
+.cnav[hidden]{display:none}
+#wdots{display:flex;gap:10px}
+#wdots i{width:14px;height:14px;border-radius:7px;background:var(--line);transition:width .2s}
+#wdots i.on{background:var(--coral);width:32px}
+#pp{position:fixed;inset:0;background:rgba(20,14,40,.55);display:grid;place-items:center;padding:16px;z-index:8}
+#pp[hidden]{display:none}
+#pp .box{background:var(--card);border-radius:28px;max-width:520px;width:100%;max-height:90%;overflow:auto;padding:20px 22px 24px;position:relative}
+#pp h2{margin:0 0 12px;font-size:28px;line-height:1.1}
+#pp>.box>.rb{position:absolute;top:12px;right:12px;width:52px;height:52px;box-shadow:none;background:var(--bg)}
+.pl{display:grid;gap:10px}
+.pl button{display:flex;align-items:center;gap:10px;min-height:56px;border-radius:16px;background:var(--bg);padding:8px 16px;font-weight:700;text-align:left;position:relative}
+.pl button[hidden]{display:none}
+.pl svg{width:30px;height:30px;flex:none}
+#ndot{position:absolute;top:8px;left:34px;width:12px;height:12px;border-radius:50%;background:var(--rose);border:2px solid var(--card)}#ndot[hidden]{display:none}
+#voice p,.hint{margin:12px 0 0;font-size:14px;color:var(--soft)}
+#voice p{padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--sun) 30%,var(--card));color:var(--ink)}
 #gm{background:linear-gradient(var(--bg),color-mix(in srgb,var(--sun) 18%,var(--bg)))}
 #gpr,#bpr{display:flex;gap:6px;align-items:center}
 #gpr i,#bpr i{width:14px;height:14px;border-radius:50%;background:var(--line)}
@@ -121,8 +151,6 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 @keyframes pulse{50%{transform:scale(1.08)}}
 @keyframes fall{0%{transform:translate(var(--x0),var(--y0)) rotate(0)}100%{transform:translate(var(--x1),var(--y1)) rotate(var(--r));opacity:0}}
 /* jeu Ballons de syllabes */
-#play2{background:var(--sky);color:#fff;box-shadow:0 6px 0 #1f6fd1}
-#play2:active{box-shadow:0 2px 0 #1f6fd1}
 #bm{background:linear-gradient(light-dark(#bfe6ff,#1d2b52),var(--bg));overflow:hidden}
 #bm .bar{position:relative;z-index:3}
 #bsp{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:3;width:96px;height:96px;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}
@@ -143,7 +171,6 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 @keyframes rise{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 300px))}}
 @keyframes boom{to{transform:scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bl{animation:none!important;bottom:auto;top:calc(var(--y) * 1%)}}
-@media(max-width:460px){#news .lbl,#inst .lbl{display:none}header h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 .pop{animation:pop .35s}
@@ -151,24 +178,28 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 </head>
 <body>
 <header>
-  <h1><span class="ar" lang="ar">أَلِف بَاء</span><span>Alif Ba</span></h1>
+  <h1><span class="ar" lang="ar">أَلِف بَاء</span></h1>
   <span class="sp"></span>
-  <button id="inst" hidden aria-label="Installer l'application"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Installer</span></button>
-  <button id="news" aria-label="Nouveautés">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="24" height="16" rx="3" fill="#ff6b5b"/><rect x="2" y="9" width="28" height="7" rx="2.5" fill="#ff8a7d"/><rect x="14" y="9" width="4" height="20" fill="#ffc23a"/><path d="M16 9c-3-6-9-5-8-1s6 2 8 1zm0 0c3-6 9-5 8-1s-6 2-8 1z" fill="#ffc23a"/></svg>
-    <span><span class="lbl">Nouveautés · </span><span id="vno"></span></span>
-    <span class="dot" id="ndot" hidden></span>
-  </button>
+  <button class="rb" id="par" aria-label="Coin des parents : garder le doigt appuyé 2 secondes"><svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z" fill="currentColor"/></svg></button>
 </header>
-<div id="voice" hidden><p>Pour les parents : les lettres ont leur propre voix enregistrée, mais certains mots utilisent la voix du navigateur, qui n'a pas d'arabe ici. Sur téléphone, ajoutez la langue « arabe » dans les réglages de synthèse vocale, ou essayez Chrome ou Safari.</p></div>
-<button id="play" aria-label="Jouer à Écoute et touche"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20a10 10 0 0120 0c0 6-6 8-6 14a6 6 0 01-11 3" fill="none" stroke="#ff6b5b" stroke-width="4.5" stroke-linecap="round"/><path d="M20 20a4 4 0 018 0c0 3-3 3-3 6" fill="none" stroke="#ff6b5b" stroke-width="4" stroke-linecap="round"/></svg></span><span>Écoute et touche<small>Le jeu : trouve la lettre que tu entends</small></span></button>
-<button id="play2" aria-label="Jouer à Ballons de syllabes"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="19" rx="13" ry="15" fill="#2f8cff"/><path d="M24 34l-3 4h6z" fill="#2f8cff"/><path d="M24 38c-2 3 2 5 0 8" fill="none" stroke="#7a6a8c" stroke-width="2"/><ellipse cx="19" cy="13" rx="3" ry="5" fill="#fff" opacity=".5"/></svg></span><span>Ballons de syllabes<small>Le jeu : éclate le ballon que tu entends</small></span></button>
-<main id="lvs"></main>
-<p class="hint">Pour les parents : touchez une lettre pour l'entendre, puis écoutez le mot. Une étoile apparaît sur chaque lettre déjà écoutée (gardée sur cet appareil). Les lettres sont rangées des sons faciles aux sons nouveaux, de droite à gauche comme en arabe. <button id="cr" class="lk">Crédits</button></p>
+<main id="home">
+  <button class="say" id="hsay" aria-label="Écouter la consigne"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="tiles">
+    <button class="tile wide" id="cont" style="--c:var(--coral)" aria-label="Continuer"><span class="pic"><b class="ar" lang="ar" id="contl"></b></span><span>Continuer</span></button>
+    <button class="tile" id="lets" style="--c:var(--leaf)" aria-label="Mes lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40c10 0 6-12 14-12s6-12 14-12" fill="none" stroke="#20b486" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="10" cy="40" r="5" fill="#20b486"/><circle cx="24" cy="28" r="5" fill="#2f8cff"/><circle cx="38" cy="12" r="5" fill="#ffc23a"/></svg></span><span>Mes lettres</span></button>
+    <button class="tile" id="play" style="--c:var(--sky)" aria-label="Écoute et touche"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20a10 10 0 0120 0c0 6-6 8-6 14a6 6 0 01-11 3" fill="none" stroke="#ff6b5b" stroke-width="4.5" stroke-linecap="round"/><path d="M20 20a4 4 0 018 0c0 3-3 3-3 6" fill="none" stroke="#ff6b5b" stroke-width="4" stroke-linecap="round"/></svg></span><span>Écoute et touche</span></button>
+    <button class="tile" id="play2" style="--c:var(--grape)" aria-label="Ballons de syllabes"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="19" rx="13" ry="15" fill="#8a5cf6"/><path d="M24 34l-3 4h6z" fill="#8a5cf6"/><path d="M24 38c-2 3 2 5 0 8" fill="none" stroke="#7a6a8c" stroke-width="2"/><ellipse cx="19" cy="13" rx="3" ry="5" fill="#fff" opacity=".5"/></svg></span><span>Ballons de syllabes</span></button>
+  </div>
+</main>
+
+<section class="ov" id="pth" hidden aria-label="Mes lettres">
+  <div class="bar"><button class="rb home" id="pcl" aria-label="Maison"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="say" id="psay" aria-label="Écouter la consigne"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div id="lvs"></div>
+</section>
 
 <section class="ov" id="ov" hidden aria-label="Lettre">
   <div class="bar">
-    <button class="rb" id="cl" aria-label="Retour aux lettres"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
+    <span style="display:flex;gap:12px"><button class="rb home" id="cl" aria-label="Maison"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb" id="cpth" aria-label="Mes lettres"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="18" r="3"/><circle cx="12" cy="10" r="3"/><circle cx="18" cy="4" r="3"/></g></svg></button></span>
     <span style="display:flex;gap:12px">
       <button class="rb" id="nx" aria-label="Lettre suivante"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="rb" id="pv" aria-label="Lettre précédente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -177,7 +208,8 @@ header h1 .ar{color:var(--coral);font-size:.95em}
   <div id="big">
     <button id="bl" aria-label="Écouter la lettre"><b class="ar" lang="ar" id="blt"></b><span class="spk"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></span></button>
     <div id="nm"></div>
-    <button id="wd" aria-label="Écouter le mot"><span class="spk"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></span><img id="wim" alt="" width="72" height="72"><span class="fr" id="wfr"></span><span class="ar" lang="ar" dir="rtl" id="war"></span></button>
+    <div id="car" dir="rtl" tabindex="0" aria-label="Mots : glisser pour changer d'image"></div>
+    <div class="cnav"><button class="rb" id="wnx" aria-label="Image suivante"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="wdots" dir="rtl"></div><button class="rb" id="wpv" aria-label="Image précédente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <p id="tip"></p>
   </div>
 </section>
@@ -202,6 +234,21 @@ header h1 .ar{color:var(--coral);font-size:.95em}
   </div></div>
 </section>
 
+<div id="pp" hidden role="dialog" aria-modal="true" aria-labelledby="ppt">
+  <div class="box">
+    <button class="rb" id="ppc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <h2 id="ppt">Coin des parents</h2>
+    <div class="pl"><button id="news" aria-label="Nouveautés">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="24" height="16" rx="3" fill="#ff6b5b"/><rect x="2" y="9" width="28" height="7" rx="2.5" fill="#ff8a7d"/><rect x="14" y="9" width="4" height="20" fill="#ffc23a"/><path d="M16 9c-3-6-9-5-8-1s6 2 8 1zm0 0c3-6 9-5 8-1s-6 2-8 1z" fill="#ffc23a"/></svg>
+    <span><span class="lbl">Nouveautés · </span><span id="vno"></span></span>
+    <span class="dot" id="ndot" hidden></span>
+  </button>
+    <button id="inst" hidden aria-label="Installer l'application"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Installer</span></button>
+    <button id="cr" class="it">Crédits</button></div>
+    <div id="voice" hidden><p>Pour les parents : les lettres ont leur propre voix enregistrée, mais certains mots utilisent la voix du navigateur, qui n'a pas d'arabe ici. Sur téléphone, ajoutez la langue « arabe » dans les réglages de synthèse vocale, ou essayez Chrome ou Safari.</p></div>
+    <p class="hint">Touchez une tuile pour jouer ou apprendre. Sur la fiche d'une lettre, faites glisser les images pour entendre chaque mot. Une étoile marque chaque lettre déjà écoutée (gardée sur cet appareil). « Continuer » ouvre la prochaine lettre pas encore écoutée, dans l'ordre d'apprentissage (sons faciles d'abord).</p>
+  </div>
+</div>
 <div id="nv" hidden role="dialog" aria-modal="true" aria-labelledby="nvt">
   <div class="box">
     <button class="rb" id="nvc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
@@ -242,6 +289,7 @@ header h1 .ar{color:var(--coral);font-size:.95em}
 {
 const VERSIONS=[
  {v:"0.6",d:"14 décembre 2026",n:["Nouveau jeu « Ballons de syllabes » : une syllabe est dite, éclate le bon ballon.","Chaque ballon a la couleur de sa voyelle : rouge pour « a », bleu pour « i », vert pour « ou ».","Quand on a bien réussi une partie, le soukoun et les lettres nouvelles arrivent."]},
+ {v:"0.5",d:"14 décembre 2026",n:["Nouvel accueil pour les enfants : de grandes images à toucher, sans rien à lire.","« Continuer » ouvre directement la prochaine lettre à apprendre.","« Mes lettres » : les 28 lettres sur un chemin, la prochaine brille.","Sur chaque lettre, plusieurs mots-images : fais glisser du doigt pour les entendre.","Le bouton Maison est toujours en haut à gauche, et une petite voix explique quoi faire.","Nouveautés, Crédits et Installer sont dans le coin des parents (garder le doigt appuyé 2 secondes)."]},
  {v:"0.4",d:"14 décembre 2026",n:["Nouvelles images dessinées pour Alif Ba, toutes dans le même style, à la place des émoticônes.","La grenade a enfin son image.","Les images des mots sont un peu plus grandes."]},
  {v:"0.3",d:"14 décembre 2026",n:["Nouveau jeu « Écoute et touche » : une lettre est dite, trouve-la parmi 3 cartes.","Confettis et une étoile à chaque bonne réponse, et un écran Bravo à la fin.","Les 17 lettres faciles d'abord ; les lettres nouvelles arrivent quand on a bien réussi une partie."]},
  {v:"0.2",d:"14 décembre 2026",n:["Alif Ba a sa propre adresse : on peut l'ouvrir dans n'importe quel navigateur, sans Claude.","On peut l'installer sur l'écran d'accueil du téléphone ou de l'ordinateur, avec son icône.","Une fois ouverte une première fois, l'application marche aussi sans connexion.","Les lettres sont dites par une vraie voix arabe, et certains mots aussi.","Chaque mot a son image.","Nouvelle page Crédits."]},
@@ -264,13 +312,15 @@ $("vno").textContent="v"+CUR;$("vno2").textContent="v"+CUR;
 $("ndot").hidden=store.get("vue","")===CUR;
 $("nvl").innerHTML=VERSIONS.map(x=>`<li><span class="v">v${esc(x.v)}</span><span class="d">${esc(x.d)}</span><ul>${x.n.map(t=>`<li style="background:none;padding:0">${esc(t)}</li>`).join("")}</ul></li>`).join("");
 
-const lvTitle=n=>`<h2><i>${STAR.repeat(n)}</i>${n===1?"Sons que tu connais déjà":"Sons nouveaux"}</h2>`;
-const tile=(l,i)=>`<button class="t" data-i="${i}" style="--c:${COLS[i%COLS.length]}" aria-label="${esc(l.nom)}"><b class="ar" lang="ar">${esc(l.lettre)}</b><span data-s="${l.id}" ${heard.has(l.id)?"":"hidden"}>${STAR}</span></button>`;
+const lvTitle=n=>`<h2>${STAR.repeat(n)}${n===1?"Sons que tu connais déjà":"Sons nouveaux"}</h2>`;
+const tile=(l,i)=>`<button class="t" data-i="${i}" style="--c:${COLS[i%COLS.length]};--x:${Math.round(Math.sin(i/1.6)*120)}" aria-label="${esc(l.nom)}"><b class="ar" lang="ar">${esc(l.lettre)}</b><span data-s="${l.id}" ${heard.has(l.id)?"":"hidden"}>${STAR}</span></button>`;
 function grid(){
-  const g=[1,2].map(n=>`<section class="lv">${lvTitle(n)}<div class="grid">${order.map((l,i)=>l.niveau===n?tile(l,i):"").join("")}</div></section>`).join("");
-  $("lvs").innerHTML=g;
+  $("lvs").innerHTML=[1,2].map(n=>`${lvTitle(n)}<div class="path">${order.map((l,i)=>l.niveau===n?tile(l,i):"").join("")}</div>`).join("");
 }
 grid();
+const nextI=()=>{const i=order.findIndex(l=>!heard.has(l.id));return i<0?0:i};
+function refresh(){const n=nextI();$("contl").textContent=order[n].lettre;document.querySelectorAll(".t.next").forEach(t=>t.classList.remove("next"));document.querySelector(`.t[data-i="${n}"]`)?.classList.add("next")}
+refresh();
 
 /* voix */
 let ar=null;
@@ -281,6 +331,12 @@ function say(t){
   if(!hasTTS)return;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=ar?ar.lang:"ar-SA";if(ar)u.voice=ar;u.rate=.75;speechSynthesis.speak(u)}catch(e){}
 }
+/* consignes vocales en français (voix du navigateur) */
+function sayFr(t){
+  if(!hasTTS)return;
+  try{if(snd){snd.pause();snd=null}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}
+}
+const SAY_HOME="Touche une image pour commencer !",SAY_PATH="Touche une lettre. Celle qui brille est la prochaine !";
 let snd=null;
 function play(src,fallback){
   try{if(hasTTS)speechSynthesis.cancel();if(snd){snd.pause();snd=null}}catch(e){}
@@ -295,23 +351,43 @@ function show(i){
   $("bl").style.setProperty("--c",c);
   $("blt").textContent=l.lettre;
   $("nm").textContent=l.nom;
-  $("war").textContent=l.mot.arabe;
-  $("wfr").textContent=l.mot.francais;
-  if(l.mot.image){$("wim").src=l.mot.image;$("wim").hidden=false}else{$("wim").hidden=true;$("wim").removeAttribute("src")}
+  W=[{...l.mot,audio:l.audio&&l.audio.mot},...(l.mots_plus||[])];
+  $("car").innerHTML=W.map((w,k)=>`<div class="sl"><button class="wc" data-k="${k}" aria-label="Écouter le mot ${esc(w.francais)}">${w.image?`<img src="${esc(w.image)}" alt="" width="200" height="200">`:""}<span class="ar" lang="ar" dir="rtl">${esc(w.arabe)}</span><small>${esc(w.francais)}</small></button></div>`).join("");
+  $("wdots").innerHTML=W.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("");
+  $("car").scrollLeft=0;wk=0;$("wnx").parentElement.hidden=W.length<2;
   $("tip").textContent="Pour les parents : "+l.son_enfant;
   $("bl").setAttribute("aria-label","Écouter la lettre "+l.nom);
-  $("wd").setAttribute("aria-label","Écouter le mot "+l.mot.francais);
   playLetter();
 }
 function bump(el){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
 function playLetter(){const l=order[cur];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);mark(l);bump($("bl"))}
+/* mots-images à faire glisser */
+let W=[],wk=0,wt=null;
+function sayWord(k){const w=W[k];if(w){play(w.audio,w.arabe);const b=$("car").querySelector(`[data-k="${k}"]`);if(b)bump(b)}}
+function goWord(k){k=Math.max(0,Math.min(W.length-1,k));$("car").children[k]?.scrollIntoView({behavior:calm()?"auto":"smooth",block:"nearest",inline:"center"})}
+$("car").addEventListener("scroll",()=>{clearTimeout(wt);wt=setTimeout(()=>{const k=Math.round(Math.abs($("car").scrollLeft)/$("car").clientWidth);if(k===wk||$("ov").hidden)return;wk=k;[...$("wdots").children].forEach((d,j)=>d.classList.toggle("on",j===k));sayWord(k)},140)});
+$("car").addEventListener("click",e=>{const b=e.target.closest(".wc");if(b)sayWord(+b.dataset.k)});
+$("car").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.stopPropagation();goWord(wk+1)}else if(e.key==="ArrowRight"){e.stopPropagation();goWord(wk-1)}});
+$("wnx").onclick=()=>goWord(wk+1);$("wpv").onclick=()=>goWord(wk-1);
 function open(i){$("ov").hidden=false;show(i);$("bl").focus({preventScroll:true})}
-function close(){$("ov").hidden=true;if(hasTTS)speechSynthesis.cancel();document.querySelector(`.t[data-i="${cur}"]`)?.focus()}
+function close(){$("ov").hidden=true;if(hasTTS)speechSynthesis.cancel();refresh();($("pth").hidden?$("cont"):document.querySelector(`.t[data-i="${cur}"]`))?.focus()}
+function goHome(){$("ov").hidden=true;$("pth").hidden=true;refresh();sayFr(SAY_HOME);$("cont").focus()}
+function openPath(){$("ov").hidden=true;$("pth").hidden=false;refresh();sayFr(SAY_PATH);const n=document.querySelector(".t.next");n?.scrollIntoView({block:"center"});n?.focus({preventScroll:true})}
 
 $("lvs").addEventListener("click",e=>{const b=e.target.closest(".t");if(b)open(+b.dataset.i)});
 $("bl").onclick=playLetter;
-$("wd").onclick=()=>{const l=order[cur];play(l.audio&&l.audio.mot,l.mot.arabe);bump($("wd"))};
-$("cl").onclick=close;
+$("cl").onclick=goHome;$("pcl").onclick=goHome;$("cpth").onclick=openPath;
+$("cont").onclick=()=>open(nextI());$("lets").onclick=openPath;
+$("hsay").onclick=()=>sayFr(SAY_HOME);$("psay").onclick=()=>sayFr(SAY_PATH);
+/* coin des parents : appui long de 2 s */
+let pt=null;
+const ppOpen=()=>{$("par").classList.remove("hold");$("pp").hidden=false;$("ppc").focus()};
+$("par").addEventListener("pointerdown",e=>{e.preventDefault();$("par").classList.add("hold");pt=setTimeout(ppOpen,2000)});
+["pointerup","pointerleave","pointercancel"].forEach(v=>$("par").addEventListener(v,()=>{clearTimeout(pt);$("par").classList.remove("hold")}));
+$("par").addEventListener("contextmenu",e=>e.preventDefault());
+$("par").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ppOpen()}});
+$("ppc").onclick=()=>{$("pp").hidden=true;$("par").focus()};
+$("pp").onclick=e=>{if(e.target.id==="pp")$("ppc").click()};
 $("nx").onclick=()=>show(cur+1);
 $("pv").onclick=()=>show(cur-1);
 $("news").onclick=()=>{$("nv").hidden=false;store.set("vue",CUR);$("ndot").hidden=true;$("nvc").focus()};
@@ -376,7 +452,7 @@ $("gch").addEventListener("click",e=>{
 $("gsp").onclick=gSay;
 $("play").onclick=gStart;
 $("gag").onclick=gStart;
-function gClose(){$("gm").hidden=true;G=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play").focus()}
+function gClose(){$("gm").hidden=true;refresh();G=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play").focus()}
 $("gcl").onclick=gClose;$("ghm").onclick=gClose;
 /* jeu Ballons de syllabes */
 const VOY=[{k:"a",m:"\u064E",c:"#ff5b4d"},{k:"i",m:"\u0650",c:"#2f8cff"},{k:"ou",m:"\u064F",c:"#20b486"},{k:"soukoun",m:"\u0652",c:"#8a8f98"}];
@@ -412,7 +488,7 @@ $("bsky").addEventListener("click",e=>{
   }else{B.miss=true;b.classList.add("no");b.disabled=true;setTimeout(()=>{if(B&&!B.busy)bSay()},500)}
 });
 $("bsp").onclick=bSay;$("play2").onclick=bStart;$("bag").onclick=bStart;
-function bClose(){$("bm").hidden=true;B=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play2").focus()}
+function bClose(){$("bm").hidden=true;refresh();B=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play2").focus()}
 $("bcl").onclick=bClose;$("bhm").onclick=bClose;
 /* installation (version publiée hors de Claude) */
 let ask=null;
@@ -423,9 +499,11 @@ if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){na
 document.addEventListener("keydown",e=>{
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
   if(!$("cv").hidden){if(e.key==="Escape")$("cvc").click();return}
+  if(!$("pp").hidden){if(e.key==="Escape")$("ppc").click();return}
   if(!$("gm").hidden){if(e.key==="Escape")gClose();return}
   if(!$("bm").hidden){if(e.key==="Escape")bClose();return}
   if($("ov").hidden)return;
+  if($("ov").hidden){if(!$("pth").hidden&&e.key==="Escape")goHome();return}
   if(e.key==="Escape")close();
   else if(e.key==="ArrowLeft")show(cur+1);
   else if(e.key==="ArrowRight")show(cur-1);

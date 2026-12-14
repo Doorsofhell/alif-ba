@@ -33,7 +33,21 @@
           "ou": "audio/syllabe_01_ou.mp3",
           "soukoun": "audio/syllabe_01_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "أَسَد",
+          "translitteration": "asad",
+          "francais": "lion",
+          "image": "img/01_2.svg"
+        },
+        {
+          "arabe": "أَنْف",
+          "translitteration": "anf",
+          "francais": "nez",
+          "image": "img/01_3.svg"
+        }
+      ]
     },
     {
       "id": 2,
@@ -64,7 +78,21 @@
           "ou": "audio/syllabe_02_ou.mp3",
           "soukoun": "audio/syllabe_02_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "بَيْت",
+          "translitteration": "bayt",
+          "francais": "maison",
+          "image": "img/02_2.svg"
+        },
+        {
+          "arabe": "بَاب",
+          "translitteration": "bāb",
+          "francais": "porte",
+          "image": "img/02_3.svg"
+        }
+      ]
     },
     {
       "id": 3,
@@ -95,7 +123,21 @@
           "ou": "audio/syllabe_03_ou.mp3",
           "soukoun": "audio/syllabe_03_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "تِمْسَاح",
+          "translitteration": "timsāḥ",
+          "francais": "crocodile",
+          "image": "img/03_2.svg"
+        },
+        {
+          "arabe": "تَاج",
+          "translitteration": "tāj",
+          "francais": "couronne",
+          "image": "img/03_3.svg"
+        }
+      ]
     },
     {
       "id": 4,
@@ -126,7 +168,21 @@
           "ou": "audio/syllabe_04_ou.mp3",
           "soukoun": "audio/syllabe_04_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "ثَلْج",
+          "translitteration": "thalj",
+          "francais": "neige",
+          "image": "img/04_2.svg"
+        },
+        {
+          "arabe": "ثُوم",
+          "translitteration": "thūm",
+          "francais": "ail",
+          "image": "img/04_3.svg"
+        }
+      ]
     },
     {
       "id": 5,
@@ -157,7 +213,21 @@
           "ou": "audio/syllabe_05_ou.mp3",
           "soukoun": "audio/syllabe_05_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "جَزَر",
+          "translitteration": "jazar",
+          "francais": "carottes",
+          "image": "img/05_2.svg"
+        },
+        {
+          "arabe": "جَبَل",
+          "translitteration": "jabal",
+          "francais": "montagne",
+          "image": "img/05_3.svg"
+        }
+      ]
     },
     {
       "id": 6,
@@ -188,7 +258,21 @@
           "ou": "audio/syllabe_06_ou.mp3",
           "soukoun": "audio/syllabe_06_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "حُوت",
+          "translitteration": "ḥūt",
+          "francais": "baleine",
+          "image": "img/06_2.svg"
+        },
+        {
+          "arabe": "حَلِيب",
+          "translitteration": "ḥalīb",
+          "francais": "lait",
+          "image": "img/06_3.svg"
+        }
+      ]
     },
     {
       "id": 7,
@@ -219,7 +303,21 @@
           "ou": "audio/syllabe_07_ou.mp3",
           "soukoun": "audio/syllabe_07_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "خُبْز",
+          "translitteration": "khubz",
+          "francais": "pain",
+          "image": "img/07_2.svg"
+        },
+        {
+          "arabe": "خَيْمَة",
+          "translitteration": "khayma",
+          "francais": "tente",
+          "image": "img/07_3.svg"
+        }
+      ]
     },
     {
       "id": 8,
@@ -250,7 +348,21 @@
           "ou": "audio/syllabe_08_ou.mp3",
           "soukoun": "audio/syllabe_08_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "دَجَاجَة",
+          "translitteration": "dajāja",
+          "francais": "poule",
+          "image": "img/08_2.svg"
+        },
+        {
+          "arabe": "دَرَّاجَة",
+          "translitteration": "darrāja",
+          "francais": "vélo",
+          "image": "img/08_3.svg"
+        }
+      ]
     },
     {
       "id": 9,
@@ -281,7 +393,21 @@
           "ou": "audio/syllabe_09_ou.mp3",
           "soukoun": "audio/syllabe_09_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "ذُرَة",
+          "translitteration": "dhura",
+          "francais": "maïs",
+          "image": "img/09_2.svg"
+        },
+        {
+          "arabe": "ذُبَابَة",
+          "translitteration": "dhubāba",
+          "francais": "mouche",
+          "image": "img/09_3.svg"
+        }
+      ]
     },
     {
       "id": 10,
@@ -312,7 +438,21 @@
           "ou": "audio/syllabe_10_ou.mp3",
           "soukoun": "audio/syllabe_10_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "رِيشَة",
+          "translitteration": "rīsha",
+          "francais": "plume",
+          "image": "img/10_2.svg"
+        },
+        {
+          "arabe": "رِجْل",
+          "translitteration": "rijl",
+          "francais": "pied",
+          "image": "img/10_3.svg"
+        }
+      ]
     },
     {
       "id": 11,
@@ -343,7 +483,21 @@
           "ou": "audio/syllabe_11_ou.mp3",
           "soukoun": "audio/syllabe_11_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "زَهْرَة",
+          "translitteration": "zahra",
+          "francais": "fleur",
+          "image": "img/11_2.svg"
+        },
+        {
+          "arabe": "زَيْتُون",
+          "translitteration": "zaytūn",
+          "francais": "olives",
+          "image": "img/11_3.svg"
+        }
+      ]
     },
     {
       "id": 12,
@@ -374,7 +528,21 @@
           "ou": "audio/syllabe_12_ou.mp3",
           "soukoun": "audio/syllabe_12_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "سَيَّارَة",
+          "translitteration": "sayyāra",
+          "francais": "voiture",
+          "image": "img/12_2.svg"
+        },
+        {
+          "arabe": "سُلَحْفَاة",
+          "translitteration": "sulaḥfāt",
+          "francais": "tortue",
+          "image": "img/12_3.svg"
+        }
+      ]
     },
     {
       "id": 13,
@@ -405,7 +573,21 @@
           "ou": "audio/syllabe_13_ou.mp3",
           "soukoun": "audio/syllabe_13_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "شَجَرَة",
+          "translitteration": "shajara",
+          "francais": "arbre",
+          "image": "img/13_2.svg"
+        },
+        {
+          "arabe": "شَمْعَة",
+          "translitteration": "shamʿa",
+          "francais": "bougie",
+          "image": "img/13_3.svg"
+        }
+      ]
     },
     {
       "id": 14,
@@ -436,7 +618,21 @@
           "ou": "audio/syllabe_14_ou.mp3",
           "soukoun": "audio/syllabe_14_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "صَارُوخ",
+          "translitteration": "ṣārūkh",
+          "francais": "fusée",
+          "image": "img/14_2.svg"
+        },
+        {
+          "arabe": "صَحْن",
+          "translitteration": "ṣaḥn",
+          "francais": "assiette",
+          "image": "img/14_3.svg"
+        }
+      ]
     },
     {
       "id": 15,
@@ -467,7 +663,21 @@
           "ou": "audio/syllabe_15_ou.mp3",
           "soukoun": "audio/syllabe_15_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "ضَبُع",
+          "translitteration": "ḍabuʿ",
+          "francais": "hyène",
+          "image": "img/15_2.svg"
+        },
+        {
+          "arabe": "ضِرْس",
+          "translitteration": "ḍirs",
+          "francais": "dent",
+          "image": "img/15_3.svg"
+        }
+      ]
     },
     {
       "id": 16,
@@ -498,7 +708,21 @@
           "ou": "audio/syllabe_16_ou.mp3",
           "soukoun": "audio/syllabe_16_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "طَاوُوس",
+          "translitteration": "ṭāwūs",
+          "francais": "paon",
+          "image": "img/16_2.svg"
+        },
+        {
+          "arabe": "طَبْل",
+          "translitteration": "ṭabl",
+          "francais": "tambour",
+          "image": "img/16_3.svg"
+        }
+      ]
     },
     {
       "id": 17,
@@ -529,7 +753,21 @@
           "ou": "audio/syllabe_17_ou.mp3",
           "soukoun": "audio/syllabe_17_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "ظِلّ",
+          "translitteration": "ẓill",
+          "francais": "ombre",
+          "image": "img/17_2.svg"
+        },
+        {
+          "arabe": "ظُفْر",
+          "translitteration": "ẓufr",
+          "francais": "ongle",
+          "image": "img/17_3.svg"
+        }
+      ]
     },
     {
       "id": 18,
@@ -560,7 +798,21 @@
           "ou": "audio/syllabe_18_ou.mp3",
           "soukoun": "audio/syllabe_18_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "عِنَب",
+          "translitteration": "ʿinab",
+          "francais": "raisin",
+          "image": "img/18_2.svg"
+        },
+        {
+          "arabe": "عُصْفُور",
+          "translitteration": "ʿuṣfūr",
+          "francais": "moineau",
+          "image": "img/18_3.svg"
+        }
+      ]
     },
     {
       "id": 19,
@@ -591,7 +843,21 @@
           "ou": "audio/syllabe_19_ou.mp3",
           "soukoun": "audio/syllabe_19_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "غُرَاب",
+          "translitteration": "ghurāb",
+          "francais": "corbeau",
+          "image": "img/19_2.svg"
+        },
+        {
+          "arabe": "غَيْمَة",
+          "translitteration": "ghayma",
+          "francais": "nuage",
+          "image": "img/19_3.svg"
+        }
+      ]
     },
     {
       "id": 20,
@@ -622,7 +888,21 @@
           "ou": "audio/syllabe_20_ou.mp3",
           "soukoun": "audio/syllabe_20_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "فَرَاشَة",
+          "translitteration": "farāsha",
+          "francais": "papillon",
+          "image": "img/20_2.svg"
+        },
+        {
+          "arabe": "فَأْر",
+          "translitteration": "faʾr",
+          "francais": "souris",
+          "image": "img/20_3.svg"
+        }
+      ]
     },
     {
       "id": 21,
@@ -653,7 +933,21 @@
           "ou": "audio/syllabe_21_ou.mp3",
           "soukoun": "audio/syllabe_21_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "قِرْد",
+          "translitteration": "qird",
+          "francais": "singe",
+          "image": "img/21_2.svg"
+        },
+        {
+          "arabe": "قَلَم",
+          "translitteration": "qalam",
+          "francais": "crayon",
+          "image": "img/21_3.svg"
+        }
+      ]
     },
     {
       "id": 22,
@@ -684,7 +978,21 @@
           "ou": "audio/syllabe_22_ou.mp3",
           "soukoun": "audio/syllabe_22_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "كُرَة",
+          "translitteration": "kura",
+          "francais": "ballon",
+          "image": "img/22_2.svg"
+        },
+        {
+          "arabe": "كِتَاب",
+          "translitteration": "kitāb",
+          "francais": "livre",
+          "image": "img/22_3.svg"
+        }
+      ]
     },
     {
       "id": 23,
@@ -715,7 +1023,21 @@
           "ou": "audio/syllabe_23_ou.mp3",
           "soukoun": "audio/syllabe_23_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "لِسَان",
+          "translitteration": "lisān",
+          "francais": "langue",
+          "image": "img/23_2.svg"
+        },
+        {
+          "arabe": "لَوْز",
+          "translitteration": "lawz",
+          "francais": "amandes",
+          "image": "img/23_3.svg"
+        }
+      ]
     },
     {
       "id": 24,
@@ -746,7 +1068,21 @@
           "ou": "audio/syllabe_24_ou.mp3",
           "soukoun": "audio/syllabe_24_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "مِفْتَاح",
+          "translitteration": "miftāḥ",
+          "francais": "clé",
+          "image": "img/24_2.svg"
+        },
+        {
+          "arabe": "مِظَلَّة",
+          "translitteration": "miẓalla",
+          "francais": "parapluie",
+          "image": "img/24_3.svg"
+        }
+      ]
     },
     {
       "id": 25,
@@ -777,7 +1113,21 @@
           "ou": "audio/syllabe_25_ou.mp3",
           "soukoun": "audio/syllabe_25_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "نَمِر",
+          "translitteration": "namir",
+          "francais": "tigre",
+          "image": "img/25_2.svg"
+        },
+        {
+          "arabe": "نَجْمَة",
+          "translitteration": "najma",
+          "francais": "étoile",
+          "image": "img/25_3.svg"
+        }
+      ]
     },
     {
       "id": 26,
@@ -808,7 +1158,21 @@
           "ou": "audio/syllabe_26_ou.mp3",
           "soukoun": "audio/syllabe_26_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "هَدِيَّة",
+          "translitteration": "hadiyya",
+          "francais": "cadeau",
+          "image": "img/26_2.svg"
+        },
+        {
+          "arabe": "هَاتِف",
+          "translitteration": "hātif",
+          "francais": "téléphone",
+          "image": "img/26_3.svg"
+        }
+      ]
     },
     {
       "id": 27,
@@ -839,7 +1203,21 @@
           "ou": "audio/syllabe_27_ou.mp3",
           "soukoun": "audio/syllabe_27_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "وَلَد",
+          "translitteration": "walad",
+          "francais": "garçon",
+          "image": "img/27_2.svg"
+        },
+        {
+          "arabe": "وِسَادَة",
+          "translitteration": "wisāda",
+          "francais": "coussin",
+          "image": "img/27_3.svg"
+        }
+      ]
     },
     {
       "id": 28,
@@ -870,7 +1248,21 @@
           "ou": "audio/syllabe_28_ou.mp3",
           "soukoun": "audio/syllabe_28_soukoun.mp3"
         }
-      }
+      },
+      "mots_plus": [
+        {
+          "arabe": "يَمَامَة",
+          "translitteration": "yamāma",
+          "francais": "colombe",
+          "image": "img/28_2.svg"
+        },
+        {
+          "arabe": "يَقْطِين",
+          "translitteration": "yaqṭīn",
+          "francais": "citrouille",
+          "image": "img/28_3.svg"
+        }
+      ]
     }
   ],
   "signes": [

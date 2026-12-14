@@ -36,8 +36,19 @@
 - [ ] Les images restent nettes en grand écran et visibles en thème sombre.
 - [ ] Crédits : plus de mention Fluent ; « illustrations dessinées pour Alif Ba ».
 - [ ] Hors connexion, les illustrations s'affichent.
+
+## v0.5 — Accueil enfant (14/12/2026)
+Remplace : la grille des lettres de l'accueil (v0.1) devient « Mes lettres » ; le bouton cadeau, Installer et Crédits passent dans le coin des parents ; le jeu (v0.3) devient une tuile.
+- [ ] L'accueil n'affiche que de grandes tuiles (Continuer, Mes lettres, une par jeu), sans texte à lire indispensable ; aucun défilement horizontal.
+- [ ] Le haut-parleur jaune dit la consigne en français ; la Maison (en haut à gauche) ramène toujours à l'accueil et redit la consigne.
+- [ ] « Continuer » montre et ouvre la première lettre pas encore écoutée, dans l'ordre d'apprentissage.
+- [ ] « Mes lettres » : les 28 lettres sur un chemin, niveau 1 puis niveau 2 ; la prochaine brille ; les étoiles restent après rechargement.
+- [ ] Fiche : grosse lettre (son au toucher), flèches lettre suivante / précédente et ← →, bouton chemin.
+- [ ] Fiche : 3 mots-images par lettre ; on glisse du doigt (de droite à gauche) ou avec les flèches ; chaque image dit son mot quand elle arrive, un toucher le répète ; les points montrent l'image affichée.
+- [ ] Coin des parents : un appui court ne fait rien, un appui de 2 s l'ouvre (anneau qui se remplit) ; il contient Nouveautés (v0.5), Installer, Crédits et l'aide.
+- [ ] Hors connexion : les 56 nouvelles images s'affichent.
 ## v0.6 — Jeu « Ballons de syllabes » (14/12/2026)
-- [ ] Le bouton bleu « Ballons de syllabes » lance une partie de 10 manches (tuile du menu Jeux une fois la v0.5 en place).
+- [ ] La tuile violette « Ballons de syllabes » de l'accueil lance une partie de 10 manches ; au retour, Continuer et le chemin sont à jour.
 - [ ] À chaque manche, une syllabe est dite par la voix enregistrée ; le haut-parleur la répète ; le bon ballon porte toujours la syllabe entendue.
 - [ ] Ballons d'au moins 80 px, couleur de la voyelle (rouge a, bleu i, vert ou, gris soukoun), qui montent sans fin ni chrono ; jamais l'alif.
 - [ ] Mauvais ballon : gris, désactivé, syllabe répétée ; bon ballon : éclate, confettis, étoile vers le compteur.
