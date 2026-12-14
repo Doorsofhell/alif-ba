@@ -31,3 +31,8 @@
 - [ ] Les points de progression avancent ; après 10 manches, écran « Bravo ! » avec les étoiles, boutons Rejouer et Accueil ; Échap ou la maison quittent le jeu.
 - [ ] Niveau 1 (17 lettres) seulement, jusqu'à une partie avec au moins 8 réussites du premier coup ; ensuite les 28 lettres.
 - [ ] Le jeu marche hors connexion ; animations coupées si « réduire les animations » est actif.
+## v0.4 — Illustrations maison (14/12/2026)
+- [ ] Les 28 mots affichent une illustration au même style (contour foncé, pastille de couleur), grenade comprise ; plus aucun emoji Fluent.
+- [ ] Les images restent nettes en grand écran et visibles en thème sombre.
+- [ ] Crédits : plus de mention Fluent ; « illustrations dessinées pour Alif Ba ».
+- [ ] Hors connexion, les illustrations s'affichent.

@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.4 — 14 décembre 2026
+- Nouvelles illustrations dessinées pour Alif Ba (style « autocollant », SVG) à la place des emojis Fluent.
+- La grenade (رُمَّان) a son image.
+- Images des mots agrandies (72 px).
+
 ## v0.3 — 14 décembre 2026
 - Nouveau jeu « Écoute et touche » : une lettre est dite, trouve-la parmi 3 cartes.
 - Confettis, son joyeux et une étoile à chaque bonne réponse ; écran Bravo à la fin de la partie.
