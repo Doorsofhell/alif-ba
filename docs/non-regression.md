@@ -62,3 +62,8 @@ Règle permanente (Youssef) : aucun écran ne défile, ni en haut ni en bas.
 - [ ] Fiche en paysage : lettre à gauche, mots-images à droite.
 - [ ] Nouveautés n'affiche que les 2 dernières versions (1 en paysage sur téléphone).
 - [ ] Tout nouvel écran (nouveau jeu compris) respecte cette règle avant livraison.
+
+## v0.6.2 — Écoute et touche avec images (14/12/2026)
+- [ ] Chaque carte du jeu montre l'image du mot de sa lettre (rond blanc) au-dessus de la lettre.
+- [ ] Toucher n'importe quelle carte dit le nom de sa lettre (voix enregistrée), bonne ou mauvaise.
+- [ ] Les 3 cartes tiennent sans défilement, de 360×640 à l'ordinateur et en paysage.

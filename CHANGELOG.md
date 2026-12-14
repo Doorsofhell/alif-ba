@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.6.2 — 14 décembre 2026
+- « Écoute et touche » : chaque carte montre l'image de son mot, comme dans le parcours des lettres.
+- Toucher une carte dit le nom de sa lettre.
+
 ## v0.6.1 — 14 décembre 2026
 - Chaque écran tient en entier sur l'écran, sans défilement, sur téléphone (debout ou couché) comme sur ordinateur.
 - « Mes lettres » : les 28 lettres sur une seule grille ; fiche en deux colonnes en paysage.
