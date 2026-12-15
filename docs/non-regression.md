@@ -321,3 +321,7 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.54 — Mise à jour au démarrage seulement
 - Aucun écran du renard ni rechargement après 6 s d'utilisation ou au retour au premier plan.
+
+## v0.55 — Aventure des jeux (mondes)
+- Après les 4 chapitres de leçons, flèche > : 30 pages. Un niveau s'ouvre seulement avec 3 étoiles au précédent ; toucher un niveau ouvert lance le jeu à la bonne difficulté et au bon niveau ; étoiles relues dans la progression de chaque jeu (rien de dupliqué).
+- Aucun défilement, 5 tailles clair/sombre ; leçons et bonus inchangés.

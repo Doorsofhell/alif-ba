@@ -596,6 +596,13 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 .nd.sat{width:max(48px,calc(var(--nd)*.8));height:max(48px,calc(var(--nd)*.8));background:var(--c);border-width:3px;box-shadow:0 5px 0 rgba(0,0,0,.28),0 8px 10px rgba(40,20,80,.2);padding:0}
 .nd.sat .pic{width:62%;height:62%;display:block}.nd.sat .pic svg{width:100%;height:100%}.nd.sat.lk{background:radial-gradient(circle at 35% 28%,#c9c0dd 0,#8f86a6 75%)}.nd.sat.lk .pic{opacity:.45;filter:grayscale(1)}
 .nd.sat .lkb{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#fff;font-style:normal;font-size:12px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+#map.w1{--sk1:#bfe7ff;--sk2:#c6f0c8;--sk3:#6fd38f}
+#map.w2{background:radial-gradient(circle at 80% 18%,#fff3b0 0 9%,transparent 10%),linear-gradient(#ffb27a,#ff9eb5 45%,#c58ae8)}
+#map.w3{background:radial-gradient(circle at 84% 14%,#fff7c8 0 6%,transparent 7%),radial-gradient(#fff 1px,transparent 1.5px) 0 0/34px 41px,radial-gradient(#ffe9a8 1.2px,transparent 1.8px) 17px 20px/53px 47px,linear-gradient(#1d2f6b,#4a3b9a 60%,#2b6a73)}
+.nd.avn .pic{width:62%;height:62%;display:block}.nd.avn .pic svg{width:100%;height:100%}
+.nd.avn.ok{background:radial-gradient(circle at 35% 28%,#3fe0aa 0,#0f8a66 75%)}.nd.avn:not(.ok):not(.lk):not(.now){background:radial-gradient(circle at 35% 28%,#ff8a7b 0,#e2402f 75%)}
+.nd.avn.lk{background:radial-gradient(circle at 35% 28%,#c9c0dd 0,#8f86a6 75%)}.nd.avn.lk .pic{opacity:.5;filter:grayscale(1)}
+.nd.avn .lkb{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#fff;font-style:normal;font-size:12px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 /* v0.11 : parcours d'aventure */
 .pch{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px 0 6px;border-radius:28px;background:var(--card);box-shadow:0 4px 0 var(--line);font-weight:800;font-size:20px}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c,var(--sky));font-weight:800;font-size:22px;flex:none}
@@ -603,7 +610,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #chap{display:flex;align-items:center;gap:10px}#chap h2{flex:1;margin:0;text-align:center;font-size:clamp(20px,5vw,28px);line-height:1.1}
 .cnv{width:52px;height:52px}.cnv svg{width:28px;height:28px}.cnv:disabled{opacity:.3}
 #map{position:relative;border-radius:28px;background:radial-gradient(circle at 20% 85%,color-mix(in srgb,var(--leaf) 22%,var(--bg)) 0 18%,transparent 19%),radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--sun) 28%,var(--bg)) 0 14%,transparent 15%),linear-gradient(color-mix(in srgb,#7fd4ff 38%,var(--bg)),color-mix(in srgb,#c6f0c8 45%,var(--bg)) 55%,color-mix(in srgb,#6fd38f 45%,var(--bg)));overflow:hidden;--nd:clamp(54px,min(15vw,9.5dvh),96px)}
-#mpath{position:absolute;inset:0;width:100%;height:100%}
+#mpath,#mdec{position:absolute;inset:0;width:100%;height:100%}#mdec{pointer-events:none}
 #mpath path{fill:none;stroke:#fff;stroke-width:26;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 #mpath path+path{stroke:#ffd27a;stroke-width:17;stroke-dasharray:none}
 .nd{position:absolute;width:var(--nd);height:var(--nd);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 28%,#b4a0f0 0,#8570d8 75%);color:#fff;border:4px solid #fff;box-sizing:border-box;display:grid;place-items:center;transition:transform .15s;box-shadow:0 6px 0 #5f4aa8,0 10px 12px rgba(40,20,80,.25)}
@@ -888,7 +895,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 </header>
 <main id="home">
   <div id="chap"><button class="rb cnv" id="chp" aria-label="Chapitre précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="cht"></h2><button class="rb cnv" id="chn" aria-label="Chapitre suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-  <div id="map"><svg id="mpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="nodes"></div></div>
+  <div id="map"><svg id="mdec" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg id="mpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="nodes"></div></div>
   <div id="hbot">
     <button class="go" id="cont"><b class="ar" lang="ar" dir="rtl" id="contl"></b><span id="contt">Continuer</span></button>
     <nav id="nav"><button id="nvp" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c5 0 3-6 8-6s3-7 8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="4" cy="19" r="2.6" fill="currentColor"/><path d="M18 3v6l4-2z" fill="#ff6b5b"/></svg><span>Parcours</span></button><button id="nvj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#2f8cff"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#20b486"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#8a5cf6"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#ffc23a"/></svg><span>Jeux</span></button><button id="nvt"><span class="dot" id="nvtd" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.5 11h-11z" fill="#ffc23a"/><path d="M4 6h16v3H4z" fill="#ff6b5b"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0" fill="none" stroke="#ff6b5b" stroke-width="2"/><path d="M12 6v14" stroke="#fff" stroke-width="2"/></svg><span>Trésors</span></button><button id="par" aria-label="Coin des parents"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor"/><path d="M2 20c0-4 3-6.5 6-6.5s6 2.5 6 6.5zM13 20c0-3 1.5-5 3.5-5s4.5 2 4.5 5z" fill="currentColor"/></svg><span>Parents</span></button></nav>
@@ -1303,6 +1310,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.55",d:"16 décembre 2026",n:["Nouvelle aventure des jeux : 30 mondes après les leçons (10 niveaux × 3 difficultés), chemin sinueux, il faut les 3 étoiles d'un niveau pour ouvrir le suivant, la difficulté monte au fil du chemin (Facile, Moyen, Difficile) et le décor change (pré, village au soir, forêt de nuit)."]},
  {v:"0.54",d:"16 décembre 2026",n:["La recherche de mise à jour n'a lieu qu'au démarrage : jamais pendant que tu joues, jamais au retour sur l'application."]},
  {v:"0.53",d:"16 décembre 2026",n:["Écran d'ouverture : le renard réfléchit et de petites phrases amusantes défilent pendant qu'il cherche la dernière version (environ 2 secondes)."]},
  {v:"0.52",d:"16 décembre 2026",n:["Les mises à jour arrivent tout de suite : l'application ne réutilise plus une vieille copie de la page gardée par le navigateur."]},
@@ -2584,16 +2592,19 @@ function actStep(x){
   return{...s,n:s.n,cons:1,a:s.a.filter(a=>!DEMO.includes(a.k)).map(a=>({...a,n:Math.max(3,Math.ceil((a.n||4)*.6))}))};
 }
 /* carte */
+const AVG=[["gm","am","lm","ym","bm","mm","vf","zt"],["gm","bm","fq","xp","am","lm","xt","pc"],["mm","cm","xc","vf","zt","xm","xl","xr"]],AVNM=["Le pré fleuri","Le village au soir","La forêt de nuit"],AVDF=["Facile","Moyen","Difficile"];
+const AVW=Array.from({length:30},(_,p)=>{const d=Math.floor(p/10)+1,n=p%10+1;return{t:AVDF[d-1]+" · niveau "+n+"/10",d,n,g:AVG[d-1]}});
 const BON=[[0,"mais","trace","play4","xpe","xch","play"],["play2","play5","loto","play6","vrai","kpt"],["play3","xtr","xmy","xlb","xcm"]];
 const PTS_P=[[22,88],[68,79],[33,66],[70,53],[30,40],[68,28],[30,15],[76,8]],PTS_L=[[7,74],[20,32],[33,72],[46,30],[59,70],[72,30],[84,70],[94,26]];
 function renderMap(){
   const x=prof();$("pav").outerHTML=x?avatar(x).replace('class="av"','class="av" id="pav"'):'<span class="av" id="pav">?</span>';$("pnm").textContent=x?x.nom:"Qui joue ?";
-  const c=CHAP[CHI];$("cht").textContent=c.t;$("chp").disabled=CHI===0;$("chn").disabled=CHI===CHAP.length-1;
+  const NPG=CHAP.length+AVW.length;if(CHI>=CHAP.length)return renderAv(NPG);
+  $("map").className="w1";$("mdec").innerHTML=DC[1];const c=CHAP[CHI];$("cht").textContent=c.t;$("chp").disabled=CHI===0;$("chn").disabled=false;
   const nx=nextAct(),st=!P||!Object.keys(P.s).length;if(!c.soon)CH=c;
   $("contt").textContent=st?"Commencer":"Continuer";$("contl").textContent=actStep(nx).ic;
   if(c.soon){$("mpath").innerHTML="";$("nodes").innerHTML=`<div class="soon">${FOXS}<span>Bientôt !</span></div>`;return}
   const r=$("map").getBoundingClientRect(),land=r.width>r.height*1.15,pts=land?PTS_L:PTS_P;
-  const nn=c.s.length,d=pts.slice(0,nn+1).map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");$("mpath").innerHTML=`<path d="${d}"/><path d="${d}"/>`;
+  const nn=c.s.length,d=smooth(pts.slice(0,nn+1));$("mpath").innerHTML=`<path d="${d}"/><path d="${d}"/>`;
   const ci=CHI,cur=nx.t==="r"||nx.c!==ci?-1:nx.i;let fox="";
   const h=CH.s.map((s,i)=>{const p=pts[i],q=P&&P.s[KEY(ci,i)];let cl="",ex="";
     if(q&&q.c)cl="cs",ex=`<span class="bd" aria-hidden="true">↻</span>`;else if(q&&q.d)cl="ok",ex=`<i aria-hidden="true">${[1,2,3].map(k=>k<=q.st?STAR:STAR.replace("<svg",'<svg style="filter:grayscale(1);opacity:.35"')).join("")}</i>`;
@@ -2608,15 +2619,40 @@ function renderMap(){
   const lk=!cDone(ci),pd=pts[nn];
   $("nodes").innerHTML=h+`<button class="nd dest${lk?" lk":""}" id="dest" style="left:${pd[0]}%;top:${pd[1]}%" aria-label="Mon petit livre${lk?" (fermé)":""}">${BOOK}</button>`+sat+fox;
 }
+const smooth=p=>{let d="M"+p[0][0]+" "+p[0][1];for(let i=0;i<p.length-1;i++){const b=p[i],c=p[i+1],m=(c[1]-b[1])/2;d+=` C${b[0]} ${b[1]+m} ${c[0]} ${c[1]-m} ${c[0]} ${c[1]}`}return d};
+/* v0.55 : l'aventure des jeux — 6 mondes, la difficulté monte le long du chemin ; l'avancée se lit dans les étoiles de chaque jeu (aucun stockage en plus) */
+const DC={
+1:'<circle cx="320" cy="80" r="62" fill="#fff6b8" opacity=".55"/><circle cx="320" cy="80" r="34" fill="#ffd84a"/><g fill="#fff" opacity=".9"><ellipse cx="90" cy="70" rx="42" ry="14"/><ellipse cx="116" cy="58" rx="26" ry="16"/><ellipse cx="230" cy="130" rx="34" ry="11"/><ellipse cx="250" cy="120" rx="20" ry="12"/></g><path d="M0 520q90-90 200-40t200-50v270H0z" fill="#9be3a8"/><path d="M0 590q120-70 230-20t170-30v160H0z" fill="#6fd38f"/><g><rect x="44" y="470" width="9" height="30" rx="3" fill="#8a5a2c"/><circle cx="48" cy="462" r="24" fill="#2fb170"/><circle cx="38" cy="470" r="12" fill="#3cc582"/><rect x="346" y="440" width="9" height="30" rx="3" fill="#8a5a2c"/><circle cx="350" cy="430" r="26" fill="#2fb170"/><circle cx="340" cy="438" r="13" fill="#3cc582"/></g><g><circle cx="30" cy="640" r="6" fill="#ff6b5b"/><circle cx="120" cy="660" r="6" fill="#ffc23a"/><circle cx="215" cy="645" r="6" fill="#fff"/><circle cx="300" cy="668" r="6" fill="#ff4f9a"/><circle cx="372" cy="640" r="6" fill="#ffc23a"/><circle cx="170" cy="610" r="5" fill="#8a5cf6"/><circle cx="70" cy="600" r="5" fill="#fff"/></g>',
+2:'<circle cx="310" cy="120" r="86" fill="#fff3b0" opacity=".45"/><circle cx="310" cy="120" r="48" fill="#fff0a0"/><g fill="#ffd2e0" opacity=".85"><ellipse cx="80" cy="90" rx="46" ry="13"/><ellipse cx="190" cy="150" rx="36" ry="10"/></g><g stroke="#6b3fa0" stroke-width="3" fill="none" stroke-linecap="round"><path d="M120 60q8-9 16 0q8-9 16 0"/><path d="M200 100q6-7 12 0q6-7 12 0"/></g><path d="M0 470q100-70 210-20t190-50v320H0z" fill="#b57fe0"/><path d="M0 560q130-60 240-10t160-30v180H0z" fill="#8f55c9"/><g fill="#5a2f8f"><rect x="40" y="440" width="34" height="28"/><path d="M34 440l23-20 23 20z"/><rect x="300" y="420" width="40" height="34"/><path d="M294 420l26-22 26 22z"/><rect x="330" y="460" width="26" height="22"/><path d="M326 460l17-15 17 15z"/></g><g fill="#ffd86b"><rect x="50" y="450" width="8" height="9"/><rect x="310" y="432" width="9" height="10"/><rect x="326" y="432" width="9" height="10"/><rect x="338" y="469" width="7" height="8"/></g>',
+3:'<path d="M200 80a46 46 0 1 0 46 52a36 36 0 0 1-46-52z" fill="#fff7c8"/><circle cx="300" cy="60" r="2.5" fill="#fff"/><path d="M60 40l60 22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M0 480l70-90 60 70 70-110 80 100 60-60 60 80v230H0z" fill="#2b3f86"/><path d="M0 560l90-70 70 50 80-80 90 90 70-40v150H0z" fill="#1f3270"/><g fill="#164a58"><path d="M30 600l22-56 22 56z"/><path d="M60 610l26-70 26 70z"/><path d="M330 600l22-56 22 56z"/><path d="M300 612l24-64 24 64z"/></g><g fill="#fff59d"><circle cx="110" cy="540" r="4"/><circle cx="260" cy="520" r="4"/><circle cx="340" cy="560" r="4"/><circle cx="190" cy="600" r="4"/><circle cx="70" cy="500" r="3"/></g><g fill="#fff59d" opacity=".3"><circle cx="110" cy="540" r="11"/><circle cx="260" cy="520" r="11"/><circle cx="340" cy="560" r="11"/><circle cx="190" cy="600" r="11"/></g>'};
+const AV9P=[[22,90],[72,80],[26,69],[72,58],[26,47],[72,36],[28,25],[70,15],[46,6]],AV9L=[[6,72],[17,30],[28,72],[39,30],[50,72],[61,30],[72,72],[83,30],[94,66]];
+const avN=(p,i)=>({g:AVW[p].g[i],d:AVW[p].d,n:AVW[p].n}),avSt=(p,i)=>{const x=avN(p,i);return lvP(x.g,x.d).s[x.n-1]||0},
+ avOpen=(p,i)=>i?avSt(p,i-1)>=3:!p||avSt(p-1,7)>=3;
+function avNext(){for(let p=0;p<AVW.length;p++)for(let i=0;i<8;i++)if(avSt(p,i)<3)return[p,i];return null}
+function avGo(g,d,n){if(LVG[g].pg)LVG[g].play(d,n);else{const o=lvGet(g);o.d=d;o.n=n;store.set(lvKey(g),o);LVG[g].go()}helpFirst(g)}
+function renderAv(NPG){const p=CHI-CHAP.length,W=AVW[p];$("cht").textContent=W.t;$("chp").disabled=false;$("chn").disabled=CHI===NPG-1;
+  const m=$("map");m.className="w"+W.d;$("mdec").innerHTML=DC[W.d];const r=m.getBoundingClientRect(),land=r.width>r.height*1.15,pts=land?AV9L:AV9P,nx=avNext(),cur=nx&&nx[0]===p?nx[1]:-1;
+  $("mpath").innerHTML=`<path d="${smooth(pts)}"/><path d="${smooth(pts)}"/>`;
+  let h="",fox="";
+  for(let i=0;i<8;i++){const x=avN(p,i),st=avSt(p,i),op=avOpen(p,i),pt=pts[i],T=document.querySelector("#"+LVG[x.g].ic+" .pic");let cl="avn";
+    if(st>=3)cl+=" ok";else if(i===cur)cl+=" now";else if(!op)cl+=" lk";
+    const ex=st?`<i aria-hidden="true">${[1,2,3].map(k=>k<=st?STAR:STAR.replace("<svg",'<svg style="filter:grayscale(1);opacity:.35"')).join("")}</i>`:"";
+    if(i===cur){h+="";fox=`<div class="mfox" style="left:${pt[0]+(pt[0]>50?-15:15)}%;top:${pt[1]+(land?14:0)}%">${FOXS}</div>`}
+    h+=`<button class="nd ${cl}" data-av="${i}" style="left:${pt[0]}%;top:${pt[1]}%" aria-label="Niveau ${i+1} : ${esc(LVG[x.g].t)}${st?", "+st+" étoiles":op?", à jouer":", fermé"}">${T?T.outerHTML:""}<u class="nn" aria-hidden="true">${i+1}</u>${op?"":'<em class="lkb" aria-hidden="true">🔒</em>'}${ex}${i===cur?'<span class="flag">À toi !</span>':""}</button>`}
+  const done=avSt(p,7)>=3,pd=pts[8];h+=`<button class="nd dest${done?"":" lk"}" data-avd="1" style="left:${pd[0]}%;top:${pd[1]}%" aria-label="Coffre du monde${done?"":" (fermé)"}">${BOOK}</button>`;
+  $("nodes").innerHTML=h+fox;
+  const gi=nx&&LVG[avN(nx[0],nx[1]).g].ic;$("contt").textContent=!P||!nx||(nx[0]===0&&nx[1]===0)?"Jouer":"Continuer";$("contl").textContent="";$("contl").style.display="none"}
 new ResizeObserver(()=>renderMap()).observe($("map"));
 $("nodes").addEventListener("click",e=>{const b=e.target.closest(".nd");if(!b)return;
+  if(b.dataset.av!==undefined){const p=CHI-CHAP.length,i=+b.dataset.av;if(avOpen(p,i)){const x=avN(p,i);avGo(x.g,x.d,x.n)}else{bump(b);sayFr("Obtiens les 3 étoiles du niveau d'avant pour ouvrir celui-ci !")}return}
+  if(b.dataset.avd){const p=CHI-CHAP.length;if(avSt(p,7)>=3){if(p<AVW.length-1){CHI++;renderMap();sayFr("Bravo ! Voici le monde suivant.")}else sayFr("Bravo, tu as fini toute l'aventure !")}else{bump(b);sayFr("Obtiens les 3 étoiles aux 8 niveaux pour ouvrir le coffre !")}return}
   if(b.dataset.t){if(b.dataset.o)$(b.dataset.t).click();else{bump(b);sayFr("Ce jeu bonus s'ouvre quand tu réussis l'étape à côté !")}return}
   if(b.id==="dest"){if(b.classList.contains("lk")){bump(b);sayFr("Termine toutes les étapes pour ouvrir ton petit livre !")}else openBook();return}
   const i=+b.dataset.i,nx=nextAct(),q=P&&P.s[KEY(CHI,i)];
   if(q||(nx.c===CHI&&i===nx.i))stGo({t:q&&q.c?"c":"s",c:CHI,i});
   else{bump(b);sayFr("Cette étape viendra bientôt. Commence par celle qui brille !")}});
-$("chp").onclick=()=>{CHI=Math.max(0,CHI-1);renderMap()};$("chn").onclick=()=>{CHI=Math.min(CHAP.length-1,CHI+1);renderMap();if(CHAP[CHI].soon)sayFr("Ce chapitre arrive bientôt !")};
-$("cont").onclick=()=>{if(!PID)return pfOpen(true);stGo(nextAct())};
+$("chp").onclick=()=>{CHI=Math.max(0,CHI-1);renderMap()};$("chn").onclick=()=>{CHI=Math.min(CHAP.length+AVW.length-1,CHI+1);renderMap();if(CHAP[CHI]&&CHAP[CHI].soon)sayFr("Ce chapitre arrive bientôt !")};
+$("cont").onclick=()=>{if(!PID)return pfOpen(true);if(CHI>=CHAP.length){const n=avNext()||[CHI-CHAP.length,0],x=avN(n[0],n[1]);if(n[0]!==CHI-CHAP.length){CHI=CHAP.length+n[0];renderMap()}return avGo(x.g,x.d,x.n)}$("contl").style.display="";stGo(nextAct())};
 const UNI=[["Le jardin des lettres",0,"var(--leaf)","lets play play4 mais trace xpe xch"],["Le village des voyelles",1,"var(--grape)","play5 play2 loto play6 vrai"],["L'atelier des mots",2,"#e0850a","play3 xtr xmy xlb xcm kpt"],["La bibliothèque des histoires",3,"var(--sky)","slt memo"]];
 function gdOpen(){const nc=nextAct().c;$("gdl").innerHTML=UNI.map(([t,c,col,ids],k)=>{const ch=CHAP[c],n=ch&&!ch.soon&&P?ch.s.filter((_,i)=>sDone(i,c)).length:0,st=!ch||ch.soon?"bientôt":n+"/"+ch.s.length+" étapes";
   return `<div class="gu${nc===c?" now":""}" style="--c:${col}"><h3><b>${k+1}</b><span>${esc(t)}</span><i>${st}</i></h3><div class="gg">${ids.split(" ").map((id,j)=>{const T=$(id);return T?`<button data-t="${id}" style="--c:${T.style.getPropertyValue("--c")||"var(--sky)"}" aria-label="${esc(T.getAttribute("aria-label")||"")}">${T.querySelector(".pic")?.outerHTML||""}<u aria-hidden="true">${j+1}</u></button>`:""}).join("")}</div></div>`}).join("");
