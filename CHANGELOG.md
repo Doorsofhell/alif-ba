@@ -1,7 +1,7 @@
 # Nouveautés
 
 ## v0.50 — 16 décembre 2026
-- Jeux en plein écran ; renard flottant qui évite les éléments (ou se déplace au doigt) ; toucher = aide.
+- Consignes dites par le renard (fenêtre d'aide). Jeux en plein écran ; renard flottant qui évite les éléments (ou se déplace au doigt) ; toucher = aide.
 
 ## v0.49 — 16 décembre 2026
 - Mise à jour automatique de l'application (vérification à l'ouverture et au retour au premier plan, un seul rechargement).
