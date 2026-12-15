@@ -255,3 +255,6 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 
 ## v0.28.1 — ت sans « k » (15/12/2026)
 - [ ] Aucun fichier Antura de ت (lettre_03, syllabe_03_*) n'est joué : Ballons, Voyelle magique, Loto, Vrai ou faux, Vérifier les sons ne proposent pas ت avec voyelle ; la fiche ت passe par la synthèse.
+
+## v0.28.2 — Voyelle magique ouverte par l'écran des niveaux (15/12/2026)
+- [ ] Tuile Voyelle magique : écran des niveaux + bouton « Jouer librement avec les voyelles » ; Jouer lance le Défi au niveau choisi ; le bouton libre ouvre le jeu libre ; Défi (dans le jeu libre) rouvre l'écran des niveaux.

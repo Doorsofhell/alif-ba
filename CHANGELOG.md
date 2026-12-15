@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.28.2 — 15 décembre 2026
+- Voyelle magique s'ouvre maintenant comme tous les autres jeux : sur l'écran des niveaux (Facile, Moyen, Difficile).
+- Le jeu libre avec les voyelles reste disponible avec le bouton « Jouer librement avec les voyelles », sous Jouer.
+
 ## v0.28.1 — 15 décembre 2026
 - La lettre ت ne se prononce plus « k » : ses syllabes تَ تِ تُ تْ, dont l'enregistrement était fautif, sont retirées des jeux en attendant un nouvel enregistrement.
 
