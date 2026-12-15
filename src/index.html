@@ -1129,6 +1129,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.37",d:"15 décembre 2026",n:["Trace la lettre : validation plus tolérante pour un doigt d'enfant (crayon plus large, il suffit de bien suivre le milieu des traits, sans déborder)."]},
  {v:"0.36",d:"15 décembre 2026",n:["Trace la lettre : suivre l'intérieur de la lettre suffit, il n'est plus nécessaire de la remplir entièrement.","Une palette de couleurs permet de choisir la couleur du crayon, comme dans Paint."]},
  {v:"0.35",d:"15 décembre 2026",n:["Pêche aux lettres : de vrais poissons qui nagent dans les deux sens, une canne à pêche dont la ligne accroche le poisson touché et le remonte, des bulles."]},
  {v:"0.34",d:"15 décembre 2026",n:["Trace la lettre : la lettre n'est validée que si elle est entièrement surlignée, points et voyelles compris, et si le tracé ne déborde pas (un gribouillage ne passe plus) (fatha, kasra, damma, soukoun)."]},
@@ -1616,9 +1617,9 @@ $("tnx").onclick=()=>T.n<10?tStart(T.d,T.n+1):tMenu(T.d+1);
 function tClose(){$("fq").hidden=true;refresh();T=null;vxStop();$("play6").focus()}
 /* v0.30 : jeu Trace la lettre — la lettre est un modèle (canvas), l'enfant la suit du doigt ; réussite = part de la lettre couverte */
 let Z=null,ZCOL=store.get("trace_col","#ff7a3d");const ZPC=["#ff7a3d","#2f8cff","#20b486","#8a5cf6","#ff4f9a","#ffc23a"];
-const ZW=4,ZPAR=[{cov:.95,out:.15},{cov:.95,out:.15},{cov:.93,out:.18}];
+const ZW=4,ZPAR=[{cov:.92,out:.2},{cov:.92,out:.2},{cov:.9,out:.22}];
 const zProg=()=>store.get("trace_prog",[1,0,0]),zBest=()=>store.get("trace_best",{});
-function zPar(d,n){const p=d===0?order.slice(0,4+2*n):d===1?order.slice(0,Math.min(28,10+2*n)):order;return{p,hide:d===2?(n>=5?0:.2):d===1?.35:1,br:[.085,.08,.075][d]}}
+function zPar(d,n){const p=d===0?order.slice(0,4+2*n):d===1?order.slice(0,Math.min(28,10+2*n)):order;return{p,hide:d===2?(n>=5?0:.2):d===1?.35:1,br:[.1,.095,.09][d]}}
 function zStart(d,n){if(d==null){d=Z.d;n=Z.n}const q=zPar(d,n);let t=shuf(q.p);while(t.length<ZW)t=t.concat(shuf(q.p));
   const vp=d===0?(n<=3?VOY.slice(0,1):VOY.slice(0,3)):VOY;Z={vs:Array.from({length:ZW},()=>vp[Math.random()*vp.length|0]),t:t.slice(0,ZW),d,n,q,i:0,first:0,miss:false,busy:false,st:0};$("zend").hidden=true;$("zt").hidden=false;zRound()}
 function zSize(){const r=$("zcv").getBoundingClientRect(),w=Math.max(120,Math.round(r.width)),dp=Math.min(2,devicePixelRatio||1);return{w,px:Math.round(w*dp)}}
@@ -1628,12 +1629,12 @@ function zDraw(l,a){const {px}=zSize(),c=$("zg"),x=c.getContext("2d");c.width=c.
   x.globalAlpha=a;x.fillStyle=getComputedStyle($("zt")).getPropertyValue("--line")||"#ccc";x.fillStyle="#c9bfe0";x.fillText(zTx(l),px/2,px*.55);
   x.globalAlpha=1;x.setLineDash([px*.02,px*.03]);x.lineWidth=px*.012;x.strokeStyle="#8a5cf6";if(a>0)x.strokeText(zTx(l),px/2,px*.55)}
 function zMask(l){const {px}=zSize(),S=128,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.font=zFont(S);x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText(zTx(l),S/2,S*.55);
-  const m=x.getImageData(0,0,S,S).data,d=document.createElement("canvas");d.width=d.height=S;const y=d.getContext("2d");y.font=zFont(S);y.textAlign="center";y.textBaseline="middle";y.direction="rtl";y.lineWidth=S*.1;y.lineJoin="round";y.fillText(zTx(l),S/2,S*.55);y.strokeText(zTx(l),S/2,S*.55);
-  /* zone à couvrir : cœur de la lettre (érodé de 3 px) + parties fines (points, voyelles) ; pas besoin de tout remplir */
+  const m=x.getImageData(0,0,S,S).data,d=document.createElement("canvas");d.width=d.height=S;const y=d.getContext("2d");y.font=zFont(S);y.textAlign="center";y.textBaseline="middle";y.direction="rtl";y.lineWidth=S*.15;y.lineJoin="round";y.fillText(zTx(l),S/2,S*.55);y.strokeText(zTx(l),S/2,S*.55);
+  /* zone à couvrir : cœur de la lettre (érodé de 4 px) + parties fines (points, voyelles) ; pas besoin de tout remplir */
   const M=new Uint8Array(S*S);for(let i=0;i<S*S;i++)M[i]=m[i*4+3]>60?1:0;
   const flt=(A,r,v)=>{const B=new Uint8Array(S*S),C=new Uint8Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++){let ok=v;for(let k=-r;k<=r;k++){const q=x+k;const a=q>=0&&q<S?A[y*S+q]:0;if(v?!a:a){ok=!v;break}}B[y*S+x]=ok}
     for(let y=0;y<S;y++)for(let x=0;x<S;x++){let ok=v;for(let k=-r;k<=r;k++){const q=y+k;const a=q>=0&&q<S?B[q*S+x]:0;if(v?!a:a){ok=!v;break}}C[y*S+x]=ok}return C};
-  const core=flt(M,3,1),near=flt(core,6,0),req=new Uint8Array(S*S);for(let i=0;i<S*S;i++)req[i]=core[i]||(M[i]&&!near[i])?1:0;
+  const core=flt(M,4,1),near=flt(core,7,0),req=new Uint8Array(S*S);for(let i=0;i<S*S;i++)req[i]=core[i]||(M[i]&&!near[i])?1:0;
   return{S,m,dm:y.getImageData(0,0,S,S).data,req}}
 function zRound(){const l=Z.t[Z.i];Z.miss=false;Z.busy=false;Z.pts=[];Z.l=l;Z.v=Z.vs[Z.i];
   $("zpr").innerHTML=Z.t.map((_,k)=>`<i class="${k<Z.i?"ok":k===Z.i?"now":""}"></i>`).join("");$("zst").innerHTML=STAR+Z.st;
