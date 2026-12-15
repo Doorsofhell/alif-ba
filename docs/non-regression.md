@@ -299,3 +299,5 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Tuile « Mot mystère » → #lv, 3×10 niveaux, étoiles, déblocage ; « ? », Maison, Réécouter (dit le mot).
 - [ ] Facile/Moyen : image + 1 trou ; Difficile : 2 trous, sans image, la 2e lettre se choisit après la 1re ; mot complet dit à la fin.
 - [ ] Aucun défilement (390×844, 844×390, 1200×800, clair/sombre) ; choix ≥ 48 px.
+
+- v0.44 : renard expressif (#mas, coin bas-gauche, MutationObserver sur yes/ok/no/shk, MG = ids des sections de jeux + lv). Vérifier qu il ne masque aucun bouton.
