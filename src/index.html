@@ -344,13 +344,13 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 .bl b{color:#fff;font-size:clamp(52px,14vw,80px);line-height:1;font-weight:800;margin-top:-.2em}
 .bl.no{filter:grayscale(1);opacity:.4}.bl.no b{transform:scale(.75)}
 .bl.yes{animation:boom .4s forwards}
-#bm #gend2,#cm #gend3,#am #gend4{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
-#bm #gend2[hidden],#cm #gend3[hidden],#am #gend4[hidden]{display:none}
-#gend2 h2,#gend4 h2{margin:0;font-size:56px;line-height:1}
-#gend2 .stars,#gend3 .stars,#gend4 .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}
-#gend2 .stars svg,#gend3 .stars svg,#gend4 .stars svg{width:44px;height:44px;animation:win .5s backwards}
-#gend2 .row,#gend3 .row,#gend4 .row{display:flex;gap:20px}#gend2 .rb,#gend3 .rb,#gend4 .rb{width:88px;height:88px}#gend2 .rb svg,#gend3 .rb svg,#gend4 .rb svg{width:48px;height:48px}
-#gend2 .again,#gend4 .again{background:var(--leaf);box-shadow:0 5px 0 #138a66;color:#fff}
+#bm #gend2,#cm #cend,#am #gend4{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#bm #gend2[hidden],#cm #cend[hidden],#am #gend4[hidden]{display:none}
+#gend2 h2,#cend h2,#gend4 h2{margin:0;font-size:56px;line-height:1}
+#gend2 .stars,#cend .stars,#gend3 .stars,#gend4 .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}
+#gend2 .stars svg,#cend .stars svg,#gend3 .stars svg,#gend4 .stars svg{width:44px;height:44px;animation:win .5s backwards}
+#gend2 .row,#cend .row,#gend3 .row,#gend4 .row{display:flex;gap:20px}#gend2 .rb,#cend .rb,#gend3 .rb,#gend4 .rb{width:88px;height:88px}#gend2 .rb svg,#cend .rb svg,#gend3 .rb svg,#gend4 .rb svg{width:48px;height:48px}
+#gend2 .again,#cend .again,#gend4 .again{background:var(--leaf);box-shadow:0 5px 0 #138a66;color:#fff}
 @keyframes rise{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 300px))}}
 @keyframes boom{to{transform:scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bl{animation:none!important;bottom:auto;top:calc(var(--y) * 1%)}}
@@ -876,7 +876,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <div id="csl"></div>
     <div id="ctr"></div>
   </div>
-  <div id="gend3" hidden>
+  <div id="cend" hidden>
     <h2>Bravo !</h2>
     <div class="stars" id="csts"></div>
     <div class="row">
@@ -1039,6 +1039,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.29",d:"15 décembre 2026",n:["Construis le mot passe à 3 difficultés de 10 niveaux : Facile (lettres qui manquent), Moyen (mots de 3 puis 4 lettres), Difficile (voyelles, lettres et voyelles, puis dictée sans image).","Chaque niveau donne jusqu'à 3 étoiles ; 6 mots réussis du premier coup sur 10 ouvrent le niveau suivant."]},
  {v:"0.28",d:"15 décembre 2026",n:["Un seul écran pour choisir son niveau dans tous les jeux : Loto des sons, Memory des lettres, Chasse aux points, Vrai ou faux et Lettres qui tombent utilisent maintenant le même écran que les autres jeux (Facile, Moyen, Difficile, 10 niveaux, étoiles, gros bouton Jouer).", "Les niveaux déjà gagnés sont gardés.", "Le bouton « Choisir un niveau » en fin de partie ouvre ce même écran."]},
  {v:"0.27",d:"15 décembre 2026",n:["Sur téléphone, la touche Retour ramène à l'écran d'avant (jeu, niveaux, fiche, coin des parents…) au lieu de fermer l'application. Sur l'écran principal, elle quitte comme avant.","Le numéro de version s'affiche à côté du titre, en haut de l'écran."]},
  {v:"0.26.1",d:"15 décembre 2026",n:["La lettre ت se prononce bien « tâ' » partout : l'ancien enregistrement, qui s'entendait « kâf », est remplacé par la voix de l'appareil en attendant un nouvel enregistrement."]},
@@ -1316,10 +1317,10 @@ function cCfg(d,n){
 }
 let C=null;
 function cStart(){
-  const L=!ST&&typeof lvCur==="function"?lvCur("cm"):null,k=ST?cOld(ST.nv):L?cCfg(L.d,L.n):cOld(Math.min(4,store.get("mots_niveau",1)));
+  const L=ST?null:lvCur("cm"),k=ST?cOld(ST.nv):cCfg(L.d,L.n);
   const pool=ST?ST.W:k.p;let t=shuf(pool);while(t.length<ROUNDS)t=t.concat(shuf(pool));
   C={k,L,t:t.slice(0,ROUNDS),i:0,stars:0,first:0,miss:false,busy:false,need:0,ph:0};
-  $("cm").hidden=false;$("gend3").hidden=true;$("cbd").hidden=false;$("cbd").style.display="";cRound();
+  $("cm").hidden=false;$("cend").hidden=true;$("cbd").hidden=false;$("cbd").style.display="";cRound();
 }
 const EAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg>';
 function cPic(show){const m=C.t[C.i];$("cpic").classList.toggle("ear",!show);$("cpic").innerHTML=show?`<img src="${esc(m.image)}" alt="" draggable="false">`:EAR}
@@ -1368,11 +1369,10 @@ function cWin(){
 }
 function cEnd(){
   if(ST)return stNext(C);
-  $("cpr").innerHTML=C.t.map(()=>`<i class="ok"></i>`).join("");$("cbd").style.display="none";$("gend3").hidden=false;
+  $("cpr").innerHTML=C.t.map(()=>`<i class="ok"></i>`).join("");$("cbd").style.display="none";$("cend").hidden=false;
   $("csts").innerHTML=Array.from({length:C.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
-  if(C.L&&typeof lvEnd==="function")lvEnd("cm",C.first,ROUNDS,$("gend3"));
-  else if(C.first>=8&&store.get("mots_niveau",1)<4)store.set("mots_niveau",store.get("mots_niveau",1)+1);
-  chime();confetti($("gend3"));$("cag").focus();
+  if(C.L)lvEnd("cm",C.first,$("cend"));
+  chime();confetti($("cend"));$("cag").focus();
 }
 let CD=null;
 $("ctr").addEventListener("pointerdown",e=>{const t=e.target.closest(".ct");if(!t||!C||C.busy)return;e.preventDefault();CD={t,x:e.clientX,y:e.clientY,id:e.pointerId};t.classList.add("dg");try{t.setPointerCapture(e.pointerId)}catch(_){}});
@@ -1384,7 +1384,7 @@ function cUp(e){if(!CD||e.pointerId!==CD.id)return;const t=CD.t,tap=Math.hypot(e
     if(s&&s.dataset.c&&!s.classList.contains("ok")){C.miss=true;s.classList.remove("err");void s.offsetWidth;s.classList.add("err");setTimeout(()=>s.classList.remove("err"),850);return}
     if(!s){const c=t.dataset.c;const l=byCh[c];if(l)play(l.audio.lettre,NOMS_AR[l.id-1])}}}
 $("ctr").addEventListener("pointerup",cUp);$("ctr").addEventListener("pointercancel",cUp);
-$("cpic").onclick=cSay;$("play3").onclick=cStart;$("cag").onclick=cStart;
+$("cpic").onclick=cSay;$("play3").onclick=()=>lvOpen("cm");$("cag").onclick=cStart;
 function cClose(){if(ST)setTimeout(stQuit);$("cm").hidden=true;refresh();C=null;vxStop();$("play3").focus()}
 $("ccl").onclick=cClose;$("chm").onclick=cClose;
 /* jeu Arrose la lettre */
@@ -1787,7 +1787,8 @@ const LVG={gm:{t:"Écoute et touche",ic:"play",go:()=>gStart()},bm:{t:"Ballons d
  fq:{t:"Lettres qui tombent",ic:"play6",pg:d=>{const u=tProg()[d-1],be=tBest();return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>be[(d-1)+"-"+(k+1)]||0)}},play:(d,n)=>tStart(d-1,n)},
  ym:{t:"Memory des lettres",ic:"memo",pg:d=>{const u=yProg()[d],b=store.get("memory_best",{});return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>b[d+"-"+(k+1)]||(k+1<u?1:0))}},play:(d,n)=>yStart(d,n)},
  pc:{t:"Chasse aux points",ic:"kpt",pg:d=>{const pg=kPg();return{o:Array.from({length:10},(_,k)=>kUnl((d-1)*10+k)),s:Array.from({length:10},(_,k)=>pg[(d-1)*10+k]||0)}},play:(d,n)=>{KD=d-1;kStart((d-1)*10+n-1)}},
- vf:{t:"Vrai ou faux",ic:"vrai",pg:d=>{const u=vfNv()[d-1],b=store.get("vf_best."+(PID||"-"),{});return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>b[d+"-"+(k+1)]||(k+1<u?1:0))}},play:(d,n)=>vfStart(d-1,n)}};
+ vf:{t:"Vrai ou faux",ic:"vrai",pg:d=>{const u=vfNv()[d-1],b=store.get("vf_best."+(PID||"-"),{});return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>b[d+"-"+(k+1)]||(k+1<u?1:0))}},play:(d,n)=>vfStart(d-1,n)},
+ cm:{t:"Construis le mot",ic:"play3",go:()=>cStart()}};
 const lvKey=g=>"niv."+(PID||"x")+"."+g;
 function lvGet(g){const o=store.get(lvKey(g),null)||{};o.d=o.d||1;o.n=o.n||1;o.s=o.s||{};for(const d of [1,2,3])o.s[d]=o.s[d]||Array(10).fill(0);return o}
 const lvOpenTo=(o,d)=>{const i=o.s[d].indexOf(0);return i<0?10:i+1};
@@ -1919,7 +1920,7 @@ function helpFirst(g){const vu=store.get("aide_vue",[]);if(!vu.includes(g)){vu.p
 document.querySelectorAll(".hlp").forEach(b=>b.onclick=()=>helpOpen(b.dataset.h));
 $("hps").innerHTML=$("hsay").innerHTML;$("hps").onclick=helpSay;$("hpc").onclick=helpClose;
 $("hp").onclick=e=>{if(e.target.id==="hp")helpClose()};
-$("play3").addEventListener("click",()=>helpFirst("cm"));$("play5").addEventListener("click",()=>helpFirst("vm"));
+$("play5").addEventListener("click",()=>helpFirst("vm"));
 /* installation (version publiée hors de Claude) */
 let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
