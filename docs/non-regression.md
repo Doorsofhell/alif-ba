@@ -308,3 +308,6 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - Guide (carte en haut) : 4 univers, 20 jeux, ouvrent le bon jeu ; Échap/Maison reviennent au parcours.
 - Étapes, progression, Continuer, Jeux, Trésors inchangés.
 - v0.47 : renard dans une bande réservée (bas en portrait, côté gauche si largeur ≥ hauteur), bouton qui clique le « ? » de la section visible. Test chevauchement : tous les .tile de #jx x 3 tailles.
+
+## v0.49 — Mise à jour automatique
+- Nouvelle version déployée : l'app ouverte se recharge une seule fois, sans boucle ; première installation sans rechargement ; hors connexion sans erreur.
