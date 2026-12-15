@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.30 — 15 décembre 2026
+- Nouveau jeu « Trace la lettre » : suis la lettre du doigt, une barre verte se remplit.
+- 3 difficultés × 10 niveaux : modèle visible (Facile), pâle (Moyen), puis qui disparaît (Difficile).
+
 ## v0.28.3 — 15 décembre 2026
 - C'était la lettre ث qui se prononçait « k » : son nom et ses syllabes ثَ ثِ ثُ ثْ passent par la voix de synthèse et sortent des jeux de syllabes en attendant un nouvel enregistrement. Les syllabes de ت reviennent dans les jeux.
 
