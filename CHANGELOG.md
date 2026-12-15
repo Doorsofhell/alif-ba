@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.45 — 16 décembre 2026
+- Renard : emplacement réservé (bande en bas, ou à gauche en paysage), jamais de chevauchement ; toucher le renard = aide du jeu.
+
 ## v0.46 — 16 décembre 2026
 - Trace la lettre : lettre centrée et réduite si besoin, elle ne touche plus les bords.
 

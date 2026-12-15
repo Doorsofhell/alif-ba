@@ -301,3 +301,4 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Aucun défilement (390×844, 844×390, 1200×800, clair/sombre) ; choix ≥ 48 px.
 
 - v0.44 : renard expressif (#mas, coin bas-gauche, MutationObserver sur yes/ok/no/shk, MG = ids des sections de jeux + lv). Vérifier qu il ne masque aucun bouton.
+- v0.45 : renard dans une bande réservée (bas en portrait, côté gauche si largeur ≥ hauteur), bouton qui clique le « ? » de la section visible. Test chevauchement : tous les .tile de #jx x 3 tailles.
