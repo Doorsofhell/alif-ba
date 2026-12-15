@@ -277,3 +277,6 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.35 — Pêche aux lettres : poissons et canne (15/12/2026)
 - [ ] Poissons reconnaissables (queue, œil), lettre jamais inversée ; bonne réponse : la ligne accroche et remonte le poisson ; mauvaise : poisson grisé, partie continue ; ≥ 80 px, sans défilement (390×844, 844×390).
+
+## v0.38 — Pêche : décor, mouvement, hameçon (15/12/2026)
+- [ ] Poissons plus bas, en mouvement continu sur toute la largeur ; ligne avec hameçon qui accroche et remonte le poisson ; décor sans défilement ni coupure à 390×844 et 844×390 (5 poissons) ; ≥ 80 px.
