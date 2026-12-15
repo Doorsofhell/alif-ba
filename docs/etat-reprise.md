@@ -20,6 +20,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.22 | Jeu « Vrai ou faux » (3 difficultés × 10 niveaux, progression par profil `alifba.vf_nv.<id>`) + section Loto refermée (cachait Chasse aux points) | livrée (PR #27) |
 | v0.24 | Jeu « Lettres qui tombent » : 3 difficultés × 10 niveaux (section #fq, tuile #play6, clés alifba.tombent_prog / tombent_best) | voir PR |
 | v0.27 | Touche Retour du téléphone = écran précédent (popstate → Échap, garde history si hors écran principal) ; version à côté du titre (#vno3) | voir PR |
+| v0.44 | Renard expressif #mas (états attente/réflexion/succès/échec via data-s, FOXE(s), MAS.set) ; réagit aux classes yes/ok/no/shk dans les sections de jeux (MG) ; option Réglages « mas » | testé Playwright 390×844, 844×390, 1200×800 |
 | v0.26 | 3 difficultés × 10 niveaux pour Écoute et touche, Ballons, Arrose, Voyelle magique (Défi), Maison : écran commun #lv (lvOpen/lvCur/lvEnd, LVG), clé alifba.niv.<profil>.<jeu> | voir PR |
 | v0.32 | Train des formes : Facile intrus de forme, Moyen/Difficile position de la lettre (début/milieu/fin) ; poissons ≥ 80 px paysage ; panneau de fin .xe[hidden] corrigé | voir PR |
 | v0.31 | Jeux Pêche aux lettres (xp), Train des formes (xt), Chanson de l'alphabet (xc) : 3 × 10 niveaux via #lv, sections créées en JS (bloc « v0.29 »), clé alifba.niv.<profil>.<xp/xt/xc> | voir PR |

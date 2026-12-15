@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.44 — 15 décembre 2026
+- Renard expressif (attente, réflexion, succès, échec) en coin des jeux ; réglable dans Parents > Réglages.
+
 ## v0.43 — 15 décembre 2026
 - Nouveau jeu « Mot mystère » : retrouver la ou les lettres manquantes d'un mot (Facile 1 lettre ; Moyen lettres sœurs ; Difficile 2 lettres sans image). 3 difficultés × 10 niveaux.
 
