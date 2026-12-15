@@ -294,3 +294,8 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Course : lettre (Facile), syllabe (Moyen/Difficile) ; bonne carte = le chameau avance, mauvaise = grise ; rival gris dès Moyen ; fin Bravo.
 - [ ] Labyrinthe : cases qui brillent = touchables ; lettre suivante dans l'ordre de l'alphabet ; Difficile sans lettre affichée (audio) ; fin Bravo.
 - [ ] Aucun défilement, rien de coupé (390×844, 360×640, 844×390, 1200×800, clair/sombre) ; cases ≥ 48 px ; « ? », Maison, Réécouter.
+
+## v0.43 — Mot mystère
+- [ ] Tuile « Mot mystère » → #lv, 3×10 niveaux, étoiles, déblocage ; « ? », Maison, Réécouter (dit le mot).
+- [ ] Facile/Moyen : image + 1 trou ; Difficile : 2 trous, sans image, la 2e lettre se choisit après la 1re ; mot complet dit à la fin.
+- [ ] Aucun défilement (390×844, 844×390, 1200×800, clair/sombre) ; choix ≥ 48 px.

@@ -806,6 +806,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <button class="tile" id="xpe" style="--c:#2f8cff" aria-label="Pêche aux lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24q10-14 24 0-14 14-24 0z" fill="#ffc23a"/><path d="M30 24l11-9v18z" fill="#ff6b5b"/><circle cx="14" cy="22" r="2.2" fill="#2a1f3d"/></svg></span><span>Pêche aux lettres</span></button>
     <button class="tile" id="xtr" style="--c:#ff6b5b" aria-label="Train des formes"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="16" width="18" height="16" rx="4" fill="#2f8cff"/><rect x="25" y="16" width="18" height="16" rx="4" fill="#ffc23a"/><circle cx="11" cy="36" r="4" fill="#2a1f3d"/><circle cx="36" cy="36" r="4" fill="#2a1f3d"/></svg></span><span>Train des formes</span></button>
     <button class="tile" id="xch" style="--c:#8a5cf6" aria-label="Chanson de l'alphabet"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="16" cy="34" rx="7" ry="5" fill="#fff"/><path d="M22 34V10l16 5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="34" cy="31" rx="6" ry="4.5" fill="#fff"/><path d="M40 31V15" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span><span>Chanson de l'alphabet</span></button>
+    <button class="tile" id="xmy" style="--c:#8a5cf6" aria-label="Mot mystère"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="14" width="12" height="20" rx="4" fill="#fff"/><rect x="18" y="14" width="12" height="20" rx="4" fill="#ffc23a" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><rect x="32" y="14" width="12" height="20" rx="4" fill="#fff"/><text x="24" y="31" font-size="16" font-weight="800" text-anchor="middle" fill="#2a1f3d">?</text></svg></span><span>Mot mystère</span></button>
     <button class="tile" id="xcm" style="--c:#e0a85a" aria-label="Course du chameau"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26c0-6 4-10 8-6 3-5 8-2 9 4 3-1 5 0 7 2l2-9c1-3 4-2 4 1l-1 11c3 2 5 6 5 10v6h-4v-8H20v8h-4v-8h-4v8H8z" fill="#fff"/><path d="M4 41h40" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg></span><span>Course du chameau</span></button>
     <button class="tile" id="xlb" style="--c:#20b486" aria-label="Labyrinthe alphabet"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h36v36H6zM6 18h24M18 30h24M18 18v12M30 6v12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="36" r="3.4" fill="#ffc23a"/></svg></span><span>Labyrinthe alphabet</span></button>
   </div>
@@ -1193,6 +1194,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.43",d:"15 décembre 2026",n:["Nouveau jeu « Mot mystère » : un mot-image avec une lettre manquante, à retrouver parmi plusieurs lettres. Moyen : lettres sœurs. Difficile : deux lettres manquent, sans image. 3 difficultés de 10 niveaux."]},
  {v:"0.42",d:"15 décembre 2026",n:["Pêche aux lettres : un décor (ciel, soleil, nuage, bateau, sable, algues), des poissons plus bas qui nagent sur toute la largeur et bougent de haut en bas, et une canne à pêche avec un vrai hameçon."]},
  {v:"0.41",d:"15 décembre 2026",n:["Nouveau jeu « Course du chameau » : écoute une lettre (Facile) ou une syllabe (Moyen, Difficile) et touche la bonne carte pour faire avancer ton chameau jusqu'à l'oasis.","Nouveau jeu « Labyrinthe alphabet » : guide le chameau dans le labyrinthe en suivant les lettres dans l'ordre de l'alphabet.","Les deux jeux ont 3 difficultés de 10 niveaux et leur tuile dans Jeux."]},
  {v:"0.40",d:"15 décembre 2026",n:["Pêche aux lettres : le poisson touché s'arrête, l'hameçon se plante dans sa bouche et la ligne le remonte avec lui, bien synchronisés."]},
@@ -2197,7 +2199,7 @@ const HELP={
  fq:{t:"Lettres qui tombent",ic:"play6",l:["Écoute bien la lettre.","Choisis Facile, Moyen ou Difficile, puis un niveau.","Touche le fruit qui a cette lettre : il tombe dans le panier du renard.","Pas de panique : les fruits retombent du ciel !"],say:()=>tSay()},
  lv:{t:"Choisis ton niveau",ic:"play",l:["Choisis Facile, Moyen ou Difficile.","Touche un niveau : les niveaux gagnés ont des étoiles.","Touche Jouer ! Gagne un niveau pour ouvrir le suivant."],say:()=>{}}};
 /* v0.29 : Pêche aux lettres (xp), Train des formes (xt), Chanson de l'alphabet (xc) — 3 difficultés × 10 niveaux via l'écran commun #lv */
-const XS={xp:{t:"Pêche aux lettres",ic:"xpe"},xt:{t:"Train des formes",ic:"xtr"},xc:{t:"Chanson de l'alphabet",ic:"xch"},xr:{t:"Course du chameau",ic:"xcm"},xl:{t:"Labyrinthe alphabet",ic:"xlb"}};
+const XS={xp:{t:"Pêche aux lettres",ic:"xpe"},xt:{t:"Train des formes",ic:"xtr"},xc:{t:"Chanson de l'alphabet",ic:"xch"},xr:{t:"Course du chameau",ic:"xcm"},xl:{t:"Labyrinthe alphabet",ic:"xlb"},xm:{t:"Mot mystère",ic:"xmy"}};
 const XHM='<svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg>',
  XAG='<svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  XSP='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -2213,7 +2215,7 @@ for(const g in XS){const s=document.createElement("section");s.className="ov xg"
  s.querySelector(".xa").onclick=e=>{const b=e.target.closest("button");if(b&&X&&X.g===g&&!X.busy&&!b.classList.contains("no"))XR[g].pick(b,X.t[X.i])}}
 const xLet=id=>byId[id],xHear=(o,b)=>{play(o.audio&&o.audio.lettre,NOMS_AR[o.id-1]);b&&bump(b)};
 function xStart(g){const cf=lvCur(g),{d,n}=cf,tr=lvTour(order,n);
- X={g,d,n,i:0,stars:0,first:0,miss:false,busy:false,tok:0,t:g==="xp"?tr.t.map(l=>({l,c:shuf([l,...lvDis(l,tr.pool,[3,4,5][d-1]-1,d===3)])})):g==="xt"?xtBuild(d,n):g==="xc"?xcBuild(d,n):g==="xr"?xrBuild(d,n):xlBuild(d,n)};
+ X={g,d,n,i:0,stars:0,first:0,miss:false,busy:false,tok:0,t:g==="xp"?tr.t.map(l=>({l,c:shuf([l,...lvDis(l,tr.pool,[3,4,5][d-1]-1,d===3)])})):g==="xt"?xtBuild(d,n):g==="xc"?xcBuild(d,n):g==="xr"?xrBuild(d,n):g==="xl"?xlBuild(d,n):xmBuild(d,n)};
  const s=xS();s.hidden=false;s.querySelector(".xe").hidden=true;s.querySelector(".xz").hidden=false;xRound()}
 function xRound(){const s=xS(),r=X.t[X.i];X.miss=false;X.busy=false;X.tok++;s.querySelector(".xm").textContent="";
  s.querySelector(".xpr").innerHTML=X.t.map((_,k)=>`<i class="${k<X.i?"ok":k===X.i?"now":""}"></i>`).join("");
@@ -2323,7 +2325,20 @@ XR.xr={draw(r,s){const a=s.querySelector(".xa");s.querySelector(".xqc").textCont
 XR.xl={draw(r,s){const m=r.m,cl=byId[m.s+r.k];s.querySelector(".xqc").innerHTML=X.d<3?`Après <b class="ar mbl" lang="ar">${esc(cl.lettre)}</b>, quelle lettre vient ?`:"Quelle lettre vient après celle que tu entends ?";xlRender(r,r.k)},
   say(r){xHear(byId[r.m.s+r.k],xS().querySelector(".xsp"))},
   pick(b,r){const m=r.m,c=+b.dataset.c,ok=c===m.path[r.k+1],o=byId[m.lt[c]];xHear(o);xAns(b,ok,m.s+r.k+1,o.id,"");if(ok)xlRender(r,r.k+1)}};
+/* v0.43 : Mot mystère (xm) — lettres manquantes à choisir ; Difficile = 2 lettres, sans image */
+function xmBuild(d,n){const ws=xtWords(n),out=[];let t=shuf(ws);while(t.length<ROUNDS)t=t.concat(shuf(ws));
+ for(const m of t.slice(0,ROUNDS)){const L=[...m.b].map(c=>byCh[c]),nh=d===3&&L.length>=4?2:1,h=shuf(L.map((_,i)=>i)).slice(0,nh).sort((a,b)=>a-b);out.push({m,L,h,s:0})}return out}
+function xmCur(r){return r.L[r.h[r.s]]}
+function xmCh(r){const l=xmCur(r),pool=order.filter(o=>!r.L.some((x,i)=>x.id===o.id&&!r.h.includes(i)||false)||o.id===l.id);return shuf([l,...lvDis(l,pool,[2,3,4][X.d-1],X.d>1)])}
+XR.xm={draw(r,s){const m=r.m;s.querySelector(".xqc").innerHTML=(X.d<3?`<img class="xim" src="${esc(m.image)}" alt="" draggable="false">`:"")+`<span>${X.d<3?"Quelle lettre manque ?":`Écoute le mot : ${r.h.length} lettres manquent.`}</span>`;
+  s.querySelector(".xa").innerHTML=`<div class="wgs" dir="rtl">`+r.L.map((o,k)=>{const hi=r.h.indexOf(k),hole=hi>=r.s;return`<span class="wg ${hole&&hi===r.s?"lit":hole?"dim":""}" style="--c:${COLS[k%6]};--dl:${-k*.3}s"><b class="ar" lang="ar">${hole?"؟":esc(o.lettre)}</b></span>`}).join("")+`</div><div class="pos" id="xmc">`+xmCh(r).map((o,k)=>`<button class="xb" data-id="${o.id}" style="--c:${COLS[k%6]}" aria-label="Lettre ${k+1}"><b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("")+`</div>`},
+  say(r){play(r.m.au,r.m.arabe);bump(xS().querySelector(".xsp"))},
+  pick(b,r){const o=xLet(+b.dataset.id),l=xmCur(r);xHear(o);
+   if(o.id===l.id&&r.s<r.h.length-1){b.classList.add("yes");chime();mark(l);r.s++;X.busy=true;setTimeout(()=>{if(X&&X.g==="xm"&&!xS().hidden){X.busy=false;XR.xm.draw(r,xS())}},900);return}
+   if(o.id===l.id){r.s=r.h.length;xS().querySelector(".wgs").innerHTML=r.L.map((x,k)=>`<span class="wg" style="--c:${COLS[k%6]};animation:none"><b class="ar" lang="ar">${esc(x.lettre)}</b></span>`).join("")}
+   xAns(b,o.id===l.id,l.id,o.id,"Le mot est complet !");if(o.id===l.id)setTimeout(()=>X&&!xS().hidden&&play(r.m.au,r.m.arabe),700)}};
 Object.assign(HELP,{
+ xm:{t:"Mot mystère",ic:"xmy",l:["Écoute le mot : une lettre se cache.","Touche la lettre qui manque pour compléter le mot.","Difficile : deux lettres manquent, et il n'y a plus d'image : écoute bien !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xm"&&!X.busy&&XR.xm.say(X.t[X.i])},
  xp:{t:"Pêche aux lettres",ic:"xpe",l:["Écoute bien la lettre.","Touche le poisson qui porte cette lettre : tu l'attrapes !","Le haut-parleur jaune répète le son.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xp"&&!X.busy&&XR.xp.say(X.t[X.i])},
  xt:{t:"Train des formes",ic:"xtr",l:["Facile : touche le wagon qui n'est pas comme les autres (presque tous ont la même forme).","Moyen : le train est un mot. Touche la lettre du début, du milieu ou de la fin.","Difficile : une lettre est allumée. Dis si elle est au début, au milieu ou à la fin du mot.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xt"&&!X.busy&&XR.xt.say(X.t[X.i])},
  xr:{t:"Course du chameau",ic:"xcm",l:["Écoute bien : une lettre, ou une syllabe aux niveaux Moyen et Difficile.","Touche la bonne carte : ton chameau avance vers l'oasis !","Une erreur ? Il attend, essaie encore.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xr"&&!X.busy&&XR.xr.say(X.t[X.i])},
@@ -2680,7 +2695,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
   else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf sl fq zt lv".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
 /* v0.27 : touche Retour du téléphone = écran précédent (comme Échap) ; sur l'écran principal, elle quitte */
-const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl hp nv cv pp lv".split(" ");
+const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm hp nv cv pp lv".split(" ");
 const atRoot=()=>SCR.every(i=>!$(i)||$(i).hidden);
 const guard=()=>{if(!atRoot()&&!(history.state&&history.state.ab))history.pushState({ab:1},"")};
 ["click","keyup"].forEach(t=>document.addEventListener(t,()=>setTimeout(guard),true));
