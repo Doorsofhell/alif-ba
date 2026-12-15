@@ -1,5 +1,11 @@
 # Nouveautés
 
+## v0.12 — 15 décembre 2026
+- Nouveau chapitre « Le village des voyelles » en 6 étapes : kasra (le petit trait dessous), damma (le petit rond), le défi des voyelles, les lettres د ر و, les lettres qui ne donnent pas la main, puis lire وَلَد.
+- Le parcours passe tout seul d'un chapitre à l'autre ; chaque chapitre a sa page dans le petit livre.
+- Ballons de syllabes et Voyelle magique servent maintenant aussi dans les étapes, avec seulement les voyelles déjà apprises.
+- Conseils de prononciation plus clairs pour ح ص ض ع ; ضِرْس est traduit « molaire ».
+
 ## v0.11 — 15 décembre 2026
 - Nouvelle aventure : l'accueil devient une carte « Le jardin des lettres » en 7 étapes, avec l'étape du moment qui brille (« À toi ! ») et le renard compagnon.
 - Un seul gros bouton Commencer puis Continuer choisit la bonne activité : étape suivante, consolidation si c'était difficile, ou petite révision des lettres à revoir.

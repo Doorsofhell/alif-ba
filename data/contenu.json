@@ -234,7 +234,7 @@
       "lettre": "ح",
       "nom": "ḥâ'",
       "translitteration": "ḥ",
-      "son_enfant": "Un « h » soufflé fort du fond de la gorge, comme quand on fait de la buée sur une vitre : « hhha ».",
+      "son_enfant": "Un souffle chaud et serré au milieu de la gorge, plus fort qu'un « h » et sans racler : « ḥa ».",
       "niveau": 2,
       "se_lie_a_gauche": true,
       "formes": {
@@ -594,7 +594,7 @@
       "lettre": "ص",
       "nom": "ṣâd",
       "translitteration": "ṣ",
-      "son_enfant": "Un « s » gros et grave, la langue bien basse, comme un gros serpent.",
+      "son_enfant": "Un « s » épais : la langue reste basse et la bouche s'arrondit un peu ; plus grave que س.",
       "niveau": 2,
       "se_lie_a_gauche": true,
       "formes": {
@@ -639,7 +639,7 @@
       "lettre": "ض",
       "nom": "ḍâd",
       "translitteration": "ḍ",
-      "son_enfant": "Un « d » gros et grave, la bouche bien ronde.",
+      "son_enfant": "Un « d » épais : la langue appuie en arrière et la bouche s'arrondit un peu ; plus grave que د.",
       "niveau": 2,
       "se_lie_a_gauche": true,
       "formes": {
@@ -674,7 +674,7 @@
         {
           "arabe": "ضِرْس",
           "translitteration": "ḍirs",
-          "francais": "dent",
+          "francais": "molaire",
           "image": "img/15_3.svg"
         }
       ]
@@ -774,7 +774,7 @@
       "lettre": "ع",
       "nom": "ʿayn",
       "translitteration": "ʿ",
-      "son_enfant": "Un « a » serré tout au fond de la gorge. Le son le plus difficile : on écoute et on imite.",
+      "son_enfant": "On serre le milieu de la gorge en disant « a ». Ce n'est pas un simple « a » : on écoute et on imite.",
       "niveau": 2,
       "se_lie_a_gauche": true,
       "formes": {

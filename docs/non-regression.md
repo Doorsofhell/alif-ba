@@ -124,3 +124,10 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] Profils séparés (alifba.p.<id>) ; anciennes étoiles « entendues » conservées, jamais converties en acquis.
 - [ ] Coin des parents (appui 2 s sur Parents) : suivi, ajout d'un enfant, effacement en 2 touchers.
 - [ ] Aucun défilement ni contenu coupé : 390×844, 844×390, 768×1024, 1280×800, 360×640, clair et sombre.
+
+## v0.12 — Chapitre 2 « Le village des voyelles » (15/12/2026)
+- [ ] Après le chapitre 1, Continuer ouvre le chapitre 2 et la carte montre ce chapitre ; flèches pour revoir le chapitre 1 ; chapitre 3 « Bientôt ».
+- [ ] Clés de progression : chapitre 1 = "0".."6" (inchangées), chapitre 2 = "1.0".."1.5" ; pages du livre dans pgs.
+- [ ] Démonstrations kasra / damma (lettre nue ← lettre voyellée, son de la syllabe) ; Ballons limités aux voyelles apprises ; Voyelle magique défi à 3 voyelles.
+- [ ] Carte : le chemin s'arrête au petit livre quel que soit le nombre d'étapes.
+- [ ] Jeux libres Ballons et Voyelle magique inchangés.
