@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.15 — 15 décembre 2026
+- Coin des parents : nouveau « Tableau de bord » avec les lettres acquises, le temps de jeu des 7 derniers jours, la part réussie sans aide et les points faibles (lettres à revoir, confusions, syllabes difficiles).
+
 ## v0.14.1 — 15 décembre 2026
 - Construis le mot : toujours des lettres en trop (2 au niveau 1, 3 ensuite), l'enfant cherche la bonne.
 - Erreur : la case tremble en rouge et la lettre retourne dans le plateau ; l'enfant cherche la bonne (la manche ne compte pas comme réussie du premier coup).
