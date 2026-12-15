@@ -38,6 +38,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - Pas encore d'étape dans le parcours (à prévoir quand ت ث arriveront dans un chapitre).
 
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
+- v0.23 : Échap depuis Memory (choix et partie), Écoute et touche, Loto, Construis le mot, Vrai ou faux → Jeux puis parcours ; Échap dans une étape → carte.
 - v0.15 : tableau de bord sans défilement à 5 tailles × clair/sombre, sans erreur console ; compteur de temps vérifié avec horloge simulée.
 - v0.20 : Memory Facile 1→10 joué (déblocage niveau par niveau), erreur de paire, Difficile niveau 10 (16 cartes) à 6 tailles × clair/sombre, 7 jeux libres ouverts/fermés sans erreur JS.
 - v0.13 : 18 étapes des 3 chapitres jouées de bout en bout ; page Vérifier les sons sans débordement.

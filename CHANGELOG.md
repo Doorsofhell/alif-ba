@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.23 — 15 décembre 2026
+- Sur ordinateur, la touche Échap dans un jeu ou sur l'écran de choix des niveaux ramène à la page Jeux (avant, elle renvoyait jusqu'au parcours).
+
 ## v0.22 — 15 décembre 2026
 - Nouveau jeu « Vrai ou faux » : une lettre s'affiche, la voix dit un son. C'est le même ? Touche le vert (vrai) ou le rouge (faux).
 - Les pièges utilisent les lettres sœurs (ب ت ث…) pour bien entendre la différence ; après une réponse, on réentend la lettre affichée.
