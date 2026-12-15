@@ -22,7 +22,10 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - v0.14 : trOpen() / #tr (Trésors) ; CA()/sayC() = consignes lues seulement si alifba.consignes_auto ; HELP.home/jx/pth/ov/win/tr. Le fil « Défi du jour + récompenses » complète #tr (badges, série, clé r).
 - Build : tools/build.py injecte désormais formes et se_lie_a_gauche.
 
+- v0.15 Tableau de bord parent : fenêtre #tb (tbOpen) depuis Parents ; temps actif P.t[date] en secondes (60 jours max), compté par tranches de 15 s si visible et touché < 60 s.
+
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
+- v0.15 : tableau de bord sans défilement à 5 tailles × clair/sombre, sans erreur console ; compteur de temps vérifié avec horloge simulée.
 - v0.13 : 18 étapes des 3 chapitres jouées de bout en bout ; page Vérifier les sons sans débordement.
 - v0.12 : chapitres 1 et 2 joués de bout en bout (13 étapes) ; erreurs → consolidation puis suite ; carte et démos sans débordement (390×844, 844×390, 360×640).
 - Chapitre 1 joué de bout en bout (7 étapes, enchaînements, réussite, page du livre, carte finale).

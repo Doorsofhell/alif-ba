@@ -149,3 +149,10 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Lâcher une mauvaise lettre sur une case : la lettre tremble, la case tremble en rouge, la lettre retourne dans le plateau ; rien ne se place tout seul.
 - [ ] Lâcher une lettre hors des cases : elle revient, sans compter d'erreur.
 - [ ] Le plateau de lettres tient sans défilement aux 6 tailles.
+## v0.15 — Tableau de bord parent (15/12/2026)
+- [ ] Coin des parents > « Tableau de bord » ouvre une fenêtre au nom de l'enfant : lettres acquises x/N, minutes des 7 derniers jours, % réussi sans aide.
+- [ ] Graphique des minutes par jour (7 barres, « auj. » en gras) ; toucher une barre affiche le jour et les minutes.
+- [ ] Points faibles : lettres à revoir, confusions, syllabes ou mots difficiles (4 au plus) ; sinon « Aucun point faible repéré ».
+- [ ] Lettres du parcours avec symbole ✓ • ↻ ○ et légende ; arabe en rtl, harakat lisibles.
+- [ ] Le temps ne compte que si l'appli est visible et touchée dans la dernière minute (par tranches de 15 s, par profil).
+- [ ] Aucun défilement ni contenu coupé (5 tailles × clair/sombre) ; ✕ et Échap ferment.
