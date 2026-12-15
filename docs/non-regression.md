@@ -252,6 +252,9 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Progression existante conservée (clés loto_prog, tombent_prog/tombent_best, memory_prog, points_prog, vf_nv.<profil>) ; difficultés encore fermées grisées (Lettres qui tombent, Chasse aux points).
 - [ ] Fin de partie : « Choisir un niveau » (Loto, Lettres qui tombent, Chasse aux points) et Retour/Niveaux (Memory) ouvrent l'écran commun ; Échap ferme l'écran puis revient à Jeux.
 - [ ] Sans défilement ni contenu coupé : 360×640, 390×844, 844×390, 768×1024, 1280×800, clair et sombre.
+
+## v0.28.1 — ت sans « k » (15/12/2026)
+- [ ] Aucun fichier Antura de ت (lettre_03, syllabe_03_*) n'est joué : Ballons, Voyelle magique, Loto, Vrai ou faux, Vérifier les sons ne proposent pas ت avec voyelle ; la fiche ت passe par la synthèse.
 ## v0.29 — Construis le mot : 3 difficultés × 10 niveaux (15/12/2026)
 Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvre l'écran de choix commun.
 - [ ] La tuile ouvre l'écran de niveaux (Facile/Moyen/Difficile, 10 niveaux) ; Jouer lance le niveau choisi ; aide au premier Jouer.

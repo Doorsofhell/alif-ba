@@ -2,6 +2,8 @@
 
 ## v0.29 — 15 décembre 2026
 - Construis le mot : écran de choix commun, 3 difficultés × 10 niveaux. Facile : 1 lettre manquante (pointillé aux niveaux 1-3), puis 2. Moyen : mots de 3 lettres, puis de 4 lettres, lettres sœurs en piège. Difficile : voyelles seules (1-3), lettres puis voyelles (4-7), dictée sans image (8-10).
+## v0.28.1 — 15 décembre 2026
+- La lettre ت ne se prononce plus « k » : ses syllabes تَ تِ تُ تْ, dont l'enregistrement était fautif, sont retirées des jeux en attendant un nouvel enregistrement.
 
 ## v0.28 — 15 décembre 2026
 - Un seul écran pour choisir son niveau dans tous les jeux : Loto des sons, Memory des lettres, Chasse aux points, Vrai ou faux et Lettres qui tombent utilisent maintenant le même écran que les autres jeux (Facile, Moyen, Difficile, 10 niveaux, étoiles, gros bouton Jouer).
