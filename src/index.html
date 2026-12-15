@@ -27,6 +27,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 header{display:flex;align-items:center;gap:12px;padding:14px max(16px,4vw) 6px;max-width:720px;margin:0 auto}
 header h1{margin:0;white-space:nowrap;font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:800;display:flex;align-items:baseline;gap:10px}
 header h1 .ar{color:var(--coral);font-size:.95em}
+header .hv{font-size:12px;font-weight:700;opacity:.55;align-self:flex-end;margin:0 0 6px -6px;white-space:nowrap}
 .sp{flex:1}
 .t{position:relative;aspect-ratio:1;border-radius:24px;background:var(--c);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000);display:grid;place-items:center;transition:transform .12s}
 .t:active,.t.on{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 70%,#000)}
@@ -668,7 +669,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 </head>
 <body>
 <header>
-  <h1><span class="ar" lang="ar">أَلِف بَاء</span></h1>
+  <h1><span class="ar" lang="ar">أَلِف بَاء</span></h1><span class="hv" id="vno3" dir="ltr"></span>
   <span class="sp"></span>
 <button class="rb hlp" data-h="home" aria-label="Aide"><b>?</b></button>
   <button class="pch" id="prof" aria-label="Changer d'enfant"><span class="av" id="pav"></span><span id="pnm"></span></button>
@@ -1037,6 +1038,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.27",d:"15 décembre 2026",n:["Sur téléphone, la touche Retour ramène à l'écran d'avant (jeu, niveaux, fiche, coin des parents…) au lieu de fermer l'application. Sur l'écran principal, elle quitte comme avant.","Le numéro de version s'affiche à côté du titre, en haut de l'écran."]},
  {v:"0.26.1",d:"15 décembre 2026",n:["La lettre ت se prononce bien « tâ' » partout : l'ancien enregistrement, qui s'entendait « kâf », est remplacé par la voix de l'appareil en attendant un nouvel enregistrement."]},
  {v:"0.26",d:"15 décembre 2026",n:["Écoute et touche, Ballons de syllabes, Arrose la lettre, Voyelle magique (Défi) et La maison des lettres ont maintenant 3 difficultés de 10 niveaux : Facile, Moyen, Difficile.", "À chaque niveau, de nouvelles lettres arrivent (dans l'ordre d'apprentissage) et les anciennes sont révisées.", "Moyen : 4 choix au lieu de 3. Difficile : des lettres sœurs (ب ت ث…) parmi les choix, plus d'images ni de couleurs qui aident, fleurs plus rapides, ballons qui mélangent lettres et voyelles.", "Un niveau réussi (6 bonnes réponses du premier coup sur 10) donne jusqu'à 3 étoiles et ouvre le suivant ; Rejouer lance directement le niveau suivant. La progression est gardée pour chaque enfant."]},
  {v:"0.25",d:"15 décembre 2026",n:["Les noms arabes dans les consignes (fatha, kasra, damma, soukoun) sont maintenant dits par une vraie voix arabe enregistrée, au milieu de la phrase en français, au lieu d'être lus « à la française ».","Touchez la consigne écrite pour la réentendre depuis le début. Elle s'arrête dès qu'on change d'écran.","Parents : Vérifier les sons > Termes pour écouter et signaler les 33 noms (lettres et signes)."]},
@@ -1083,7 +1085,7 @@ const order=DATA.ordre_apprentissage.map(i=>byId[i]);
 let heard=new Set(store.get("entendues",[]));
 let cur=0;
 
-$("vno").textContent="v"+CUR;$("vno2").textContent="v"+CUR;
+$("vno").textContent="v"+CUR;$("vno2").textContent="v"+CUR;$("vno3").textContent="v"+CUR;
 $("ndot").hidden=store.get("vue","")===CUR;
 $("nvl").innerHTML=VERSIONS.slice(0,2).map(x=>`<li><span class="v">v${esc(x.v)}</span><span class="d">${esc(x.d)}</span><ul>${x.n.map(t=>`<li style="background:none;padding:0">${esc(t)}</li>`).join("")}</ul></li>`).join("");
 
@@ -1918,7 +1920,6 @@ document.addEventListener("keydown",e=>{
   if(!$("ym").hidden){if(e.key==="Escape")$("ysel").hidden?yOpen():yClose();return}
   if(!$("pc").hidden){if(e.key==="Escape")kClose();return}
   if(!$("vf").hidden){if(e.key==="Escape")vfClose();return}
-  if($("ov").hidden)return;
   if($("ov").hidden){if(!$("pth").hidden&&e.key==="Escape")goHome();return}
   if(e.key==="Escape")close();
   else if(e.key==="ArrowLeft")show(cur+1);
@@ -2218,6 +2219,12 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)
   if(!$("tb").hidden)$("tb").hidden=true;else if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
   else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf fq lv".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
+/* v0.27 : touche Retour du téléphone = écran précédent (comme Échap) ; sur l'écran principal, elle quitte */
+const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq mm lm pc ym vf hp nv cv pp lv".split(" ");
+const atRoot=()=>SCR.every(i=>!$(i)||$(i).hidden);
+const guard=()=>{if(!atRoot()&&!(history.state&&history.state.ab))history.pushState({ab:1},"")};
+["click","keyup"].forEach(t=>document.addEventListener(t,()=>setTimeout(guard),true));
+window.addEventListener("popstate",()=>{if(atRoot())return;document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));setTimeout(guard,50)});
 CHI=nextAct().c;renderMap();rwBar();
 if(!PID)setTimeout(()=>pfOpen(false),300);
 }

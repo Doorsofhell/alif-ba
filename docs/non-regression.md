@@ -241,3 +241,8 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 ## v0.26.1 — Son de ت (15/12/2026)
 - [ ] Partout où la lettre ت est dite (fiche, Écoute et touche, Chasse aux points, Maison, Arrose, Loto, Memory, consignes), on entend « tâ' » (voix de l'appareil), jamais « kâf » ; aucun appel à audio/lettre_03.mp3.
 - [ ] tools/build.py accepte un terme du lexique sans fichier (audio null) ; les autres fichiers manquants font toujours échouer le build.
+
+## v0.27 Touche Retour et version
+- [ ] Retour (history.back) dans un jeu, l'écran des niveaux, la fiche lettre, Jeux, Trésors, une étape, l'aide, le coin des parents : revient à l'écran d'avant, comme Échap.
+- [ ] Retour sur l'écran principal (carte) : quitte / page précédente du navigateur.
+- [ ] « vX.Y » visible à côté du titre, aucun débordement aux 6 tailles.
