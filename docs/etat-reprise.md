@@ -9,10 +9,11 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.7 à v0.10 | Construis le mot, Arrose la lettre, Voyelle magique, Maison des lettres | livrées |
 | v0.10.1 | Écoute et touche tient en paysage téléphone | livrée (PR #14) |
 | v0.11 | Parcours d'aventure, chapitre 1 « Le jardin des lettres » | livrée (PR #15) |
-| v0.12 | Chapitre 2 « Le village des voyelles », conseils ح ص ض ع, ضِرْس = molaire | voir PR |
+| v0.12 | Chapitre 2 « Le village des voyelles », conseils ح ص ض ع, ضِرْس = molaire | livrée (PR #16) |
+| v0.13 | Chapitre 3 « L'atelier des mots » (soukoun), page parents « Vérifier les sons » | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
-- CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = Bientôt.
+- CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.
 - CHAP : chapitre 1 = ب م ل ج, 7 étapes (découverte, Écoute et touche, Arrose, Maison, fatha + Ballons en mode lettres, formes + Construis niv. 1, assemblage niv. 3, lecture + sens par image). Chapitre 2 « Le village des voyelles » affiché « Bientôt ».
 - Mode étape : variable ST ; les jeux lisent ST.L (lettres), ST.W (mots), ST.nv, ROUNDS ; xEnd → stNext ; xClose → stQuit.
 - Suivi par profil : alifba.profils, alifba.profil, alifba.p.<id> = {s étapes, it items L<id>/S<id><voy>/W<mot>/R<mot>, cf confusions, vu, son, aide, pg}.
@@ -20,15 +21,16 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - Build : tools/build.py injecte désormais formes et se_lie_a_gauche.
 
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
+- v0.13 : 18 étapes des 3 chapitres jouées de bout en bout ; page Vérifier les sons sans débordement.
 - v0.12 : chapitres 1 et 2 joués de bout en bout (13 étapes) ; erreurs → consolidation puis suite ; carte et démos sans débordement (390×844, 844×390, 360×640).
 - Chapitre 1 joué de bout en bout (7 étapes, enchaînements, réussite, page du livre, carte finale).
 - Affichage sans défilement ni contenu coupé : 5 tailles × clair/sombre (carte, Jeux, étape, réussite, parents) ; 7 jeux libres inchangés.
 - Jeux libres : fin, niveaux, retour à Jeux ; toucher-poser dans Construis le mot ; suivi par profil.
 
 ## Reste
-- Chapitre 3 (voyelles longues ا و ي, soukoun, chadda), atelier des mots, bibliothèque.
+- Voyelles longues ا و ي et chadda : en attente d'enregistrements natifs (aucun fichier). Puis tanwin, article, bibliothèque (mots et petites phrases).
 - Animation des raccords dans Construis le mot ; lettres non liantes ا د ذ ر ز و (chapitre 2).
-- Audio : 75 mots sur 84 en synthèse vocale (dont جَبَل, وَلَد du parcours) ; enregistrements à fournir. Fichiers soukoun : décodables, prononciation à contrôler à l'oreille (impossible pour Claude).
+- Audio : 75 mots sur 84 en synthèse vocale (dont جَبَل, وَلَد du parcours) ; enregistrements à fournir. Fichiers soukoun : à contrôler à l'oreille par Youssef via Parents > Vérifier les sons (les signalés sont exclus).
 - Niveaux des jeux libres encore communs à tous les profils.
 - Test sur Android réel et avec les enfants : à faire par Youssef.
 

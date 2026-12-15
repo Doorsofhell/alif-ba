@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.13 — 15 décembre 2026
+- Nouveau chapitre « L'atelier des mots » en 5 étapes : les lettres ك et ز, soukoun (le petit rond qui se tait), le défi des 4 signes, puis assembler et lire كَلْب et مَوْز.
+- Coin des parents : nouvelle page « Vérifier les sons » pour écouter chaque syllabe et signaler un son faux ; il n'est alors plus utilisé dans les exercices notés.
+
 ## v0.12 — 15 décembre 2026
 - Nouveau chapitre « Le village des voyelles » en 6 étapes : kasra (le petit trait dessous), damma (le petit rond), le défi des voyelles, les lettres د ر و, les lettres qui ne donnent pas la main, puis lire وَلَد.
 - Le parcours passe tout seul d'un chapitre à l'autre ; chaque chapitre a sa page dans le petit livre.
