@@ -189,3 +189,9 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Changer vite de mot, de lettre ou d'écran : jamais deux sons en même temps, pas de voix de synthèse qui part après coup, aucune erreur console.
 - [ ] Hors connexion après une première ouverture : les 29 mots enregistrés sont joués depuis le cache.
 - [ ] tools/build.py échoue si un fichier audio référencé manque.
+## v0.20 — Memory des lettres (15/12/2026)
+- [ ] Jeux > Memory : écran de choix Facile / Moyen / Difficile avec « Niveau n / 10 » ; Maison revient à Jeux.
+- [ ] Paires lettre / image du mot ; chaque carte retournée dit la lettre ou le mot ; paire trouvée = cartes vertes, étoile, mot dit ; erreur = les 2 cartes tremblent puis se retournent.
+- [ ] Niveaux (alifba.memory_prog) : Facile 2→6 paires (lettres niveau 1), Moyen 3→6 (toutes), Difficile 4→8 avec lettres sœurs ; 2 étoiles ou plus ouvrent le niveau suivant (bouton flèche verte).
+- [ ] Aide « ? » au premier lancement, Réécouter = dernière carte ; Échap : jeu → choix → Jeux.
+- [ ] 16 cartes sans défilement ni carte < 80 px : 360×640, 390×844, 844×390, 768×1024, 1200×800, 1366×650, clair et sombre.

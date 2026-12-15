@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.20 — 15 décembre 2026
+- Nouveau jeu « Memory des lettres » : retourne les cartes et trouve chaque paire, une lettre et l'image du mot qui commence par elle.
+- Chaque carte parle quand on la retourne : le son de la lettre ou le mot.
+- 3 difficultés de 10 niveaux : Facile (premières lettres), Moyen (toutes les lettres), Difficile (lettres sœurs comme ب ت ث et jusqu'à 8 paires). Un niveau réussi ouvre le suivant.
 ## v0.19 — 15 décembre 2026
 - 29 mots sur 84 ont maintenant une vraie voix arabe enregistrée (20 de plus, dont جَبَل et وَلَد du parcours), même hors connexion.
 - Un son ne peut plus se superposer à un autre quand on change vite d'écran ou de mot.
