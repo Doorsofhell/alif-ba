@@ -311,6 +311,22 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 #kch:has(.ko:nth-child(4)) .ko{width:min(15dvh,30vw);height:min(15dvh,30vw);aspect-ratio:1}
 @media(orientation:landscape){#kch:has(.ko:nth-child(4)) .ko{width:min(30dvh,16vw);height:min(30dvh,16vw)}}
 @media(prefers-reduced-motion:reduce){#pc *{animation:none!important;transition:none!important}}
+/* jeu Sons longs (v0.39) */
+#sl{overflow:hidden}#sl .bar{position:relative;z-index:3}
+#slpr{display:flex;gap:5px;align-items:center}#slpr i{width:18px;height:18px;background:var(--line);clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%)}#slpr i.ok{background:var(--sun)}#slpr i.now{background:var(--coral);transform:scale(1.25)}
+#slst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}#slst svg{width:34px;height:34px}
+#slz{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(20px,3dvh);padding:0 16px 14px}
+#slsp{flex:none;width:min(120px,18dvh);height:min(120px,18dvh);min-width:84px;min-height:84px;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}#slsp svg{width:58%;height:58%}#slsp.pop{animation:pulse .5s}
+#slo{display:flex;gap:min(18px,3vw);justify-content:center;width:100%}
+#slo button{flex:1;max-width:240px;min-width:0;min-height:80px;height:min(30dvh,190px);background:var(--card);border-radius:30px;box-shadow:0 8px 0 var(--line);border:6px solid transparent;font-size:min(22vw,17dvh,110px);line-height:1.8;color:inherit;display:grid;place-items:center;overflow:hidden}
+#slo.c3 button{font-size:min(11vw,11dvh,64px)}#slo.w{flex-direction:column;align-items:center}#slo.w button{width:min(420px,88vw);max-width:none;flex:none;height:auto;min-height:80px;font-size:min(13vw,8dvh,56px)}
+#slo button.yes{border-color:var(--leaf);animation:win .45s}#slo button.shk{animation:shake .45s}#slo.done button:not(.yes){opacity:.45}
+#slm{min-height:2.6em;font-size:20px;font-weight:800;text-align:center;margin:0;max-width:520px}
+@media(orientation:landscape) and (max-height:500px){#slz{flex-direction:row;flex-wrap:wrap;gap:12px 24px}#slo{width:auto;flex:1 1 60%;min-width:0}#slm{flex-basis:100%;min-height:1.4em;font-size:17px}#slo button{height:min(46dvh,150px)}#slo.w{flex-direction:row}#slo.w button{width:auto;flex:1;min-width:0;height:min(40dvh,120px);font-size:min(6vw,12dvh,44px)}#slo.c3 button{font-size:min(7vw,13dvh,60px)}}
+#sle{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}#sle[hidden]{display:none}#sle h2{margin:0;font-size:56px;line-height:1}#sle p{margin:0;font-size:22px;font-weight:800}
+#sle .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}#sle .stars svg{width:44px;height:44px;animation:win .5s backwards}
+#sle .row{display:flex;gap:20px}#sle .rb{width:88px;height:88px}#sle .rb svg{width:48px;height:48px}
+@media(prefers-reduced-motion:reduce){#sl *{animation:none!important;transition:none!important}}
 /* jeu Vrai ou faux (v0.14) */
 #vf{overflow:hidden}#vf .bar{position:relative;z-index:3}
 #vfz{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(18px,2.5dvh);padding:0 16px 14px}
@@ -768,6 +784,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <button class="tile" id="kpt" style="--c:#20b486" aria-label="Chasse aux points"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22q0 12 16 12t16-12" fill="none" stroke="#2a1f3d" stroke-width="5" stroke-linecap="round"/><circle cx="19" cy="12" r="4" fill="#ff6b5b"/><circle cx="29" cy="12" r="4" fill="#ff6b5b"/><circle cx="24" cy="42" r="4" fill="#ff6b5b" opacity=".35"/></svg></span><span>Chasse aux points</span></button>
     <button class="tile" id="trace" style="--c:#ff7a3d" aria-label="Trace la lettre"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c8-18 22-18 32-4" fill="none" stroke="#ff7a3d" stroke-width="6" stroke-linecap="round"/><path d="M8 34c8-18 22-18 32-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="8" cy="34" r="4" fill="#20b486"/><path d="M36 8l6 6-18 18-8 2 2-8z" fill="#ffc23a" stroke="#d79b16" stroke-width="2" stroke-linejoin="round"/></svg></span><span>Trace la lettre</span></button>
     <button class="tile" id="vrai" style="--c:#5b6ee1" aria-label="Vrai ou faux"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="24" r="11" fill="#20b486"/><path d="M9 24l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="24" r="11" fill="#ff6b5b"/><path d="M30 20l8 8M38 20l-8 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span><span>Vrai ou faux</span></button>
+    <button class="tile" id="slt" style="--c:#8a5cf6" aria-label="Sons longs et tanwin"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="14" width="40" height="20" rx="10" fill="#8a5cf6"/><path d="M12 24h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="9" r="3.5" fill="#ffc23a"/></svg></span><span>Sons longs</span></button>
     <button class="tile" id="xpe" style="--c:#2f8cff" aria-label="Pêche aux lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24q10-14 24 0-14 14-24 0z" fill="#ffc23a"/><path d="M30 24l11-9v18z" fill="#ff6b5b"/><circle cx="14" cy="22" r="2.2" fill="#2a1f3d"/></svg></span><span>Pêche aux lettres</span></button>
     <button class="tile" id="xtr" style="--c:#ff6b5b" aria-label="Train des formes"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="16" width="18" height="16" rx="4" fill="#2f8cff"/><rect x="25" y="16" width="18" height="16" rx="4" fill="#ffc23a"/><circle cx="11" cy="36" r="4" fill="#2a1f3d"/><circle cx="36" cy="36" r="4" fill="#2a1f3d"/></svg></span><span>Train des formes</span></button>
     <button class="tile" id="xch" style="--c:#8a5cf6" aria-label="Chanson de l'alphabet"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="16" cy="34" rx="7" ry="5" fill="#fff"/><path d="M22 34V10l16 5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="34" cy="31" rx="6" ry="4.5" fill="#fff"/><path d="M40 31V15" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span><span>Chanson de l'alphabet</span></button>
@@ -839,7 +856,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <div class="row"><button class="rb hlp" data-h="win" aria-label="Aide"><b>?</b></button><button class="rb" id="wre" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rb" id="wmap" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg></button></div>
   </div>
 </section>
-<div id="sn" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="snt"><div class="box"><button class="rb" id="snc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2 id="snt">Vérifier les sons</h2><p class="snh">Touchez pour écouter. Si un son est faux, activez « Signaler » puis touchez-le : il ne sera plus utilisé dans les exercices notés.</p><div class="snv"><button id="snv0" class="on">Soukoun</button><button id="snv1">Fatha</button><button id="snv2">Kasra</button><button id="snv3">Damma</button><button id="snv4">Termes</button><button id="snf" aria-pressed="false">Signaler</button></div><div id="snl"></div></div></div>
+<div id="sn" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="snt"><div class="box"><button class="rb" id="snc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2 id="snt">Vérifier les sons</h2><p class="snh">Touchez pour écouter. Si un son est faux, activez « Signaler » puis touchez-le : il ne sera plus utilisé dans les exercices notés.</p><div class="snv"><button id="snv0" class="on">Soukoun</button><button id="snv1">Fatha</button><button id="snv2">Kasra</button><button id="snv3">Damma</button><button id="snv4">Termes</button><button id="snv5">À contrôler</button><button id="snf" aria-pressed="false">Signaler</button></div><div id="snl"></div></div></div>
 <div id="pq" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="pqt"><div class="box"><button class="rb" id="pqc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2 id="pqt">Réservé aux parents</h2><p class="snh">Répondez pour entrer.</p><p id="pqq"></p><div id="pqa"></div></div></div>
 <div id="tb" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="tbt"><div class="box"><button class="rb" id="tbc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2 id="tbt">Tableau de bord</h2><div id="tbg"></div></div></div>
 <div id="pf" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="pft"><div class="box"><h2 id="pft">Qui joue ?</h2><div id="pfl"></div></div></div>
@@ -1132,9 +1149,31 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     </div>
   </div>
 </section>
+<section class="ov" id="sl" hidden aria-label="Sons longs, tanwin et hamza">
+  <div class="bar" style="align-items:center">
+    <span class="bl2"><button class="rb" id="slcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="sl" aria-label="Comment on joue ?"><b>?</b></button></span>
+    <div id="slpr" aria-hidden="true"></div>
+    <div id="slst" aria-live="polite"></div>
+  </div>
+  <div id="slz">
+    <button id="slsp" aria-label="Réécouter"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div id="slo"></div>
+    <p id="slm" dir="ltr" aria-live="polite"></p>
+  </div>
+  <div id="sle" hidden>
+    <h2 id="sleh">Bravo !</h2>
+    <p id="slel" dir="ltr"></p>
+    <div class="stars" id="slsts"></div>
+    <div class="row">
+      <button class="rb" id="slhm" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
+      <button class="rb again" id="slag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
 <script>
 {
 const VERSIONS=[
+ {v:"0.39",d:"15 décembre 2026",n:["Nouveau jeu « Sons longs » : voyelles longues (ـَا ـِي ـُو), tanwin (ـً ـٍ ـٌ), hamza et ة, avec 3 difficultés de 10 niveaux. Les sons sont en voix de synthèse en attendant des enregistrements natifs : Parents > Vérifier les sons > À contrôler pour les écouter et signaler."]},
  {v:"0.38",d:"15 décembre 2026",n:["Pêche aux lettres : un décor (ciel, soleil, nuage, bateau, sable, algues), des poissons plus bas qui nagent sur toute la largeur et bougent de haut en bas, et une canne à pêche avec un vrai hameçon."]},
  {v:"0.37",d:"15 décembre 2026",n:["Trace la lettre : validation plus tolérante pour un doigt d'enfant (crayon plus large, il suffit de bien suivre le milieu des traits, sans déborder)."]},
  {v:"0.36",d:"15 décembre 2026",n:["Trace la lettre : suivre l'intérieur de la lettre suffit, il n'est plus nécessaire de la remplir entièrement.","Une palette de couleurs permet de choisir la couleur du crayon, comme dans Paint."]},
@@ -2064,6 +2103,57 @@ function vfEnd(){
 function vfClose(){if(ST)setTimeout(stQuit);$("vf").hidden=true;refresh();VF=null;vxStop();$("vrai").focus()}
 $("vfv").onclick=()=>vfPick(true);$("vff").onclick=()=>vfPick(false);$("vfsp").onclick=()=>VF&&!VF.busy&&vfSay();$("vfc").onclick=$("vfsp").onclick;
 $("vrai").onclick=()=>lvOpen("vf");$("vfag").onclick=()=>VF&&VF.d!=null?vfStart(VF.d):lvOpen("vf");$("vfcl").onclick=vfClose;$("vfhm").onclick=vfClose;
+/* jeu Sons longs (v0.39) : voyelles longues, tanwin, hamza, ة ; sons en SYNTHÈSE (à contrôler : Parents > Vérifier les sons > À contrôler) ; 3 difficultés × 10 niveaux */
+const SLD=[{n:"Facile",c:"#20b486"},{n:"Moyen",c:"#2f8cff"},{n:"Difficile",c:"#8a5cf6"}],SLR=8,SLP="بملنتكدرسفقحجع";
+const SLL={a:["َ","ا","le a est long : on le tient plus longtemps."],i:["ِ","ي","le i est long : on le tient plus longtemps."],u:["ُ","و","le ou est long : on le tient plus longtemps."]};
+const SLT={a:["َ","ًA","an","Le petit signe en plus se lit « an »."],i:["ِ","ٍ","in","Le petit signe en plus se lit « in »."],u:["ُ","ٌ","oun","Le petit signe en plus se lit « oun »."]};
+SLT.a[1]="ًا";SLT.i[1]="ٍ";SLT.u[1]="ٌ";
+const SLH=["مَاء","سَمَاء","دُعَاء","هَوَاء","ضِيَاء"],SLW=["مَدْرَسَة","شَجَرَة","وَرْدَة","قِطَّة","سَيَّارَة","مَكْتَبَة","حَدِيقَة","طَاوِلَة","بَطَّة","تُفَّاحَة"];
+const SLV={a:"َ",i:"ِ",u:"ُ"},SLE={a:"أَ",i:"إِ",u:"أُ"},SLN={a:"an",i:"in",u:"oun"};
+const slKo=()=>store.get("sons_ko",[]),slNv=()=>store.get("sl_nv."+(PID||"-"),[1,1,1]),slBk=()=>"sl_best."+(PID||"-");
+const slR=a=>a[Math.random()*a.length|0],SLK="aiu".split("");
+/* liste des sons à contrôler : [clé, écrit, dit, intitulé] */
+const SLALL=[...SLK.map(k=>["Sl"+k,"ب"+SLV[k]+SLL[k][1],"ب"+SLV[k]+SLL[k][1],"Voyelle longue "+k]),...SLK.map(k=>["St"+k,"ب"+SLT[k][1],"ب"+SLV[k]+"نْ","Tanwin "+SLN[k]]),...SLK.map(k=>["Sh"+k,SLE[k],SLE[k],"Hamza "+k]),...SLH.map(w=>["Sw"+w,w,w,"Hamza finale"]),...SLW.map(w=>["Sw"+w,w,w,"ة finale"])];
+function slItem(d,n){
+  const KO=slKo(),c=SLP[Math.random()*Math.min(SLP.length,4+n)|0],T=n<=3?"a":n<=6?"i":n<=8?"u":"m",ty=T==="m"?slR(SLK):T;
+  if(d===0){const mk=(c,k)=>c+SLL[k][0]+SLL[k][1],ans=mk(c,ty),sh=c+SLL[ty][0],o=SLK.filter(k=>k!==ty);
+    const opts=n<=6?[ans,sh]:n<=8?[ans,sh,mk(c,slR(o))]:SLK.map(k=>mk(c,k));return{say:ans,ans,opts,h:"Bravo ! Avec ـ"+SLL[ty][1]+" "+SLL[ty][2]}}
+  if(d===1){const wr=(c,k)=>c+SLT[k][1],ans=wr(c,ty),o=SLK.filter(k=>k!==ty);
+    const opts=n<=6?[ans,c+SLV[ty]]:n<=8?[ans,c+SLV[ty],wr(c,slR(o))]:SLK.map(k=>wr(c,k));return{say:c+SLV[ty]+"نْ",ans,opts,h:SLT[ty][3]+" Le son « n » s'ajoute à la fin."}}
+  if(n<=2){const k=slR(SLK),ans=SLE[k];return{say:ans,ans,opts:[ans,c+SLV[k]],h:"La hamza est un petit arrêt dans la gorge, comme un petit « hé » coupé."}}
+  if(n<=4){const k=slR(SLK),ans=SLE[k];return{say:ans,ans,opts:SLK.map(x=>SLE[x]),h:"La hamza se pose sur ou sous l'alif : le signe dit la voyelle."}}
+  if(n===5){const W=SLH.filter(w=>!KO.includes("Sw"+w)),w=slR(W.length?W:SLH);return{say:w,ans:w,opts:[w,w.slice(0,-1)],h:"À la fin, la hamza fait un petit arrêt dans la gorge."}}
+  const W=SLW.filter(w=>!KO.includes("Sw"+w)),w=slR(W.length?W:SLW),b=w.slice(0,-1);
+  return{say:w,ans:w,opts:n<=8?[w,b]:[w,b+"ا",b],h:"La lettre ة à la fin d'un mot se lit « a »."}}
+let SL=null;
+function slMenuProg(d){const u=slNv()[d],b=store.get(slBk(),{});return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>b[(d+1)+"-"+(k+1)]||(k+1<u?1:0))}}
+function slStart(d,n){
+  n=Math.min(n||slNv()[d],10);const t=[];let g=0;
+  while(t.length<SLR&&g++<80){const q=slItem(d,n);if(!t.some(x=>x.ans===q.ans)||g>60)t.push(q)}
+  SL={d,n,i:0,stars:0,first:0,busy:false,t};$("sl").hidden=false;$("sle").hidden=true;slRound()}
+function slRound(){
+  const q=SL.t[SL.i];SL.busy=false;SL.miss=false;$("slm").textContent="";$("slo").className=(q.opts.length>2?"c3 ":"")+(q.ans.length>4?"w":"");
+  $("slo").innerHTML=shuf(q.opts).map(o=>`<button class="ar" lang="ar" dir="rtl" data-o="${esc(o)}" aria-label="Choix">${esc(o)}</button>`).join("");
+  $("slpr").innerHTML=SL.t.map((_,k)=>`<i class="${k<SL.i?"ok":k===SL.i?"now":""}"></i>`).join("");$("slst").innerHTML=STAR+SL.stars;
+  setTimeout(()=>SL&&!$("sl").hidden&&slSay(),300)}
+function slSay(){if(!SL)return;say(SL.t[SL.i].say);bump($("slsp"))}
+$("slo").onclick=e=>{const b=e.target.closest("button");if(!b||!SL||SL.busy)return;const q=SL.t[SL.i],good=b.dataset.o===q.ans;
+  if(!good){b.classList.add("shk");SL.miss=true;$("slm").textContent="Écoute encore et essaie une autre carte.";setTimeout(()=>b.classList.remove("shk"),500);setTimeout(()=>SL&&slSay(),600);return}
+  SL.busy=true;$("slo").classList.add("done");b.classList.add("yes");chime();confetti(b);
+  if(!SL.miss){SL.stars++;SL.first++;flyStar(b,"slst");setTimeout(()=>{if(SL)$("slst").innerHTML=STAR+SL.stars},800)}
+  $("slm").textContent=q.h;
+  setTimeout(()=>{if(!SL||$("sl").hidden)return;SL.i++;SL.i<SL.t.length?slRound():slEnd()},2600)};
+function slEnd(){
+  $("slpr").innerHTML=SL.t.map(()=>`<i class="ok"></i>`).join("");$("sle").hidden=false;
+  $("slsts").innerHTML=Array.from({length:SL.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
+  const bk=slBk(),b=store.get(bk,{}),k=(SL.d+1)+"-"+SL.n,r=SL.first/SL.t.length;b[k]=Math.max(b[k]||0,r>=.9?3:r>=.7?2:r>=.6?1:0);store.set(bk,b);
+  const ok=SL.first>=6,nv=slNv();if(ok&&nv[SL.d]===SL.n){nv[SL.d]=SL.n+1;store.set("sl_nv."+(PID||"-"),nv)}
+  $("sleh").textContent=ok?"Bravo !":"Encore un essai !";
+  $("slel").textContent=SLD[SL.d].n+" · niveau "+SL.n+(ok?(SL.n<10?" réussi ! Le niveau "+(SL.n+1)+" t'attend.":" : tu as tout fini !"):" : il faut 6 bonnes réponses du premier coup.");
+  sayFr($("sleh").textContent+" "+$("slel").textContent);chime();confetti($("sle"));$("slag").focus()}
+function slClose(){$("sl").hidden=true;refresh();SL=null;vxStop();$("slt").focus()}
+$("slsp").onclick=slSay;$("slt").onclick=()=>lvOpen("sl");$("slcl").onclick=slClose;$("slhm").onclick=slClose;$("slag").onclick=()=>SL?lvOpen("sl",SL.d+1):lvOpen("sl");
+LVG.sl={t:"Sons longs",ic:"slt",pg:d=>slMenuProg(d-1),play:(d,n)=>slStart(d-1,n)};
 /* aide des jeux : icône « ? », fenêtre avec consigne lue et écrite ; ouverte seule au premier lancement */
 const HELP={
  gm:{t:"Écoute et touche",ic:"play",l:["Écoute bien la lettre.","Touche la carte de cette lettre.","Le haut-parleur jaune répète le son."],say:()=>gSay()},
@@ -2075,6 +2165,7 @@ const HELP={
  lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}},
  ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()},
  pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}},
+ sl:{t:"Sons longs",ic:"slt",l:["Choisis Facile, Moyen ou Difficile : 10 niveaux chacun.","Écoute le son, puis touche la bonne écriture : voyelles longues, tanwin, hamza et ة.","Le haut-parleur jaune répète le son."],say:()=>SL&&!SL.busy&&$("sle").hidden&&slSay()},
  vf:{t:"Vrai ou faux",ic:"vrai",l:["Choisis facile, moyen ou difficile : 10 niveaux dans chacun.","Regarde la lettre et écoute le son. C'est le même ? Touche le vert : vrai.","Pas le même ? Touche le rouge : faux."],say:()=>VF&&!VF.busy&&$("vfe").hidden&&vfSay()},
  zt:{t:"Trace la lettre",ic:"trace",l:["Écoute bien la lettre.","Pose le doigt sur la lettre et suis-la, sans lever le doigt si tu peux.","La barre verte se remplit. Quand elle est pleine, bravo !","Le rond orange efface pour recommencer."],say:()=>zSay()},
  fq:{t:"Lettres qui tombent",ic:"play6",l:["Écoute bien la lettre.","Choisis Facile, Moyen ou Difficile, puis un niveau.","Touche le fruit qui a cette lettre : il tombe dans le panier du renard.","Pas de panique : les fruits retombent du ciel !"],say:()=>tSay()},
@@ -2179,7 +2270,7 @@ window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
 $("inst").onclick=async()=>{if(!ask)return;ask.prompt();try{await ask.userChoice}catch(e){}ask=null;$("inst").hidden=true};
 if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf fq zt lv".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
+  if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf sl fq zt lv".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
   if(!$("cv").hidden){if(e.key==="Escape")$("cvc").click();return}
   if(!$("pq").hidden){if(e.key==="Escape")$("pqc").click();return}
@@ -2199,6 +2290,7 @@ document.addEventListener("keydown",e=>{
   if(!$("ym").hidden){if(e.key==="Escape")yClose();return}
   if(!$("pc").hidden){if(e.key==="Escape")kClose();return}
   if(!$("vf").hidden){if(e.key==="Escape")vfClose();return}
+  if(!$("sl").hidden){if(e.key==="Escape")slClose();return}
   if(X&&!$(X.g).hidden){if(e.key==="Escape")xClose();return}
   if($("ov").hidden){if(!$("pth").hidden&&e.key==="Escape")goHome();return}
   if(e.key==="Escape")close();
@@ -2358,14 +2450,16 @@ function tbOpen(){const x=prof();if(!x||!P)return;$("tbt").textContent="Tableau 
   $("tb").hidden=false;$("tbc").focus()}
 $("tbc").onclick=()=>{$("tb").hidden=true};
 let SNV=3;
-function snDraw(){const v=VOY[[3,0,1,2][SNV]]||VOY[3],KO=store.get("sons_ko",[]);[0,1,2,3,4].forEach(k=>$("snv"+k).classList.toggle("on",k===SNV));$("snl").classList.toggle("tm",SNV===4);
+function snDraw(){const v=VOY[[3,0,1,2][SNV]]||VOY[3],KO=store.get("sons_ko",[]);[0,1,2,3,4,5].forEach(k=>$("snv"+k).classList.toggle("on",k===SNV));$("snl").classList.toggle("tm",SNV>=4);
+  if(SNV===5){$("snl").innerHTML=SLALL.map(x=>`<button class="${KO.includes(x[0])?"ko":""}" data-x="${esc(x[0])}" aria-label="${esc(x[3])}"><span class="ar" lang="ar" dir="rtl">${esc(x[1])}</span><small dir="ltr">${esc(x[3])} · synthèse</small></button>`).join("");return}
   if(SNV===4){$("snl").innerHTML=Object.entries(LEX).map(([id,e])=>`<button class="${KO.includes("T"+id)?"ko":""}" data-t="${esc(id)}" aria-label="${esc(e.fr)}"><span class="ar" lang="ar" dir="rtl">${esc(e.ar)}</span><small dir="ltr">${esc(e.fr)}</small></button>`).join("");return}
   $("snl").innerHTML=order.filter(l=>l.audio.syllabes).map(l=>`<button class="ar${KO.includes(l.id+v.k)?" ko":""}" lang="ar" data-id="${l.id}" aria-label="${esc(l.nom)}">${esc(l.lettre+v.m)}</button>`).join("")}
 function snOpen(){SNV=0;$("sn").hidden=false;snDraw();$("snc").focus()}
 $("snl").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.x){const k=b.dataset.x,x=SLALL.find(y=>y[0]===k);if($("snf").getAttribute("aria-pressed")==="true"){let KO=store.get("sons_ko",[]);KO=KO.includes(k)?KO.filter(y=>y!==k):KO.concat(k);store.set("sons_ko",KO);snDraw()}else say(x[2]);return}
   if(b.dataset.t){const id=b.dataset.t;if($("snf").getAttribute("aria-pressed")==="true"){let KO=store.get("sons_ko",[]);KO=KO.includes("T"+id)?KO.filter(x=>x!=="T"+id):KO.concat("T"+id);store.set("sons_ko",KO);snDraw()}else play(LEX[id].a,LEX[id].ar);return}const v=VOY[[3,0,1,2][SNV]],l=byId[+b.dataset.id],k=l.id+v.k;
   if($("snf").getAttribute("aria-pressed")==="true"){let KO=store.get("sons_ko",[]);KO=KO.includes(k)?KO.filter(x=>x!==k):KO.concat(k);store.set("sons_ko",KO);snDraw()}else play(l.audio.syllabes[v.k],l.lettre+v.m)};
-[0,1,2,3,4].forEach(k=>$("snv"+k).onclick=()=>{SNV=k;snDraw()});
+[0,1,2,3,4,5].forEach(k=>$("snv"+k).onclick=()=>{SNV=k;snDraw()});
 $("snf").onclick=()=>$("snf").setAttribute("aria-pressed",$("snf").getAttribute("aria-pressed")==="true"?"false":"true");
 $("snc").onclick=()=>{$("sn").hidden=true};
 /* coin des trésors (enfant) */
@@ -2427,7 +2521,7 @@ Object.assign(HELP,{
 /* étapes */
 let ST=null,SQ=null;
 const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart(),lm:()=>lStart(),vf:()=>vfStart()};
-function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","fq","zt","st","win","jx","vf","xp","xt","xc","ov","pth","tr"].forEach(id=>$(id).hidden=true);vxStop();}
+function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","fq","zt","st","win","jx","vf","xp","xt","xc","ov","pth","tr","sl"].forEach(id=>$(id).hidden=true);vxStop();}
 function stGo(x){if(!PID)return pfOpen(true);const s=actStep(x);ST={x,s,a:0,ok:0,tot:0,L:[],W:[],nv:1};revDone=revDone||x.t==="r";stRun()}
 function stRun(){
   const a=ST.s.a[ST.a];hideAll();
@@ -2465,7 +2559,7 @@ function stItem(intro){
   if(t&&CA())fr(t,()=>stSnd());else if(t!=="")stSnd();
 }
 $("stq").onclick=()=>{if(SQ)fr(HELP.st.l[0],()=>stSnd())};
-if(location.hostname==="localhost")window.ABT={get X(){return X},store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z};/* recette automatique seulement */
+if(location.hostname==="localhost")window.ABT={get X(){return X},store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z,get SL(){return SL},slStart};/* recette automatique seulement */
 function stSnd(){if(!SQ||$("st").hidden)return;const k=SQ.a.k,x=SQ.q[SQ.i];
   if(k==="dec"||k==="frm"){play(x.audio.lettre,NOMS_AR[x.id-1]);$("stl")&&bump($("stl"))}
   else if(k==="fat"){const a=SQ.a;play(x.audio.lettre,NOMS_AR[x.id-1]);setTimeout(()=>{if(SQ&&SQ.q[SQ.i]===x&&!$("st").hidden){play(x.audio.syllabes[a.v||"a"],x.lettre+VM_(SQ.a));bump($("sts"))}},1300)}
@@ -2505,9 +2599,9 @@ $("wmap").onclick=stQuit;
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)return;
   if(!$("tb").hidden)$("tb").hidden=true;else if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
-  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf fq zt lv".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
+  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf sl fq zt lv".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
 /* v0.27 : touche Retour du téléphone = écran précédent (comme Échap) ; sur l'écran principal, elle quitte */
-const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf xp xt xc hp nv cv pp lv".split(" ");
+const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf sl xp xt xc hp nv cv pp lv".split(" ");
 const atRoot=()=>SCR.every(i=>!$(i)||$(i).hidden);
 const guard=()=>{if(!atRoot()&&!(history.state&&history.state.ab))history.pushState({ab:1},"")};
 ["click","keyup"].forEach(t=>document.addEventListener(t,()=>setTimeout(guard),true));

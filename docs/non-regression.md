@@ -280,3 +280,9 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.38 — Pêche : décor, mouvement, hameçon (15/12/2026)
 - [ ] Poissons plus bas, en mouvement continu sur toute la largeur ; ligne avec hameçon qui accroche et remonte le poisson ; décor sans défilement ni coupure à 390×844 et 844×390 (5 poissons) ; ≥ 80 px.
+## v0.39 — Jeu « Sons longs » (15/12/2026)
+- [ ] Jeux > tuile « Sons longs » (violette) : « ? » au premier lancement, puis choix Facile / Moyen / Difficile, 10 niveaux, sans débordement aux 6 tailles × clair/sombre.
+- [ ] Facile = voyelles longues (2 puis 3 choix), Moyen = tanwin, Difficile = hamza puis ة ; cartes ≥ 80 px ; mauvaise carte = secousse + réécoute, bonne = explication courte.
+- [ ] Niveau réussi dès 6/8 du premier coup ; niveau suivant débloqué ; Échap/maison → Jeux.
+- [ ] Parents > Vérifier les sons > À contrôler : écoute (synthèse) et signalement ; les autres onglets inchangés.
+- [ ] Autres jeux ouverts/fermés sans erreur, nombre de <section et </section> égal.
