@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.28.1 — 15 décembre 2026
+- La lettre ت ne se prononce plus « k » : ses syllabes تَ تِ تُ تْ, dont l'enregistrement était fautif, sont retirées des jeux en attendant un nouvel enregistrement.
+
 ## v0.28 — 15 décembre 2026
 - Un seul écran pour choisir son niveau dans tous les jeux : Loto des sons, Memory des lettres, Chasse aux points, Vrai ou faux et Lettres qui tombent utilisent maintenant le même écran que les autres jeux (Facile, Moyen, Difficile, 10 niveaux, étoiles, gros bouton Jouer).
 - Les niveaux déjà gagnés sont gardés.
