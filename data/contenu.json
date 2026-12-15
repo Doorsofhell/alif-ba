@@ -119,7 +119,7 @@
         "image": "img/03.svg"
       },
       "audio": {
-        "lettre": "audio/lettre_03.mp3",
+        "lettre": null,
         "mot": null,
         "syllabes": {
           "a": "audio/syllabe_03_a.mp3",

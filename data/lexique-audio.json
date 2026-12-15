@@ -8,6 +8,11 @@
    "id": "tanwin",
    "ar": "تَنْوِين",
    "raison": "aucun enregistrement du mot seul dans Antura (seulement « fatḥah tanwin », etc.) ; pas utilisé dans les consignes actuelles"
+  },
+  {
+   "id": "L3",
+   "ar": "تَاء",
+   "raison": "15/12/2026 : l'enregistrement Antura de tâ' s'entend « kâf » (signalé par Youssef à l'écoute, confirmé par comparaison MFCC) ; synthèse vocale arabe en attendant un nouvel enregistrement"
   }
  ],
  "termes": [
@@ -34,7 +39,7 @@
    "type": "lettre",
    "ar": "تَاء",
    "fr": "tâ'",
-   "audio": "audio/lettre_03.mp3",
+   "audio": null,
    "antura": "teh__lettername.wav",
    "correlation": 0.98
   },

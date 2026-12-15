@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.26.1 — 15 décembre 2026
+- La lettre ت se prononce bien « tâ' » partout : l'ancien enregistrement, qui s'entendait « kâf », est remplacé par la voix de l'appareil en attendant un nouvel enregistrement.
+
 ## v0.26 — 15 décembre 2026
 - Écoute et touche, Ballons de syllabes, Arrose la lettre, Voyelle magique (Défi) et La maison des lettres ont maintenant 3 difficultés de 10 niveaux : Facile, Moyen, Difficile.
 - À chaque niveau, de nouvelles lettres arrivent (dans l'ordre d'apprentissage) et les anciennes sont révisées.
