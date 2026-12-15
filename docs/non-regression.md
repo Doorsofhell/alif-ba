@@ -286,3 +286,6 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Niveau réussi dès 6/8 du premier coup ; niveau suivant débloqué ; Échap/maison → Jeux.
 - [ ] Parents > Vérifier les sons > À contrôler : écoute (synthèse) et signalement ; les autres onglets inchangés.
 - [ ] Autres jeux ouverts/fermés sans erreur, nombre de <section et </section> égal.
+
+## v0.40 — Pêche : hameçon dans la bouche, synchro (15/12/2026)
+- [ ] Bon poisson : il s'arrête, l'hameçon est à sa bouche (poisson tourné à droite comme à gauche), la ligne et le poisson remontent ensemble vers le bateau ; lettre jamais inversée.
