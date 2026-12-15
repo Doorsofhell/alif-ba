@@ -264,3 +264,6 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Tuiles dans Jeux ; écran de niveaux #lv ; Maison, Réécouter (haut-parleur), « ? » ; Échap/Retour ramènent à Jeux.
 - [ ] Partie complète des 3 jeux (Facile et Difficile) sans défilement ni débordement à 390×844, 844×390, 1024×768 ; fin = étoiles + niveau suivant.
 - [ ] Les 12 autres jeux s'ouvrent toujours.
+
+## v0.32 — Train des formes par position, poissons paysage (15/12/2026)
+- [ ] Train Facile = wagon différent ; Moyen = toucher la lettre du début/milieu/fin ; Difficile = lettre allumée + 3 boutons ; panneau de fin invisible pendant la partie ; poissons ≥ 80 px en 844×390.
