@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.34 — 15 décembre 2026
+- Trace la lettre : validation seulement quand toute la lettre est surlignée (points et voyelles compris) et que le tracé ne déborde pas : un gribouillage ou un tracé décalé ne passe plus.
+
 ## v0.33 — 15 décembre 2026
 - Construis le mot : écran de choix commun, 3 difficultés × 10 niveaux. Facile : 1 lettre manquante (pointillé aux niveaux 1-3), puis 2. Moyen : mots de 3 lettres, puis de 4 lettres, lettres sœurs en piège. Difficile : voyelles seules (1-3), lettres puis voyelles (4-7), dictée sans image (8-10).
 
