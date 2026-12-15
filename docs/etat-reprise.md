@@ -12,6 +12,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.12 | Chapitre 2 « Le village des voyelles », conseils ح ص ض ع, ضِرْس = molaire | livrée (PR #16) |
 | v0.13 | Chapitre 3 « L'atelier des mots » (soukoun), page parents « Vérifier les sons » | livrée (PR #17) |
 | v0.14 | Coin « Mes trésors », « ? » sur toutes les pages, option consignes vocales | voir PR |
+| v0.16 | Jeu « Loto des sons » : 3 difficultés × 10 niveaux (lettres, syllabes, jumelles + soukoun), tuile dans Jeux ; GAMES.lm prêt pour une étape du parcours | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
 - CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.

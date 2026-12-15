@@ -1,5 +1,11 @@
 # Nouveautés
 
+## v0.16 — 15 décembre 2026
+- Nouveau jeu « Loto des sons » : un carton de 9 lettres, la boule jaune dit un son, on le trouve et on pose un jeton.
+- Carton plein : Loto !
+- 3 difficultés de 10 niveaux : Facile (lettres), Moyen (syllabes ba, bi, bou), Difficile (lettres jumelles comme ب ت ث, puis syllabes avec soukoun). Les niveaux ajoutent peu à peu de nouvelles lettres ; 6 cases sur 9 du premier coup ouvrent le niveau suivant (1 à 3 étoiles).
+- Après deux essais, la bonne case clignote pour aider.
+
 ## v0.15 — 15 décembre 2026
 - Coin des parents : nouveau « Tableau de bord » avec les lettres acquises, le temps de jeu des 7 derniers jours, la part réussie sans aide et les points faibles (lettres à revoir, confusions, syllabes difficiles).
 

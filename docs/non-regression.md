@@ -156,3 +156,11 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Lettres du parcours avec symbole ✓ • ↻ ○ et légende ; arabe en rtl, harakat lisibles.
 - [ ] Le temps ne compte que si l'appli est visible et touchée dans la dernière minute (par tranches de 15 s, par profil).
 - [ ] Aucun défilement ni contenu coupé (5 tailles × clair/sombre) ; ✕ et Échap ferment.
+
+## v0.16 — Loto des sons (15/12/2026)
+- [ ] Tuile « Loto des sons » dans Jeux ; aide « ? » ouverte seule au 1er lancement ; Maison ferme le jeu.
+- [ ] Écran de choix : Facile / Moyen / Difficile × 10 niveaux ; niveaux fermés (cadenas) ; clé alifba.loto_prog {d:{u,s}}.
+- [ ] Carton 3×3 (cases ≥ 80 px) : bon choix = jeton + son + étoile ; 2 erreurs = la bonne case clignote ; carton plein = « Loto ! ».
+- [ ] 6/9 du premier coup ouvre le niveau suivant ; étoiles 3/2/1 (8, 6, moins) ; boutons fin Maison / Niveaux / Rejouer / Suivant.
+- [ ] Les 30 niveaux donnent 9 cases distinctes avec son ; syllabes signalées (sons_ko) exclues.
+- [ ] Sans défilement ni coupe : choix, jeu, fin en 360×640, 390×844, 844×390, 768×1024, 1280×800, 1366×650, clair et sombre.
