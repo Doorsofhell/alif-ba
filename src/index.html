@@ -1037,6 +1037,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.26.1",d:"15 décembre 2026",n:["La lettre ت se prononce bien « tâ' » partout : l'ancien enregistrement, qui s'entendait « kâf », est remplacé par la voix de l'appareil en attendant un nouvel enregistrement."]},
  {v:"0.26",d:"15 décembre 2026",n:["Écoute et touche, Ballons de syllabes, Arrose la lettre, Voyelle magique (Défi) et La maison des lettres ont maintenant 3 difficultés de 10 niveaux : Facile, Moyen, Difficile.", "À chaque niveau, de nouvelles lettres arrivent (dans l'ordre d'apprentissage) et les anciennes sont révisées.", "Moyen : 4 choix au lieu de 3. Difficile : des lettres sœurs (ب ت ث…) parmi les choix, plus d'images ni de couleurs qui aident, fleurs plus rapides, ballons qui mélangent lettres et voyelles.", "Un niveau réussi (6 bonnes réponses du premier coup sur 10) donne jusqu'à 3 étoiles et ouvre le suivant ; Rejouer lance directement le niveau suivant. La progression est gardée pour chaque enfant."]},
  {v:"0.25",d:"15 décembre 2026",n:["Les noms arabes dans les consignes (fatha, kasra, damma, soukoun) sont maintenant dits par une vraie voix arabe enregistrée, au milieu de la phrase en français, au lieu d'être lus « à la française ».","Touchez la consigne écrite pour la réentendre depuis le début. Elle s'arrête dès qu'on change d'écran.","Parents : Vérifier les sons > Termes pour écouter et signaler les 33 noms (lettres et signes)."]},
  {v:"0.24",d:"15 décembre 2026",n:["Nouveau jeu « Lettres qui tombent » : la voix dit une lettre, touche le bon fruit qui tombe du ciel et il atterrit dans le panier du renard.","3 difficultés de 10 niveaux : plus de fruits, plus rapides, de nouvelles lettres, puis les lettres sœurs (ب ت ث) pour les plus forts.","Pas de chrono ni d'échec : un fruit qui touche l'herbe repart du haut. 8 bonnes réponses du premier coup ouvrent le niveau suivant.","Page Jeux sur téléphone en largeur : toutes les tuiles tiennent sur 2 rangées."]},
@@ -1116,7 +1117,7 @@ function voix(t,fn){vxStop();const tk=VXT,S=Array.isArray(t)?t:cSegs(t);let i=0;
   const run=g=>{let k=0;const go=()=>{if(!k++)next()};
     if(!g.audio)return tts(g.texte,"fr",go);
     const e=LEX[g.audio];if(!e)return go();
-    if(store.get("sons_ko",[]).includes("T"+g.audio))return tts(e.ar,"ar",go);
+    if(!e.a||store.get("sons_ko",[]).includes("T"+g.audio))return tts(e.ar,"ar",go);
     const a=snd=new Audio(e.a);let f=0;const ko=()=>{if(f++||tk!==VXT)return;snd=null;sonKO(e.a);tts(e.ar,"ar",go)};
     a.onended=go;a.onerror=ko;a.play().catch(err=>{if(!err||err.name!=="AbortError")ko()})};
   next()}

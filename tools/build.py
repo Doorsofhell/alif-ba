@@ -35,6 +35,8 @@ for l in keep["lettres"]:
         assert (dist / f).exists(), f"fichier manquant : {f}"
         pre.append("./" + f)
 for t in keep["lex"].values():
+    if not t["a"]:
+        continue  # pas de fichier fiable : synthèse vocale
     assert (dist / t["a"]).exists(), f"fichier manquant : {t['a']}"
     if "./" + t["a"] not in pre:
         pre.append("./" + t["a"])

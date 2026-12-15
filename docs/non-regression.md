@@ -237,3 +237,7 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Progression séparée par profil (clé alifba.niv.<profil>.<jeu>) ; aide « ? » à la 1re partie lancée.
 - [ ] Parcours : les étapes qui utilisent ces jeux n'affichent pas l'écran des niveaux et se jouent comme avant.
 - [ ] Sans défilement ni contenu coupé : 360×640, 390×844, 844×390, 768×1024, 1280×800, clair et sombre.
+
+## v0.26.1 — Son de ت (15/12/2026)
+- [ ] Partout où la lettre ت est dite (fiche, Écoute et touche, Chasse aux points, Maison, Arrose, Loto, Memory, consignes), on entend « tâ' » (voix de l'appareil), jamais « kâf » ; aucun appel à audio/lettre_03.mp3.
+- [ ] tools/build.py accepte un terme du lexique sans fichier (audio null) ; les autres fichiers manquants font toujours échouer le build.
