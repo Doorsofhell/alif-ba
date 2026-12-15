@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.18 — 15 décembre 2026
+- Coin des parents plus simple : on touche « Parents » puis on répond à une petite multiplication (plus d'appui long).
+- Coin des parents rangé en 4 onglets : Suivi, Réglages, Enfants, À propos ; le suivi montre l'avancée de chaque chapitre et les lettres acquises ou à revoir.
+- Plus aucun texte ne peut être sélectionné par erreur dans l'application.
+
 ## v0.17 — 15 décembre 2026
 - Défi du jour (bouton rouge dans Mes trésors) : un petit défi chaque jour sur les lettres déjà vues, avec un autocollant à gagner. Un point rouge sur Trésors rappelle qu'il n'est pas encore fait.
 - Album d'autocollants : chaque étape réussie pour la première fois et chaque défi du jour donnent une image-mot à collectionner ; on la touche pour entendre le mot.

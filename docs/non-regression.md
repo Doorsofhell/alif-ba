@@ -174,3 +174,11 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Onglets ب (lettres) / autocollant (album, le plus récent d'abord, touche = mot dit).
 - [ ] Mes trésors sans défilement ni contenu coupé, onglet lettres et album (6 tailles, clair/sombre).
 - [ ] Changer d'enfant ou effacer sa progression met à jour le point rouge et les récompenses.
+
+## v0.18 — Coin des parents (15/12/2026)
+- [ ] Toucher « Parents » ouvre « Réservé aux parents » : une multiplication et 4 réponses ; une mauvaise réponse fait trembler et change la question ; la bonne ouvre le coin.
+- [ ] Plus d'appui long ni d'anneau sur le bouton Parents ; ✕ et Échap ferment la question.
+- [ ] 4 onglets Suivi / Réglages / Enfants / À propos, sans défilement (5 tailles × clair/sombre) ; Suivi s'ouvre par défaut.
+- [ ] Suivi : barres par chapitre, « À faire ensuite », série et récompenses, lettres acquises / à revoir / en entraînement / découvertes, bouton Tableau de bord (Échap le ferme sans fermer le coin).
+- [ ] Réglages : consignes lues automatiquement (oui/non), Vérifier les sons. Enfants : changer, ajouter, effacer (double toucher).
+- [ ] Aucun texte sélectionnable (appui long sur un texte, double clic), sauf le champ Prénom.
