@@ -311,7 +311,7 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 #kch:has(.ko:nth-child(4)) .ko{width:min(15dvh,30vw);height:min(15dvh,30vw);aspect-ratio:1}
 @media(orientation:landscape){#kch:has(.ko:nth-child(4)) .ko{width:min(30dvh,16vw);height:min(30dvh,16vw)}}
 @media(prefers-reduced-motion:reduce){#pc *{animation:none!important;transition:none!important}}
-/* jeu Sons longs (v0.38) */
+/* jeu Sons longs (v0.39) */
 #sl{overflow:hidden}#sl .bar{position:relative;z-index:3}
 #slpr{display:flex;gap:5px;align-items:center}#slpr i{width:18px;height:18px;background:var(--line);clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%)}#slpr i.ok{background:var(--sun)}#slpr i.now{background:var(--coral);transform:scale(1.25)}
 #slst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}#slst svg{width:34px;height:34px}
@@ -1173,7 +1173,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
- {v:"0.38",d:"15 décembre 2026",n:["Nouveau jeu « Sons longs » : voyelles longues (ـَا ـِي ـُو), tanwin (ـً ـٍ ـٌ), hamza et ة, avec 3 difficultés de 10 niveaux. Les sons sont en voix de synthèse en attendant des enregistrements natifs : Parents > Vérifier les sons > À contrôler pour les écouter et signaler."]},
+ {v:"0.39",d:"15 décembre 2026",n:["Nouveau jeu « Sons longs » : voyelles longues (ـَا ـِي ـُو), tanwin (ـً ـٍ ـٌ), hamza et ة, avec 3 difficultés de 10 niveaux. Les sons sont en voix de synthèse en attendant des enregistrements natifs : Parents > Vérifier les sons > À contrôler pour les écouter et signaler."]},
  {v:"0.38",d:"15 décembre 2026",n:["Pêche aux lettres : un décor (ciel, soleil, nuage, bateau, sable, algues), des poissons plus bas qui nagent sur toute la largeur et bougent de haut en bas, et une canne à pêche avec un vrai hameçon."]},
  {v:"0.37",d:"15 décembre 2026",n:["Trace la lettre : validation plus tolérante pour un doigt d'enfant (crayon plus large, il suffit de bien suivre le milieu des traits, sans déborder)."]},
  {v:"0.36",d:"15 décembre 2026",n:["Trace la lettre : suivre l'intérieur de la lettre suffit, il n'est plus nécessaire de la remplir entièrement.","Une palette de couleurs permet de choisir la couleur du crayon, comme dans Paint."]},
@@ -2103,7 +2103,7 @@ function vfEnd(){
 function vfClose(){if(ST)setTimeout(stQuit);$("vf").hidden=true;refresh();VF=null;vxStop();$("vrai").focus()}
 $("vfv").onclick=()=>vfPick(true);$("vff").onclick=()=>vfPick(false);$("vfsp").onclick=()=>VF&&!VF.busy&&vfSay();$("vfc").onclick=$("vfsp").onclick;
 $("vrai").onclick=()=>lvOpen("vf");$("vfag").onclick=()=>VF&&VF.d!=null?vfStart(VF.d):lvOpen("vf");$("vfcl").onclick=vfClose;$("vfhm").onclick=vfClose;
-/* jeu Sons longs (v0.38) : voyelles longues, tanwin, hamza, ة ; sons en SYNTHÈSE (à contrôler : Parents > Vérifier les sons > À contrôler) ; 3 difficultés × 10 niveaux */
+/* jeu Sons longs (v0.39) : voyelles longues, tanwin, hamza, ة ; sons en SYNTHÈSE (à contrôler : Parents > Vérifier les sons > À contrôler) ; 3 difficultés × 10 niveaux */
 const SLD=[{n:"Facile",c:"#20b486"},{n:"Moyen",c:"#2f8cff"},{n:"Difficile",c:"#8a5cf6"}],SLR=8,SLP="بملنتكدرسفقحجع";
 const SLL={a:["َ","ا","le a est long : on le tient plus longtemps."],i:["ِ","ي","le i est long : on le tient plus longtemps."],u:["ُ","و","le ou est long : on le tient plus longtemps."]};
 const SLT={a:["َ","ًA","an","Le petit signe en plus se lit « an »."],i:["ِ","ٍ","in","Le petit signe en plus se lit « in »."],u:["ُ","ٌ","oun","Le petit signe en plus se lit « oun »."]};

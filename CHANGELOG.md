@@ -1,8 +1,11 @@
 # Nouveautés
 
-## v0.38 — 15 décembre 2026
+## v0.39 — 15 décembre 2026
 - Nouveau jeu « Sons longs » : voyelles longues, tanwin, hamza et ة (3 difficultés × 10 niveaux). Sons en synthèse, à contrôler dans Parents > Vérifier les sons > À contrôler.
+
+## v0.38 — 15 décembre 2026
 - Pêche aux lettres : un décor (ciel, soleil, nuage, bateau, sable, algues), des poissons plus bas qui nagent sur toute la largeur et bougent de haut en bas, et une canne à pêche avec un vrai hameçon.
+
 
 ## v0.37 — 15 décembre 2026
 - Trace la lettre : validation plus tolérante (crayon plus large, il suffit de bien suivre le milieu des traits).
