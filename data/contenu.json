@@ -39,13 +39,15 @@
           "arabe": "أَسَد",
           "translitteration": "asad",
           "francais": "lion",
-          "image": "img/01_2.svg"
+          "image": "img/01_2.svg",
+          "audio": "audio/mot_01_2.mp3"
         },
         {
           "arabe": "أَنْف",
           "translitteration": "anf",
           "francais": "nez",
-          "image": "img/01_3.svg"
+          "image": "img/01_3.svg",
+          "audio": "audio/mot_01_3.mp3"
         }
       ]
     },
@@ -84,13 +86,15 @@
           "arabe": "بَيْت",
           "translitteration": "bayt",
           "francais": "maison",
-          "image": "img/02_2.svg"
+          "image": "img/02_2.svg",
+          "audio": "audio/mot_02_2.mp3"
         },
         {
           "arabe": "بَاب",
           "translitteration": "bāb",
           "francais": "porte",
-          "image": "img/02_3.svg"
+          "image": "img/02_3.svg",
+          "audio": "audio/mot_02_3.mp3"
         }
       ]
     },
@@ -174,13 +178,15 @@
           "arabe": "ثَلْج",
           "translitteration": "thalj",
           "francais": "neige",
-          "image": "img/04_2.svg"
+          "image": "img/04_2.svg",
+          "audio": "audio/mot_04_2.mp3"
         },
         {
           "arabe": "ثُوم",
           "translitteration": "thūm",
           "francais": "ail",
-          "image": "img/04_3.svg"
+          "image": "img/04_3.svg",
+          "audio": "audio/mot_04_3.mp3"
         }
       ]
     },
@@ -219,13 +225,15 @@
           "arabe": "جَزَر",
           "translitteration": "jazar",
           "francais": "carottes",
-          "image": "img/05_2.svg"
+          "image": "img/05_2.svg",
+          "audio": "audio/mot_05_2.mp3"
         },
         {
           "arabe": "جَبَل",
           "translitteration": "jabal",
           "francais": "montagne",
-          "image": "img/05_3.svg"
+          "image": "img/05_3.svg",
+          "audio": "audio/mot_05_3.mp3"
         }
       ]
     },
@@ -264,7 +272,8 @@
           "arabe": "حُوت",
           "translitteration": "ḥūt",
           "francais": "baleine",
-          "image": "img/06_2.svg"
+          "image": "img/06_2.svg",
+          "audio": "audio/mot_06_2.mp3"
         },
         {
           "arabe": "حَلِيب",
@@ -309,7 +318,8 @@
           "arabe": "خُبْز",
           "translitteration": "khubz",
           "francais": "pain",
-          "image": "img/07_2.svg"
+          "image": "img/07_2.svg",
+          "audio": "audio/mot_07_2.mp3"
         },
         {
           "arabe": "خَيْمَة",
@@ -450,7 +460,8 @@
           "arabe": "رِجْل",
           "translitteration": "rijl",
           "francais": "pied",
-          "image": "img/10_3.svg"
+          "image": "img/10_3.svg",
+          "audio": "audio/mot_10_3.mp3"
         }
       ]
     },
@@ -804,13 +815,15 @@
           "arabe": "عِنَب",
           "translitteration": "ʿinab",
           "francais": "raisin",
-          "image": "img/18_2.svg"
+          "image": "img/18_2.svg",
+          "audio": "audio/mot_18_2.mp3"
         },
         {
           "arabe": "عُصْفُور",
           "translitteration": "ʿuṣfūr",
           "francais": "moineau",
-          "image": "img/18_3.svg"
+          "image": "img/18_3.svg",
+          "audio": "audio/mot_18_3.mp3"
         }
       ]
     },
@@ -855,7 +868,8 @@
           "arabe": "غَيْمَة",
           "translitteration": "ghayma",
           "francais": "nuage",
-          "image": "img/19_3.svg"
+          "image": "img/19_3.svg",
+          "audio": "audio/mot_19_3.mp3"
         }
       ]
     },
@@ -900,7 +914,8 @@
           "arabe": "فَأْر",
           "translitteration": "faʾr",
           "francais": "souris",
-          "image": "img/20_3.svg"
+          "image": "img/20_3.svg",
+          "audio": "audio/mot_20_3.mp3"
         }
       ]
     },
@@ -945,7 +960,8 @@
           "arabe": "قَلَم",
           "translitteration": "qalam",
           "francais": "crayon",
-          "image": "img/21_3.svg"
+          "image": "img/21_3.svg",
+          "audio": "audio/mot_21_3.mp3"
         }
       ]
     },
@@ -984,13 +1000,15 @@
           "arabe": "كُرَة",
           "translitteration": "kura",
           "francais": "ballon",
-          "image": "img/22_2.svg"
+          "image": "img/22_2.svg",
+          "audio": "audio/mot_22_2.mp3"
         },
         {
           "arabe": "كِتَاب",
           "translitteration": "kitāb",
           "francais": "livre",
-          "image": "img/22_3.svg"
+          "image": "img/22_3.svg",
+          "audio": "audio/mot_22_3.mp3"
         }
       ]
     },
@@ -1029,7 +1047,8 @@
           "arabe": "لِسَان",
           "translitteration": "lisān",
           "francais": "langue",
-          "image": "img/23_2.svg"
+          "image": "img/23_2.svg",
+          "audio": "audio/mot_23_2.mp3"
         },
         {
           "arabe": "لَوْز",
@@ -1209,7 +1228,8 @@
           "arabe": "وَلَد",
           "translitteration": "walad",
           "francais": "garçon",
-          "image": "img/27_2.svg"
+          "image": "img/27_2.svg",
+          "audio": "audio/mot_27_2.mp3"
         },
         {
           "arabe": "وِسَادَة",

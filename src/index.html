@@ -850,10 +850,13 @@ function sayFr(t){
 }
 const SAY_HOME="Choisis un jeu !",SAY_PATH="Touche une lettre. Celle qui brille est la prochaine !";
 let snd=null;
+/* lecteur commun : un seul son à la fois ; fichier local d'abord, synthèse seulement si le fichier manque ou échoue */
 function play(src,fallback){
-  try{if(hasTTS)speechSynthesis.cancel();if(snd){snd.pause();snd=null}}catch(e){}
+  try{if(hasTTS)speechSynthesis.cancel();if(snd){const o=snd;snd=null;o.onerror=null;o.pause()}}catch(e){}
   if(!src){say(fallback);return}
-  snd=new Audio(src);snd.play().catch(()=>{sonKO(src);say(fallback)});
+  const a=snd=new Audio(src);
+  const ko=e=>{if(snd!==a||(e&&e.name==="AbortError"))return;snd=null;sonKO(src);say(fallback)};
+  a.onerror=()=>ko();a.play().catch(ko);
 }
 function mark(l){if(!heard.has(l.id)){heard.add(l.id);store.set("entendues",[...heard]);const s=document.querySelector(`[data-s="${l.id}"]`);if(s)s.hidden=false}}
 
@@ -1012,7 +1015,7 @@ $("bcl").onclick=bClose;$("bhm").onclick=bClose;
 const NJ="اأإآدذرزوؤءة",HAR=/[ً-ْ]/g,MV=["َ","ِ","ُ","ْ"],MK={"َ":"a","ِ":"i","ُ":"ou","ْ":"soukoun"};
 const SOEURS=["بتثني","جحخ","دذ","رز","سش","صض","طظ","عغ","فق"];
 const byCh={};DATA.lettres.forEach(l=>byCh[l.lettre]=l);
-const MOTS=[];DATA.lettres.forEach(l=>[l.mot,...(l.mots_plus||[])].forEach(m=>{if(!m||!m.image)return;const b=m.arabe.replace(HAR,"").replace(/ّ/g,"");if([...b].every(c=>byCh[c]))MOTS.push({...m,b,au:m===l.mot&&l.audio.mot})}));
+const MOTS=[];DATA.lettres.forEach(l=>[l.mot,...(l.mots_plus||[])].forEach(m=>{if(!m||!m.image)return;const b=m.arabe.replace(HAR,"").replace(/ّ/g,"");if([...b].every(c=>byCh[c]))MOTS.push({...m,b,au:m.audio||(m===l.mot&&l.audio.mot)})}));
 const M2=MOTS.filter(m=>m.b.length===2),M3=MOTS.filter(m=>m.b.length===3);
 /* découpe le mot voyellé : une case par lettre, avec sa voyelle (ou rien : lettre longue, fin de mot) */
 function segs(v){return[...v.matchAll(/(\S)([ً-ْ]*)/g)].map(x=>({c:x[1],m:x[2]}))}
