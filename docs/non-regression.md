@@ -131,3 +131,8 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] Démonstrations kasra / damma (lettre nue ← lettre voyellée, son de la syllabe) ; Ballons limités aux voyelles apprises ; Voyelle magique défi à 3 voyelles.
 - [ ] Carte : le chemin s'arrête au petit livre quel que soit le nombre d'étapes.
 - [ ] Jeux libres Ballons et Voyelle magique inchangés.
+
+## v0.13 — Chapitre 3 « L'atelier des mots » + vérification des sons (15/12/2026)
+- [ ] Chapitre 3 (clés "2.i") : ك ز, démo soukoun, Ballons a/soukoun, Voyelle magique défi 4 signes, Construis le mot كَلْب مَوْز, lecture ; chapitre 4 « Bientôt ».
+- [ ] Parents > Vérifier les sons : 4 onglets de voyelle, toucher = écouter ; mode Signaler = barré rouge (clé alifba.sons_ko) ; sans débordement en 390×844, 844×390, 360×640.
+- [ ] Une syllabe signalée retire sa lettre des démos et exercices notés qui l'utilisent.
