@@ -2,6 +2,7 @@
 
 ## v0.29 — 15 décembre 2026
 - Construis le mot : écran de choix commun, 3 difficultés × 10 niveaux. Facile : 1 lettre manquante (pointillé aux niveaux 1-3), puis 2. Moyen : mots de 3 lettres, puis de 4 lettres, lettres sœurs en piège. Difficile : voyelles seules (1-3), lettres puis voyelles (4-7), dictée sans image (8-10).
+
 ## v0.28.1 — 15 décembre 2026
 - La lettre ت ne se prononce plus « k » : ses syllabes تَ تِ تُ تْ, dont l'enregistrement était fautif, sont retirées des jeux en attendant un nouvel enregistrement.
 
