@@ -79,6 +79,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - window.ABT exposé seulement sur localhost (recette Playwright).
 - v0.28.3 : c'est ث qui sonne « k » (Youssef s'était trompé de lettre en v0.28.1) : lettre_04, syllabe_04_*, lexique L4 → synthèse, ث hors jeux de syllabes ; syllabes ت rétablies. Nom de ت toujours en synthèse (v0.26.1) : à réécouter, peut-être signalé à tort aussi. Nouvel enregistrement de ث à fournir.
 
+| v0.41 | Jeux « Course du chameau » (xr, tuile xcm) et « Labyrinthe alphabet » (xl, tuile xlb) : 3 × 10 niveaux via #lv, sections XS/XR, clé alifba.niv.<profil>.<xr/xl> ; testés Playwright 4 tailles | voir PR |
 | v0.39 | Jeu « Sons longs » (section #sl, tuile #slt, LVG.sl, clés alifba.sl_nv.<profil>/sl_best.<profil>) : voyelles longues, tanwin, hamza, ة ; 3 × 10 niveaux ; sons en SYNTHÈSE à contrôler (Parents > Vérifier les sons > À contrôler, clés sons_ko S…) | recette Playwright 5 tailles |
 | v0.35 | Pêche aux lettres : poissons SVG, canne à pêche (xpCast), bulles | voir PR |
 

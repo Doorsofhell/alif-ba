@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## v0.40 — 15 décembre 2026
+- Nouveau jeu « Course du chameau » : lettres puis syllabes, 3 difficultés × 10 niveaux.
+- Nouveau jeu « Labyrinthe alphabet » : suivre les lettres dans l'ordre de l'alphabet, 3 × 10 niveaux.
+
 - Pêche aux lettres : le poisson touché s'arrête, l'hameçon se plante dans sa bouche et la ligne le remonte avec lui, bien synchronisés.
 
 ## v0.39 — 15 décembre 2026
