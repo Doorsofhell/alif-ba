@@ -31,6 +31,10 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - Album : 24/28 derniers affichés (pas encore de pages au-delà).
 
 - v0.18 Coin des parents : accès par multiplication (#pq, pqNew), onglets #ptabs (ppTab : pst/pre/pen/pap), user-select:none global + selectstart bloqué hors champs.
+## v0.21 Chasse aux points (fil « Créer le jeu Chasse aux points »)
+- Section #pc, tuile #kpt, HELP.pc, code « v0.14 jeu Chasse aux points » (préfixe k). Niveaux kCfg(n) n = 0..29 ; progression alifba.points_prog {n: étoiles}.
+- Points colorés = calque lettre complète (corail) sous le squelette sans points (ٮ ح د ر س ص ط ع) en encre ; formes liées via tatweel, affichées en encre seule (le calque ne coïncide pas dans ces formes).
+- Pas encore d'étape dans le parcours (à prévoir quand ت ث arriveront dans un chapitre).
 
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
 - v0.15 : tableau de bord sans défilement à 5 tailles × clair/sombre, sans erreur console ; compteur de temps vérifié avec horloge simulée.

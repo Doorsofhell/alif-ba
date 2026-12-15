@@ -195,3 +195,10 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Niveaux (alifba.memory_prog) : Facile 2→6 paires (lettres niveau 1), Moyen 3→6 (toutes), Difficile 4→8 avec lettres sœurs ; 2 étoiles ou plus ouvrent le niveau suivant (bouton flèche verte).
 - [ ] Aide « ? » au premier lancement, Réécouter = dernière carte ; Échap : jeu → choix → Jeux.
 - [ ] 16 cartes sans défilement ni carte < 80 px : 360×640, 390×844, 844×390, 768×1024, 1200×800, 1366×650, clair et sombre.
+
+## v0.21 — Jeu « Chasse aux points » (15/12/2026)
+- [ ] Jeux > tuile verte « Chasse aux points » : écran de choix Facile / Moyen / Difficile + 10 niveaux (cadenas grisés, prochain niveau qui pulse, étoiles gagnées) ; aide « ? » à la 1re ouverture.
+- [ ] Une manche : grande lettre sans ses points + « ? », la lettre est dite (haut-parleur = réécouter) ; bonne lettre : les points se posent, confettis, étoile, mot-image dit ; mauvaise : son de la lettre touchée, elle tremble puis se grise, la consigne est redite.
+- [ ] Facile 8 manches, lettres isolées, choix = la famille (ب ت ث puis ج ح خ, د ذ…) ; Moyen 10 manches + 1 intruse, début de mot dès le niveau 6 ; Difficile : début/milieu/fin (tatweel), ب ت ث ن ي ensemble, 4 choix en 2×2.
+- [ ] Fin : étoiles 3/2/1 à 90/75/60 % du premier coup (sinon « Encore un essai ! ») ; boutons Maison, Niveaux, Rejouer, Suivant ; niveau suivant ouvert seulement si ≥ 1 étoile ; difficulté suivante ouverte après le niveau 6 réussi (clé alifba.points_prog).
+- [ ] Sans défilement ni contenu coupé, choix ≥ 80 px : 360×640, 390×844, 844×390, 768×1024, 1200×800, 1366×650, clair et sombre.
