@@ -1117,6 +1117,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.34",d:"15 décembre 2026",n:["Trace la lettre : la lettre n'est validée que si elle est entièrement surlignée, points et voyelles compris, et si le tracé ne déborde pas (un gribouillage ne passe plus) (fatha, kasra, damma, soukoun)."]},
  {v:"0.33",d:"15 décembre 2026",n:["Construis le mot passe à 3 difficultés de 10 niveaux : Facile (lettres qui manquent), Moyen (mots de 3 puis 4 lettres), Difficile (voyelles, lettres et voyelles, puis dictée sans image).","Chaque niveau donne jusqu'à 3 étoiles ; 6 mots réussis du premier coup sur 10 ouvrent le niveau suivant."]},
  {v:"0.32",d:"15 décembre 2026",n:["Train des formes : 3 difficultés. Facile = le wagon différent ; Moyen = le train est un mot, touche la lettre du début, du milieu ou de la fin ; Difficile = une lettre est allumée, dis où elle est dans le mot.","Pêche aux lettres : poissons plus grands (80 px minimum) en position paysage."]},
  {v:"0.31",d:"15 décembre 2026",n:["Trois nouveaux jeux dans Jeux, chacun avec 3 difficultés de 10 niveaux : Pêche aux lettres (attrape le poisson qui porte la lettre entendue), Train des formes (trouve le wagon différent) et Chanson de l'alphabet (quelle lettre vient après ?)."]},
@@ -1600,24 +1601,25 @@ $("tsp").onclick=tSay;$("play6").onclick=()=>lvOpen("fq");$("tag").onclick=()=>t
 $("tnx").onclick=()=>T.n<10?tStart(T.d,T.n+1):tMenu(T.d+1);
 function tClose(){$("fq").hidden=true;refresh();T=null;vxStop();$("play6").focus()}
 /* v0.30 : jeu Trace la lettre — la lettre est un modèle (canvas), l'enfant la suit du doigt ; réussite = part de la lettre couverte */
-let Z=null;const ZW=4,ZPAR=[{cov:.58,out:.55,g:1},{cov:.62,out:.5,g:.35},{cov:.6,out:.5,g:0}];
+let Z=null;const ZW=4,ZPAR=[{cov:.92,out:.15},{cov:.92,out:.15},{cov:.9,out:.18}];
 const zProg=()=>store.get("trace_prog",[1,0,0]),zBest=()=>store.get("trace_best",{});
-function zPar(d,n){const p=d===0?order.slice(0,4+2*n):d===1?order.slice(0,Math.min(28,10+2*n)):order;return{p,hide:d===2?(n>=5?0:.2):d===1?.35:1,br:[.15,.13,.12][d]-(n-1)*.002}}
+function zPar(d,n){const p=d===0?order.slice(0,4+2*n):d===1?order.slice(0,Math.min(28,10+2*n)):order;return{p,hide:d===2?(n>=5?0:.2):d===1?.35:1,br:[.085,.08,.075][d]}}
 function zStart(d,n){if(d==null){d=Z.d;n=Z.n}const q=zPar(d,n);let t=shuf(q.p);while(t.length<ZW)t=t.concat(shuf(q.p));
-  Z={t:t.slice(0,ZW),d,n,q,i:0,first:0,miss:false,busy:false,st:0};$("zend").hidden=true;$("zt").hidden=false;zRound()}
+  const vp=d===0?(n<=3?VOY.slice(0,1):VOY.slice(0,3)):VOY;Z={vs:Array.from({length:ZW},()=>vp[Math.random()*vp.length|0]),t:t.slice(0,ZW),d,n,q,i:0,first:0,miss:false,busy:false,st:0};$("zend").hidden=true;$("zt").hidden=false;zRound()}
 function zSize(){const r=$("zcv").getBoundingClientRect(),w=Math.max(120,Math.round(r.width)),dp=Math.min(2,devicePixelRatio||1);return{w,px:Math.round(w*dp)}}
+const zTx=l=>l.lettre+(Z&&Z.v?Z.v.m:"");
 function zFont(px,l){return `800 ${Math.round(px*.78)}px "Baloo Bhaijaan 2","Noto Naskh Arabic","Geeza Pro",Arial,sans-serif`}
 function zDraw(l,a){const {px}=zSize(),c=$("zg"),x=c.getContext("2d");c.width=c.height=px;x.clearRect(0,0,px,px);x.font=zFont(px);x.textAlign="center";x.textBaseline="middle";x.direction="rtl";
-  x.globalAlpha=a;x.fillStyle=getComputedStyle($("zt")).getPropertyValue("--line")||"#ccc";x.fillStyle="#c9bfe0";x.fillText(l.lettre,px/2,px*.55);
-  x.globalAlpha=1;x.setLineDash([px*.02,px*.03]);x.lineWidth=px*.012;x.strokeStyle="#8a5cf6";if(a>0)x.strokeText(l.lettre,px/2,px*.55)}
-function zMask(l){const {px}=zSize(),S=96,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.font=zFont(S);x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText(l.lettre,S/2,S*.55);
-  const m=x.getImageData(0,0,S,S).data,d=document.createElement("canvas");d.width=d.height=S;const y=d.getContext("2d");y.font=zFont(S);y.textAlign="center";y.textBaseline="middle";y.direction="rtl";y.lineWidth=S*.1;y.lineJoin="round";y.fillText(l.lettre,S/2,S*.55);y.strokeText(l.lettre,S/2,S*.55);
+  x.globalAlpha=a;x.fillStyle=getComputedStyle($("zt")).getPropertyValue("--line")||"#ccc";x.fillStyle="#c9bfe0";x.fillText(zTx(l),px/2,px*.55);
+  x.globalAlpha=1;x.setLineDash([px*.02,px*.03]);x.lineWidth=px*.012;x.strokeStyle="#8a5cf6";if(a>0)x.strokeText(zTx(l),px/2,px*.55)}
+function zMask(l){const {px}=zSize(),S=128,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.font=zFont(S);x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText(zTx(l),S/2,S*.55);
+  const m=x.getImageData(0,0,S,S).data,d=document.createElement("canvas");d.width=d.height=S;const y=d.getContext("2d");y.font=zFont(S);y.textAlign="center";y.textBaseline="middle";y.direction="rtl";y.lineWidth=S*.1;y.lineJoin="round";y.fillText(zTx(l),S/2,S*.55);y.strokeText(zTx(l),S/2,S*.55);
   return{S,m,dm:y.getImageData(0,0,S,S).data}}
-function zRound(){const l=Z.t[Z.i];Z.miss=false;Z.busy=false;Z.pts=[];Z.l=l;
+function zRound(){const l=Z.t[Z.i];Z.miss=false;Z.busy=false;Z.pts=[];Z.l=l;Z.v=Z.vs[Z.i];
   $("zpr").innerHTML=Z.t.map((_,k)=>`<i class="${k<Z.i?"ok":k===Z.i?"now":""}"></i>`).join("");$("zst").innerHTML=STAR+Z.st;
   requestAnimationFrame(()=>{const {px}=zSize(),u=$("zu");u.width=u.height=px;Z.mk=zMask(l);Z.ink=document.createElement("canvas");Z.ink.width=Z.ink.height=Z.mk.S;
     zDraw(l,1);$("zpg").firstElementChild.style.width="0";clearTimeout(Z.tm);if(Z.q.hide<1)Z.tm=setTimeout(()=>{if(Z&&Z.l===l&&!Z.busy)zDraw(l,Z.q.hide)},2200);zSay()})}
-function zSay(){if(!Z)return;const l=Z.t[Z.i];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("zsp"))}
+function zSay(){if(!Z)return;const l=Z.t[Z.i],v=Z.vs[Z.i];play(l.audio&&(v?l.audio.syllabes&&l.audio.syllabes[v.k]:l.audio.lettre),v?l.lettre+v.m:NOMS_AR[l.id-1]);bump($("zsp"))}
 function zClear(){if(!Z||Z.busy)return;const u=$("zu");u.getContext("2d").clearRect(0,0,u.width,u.height);Z.ink.getContext("2d").clearRect(0,0,Z.ink.width,Z.ink.height);Z.miss=true;Z.pts=[];zDraw(Z.l,1);$("zpg").firstElementChild.style.width="0";clearTimeout(Z.tm);if(Z.q.hide<1)Z.tm=setTimeout(()=>{if(Z&&!Z.busy)zDraw(Z.l,Z.q.hide)},2200)}
 function zEval(){const {S,m,dm}=Z.mk,id=Z.ink.getContext("2d").getImageData(0,0,S,S).data;let a=0,b=0,o=0,n=0;
   for(let i=3;i<id.length;i+=4){const ink=id[i]>60,L=m[i]>60,D=dm[i]>60;if(L){a++;if(ink)b++}if(ink){n++;if(!D)o++}}
@@ -1628,7 +1630,7 @@ function zEval(){const {S,m,dm}=Z.mk,id=Z.ink.getContext("2d").getImageData(0,0,
     for(const [c,sz,col] of [[x,k,"#ff7a3d"],[i,S,"#000"]]){c.strokeStyle=col;c.lineWidth=w*sz;c.lineCap=c.lineJoin="round";c.beginPath();c.moveTo(a[0]*sz,a[1]*sz);c.lineTo(b[0]*sz+.01,b[1]*sz);c.stroke()}}
   function prog(){const r=zEval(),f=Math.min(1,r.cov/ZPAR[Z.d].cov);$("zpg").firstElementChild.style.width=Math.round(f*100)+"%";return r}
   u.addEventListener("pointerdown",e=>{if(!Z||Z.busy)return;dn=true;u.setPointerCapture(e.pointerId);lp=xy(e);seg(lp,lp);if(Z.d===2&&Z.q.hide<1)zDraw(Z.l,Z.q.hide)});
-  u.addEventListener("pointermove",e=>{if(!dn||!Z||Z.busy)return;const p=xy(e);seg(lp,p);lp=p;prog()});
+  u.addEventListener("pointermove",e=>{if(!dn||!Z||Z.busy)return;const p=xy(e);seg(lp,p);lp=p;const r=prog();if(r.cov>=ZPAR[Z.d].cov&&r.out<=ZPAR[Z.d].out)up()});
   const up=()=>{if(!dn)return;dn=false;if(!Z||Z.busy)return;const r=prog();
     if(r.cov>=ZPAR[Z.d].cov&&r.out<=ZPAR[Z.d].out){Z.busy=true;zDraw(Z.l,1);const l=Z.l;trk("L"+l.id,!Z.miss);if(!Z.miss)Z.first++;mark(l);Z.st++;chime();confetti($("zcv"));flyStar($("zcv"),"zst");try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}zSay();
       setTimeout(()=>{if(Z)$("zst").innerHTML=STAR+Z.st},800);setTimeout(()=>{if(!Z||$("zt").hidden)return;Z.i++;Z.i<ZW?zRound():zEnd()},1800)}
