@@ -1,7 +1,10 @@
 # Nouveautés
 
-## v0.31 — 15 décembre 2026
+## v0.32 — 15 décembre 2026
 - Construis le mot : écran de choix commun, 3 difficultés × 10 niveaux. Facile : 1 lettre manquante (pointillé aux niveaux 1-3), puis 2. Moyen : mots de 3 lettres, puis de 4 lettres, lettres sœurs en piège. Difficile : voyelles seules (1-3), lettres puis voyelles (4-7), dictée sans image (8-10).
+
+## v0.31 — 15 décembre 2026
+- Trois nouveaux jeux dans Jeux, chacun avec 3 difficultés de 10 niveaux : Pêche aux lettres (attrape le poisson qui porte la lettre entendue), Train des formes (trouve le wagon différent) et Chanson de l'alphabet (quelle lettre vient après ?).
 
 ## v0.30 — 15 décembre 2026
 - Nouveau jeu « Trace la lettre » : suis la lettre du doigt, une barre verte se remplit.
