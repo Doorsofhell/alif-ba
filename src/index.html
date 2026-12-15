@@ -748,7 +748,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 @media(orientation:landscape) and (max-height:500px){.xsp{width:64px;height:64px}.nt{height:62px;font-size:36px}.xm{min-height:1.2em;font-size:18px}#xp .xz{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 24px}#xp .xq{flex-direction:column}#xp .xa{flex:1 1 55%}#xp .xm{position:absolute;bottom:4px;left:0;right:0}.xqc{font-size:20px}.xb{height:80px}}
 .xim{width:min(84px,13dvh);height:min(84px,13dvh);border-radius:16px;background:#fff;object-fit:contain}.xqc:has(.xim){display:flex;align-items:center;gap:10px;text-align:start}
 .wg.lit{outline:5px solid var(--sun);transform:scale(1.1);animation:none}.wg.dim{opacity:.5;animation:none}span.wg{cursor:default}
-.wgs,.pos{width:100%}.wgs{margin-bottom:18px}.pos{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.xb.tx{width:min(30vw,170px);font-size:clamp(20px,5.5vw,28px);font-weight:800;color:#fff;padding:0 6px}
+.xjw{display:block;width:100%;text-align:center;font-size:clamp(54px,18vw,110px);line-height:2;color:var(--ink,#2a1f3d);background:#fff;border-radius:22px;padding:0 12px;box-shadow:0 6px 0 rgba(0,0,0,.12);animation:pop .4s ease-out}.wgs,.pos{width:100%}.wgs{margin-bottom:18px}.pos{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.xb.tx{width:min(30vw,170px);font-size:clamp(20px,5.5vw,28px);font-weight:800;color:#fff;padding:0 6px}
 @media(orientation:landscape) and (max-height:500px){#xp .xz{align-items:stretch}#xp .xa{align-self:stretch}.pond{max-height:none;height:100%;min-height:calc(var(--L)*82px + 56px)}.wz{bottom:0}.sand{height:20px}.weed{display:none}.fish{min-height:80px}.xa:has(.pos){flex-direction:column;flex-wrap:nowrap}.wg{height:80px}}
 /* v0.38 Course du chameau, Labyrinthe */
 #xr,#xl{--cw:clamp(40px,9dvh,64px)}
@@ -1232,6 +1232,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.44",d:"15 décembre 2026",n:["Mot mystère : quand le mot est complet, il s'écrit d'un seul trait, avec les lettres liées, comme dans un vrai livre."]},
  {v:"0.44",d:"15 décembre 2026",n:["Le renard devient expressif : une petite tête dans le coin des jeux qui réfléchit au début, attend, saute de joie après une bonne réponse et fait une petite larme (avec courage !) après une erreur.","Coin des parents > Réglages : « Renard expressif » activable."]},
  {v:"0.43",d:"15 décembre 2026",n:["Nouveau jeu « Mot mystère » : un mot-image avec une lettre manquante, à retrouver parmi plusieurs lettres. Moyen : lettres sœurs. Difficile : deux lettres manquent, sans image. 3 difficultés de 10 niveaux."]},
  {v:"0.42",d:"15 décembre 2026",n:["Pêche aux lettres : un décor (ciel, soleil, nuage, bateau, sable, algues), des poissons plus bas qui nagent sur toute la largeur et bougent de haut en bas, et une canne à pêche avec un vrai hameçon."]},
@@ -2374,7 +2375,7 @@ XR.xm={draw(r,s){const m=r.m;s.querySelector(".xqc").innerHTML=(X.d<3?`<img clas
   say(r){play(r.m.au,r.m.arabe);bump(xS().querySelector(".xsp"))},
   pick(b,r){const o=xLet(+b.dataset.id),l=xmCur(r);xHear(o);
    if(o.id===l.id&&r.s<r.h.length-1){b.classList.add("yes");chime();mark(l);r.s++;X.busy=true;setTimeout(()=>{if(X&&X.g==="xm"&&!xS().hidden){X.busy=false;XR.xm.draw(r,xS())}},900);return}
-   if(o.id===l.id){r.s=r.h.length;xS().querySelector(".wgs").innerHTML=r.L.map((x,k)=>`<span class="wg" style="--c:${COLS[k%6]};animation:none"><b class="ar" lang="ar">${esc(x.lettre)}</b></span>`).join("")}
+   if(o.id===l.id){r.s=r.h.length;xS().querySelector(".wgs").innerHTML=`<span class="xjw ar" lang="ar" dir="rtl">${esc(r.m.arabe)}</span>`}
    xAns(b,o.id===l.id,l.id,o.id,"Le mot est complet !");if(o.id===l.id)setTimeout(()=>X&&!xS().hidden&&play(r.m.au,r.m.arabe),700)}};
 Object.assign(HELP,{
  xm:{t:"Mot mystère",ic:"xmy",l:["Écoute le mot : une lettre se cache.","Touche la lettre qui manque pour compléter le mot.","Difficile : deux lettres manquent, et il n'y a plus d'image : écoute bien !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xm"&&!X.busy&&XR.xm.say(X.t[X.i])},
