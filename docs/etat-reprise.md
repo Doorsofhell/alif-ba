@@ -13,6 +13,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.13 | Chapitre 3 « L'atelier des mots » (soukoun), page parents « Vérifier les sons » | livrée (PR #17) |
 | v0.14 | Coin « Mes trésors », « ? » sur toutes les pages, option consignes vocales | voir PR |
 | v0.16 | Jeu « Loto des sons » : 3 difficultés × 10 niveaux (lettres, syllabes, jumelles + soukoun), tuile dans Jeux ; GAMES.lm prêt pour une étape du parcours | voir PR |
+| v0.25 | Prononciation arabe des consignes : lexique audio partagé (data/lexique-audio.json), consignes en segments [[terme]], gestionnaire audio commun voix()/vxStop() | voir PR |
 | v0.20 | Jeu « Memory des lettres » : 3 difficultés × 10 niveaux (section #ym, tuile #memo, clé alifba.memory_prog) | voir PR |
 | v0.22 | Jeu « Vrai ou faux » (3 difficultés × 10 niveaux, progression par profil `alifba.vf_nv.<id>`) + section Loto refermée (cachait Chasse aux points) | livrée (PR #27) |
 | v0.24 | Jeu « Lettres qui tombent » : 3 difficultés × 10 niveaux (section #fq, tuile #play6, clés alifba.tombent_prog / tombent_best) | voir PR |
@@ -63,3 +64,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 
 - Fusions parallèles : vérifier après chaque rebase que `<section` et `</section>` sont en nombre égal dans src/index.html (les conflits avalent la fin des sections de jeu).
 - Connu (pas corrigé) : Échap sur l'écran de choix de Memory ne ramène pas à Jeux.
+## v0.25 Lexique audio et consignes en segments
+- Écrire un terme arabe dans une consigne : [[id]] (ids du lexique : fatha kasra damma soukoun chadda L1..L28). sayFr/sayC/fr passent tous par voix() : segments fr (synthèse) / audio (fichier), pause 120 ms, jeton VXT ; tout son (play) ou fermeture (vxStop) annule la suite. txt() pour l'écrit.
+- Contrôle fait : provenance de chaque fichier (corrélation avec l'original Antura, meilleure correspondance sur 51). Écoute humaine NON faite. Manquant : tanwin (تَنْوِين). Futur : consignes fixes enregistrées par une voix bilingue.
+- window.ABT exposé seulement sur localhost (recette Playwright).
