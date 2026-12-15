@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.28.3 — 15 décembre 2026
+- C'était la lettre ث qui se prononçait « k » : son nom et ses syllabes ثَ ثِ ثُ ثْ passent par la voix de synthèse et sortent des jeux de syllabes en attendant un nouvel enregistrement. Les syllabes de ت reviennent dans les jeux.
+
 ## v0.28.2 — 15 décembre 2026
 - Voyelle magique s'ouvre maintenant comme tous les autres jeux : sur l'écran des niveaux (Facile, Moyen, Difficile).
 - Le jeu libre avec les voyelles reste disponible avec le bouton « Jouer librement avec les voyelles », sous Jouer.

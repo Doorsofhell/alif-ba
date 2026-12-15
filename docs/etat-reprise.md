@@ -73,4 +73,4 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - Écrire un terme arabe dans une consigne : [[id]] (ids du lexique : fatha kasra damma soukoun chadda L1..L28). sayFr/sayC/fr passent tous par voix() : segments fr (synthèse) / audio (fichier), pause 120 ms, jeton VXT ; tout son (play) ou fermeture (vxStop) annule la suite. txt() pour l'écrit.
 - Contrôle fait : provenance de chaque fichier (corrélation avec l'original Antura, meilleure correspondance sur 51). Écoute humaine NON faite. Manquant : tanwin (تَنْوِين). Futur : consignes fixes enregistrées par une voix bilingue.
 - window.ABT exposé seulement sur localhost (recette Playwright).
-- v0.28.1 : syllabes ت (syllabe_03_*) retirées (Youssef entend « k », provenance teh_* Antura confirmée) ; ت n'a plus aucun son Antura. Nouvel enregistrement de ت à fournir.
+- v0.28.3 : c'est ث qui sonne « k » (Youssef s'était trompé de lettre en v0.28.1) : lettre_04, syllabe_04_*, lexique L4 → synthèse, ث hors jeux de syllabes ; syllabes ت rétablies. Nom de ت toujours en synthèse (v0.26.1) : à réécouter, peut-être signalé à tort aussi. Nouvel enregistrement de ث à fournir.
