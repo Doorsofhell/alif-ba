@@ -210,3 +210,6 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] 6/8 du premier coup = niveau suivant, mémorisé par profil (alifba.vf_nv.<profil>) ; sinon « Encore un essai ! » ; Rejouer relance le niveau courant ; Maison / Échap revient à Jeux.
 - [ ] Les 7 autres jeux s'ouvrent et se ferment toujours depuis Jeux.
 - [ ] Chaque <section class="ov"> est fermée (autant de <section que de </section>) : Loto, Chasse aux points, Memory et Vrai ou faux s'ouvrent depuis Jeux.
+
+## v0.23 — Échap dans les jeux (15/12/2026)
+- [ ] Échap dans un jeu libre (ou sur un écran de choix de niveau) ramène à Jeux ; Échap sur Jeux ramène au parcours ; Memory : jeu → choix → Jeux.

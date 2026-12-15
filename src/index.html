@@ -950,6 +950,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.23",d:"15 décembre 2026",n:["Sur ordinateur, la touche Échap dans un jeu ou sur l'écran de choix des niveaux ramène à la page Jeux (avant, elle renvoyait jusqu'au parcours)."]},
  {v:"0.22",d:"15 décembre 2026",n:["Nouveau jeu « Vrai ou faux » : une lettre s'affiche, la voix dit un son. C'est le même ? Touche le vert (vrai) ou le rouge (faux).","Les pièges utilisent les lettres sœurs (ب ت ث…) pour bien entendre la différence ; après une réponse, on réentend la lettre affichée.","3 difficultés de 10 niveaux chacune : Facile (lettres bien différentes), Moyen (lettres sœurs), Difficile (syllabes avec les voyelles). 6 bonnes réponses sur 8 pour passer au niveau suivant ; chaque enfant a sa progression.","Correction : l'écran du Loto était mal fermé, ce qui pouvait cacher les jeux suivants."]},
  {v:"0.21",d:"15 décembre 2026",n:["Nouveau jeu « Chasse aux points » : ب ت ث se ressemblent, seuls les points changent. La lettre est dite, touche celle qui a les bons points et ils se posent sur la grande lettre.","3 difficultés de 10 niveaux : Facile (lettres seules), Moyen (une lettre intruse, début de mot), Difficile (début, milieu et fin de mot, avec ن et ي).","Chaque niveau réussi donne jusqu'à 3 étoiles et ouvre le suivant ; les lettres jumelles arrivent peu à peu : ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ."]},
  {v:"0.20",d:"15 décembre 2026",n:["Nouveau jeu « Memory des lettres » : retourne les cartes et trouve chaque paire, une lettre et l'image du mot qui commence par elle.","Chaque carte parle quand on la retourne : le son de la lettre ou le mot.","3 difficultés de 10 niveaux : Facile (premières lettres), Moyen (toutes les lettres), Difficile (lettres sœurs comme ب ت ث et jusqu'à 8 paires). Un niveau réussi ouvre le suivant."]},
@@ -1682,6 +1683,7 @@ window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
 $("inst").onclick=async()=>{if(!ask)return;ask.prompt();try{await ask.userChoice}catch(e){}ask=null;$("inst").hidden=true};
 if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
   if(!$("cv").hidden){if(e.key==="Escape")$("cvc").click();return}
   if(!$("pq").hidden){if(e.key==="Escape")$("pqc").click();return}
@@ -1990,7 +1992,7 @@ function stWin(){
 $("wgo").onclick=()=>{const nx=ST&&ST.nx;if(!nx)return stQuit();stGo(nx)};
 $("wre").onclick=()=>{if(ST)stGo(ST.x)};
 $("wmap").onclick=stQuit;
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)return;
   if(!$("tb").hidden)$("tb").hidden=true;else if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
   else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
