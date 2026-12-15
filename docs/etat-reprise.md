@@ -23,6 +23,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.26 | 3 difficultés × 10 niveaux pour Écoute et touche, Ballons, Arrose, Voyelle magique (Défi), Maison : écran commun #lv (lvOpen/lvCur/lvEnd, LVG), clé alifba.niv.<profil>.<jeu> | voir PR |
 | v0.28 | Écran de niveaux unique #lv pour tous les jeux : adaptateurs LVG[g].pg(d)→{o,s} / play(d,n) sur les clés existantes ; nouvelles clés memory_best, vf_best.<profil> | voir PR |
 | v0.29 | Chameau guide (CAMS, fin de partie lvEnd, option cam) + Réglages sonores : volume vol, vitesse vit (mkA, ttsU), voix française = consignes_auto | recette 390×844 et 1200×800 | 
+| v0.30 | Jeu « Trace la lettre » : section #zt, tuile #trace, 3 × 10 niveaux via #lv (LVG.zt), clés alifba.trace_prog / trace_best ; tracé = couverture du masque de la lettre (canvas) | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
 - CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.
