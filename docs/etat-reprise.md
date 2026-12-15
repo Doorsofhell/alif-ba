@@ -10,7 +10,8 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.10.1 | Écoute et touche tient en paysage téléphone | livrée (PR #14) |
 | v0.11 | Parcours d'aventure, chapitre 1 « Le jardin des lettres » | livrée (PR #15) |
 | v0.12 | Chapitre 2 « Le village des voyelles », conseils ح ص ض ع, ضِرْس = molaire | livrée (PR #16) |
-| v0.13 | Chapitre 3 « L'atelier des mots » (soukoun), page parents « Vérifier les sons » | voir PR |
+| v0.13 | Chapitre 3 « L'atelier des mots » (soukoun), page parents « Vérifier les sons » | livrée (PR #17) |
+| v0.14 | Coin « Mes trésors », « ? » sur toutes les pages, option consignes vocales | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
 - CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.
@@ -18,6 +19,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - Mode étape : variable ST ; les jeux lisent ST.L (lettres), ST.W (mots), ST.nv, ROUNDS ; xEnd → stNext ; xClose → stQuit.
 - Suivi par profil : alifba.profils, alifba.profil, alifba.p.<id> = {s étapes, it items L<id>/S<id><voy>/W<mot>/R<mot>, cf confusions, vu, son, aide, pg}.
 - Règles : acquis = 3 réussites sans aide sur ≥ 2 jours ; à revoir = erreur sur acquis ou e ≥ 3 et e > o ; étape réussie si ≥ 60 % du premier coup ; étoiles 3/2/1 à 90/70 %.
+- v0.14 : trOpen() / #tr (Trésors) ; CA()/sayC() = consignes lues seulement si alifba.consignes_auto ; HELP.home/jx/pth/ov/win/tr. Le fil « Défi du jour + récompenses » complète #tr (badges, série, clé r).
 - Build : tools/build.py injecte désormais formes et se_lie_a_gauche.
 
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)

@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.14 — 15 décembre 2026
+- Nouveau coin « Mes trésors » (onglet Trésors) : étoiles gagnées, étapes réussies par chapitre, pages du petit livre et toutes les lettres colorées selon ce que l'enfant sait déjà.
+- Un bouton « ? » sur toutes les pages : il lit l'aide à voix haute et l'affiche par écrit.
+- Coin des parents : option « Consignes lues automatiquement » (désactivée par défaut) ; l'aide reste disponible avec « ? ».
+
 ## v0.13 — 15 décembre 2026
 - Nouveau chapitre « L'atelier des mots » en 5 étapes : les lettres ك et ز, soukoun (le petit rond qui se tait), le défi des 4 signes, puis assembler et lire كَلْب et مَوْز.
 - Coin des parents : nouvelle page « Vérifier les sons » pour écouter chaque syllabe et signaler un son faux ; il n'est alors plus utilisé dans les exercices notés.

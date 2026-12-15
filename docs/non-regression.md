@@ -136,3 +136,9 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] Chapitre 3 (clés "2.i") : ك ز, démo soukoun, Ballons a/soukoun, Voyelle magique défi 4 signes, Construis le mot كَلْب مَوْز, lecture ; chapitre 4 « Bientôt ».
 - [ ] Parents > Vérifier les sons : 4 onglets de voyelle, toucher = écouter ; mode Signaler = barré rouge (clé alifba.sons_ko) ; sans débordement en 390×844, 844×390, 360×640.
 - [ ] Une syllabe signalée retire sa lettre des démos et exercices notés qui l'utilisent.
+
+## v0.14 — Trésors, « ? » partout, consignes vocales en option (15/12/2026)
+- [ ] Barre du bas : Parcours, Jeux, Trésors, Parents ; tient en paysage (colonne) aux 5 tailles.
+- [ ] Trésors : total d'étoiles, barre d'étapes par chapitre, pages du livre (fermées = livre gris), lettres : jaune ★ acquise, bleu entraînement, corail à revoir, blanc découverte ; toucher = nom de la lettre ; cibles ≥ 48 px.
+- [ ] « ? » sur carte, Jeux, Mes lettres, fiche lettre, étape, réussite, Trésors et jeux : aide écrite + lue.
+- [ ] Option parents consignes_auto (défaut non) : aucune consigne lue toute seule (accueil, Jeux, étape, Bravo, aide du 1er lancement) ; sons des lettres et aide « ? » toujours joués.
