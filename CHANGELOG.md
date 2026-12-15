@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.42 — 15 décembre 2026
+- Trace la lettre : chaque élément doit être tracé (les points et la voyelle ne peuvent plus être oubliés).
+
 ## v0.40 — 15 décembre 2026
 - Nouveau jeu « Course du chameau » : lettres puis syllabes, 3 difficultés × 10 niveaux.
 - Nouveau jeu « Labyrinthe alphabet » : suivre les lettres dans l'ordre de l'alphabet, 3 × 10 niveaux.

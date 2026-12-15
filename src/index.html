@@ -1193,10 +1193,11 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.42",d:"15 décembre 2026",n:["Pêche aux lettres : un décor (ciel, soleil, nuage, bateau, sable, algues), des poissons plus bas qui nagent sur toute la largeur et bougent de haut en bas, et une canne à pêche avec un vrai hameçon."]},
  {v:"0.41",d:"15 décembre 2026",n:["Nouveau jeu « Course du chameau » : écoute une lettre (Facile) ou une syllabe (Moyen, Difficile) et touche la bonne carte pour faire avancer ton chameau jusqu'à l'oasis.","Nouveau jeu « Labyrinthe alphabet » : guide le chameau dans le labyrinthe en suivant les lettres dans l'ordre de l'alphabet.","Les deux jeux ont 3 difficultés de 10 niveaux et leur tuile dans Jeux."]},
  {v:"0.40",d:"15 décembre 2026",n:["Pêche aux lettres : le poisson touché s'arrête, l'hameçon se plante dans sa bouche et la ligne le remonte avec lui, bien synchronisés."]},
  {v:"0.39",d:"15 décembre 2026",n:["Nouveau jeu « Sons longs » : voyelles longues (ـَا ـِي ـُو), tanwin (ـً ـٍ ـٌ), hamza et ة, avec 3 difficultés de 10 niveaux. Les sons sont en voix de synthèse en attendant des enregistrements natifs : Parents > Vérifier les sons > À contrôler pour les écouter et signaler."]},
- {v:"0.38",d:"15 décembre 2026",n:["Pêche aux lettres : un décor (ciel, soleil, nuage, bateau, sable, algues), des poissons plus bas qui nagent sur toute la largeur et bougent de haut en bas, et une canne à pêche avec un vrai hameçon."]},
+ {v:"0.38",d:"15 décembre 2026",n:["Trace la lettre : chaque élément doit être tracé (les points et la voyelle ne peuvent plus être oubliés)."]},
  {v:"0.37",d:"15 décembre 2026",n:["Trace la lettre : validation plus tolérante pour un doigt d'enfant (crayon plus large, il suffit de bien suivre le milieu des traits, sans déborder)."]},
  {v:"0.36",d:"15 décembre 2026",n:["Trace la lettre : suivre l'intérieur de la lettre suffit, il n'est plus nécessaire de la remplir entièrement.","Une palette de couleurs permet de choisir la couleur du crayon, comme dans Paint."]},
  {v:"0.35",d:"15 décembre 2026",n:["Pêche aux lettres : de vrais poissons qui nagent dans les deux sens, une canne à pêche dont la ligne accroche le poisson touché et le remonte, des bulles."]},
@@ -1703,21 +1704,24 @@ function zMask(l){const {px}=zSize(),S=128,c=document.createElement("canvas");c.
   const flt=(A,r,v)=>{const B=new Uint8Array(S*S),C=new Uint8Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++){let ok=v;for(let k=-r;k<=r;k++){const q=x+k;const a=q>=0&&q<S?A[y*S+q]:0;if(v?!a:a){ok=!v;break}}B[y*S+x]=ok}
     for(let y=0;y<S;y++)for(let x=0;x<S;x++){let ok=v;for(let k=-r;k<=r;k++){const q=y+k;const a=q>=0&&q<S?B[q*S+x]:0;if(v?!a:a){ok=!v;break}}C[y*S+x]=ok}return C};
   const core=flt(M,4,1),near=flt(core,7,0),req=new Uint8Array(S*S);for(let i=0;i<S*S;i++)req[i]=core[i]||(M[i]&&!near[i])?1:0;
-  return{S,m,dm:y.getImageData(0,0,S,S).data,req}}
+  /* éléments séparés (corps, points, voyelle) : chacun doit être tracé */
+  const lab=new Int16Array(S*S);let nc=0;for(let i=0;i<S*S;i++){if(!M[i]||lab[i])continue;nc++;const st=[i];lab[i]=nc;while(st.length){const p=st.pop(),x=p%S,yy=(p/S)|0;for(const q of [x>0&&p-1,x<S-1&&p+1,yy>0&&p-S,yy<S-1&&p+S])if(q!==false&&M[q]&&!lab[q]){lab[q]=nc;st.push(q)}}}
+  return{S,m,dm:y.getImageData(0,0,S,S).data,req,lab,nc}}
 function zRound(){const l=Z.t[Z.i];Z.miss=false;Z.busy=false;Z.pts=[];Z.l=l;Z.v=Z.vs[Z.i];
   $("zpr").innerHTML=Z.t.map((_,k)=>`<i class="${k<Z.i?"ok":k===Z.i?"now":""}"></i>`).join("");$("zst").innerHTML=STAR+Z.st;
   requestAnimationFrame(()=>{const {px}=zSize(),u=$("zu");u.width=u.height=px;Z.mk=zMask(l);Z.ink=document.createElement("canvas");Z.ink.width=Z.ink.height=Z.mk.S;
     zDraw(l,1);$("zpg").firstElementChild.style.width="0";clearTimeout(Z.tm);if(Z.q.hide<1)Z.tm=setTimeout(()=>{if(Z&&Z.l===l&&!Z.busy)zDraw(l,Z.q.hide)},2200);zSay()})}
 function zSay(){if(!Z)return;const l=Z.t[Z.i],v=Z.vs[Z.i];play(l.audio&&(v?l.audio.syllabes&&l.audio.syllabes[v.k]:l.audio.lettre),v?l.lettre+v.m:NOMS_AR[l.id-1]);bump($("zsp"))}
 function zClear(){if(!Z||Z.busy)return;const u=$("zu");u.getContext("2d").clearRect(0,0,u.width,u.height);Z.ink.getContext("2d").clearRect(0,0,Z.ink.width,Z.ink.height);Z.miss=true;Z.pts=[];zDraw(Z.l,1);$("zpg").firstElementChild.style.width="0";clearTimeout(Z.tm);if(Z.q.hide<1)Z.tm=setTimeout(()=>{if(Z&&!Z.busy)zDraw(Z.l,Z.q.hide)},2200)}
-function zEval(){const {S,m,dm,req}=Z.mk,id=Z.ink.getContext("2d").getImageData(0,0,S,S).data;let a=0,b=0,o=0,n=0;
-  for(let i=3;i<id.length;i+=4){const ink=id[i]>60,L=req[(i-3)>>2],D=dm[i]>60;if(L){a++;if(ink)b++}if(ink){n++;if(!D)o++}}
-  return{cov:a?b/a:0,out:n?o/n:0,n}}
+function zEval(){const {S,m,dm,req,lab,nc}=Z.mk,ca=new Int32Array(nc+1),cb=new Int32Array(nc+1),id=Z.ink.getContext("2d").getImageData(0,0,S,S).data;let a=0,b=0,o=0,n=0;
+  for(let i=3;i<id.length;i+=4){const ink=id[i]>60,L=req[(i-3)>>2],D=dm[i]>60;if(L){a++;ca[lab[(i-3)>>2]]++;if(ink){b++;cb[lab[(i-3)>>2]]++}}if(ink){n++;if(!D)o++}}
+  let mc=1;for(let k=1;k<=nc;k++)if(ca[k]>=4)mc=Math.min(mc,cb[k]/ca[k]);
+  const th=ZPAR[Z.d].cov,tot=a?b/a:0;return{cov:Math.min(tot/th,mc/.85)*th,out:n?o/n:0,n,bar:Math.min(tot/th,mc>=.85?1:.95)}}
 (()=>{let dn=false,lp=null;const u=$("zu");
   const xy=e=>{const r=u.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
   function seg(a,b){const w=Z.q.br,x=u.getContext("2d"),k=u.width,i=Z.ink.getContext("2d"),S=Z.ink.width;
     for(const [c,sz,col] of [[x,k,ZCOL],[i,S,"#000"]]){c.strokeStyle=col;c.lineWidth=w*sz;c.lineCap=c.lineJoin="round";c.beginPath();c.moveTo(a[0]*sz,a[1]*sz);c.lineTo(b[0]*sz+.01,b[1]*sz);c.stroke()}}
-  function prog(){const r=zEval(),f=Math.min(1,r.cov/ZPAR[Z.d].cov);$("zpg").firstElementChild.style.width=Math.round(f*100)+"%";return r}
+  function prog(){const r=zEval(),f=Math.min(1,r.bar);$("zpg").firstElementChild.style.width=Math.round(f*100)+"%";return r}
   u.addEventListener("pointerdown",e=>{if(!Z||Z.busy)return;dn=true;u.setPointerCapture(e.pointerId);lp=xy(e);seg(lp,lp);if(Z.d===2&&Z.q.hide<1)zDraw(Z.l,Z.q.hide)});
   u.addEventListener("pointermove",e=>{if(!dn||!Z||Z.busy)return;const p=xy(e);seg(lp,p);lp=p;const r=prog();if(r.cov>=ZPAR[Z.d].cov&&r.out<=ZPAR[Z.d].out)up()});
   const up=()=>{if(!dn)return;dn=false;if(!Z||Z.busy)return;const r=prog();
