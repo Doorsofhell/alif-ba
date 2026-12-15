@@ -441,6 +441,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #cm{overflow:hidden}
 #cbd{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.2dvh;padding:0 12px 1.5dvh}
 #cpic{flex:1 1 auto;min-height:0;max-height:32dvh;aspect-ratio:1;background:var(--card);border-radius:28px;box-shadow:0 6px 0 var(--line);padding:3%;display:grid;place-items:center}
+#cpic.ear{background:var(--sun);box-shadow:0 6px 0 #d79b16;border-radius:50%;max-height:24dvh}#cpic.ear svg{width:60%;height:60%}
 #cpic img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 #cpic.hop{animation:hop .5s 2}
 @keyframes hop{50%{transform:translateY(-14px) rotate(-4deg)}}
@@ -1305,33 +1306,43 @@ const M2=MOTS.filter(m=>m.b.length===2),M3=MOTS.filter(m=>m.b.length===3);
 function segs(v){return[...v.matchAll(/(\S)([ً-ْ]*)/g)].map(x=>({c:x[1],m:x[2]}))}
 const M4=M3.filter(m=>!m.arabe.includes("ّ")&&segs(m.arabe).every(g=>g.m.length<2));
 function cform(w,i,ch){const p=i>0&&!NJ.includes(w[i-1]),n=i<w.length-1&&!NJ.includes(w[i]);return(p?"‍":"")+ch+(n?"‍":"")}
+const W4=MOTS.filter(m=>m.b.length===4);
+/* réglages d'une partie : ancien niveau (histoire, 1-4) ou difficulté d (1-3) × niveau n (1-10) */
+function cOld(nv){return nv===1?{p:M2.concat(M3),h:1,gh:1,ex:2}:nv===2?{p:M2.concat(M2,M3),h:2,ex:3}:nv===3?{p:M3,h:9,ex:3,so:!ST}:{p:M4,h:0,vo:1}}
+function cCfg(d,n){
+  if(d===1)return n<=5?{p:M2.concat(M3),h:1,gh:n<=3,ex:n<=3?2:3}:{p:M2.concat(M3),h:2,ex:3,so:n>=9};
+  if(d===2)return n<=5?{p:M3,h:9,ex:3,so:n>=3}:{p:W4,h:9,ex:n<10?3:4,so:n>=8};
+  return n<=3?{p:M4,h:0,vo:1}:n<=7?{p:M4,h:9,ex:3,so:1,vo:1}:{p:n<10?M3:M3.concat(W4),h:9,ex:3,so:1,di:1};
+}
 let C=null;
 function cStart(){
-  const nv=ST?ST.nv:Math.min(4,store.get("mots_niveau",1)),pool=ST?ST.W:nv===1?M2.concat(M3):nv===2?M2.concat(M2,M3):nv===3?M3:M4;
-  let t=shuf(pool);while(t.length<ROUNDS)t=t.concat(shuf(pool));
-  C={nv,t:t.slice(0,ROUNDS),i:0,stars:0,first:0,miss:false,busy:false,need:0};
+  const L=!ST&&typeof lvCur==="function"?lvCur("cm"):null,k=ST?cOld(ST.nv):L?cCfg(L.d,L.n):cOld(Math.min(4,store.get("mots_niveau",1)));
+  const pool=ST?ST.W:k.p;let t=shuf(pool);while(t.length<ROUNDS)t=t.concat(shuf(pool));
+  C={k,L,t:t.slice(0,ROUNDS),i:0,stars:0,first:0,miss:false,busy:false,need:0,ph:0};
   $("cm").hidden=false;$("gend3").hidden=true;$("cbd").hidden=false;$("cbd").style.display="";cRound();
 }
+const EAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg>';
+function cPic(show){const m=C.t[C.i];$("cpic").classList.toggle("ear",!show);$("cpic").innerHTML=show?`<img src="${esc(m.image)}" alt="" draggable="false">`:EAR}
+function cTiles(tiles){const cols=shuf(COLS);
+  $("ctr").innerHTML=tiles.map((o,k)=>`<button class="ct ar${o.vo?" vo":""}" lang="ar" data-c="${o.c}" style="--c:${cols[k%cols.length]}" aria-label="${o.vo?"Voyelle":"Lettre"} ${k+1}">${esc(o.t)}</button>`).join("")}
+/* phase voyelles : les lettres sont posées, on glisse fatha, kasra, damma ou soukoun */
+function cVow(){const m=C.t[C.i],w=[...m.b],g=segs(m.arabe);C.ph=1;C.need=0;
+  $("csl").innerHTML=w.map((c,i)=>{const v=g[i]&&g[i].m;if(v)C.need++;return `<div class="cs f${v?" v":""}" data-i="${i}"${v?` data-c="${v}"`:""}><span class="ar" lang="ar">${esc(cform(m.b,i,c))}</span></div>`}).join("")+`<div id="cwd" class="ar" lang="ar"></div>`;
+  cTiles(MV.map(v=>({c:v,t:"◌"+v,vo:1})))}
 function cRound(){
-  const m=C.t[C.i],w=[...m.b],g=segs(m.arabe);C.miss=false;C.busy=false;
-  $("cpic").innerHTML=`<img src="${esc(m.image)}" alt="" draggable="false">`;$("cpic").classList.remove("hop");
-  $("csl").classList.remove("done");let tiles=[];
-  if(C.nv===4){
-    C.need=0;$("csl").innerHTML=w.map((c,i)=>{const v=g[i]&&g[i].m;if(v)C.need++;return `<div class="cs f${v?" v":""}" data-i="${i}"${v?` data-c="${v}"`:""}><span class="ar" lang="ar">${esc(cform(m.b,i,c))}</span></div>`}).join("");
-    tiles=MV.map(v=>({c:v,t:"◌"+v,vo:1}));
-  }else{
-    let hide=C.nv===1?[Math.random()*w.length|0]:C.nv===2&&w.length===3?shuf([0,1,2]).slice(0,2):w.map((_,i)=>i);
+  const m=C.t[C.i],w=[...m.b],k=C.k;C.miss=false;C.busy=false;C.ph=0;
+  cPic(!k.di);$("cpic").classList.remove("hop");$("csl").classList.remove("done");
+  if(!k.h)cVow();
+  else{
+    const hide=k.h===1?[Math.random()*w.length|0]:k.h===2&&w.length>2?shuf(w.map((_,i)=>i)).slice(0,2):w.map((_,i)=>i);
     C.need=hide.length;
-    $("csl").innerHTML=w.map((c,i)=>hide.includes(i)?`<div class="cs${C.nv===1?" g":""}" data-i="${i}" data-c="${c}"><span class="ar" lang="ar">${C.nv===1?esc(cform(m.b,i,c)):""}</span></div>`:`<div class="cs f"><span class="ar" lang="ar">${esc(cform(m.b,i,c))}</span></div>`).join("");
-    const ex=[],nex=C.nv===1?2:3;
-    if(C.nv===3&&!ST){const f=SOEURS.find(s=>w.some(c=>s.includes(c)));const sc=f&&[...f].filter(c=>!w.includes(c));if(sc&&sc.length)ex.push(shuf(sc)[0])}
-    const oth=shuf((ST?ST.L:order).map(l=>l.lettre).filter(c=>c!=="ا"&&!w.includes(c)&&!ex.includes(c)));while(ex.length<nex&&oth.length)ex.push(oth.pop());
-    tiles=shuf(hide.map(i=>w[i]).concat(ex)).map(c=>({c,t:c}));
+    $("csl").innerHTML=w.map((c,i)=>hide.includes(i)?`<div class="cs${k.gh?" g":""}" data-i="${i}" data-c="${c}"><span class="ar" lang="ar">${k.gh?esc(cform(m.b,i,c)):""}</span></div>`:`<div class="cs f"><span class="ar" lang="ar">${esc(cform(m.b,i,c))}</span></div>`).join("")+`<div id="cwd" class="ar" lang="ar"></div>`;
+    const ex=[];
+    if(k.so){const f=SOEURS.find(s=>w.some(c=>s.includes(c)));const sc=f&&[...f].filter(c=>!w.includes(c));if(sc&&sc.length)ex.push(shuf(sc)[0])}
+    const oth=shuf((ST?ST.L:order).map(l=>l.lettre).filter(c=>c!=="ا"&&!w.includes(c)&&!ex.includes(c)));while(ex.length<k.ex&&oth.length)ex.push(oth.pop());
+    cTiles(shuf(hide.map(i=>w[i]).concat(ex)).map(c=>({c,t:c})));
   }
-  $("csl").insertAdjacentHTML("beforeend",`<div id="cwd" class="ar" lang="ar"></div>`);
-  const cols=shuf(COLS);
-  $("ctr").innerHTML=tiles.map((o,k)=>`<button class="ct ar${o.vo?" vo":""}" lang="ar" data-c="${o.c}" style="--c:${cols[k%cols.length]}" aria-label="${o.vo?"Voyelle":"Lettre"} ${k+1}">${esc(o.t)}</button>`).join("");
-  $("cpr").innerHTML=C.t.map((_,k)=>`<i class="${k<C.i?"ok":k===C.i?"now":""}"></i>`).join("");
+  $("cpr").innerHTML=C.t.map((_,j)=>`<i class="${j<C.i?"ok":j===C.i?"now":""}"></i>`).join("");
   $("cst").innerHTML=STAR+C.stars;
   cSay();
 }
@@ -1340,9 +1351,9 @@ function cSyl(c,v){const l=byCh[c],k=MK[v];play(k&&l.audio.syllabes&&l.audio.syl
 function cDrop(t,s){
   const m=C.t[C.i],i=s?+s.dataset.i:-1;
   if(!s||!s.dataset.c||s.classList.contains("ok")||s.dataset.c!==t.dataset.c)return false;
-  if(C.nv===4){s.classList.remove("v");s.classList.add("ok");s.querySelector("span").textContent=cform(m.b,i,m.b[i]+t.dataset.c);cSyl(m.b[i],t.dataset.c)}
+  if(C.ph===1){s.classList.remove("v");s.classList.add("ok");s.querySelector("span").textContent=cform(m.b,i,m.b[i]+t.dataset.c);cSyl(m.b[i],t.dataset.c)}
   else{s.classList.remove("g");s.classList.add("f","ok");s.querySelector("span").textContent=cform(m.b,i,t.dataset.c);t.remove();const l=byCh[t.dataset.c];play(l.audio.lettre,NOMS_AR[l.id-1])}
-  bump(s);if(--C.need===0)cWin();return true;
+  bump(s);if(--C.need===0){if(C.ph===0&&C.k.vo&&C.k.h)setTimeout(()=>{if(C&&!$("cm").hidden)cVow()},500);else cWin()}return true;
 }
 function cWin(){
   C.busy=true;C.stars++;if(!C.miss)C.first++;trk("W"+C.t[C.i].b,!C.miss);
@@ -1350,7 +1361,7 @@ function cWin(){
   setTimeout(()=>{if(!C||$("cm").hidden)return;$("csl").classList.add("done");let k=0;const wd=$("cwd");
     const step=()=>{if(!C||$("cm").hidden)return;if(k<g.length){wd.innerHTML=g.map((x,j)=>j===k?`<span class="sy">${esc(x.c+x.m)}</span>`:esc(x.c+x.m)).join("");
         const v=g[k].m;if(MK[v])cSyl(g[k].c,v);k++;setTimeout(step,MK[v]?850:350)}
-      else{wd.textContent=m.arabe;cSay();$("cpic").classList.add("hop");chime();confetti($("cpic"));flyStar($("cpic"),"cst");
+      else{wd.textContent=m.arabe;cSay();cPic(true);$("cpic").classList.add("hop");chime();confetti($("cpic"));flyStar($("cpic"),"cst");
         setTimeout(()=>{if(C){$("cst").innerHTML=STAR+C.stars;bump($("cst"))}},800);
         setTimeout(()=>{if(!C||$("cm").hidden)return;C.i++;C.i<ROUNDS?cRound():cEnd()},2600)}};
     step()},450);
@@ -1359,7 +1370,8 @@ function cEnd(){
   if(ST)return stNext(C);
   $("cpr").innerHTML=C.t.map(()=>`<i class="ok"></i>`).join("");$("cbd").style.display="none";$("gend3").hidden=false;
   $("csts").innerHTML=Array.from({length:C.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
-  if(C.first>=8&&store.get("mots_niveau",1)<4)store.set("mots_niveau",store.get("mots_niveau",1)+1);
+  if(C.L&&typeof lvEnd==="function")lvEnd("cm",C.first,ROUNDS,$("gend3"));
+  else if(C.first>=8&&store.get("mots_niveau",1)<4)store.set("mots_niveau",store.get("mots_niveau",1)+1);
   chime();confetti($("gend3"));$("cag").focus();
 }
 let CD=null;
