@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.36 — 15 décembre 2026
+- Trace la lettre : suivre l'intérieur de la lettre suffit, sans la remplir entièrement.
+- Palette de couleurs pour choisir la couleur du crayon.
+
 ## v0.35 — 15 décembre 2026
 - Pêche aux lettres : de vrais poissons qui nagent dans les deux sens, une canne à pêche dont la ligne accroche le poisson touché et le remonte, des bulles.
 
