@@ -237,6 +237,39 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 @media(max-height:520px){#lgr{gap:2%;padding:2%;border-radius:20px}#lbody{padding-bottom:8px}}
 @media(prefers-reduced-motion:reduce){#lm *{animation:none!important}}
 
+/* v0.14 : Memory lettres-images */
+#ym{background:light-dark(#e9f3ff,#1b2240);overflow:hidden;display:flex;flex-direction:column}
+#ym[hidden]{display:none}
+#ym .bar{position:relative;z-index:3}
+#ysp{width:64px;height:64px;border-radius:50%;background:var(--sun);box-shadow:0 5px 0 #d79b16;display:grid;place-items:center}#ysp svg{width:58%;height:58%}#ysp.pop{animation:pulse .5s}
+#yst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}#yst svg{width:34px;height:34px}#yst.pop{animation:pulse .5s}
+#ygr{flex:1;min-height:0;display:grid;gap:clamp(6px,1.6vmin,16px);padding:4px max(8px,3vw) max(8px,2dvh);width:100%;max-width:1000px;margin:0 auto;box-sizing:border-box}
+.yc{position:relative;perspective:800px;min-width:0;min-height:0;container-type:size;border-radius:20px}
+.yc>i{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s}
+.yc.up>i,.yc.ok>i{transform:rotateY(180deg)}
+.yc b,.yc u{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:grid;place-items:center;text-decoration:none}
+.yc b{background:var(--grape) radial-gradient(circle at 50% 50%,#ffc23a 0 14%,transparent 15%);box-shadow:inset 0 0 0 6px #fff6,0 5px 0 #6a3fd0}
+.yc u{transform:rotateY(180deg);background:var(--card);box-shadow:0 5px 0 var(--line)}
+.yc u .ar{font-size:48cqmin;line-height:1.8;color:var(--ink)}
+.yc u img{width:76cqmin;height:76cqmin;object-fit:contain}
+.yc.ok u{box-shadow:0 0 0 5px var(--leaf),0 5px 0 #138a66;animation:win .5s}
+.yc.no u{animation:shake .4s}
+#ym.paused #ygr{pointer-events:none}
+#ysel{position:absolute;inset:0;z-index:4;background:light-dark(#e9f3ff,#1b2240);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3dvh,24px);padding:12px}
+#ysel[hidden]{display:none}#ysel .bl2{position:absolute;top:12px;left:12px}
+#ysel .yds{display:flex;gap:clamp(10px,3vw,24px);flex-wrap:wrap;justify-content:center;max-width:900px}
+.yd{min-width:min(240px,80vw);min-height:clamp(80px,18dvh,150px);border-radius:28px;background:var(--c);color:#fff;font-weight:800;font-size:clamp(22px,4dvh,32px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 6px 0 #0003;padding:8px 20px}
+.yd i{display:flex;gap:6px}.yd i::before{content:"";width:0}.yd s{width:16px;height:16px;border-radius:50%;background:#fff;display:inline-block}
+.yd small{font-size:.62em;opacity:.95}
+#ylv i{display:inline-flex;gap:3px;margin-inline-end:6px;vertical-align:middle}#ylv s{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+#ylv{white-space:nowrap;font-weight:800;font-size:18px;background:var(--card);border-radius:20px;padding:6px 14px;box-shadow:0 3px 0 var(--line)}
+#yend .yn{background:var(--leaf);box-shadow:0 5px 0 #138a66;color:#fff}#yend .yn[hidden]{display:none}
+@media(orientation:landscape) and (max-height:500px){#ysel .yds{flex-wrap:nowrap}.yd{min-width:0;flex:1}}
+#yend{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#yend[hidden]{display:none}#yend h2{margin:0;font-size:56px;line-height:1}
+#yend .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}#yend .stars svg{width:44px;height:44px;animation:win .5s backwards}
+#yend .row{display:flex;gap:20px}#yend .rb{width:88px;height:88px}#yend .rb svg{width:48px;height:48px}
+@media(prefers-reduced-motion:reduce){#ym *{animation:none!important;transition:none!important}}
 #bsp{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:3;width:96px;height:96px;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}
 #bsp svg{width:58%;height:58%}#bsp.pulse,#bsp.pop{animation:pulse .5s}
 #bsky{position:absolute;inset:0;z-index:1}
@@ -537,6 +570,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <button class="tile" id="play5" style="--c:#f29a1f" aria-label="Voyelle magique"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30q0 10 16 10t16-10" fill="none" stroke="#2a1f3d" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="32" r="3" fill="#2a1f3d"/><path d="M14 16l16-5" stroke="#ff5b4d" stroke-width="4.5" stroke-linecap="round"/><path d="M38 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffc23a"/></svg></span><span>Voyelle magique</span></button>
     <button class="tile" id="mais" style="--c:var(--coral)" aria-label="La maison des lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22L24 7l18 15z" fill="#7a4a2c"/><rect x="9" y="21" width="30" height="21" rx="3" fill="#ff6b5b"/><rect x="18" y="25" width="12" height="17" rx="6" fill="#fff4dc"/><circle cx="24" cy="34" r="2.6" fill="#2a1f3d"/></svg></span><span>La maison des lettres</span></button>
     <button class="tile" id="loto" style="--c:var(--grape)" aria-label="Loto des sons"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="6" fill="#fff" stroke="#2a1f3d" stroke-width="3"/><g fill="#d9ccff"><rect x="11" y="11" width="7" height="7" rx="2"/><rect x="20.5" y="11" width="7" height="7" rx="2"/><rect x="30" y="11" width="7" height="7" rx="2"/><rect x="11" y="20.5" width="7" height="7" rx="2"/><rect x="30" y="20.5" width="7" height="7" rx="2"/><rect x="20.5" y="30" width="7" height="7" rx="2"/><rect x="30" y="30" width="7" height="7" rx="2"/></g><circle cx="24" cy="24" r="5" fill="#ff6b5b" stroke="#2a1f3d" stroke-width="2"/><circle cx="14.5" cy="33.5" r="5" fill="#20b486" stroke="#2a1f3d" stroke-width="2"/></svg></span>Loto des sons</button>
+    <button class="tile" id="memo" style="--c:#8a5cf6" aria-label="Memory des lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="18" height="26" rx="4" fill="#8a5cf6" transform="rotate(-8 13 21)"/><circle cx="13" cy="21" r="4" fill="#ffc23a" transform="rotate(-8 13 21)"/><rect x="24" y="12" width="20" height="28" rx="4" fill="#fff" stroke="#2a1f3d" stroke-width="2.5" transform="rotate(7 34 26)"/><text x="34" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#2a1f3d" transform="rotate(7 34 26)">ب</text></svg></span><span>Memory</span></button>
   </div>
 </section>
 
@@ -779,9 +813,32 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     </div>
   </div>
 </section>
+<section class="ov" id="ym" hidden aria-label="Memory des lettres">
+  <div class="bar" style="align-items:center">
+    <span class="bl2"><button class="rb" id="ycl" aria-label="Retour aux niveaux"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="ym" aria-label="Comment on joue ?"><b>?</b></button></span>
+    <span id="ylv"></span>
+    <button id="ysp" aria-label="Réécouter"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div id="yst" aria-live="polite"></div>
+  </div>
+  <div id="ygr"></div>
+  <div id="ysel" hidden>
+    <span class="bl2"><button class="rb" id="ysh" aria-label="Retour aux jeux"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button></span>
+    <div class="yds"><button class="yd" data-d="1" style="--c:#20b486"></button><button class="yd" data-d="2" style="--c:#2f8cff"></button><button class="yd" data-d="3" style="--c:#8a5cf6"></button></div>
+  </div>
+  <div id="yend" hidden>
+    <h2>Bravo !</h2>
+    <div class="stars" id="ysts"></div>
+    <div class="row">
+      <button class="rb" id="yhm" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
+      <button class="rb yn" id="ynx" aria-label="Niveau suivant"><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="rb again" id="yag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
 <script>
 {
 const VERSIONS=[
+ {v:"0.20",d:"15 décembre 2026",n:["Nouveau jeu « Memory des lettres » : retourne les cartes et trouve chaque paire, une lettre et l'image du mot qui commence par elle.","Chaque carte parle quand on la retourne : le son de la lettre ou le mot.","3 difficultés de 10 niveaux : Facile (premières lettres), Moyen (toutes les lettres), Difficile (lettres sœurs comme ب ت ث et jusqu'à 8 paires). Un niveau réussi ouvre le suivant."]},
  {v:"0.19",d:"15 décembre 2026",n:["29 mots sur 84 ont maintenant une vraie voix arabe enregistrée (20 de plus, dont جَبَل et وَلَد du parcours), même hors connexion.","Un son ne peut plus se superposer à un autre quand on change vite d'écran ou de mot."]},
  {v:"0.18",d:"15 décembre 2026",n:["Coin des parents plus simple : on touche « Parents » puis on répond à une petite multiplication (plus d'appui long).","Coin des parents rangé en 4 onglets : Suivi, Réglages, Enfants, À propos ; le suivi montre l'avancée de chaque chapitre et les lettres acquises ou à revoir.","Plus aucun texte ne peut être sélectionné par erreur dans l'application."]},
  {v:"0.17",d:"15 décembre 2026",n:["Défi du jour (bouton rouge dans Mes trésors) : un petit défi chaque jour sur les lettres déjà vues, avec un autocollant à gagner. Un point rouge sur Trésors rappelle qu'il n'est pas encore fait.", "Album d'autocollants : chaque étape réussie pour la première fois et chaque défi du jour donnent une image-mot à collectionner ; on la touche pour entendre le mot.", "8 médailles (premier pas, chapitres terminés, 3 et 7 jours de suite, 5 défis, 10 lettres bien connues) et une flamme qui compte les jours de suite.", "Les nouveaux autocollants et médailles s'affichent sur l'écran Bravo.", "Coin des parents : série, défis, autocollants et médailles de l'enfant."]},
@@ -1301,6 +1358,56 @@ $("lgr").addEventListener("click",e=>{const b=e.target.closest(".lc");if(b)lPick
 $("lsp").onclick=lSay;$("loto").onclick=lOpen;$("lag").onclick=()=>lStart(LO.d,LO.n);$("lnx").onclick=()=>lStart(LO.d,LO.n+1);$("lls").onclick=()=>{LSD=LO.d;lOpen()};
 function lClose(){if(ST)setTimeout(stQuit);$("lm").hidden=true;refresh();LO=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("loto").focus()}
 $("lcl").onclick=lClose;$("lhm").onclick=lClose;
+/* v0.14 : Memory lettres-images (paires lettre / image du mot qui commence par cette lettre) */
+let Y=null;
+const YL={1:[2,2,3,3,3,4,4,4,5,6],2:[3,3,4,4,4,5,5,6,6,6],3:[4,4,5,5,6,6,6,8,8,8]},YN={1:"Facile",2:"Moyen",3:"Difficile"};
+function yProg(){return Object.assign({1:1,2:1,3:1},store.get("memory_prog",{}))}
+function yOpen(){const pr=yProg();Y=null;$("ym").hidden=false;$("yend").hidden=true;$("ysel").hidden=false;$("ygr").innerHTML="";
+  document.querySelectorAll(".yd").forEach(b=>{const d=+b.dataset.d;b.innerHTML=`<i>${"<s></s>".repeat(d)}</i>${YN[d]}<small>Niveau ${pr[d]} / 10</small>`;b.setAttribute("aria-label",`${YN[d]}, niveau ${pr[d]} sur 10`)});
+  sayFr("Choisis : facile, moyen ou difficile.");document.querySelector(".yd").focus()}
+function yStart(d,lv){
+  d=d||Y.d;lv=lv||Y.lv;const np=YL[d][lv-1],all=order.filter(l=>l.mot&&l.mot.image&&(d>1||l.niveau===1)),pick=[];
+  if(d===3){const fs=shuf(FAM.map(f=>all.filter(l=>f.includes(l.id))).filter(f=>f.length>1));for(const f of fs.slice(0,np>=6?2:1))pick.push(...shuf(f).slice(0,np>=8?3:2))}
+  for(const l of shuf(all)){if(pick.length>=np)break;if(!pick.some(x=>fam(x.id)===fam(l.id)))pick.push(l)}
+  pick.length=Math.min(pick.length,np);
+  const c=shuf(pick.flatMap(l=>[{l,t:"L"},{l,t:"I"}]));
+  Y={d,lv,np:pick.length,c,up:[],ok:0,miss:0,lst:null,busy:false};
+  $("ym").hidden=false;$("yend").hidden=true;$("ysel").hidden=true;$("ylv").innerHTML=`<i style="--c:${["","#20b486","#2f8cff","#8a5cf6"][d]}">${"<s></s>".repeat(d)}</i>${lv}/10`;$("ylv").setAttribute("aria-label",`${YN[d]}, niveau ${lv} sur 10`);
+  $("ygr").innerHTML=c.map((o,k)=>`<button class="yc" data-k="${k}" aria-label="Carte ${k+1}"><i><b></b><u>${o.t==="L"?`<span class="ar" lang="ar" dir="rtl">${esc(o.l.lettre)}</span>`:`<img alt="" src="${o.l.mot.image}">`}</u></i></button>`).join("");
+  yFit();$("yst").innerHTML=STAR+0;
+}
+function yFit(){if(!Y)return;const g=$("ygr"),r=g.getBoundingClientRect(),n=Y.c.length;let best=0,bc=2;
+  for(let c=2;c<=n;c++){if(n%c)continue;const w=r.width/c,h=r.height/(n/c),m=Math.min(w,h*.95);if(m>best){best=m;bc=c}}
+  g.style.gridTemplateColumns=`repeat(${bc},minmax(0,1fr))`;g.style.gridTemplateRows=`repeat(${n/bc},minmax(0,1fr))`}
+function ySnd(o){if(o.t==="L")play(o.l.audio&&o.l.audio.lettre,NOMS_AR[o.l.id-1]);else play(o.l.audio&&o.l.audio.mot,o.l.mot.arabe)}
+function ySay(){if(!Y)return;bump($("ysp"));if(Y.lst)ySnd(Y.lst);else sayFr("Retourne deux cartes : une lettre et son image.")}
+function yPick(k){
+  if(!Y||Y.busy)return;const b=$("ygr").children[k],o=Y.c[k];if(!b||b.classList.contains("up")||b.classList.contains("ok"))return;
+  b.classList.add("up");Y.up.push(k);Y.lst=o;ySnd(o);mark(o.l);
+  if(Y.up.length<2)return;
+  const[a,c]=Y.up.map(i=>Y.c[i]),bs=Y.up.map(i=>$("ygr").children[i]);Y.up=[];Y.busy=true;
+  if(a.l.id===c.l.id){
+    setTimeout(()=>{if(!Y)return;bs.forEach(x=>{x.classList.remove("up");x.classList.add("ok")});chime();confetti(bs[1]);flyStar(bs[1],"yst");
+      Y.ok++;setTimeout(()=>{if(!Y)return;$("yst").innerHTML=STAR+Y.ok;bump($("yst"))},700);
+      setTimeout(()=>{if(!Y)return;play(a.l.audio&&a.l.audio.mot,a.l.mot.arabe);Y.busy=false;if(Y.ok===Y.np)setTimeout(yEnd,1600)},700)},500);
+  }else{
+    Y.miss++;setTimeout(()=>{if(!Y)return;bs.forEach(x=>x.classList.add("no"));
+      setTimeout(()=>{if(!Y)return;bs.forEach(x=>x.classList.remove("up","no"));Y.busy=false},700)},900);
+  }
+}
+function yEnd(){
+  if(!Y||$("ym").hidden)return;const s=Y.miss<=Y.np?3:Y.miss<=2*Y.np?2:1;
+  $("ysts").innerHTML=Array.from({length:s},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.12}s"`)).join("");
+  const pr=yProg();if(s>=2&&Y.lv<10&&pr[Y.d]<=Y.lv){pr[Y.d]=Y.lv+1;store.set("memory_prog",pr)}
+  $("ynx").hidden=!(Y.lv<10&&pr[Y.d]>Y.lv);
+  $("yend").hidden=false;chime();confetti($("yend"));$("yag").focus();
+}
+$("ygr").addEventListener("click",e=>{const b=e.target.closest(".yc");if(b)yPick(+b.dataset.k)});
+new ResizeObserver(yFit).observe($("ygr"));
+$("ysp").onclick=ySay;$("memo").onclick=yOpen;$("yag").onclick=()=>yStart();$("ynx").onclick=()=>yStart(Y.d,Y.lv+1);
+document.querySelectorAll(".yd").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;yStart(d,yProg()[d])});
+function yClose(){$("ym").hidden=true;Y=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("memo").focus()}
+$("ycl").onclick=yOpen;$("yhm").onclick=yOpen;$("ysh").onclick=yClose;
 /* aide des jeux : icône « ? », fenêtre avec consigne lue et écrite ; ouverte seule au premier lancement */
 const HELP={
  gm:{t:"Écoute et touche",ic:"play",l:["Écoute bien la lettre.","Touche la carte de cette lettre.","Le haut-parleur jaune répète le son."],say:()=>gSay()},
@@ -1309,7 +1416,8 @@ const HELP={
  am:{t:"Arrose la lettre",ic:"play4",l:["Écoute bien la lettre.","Touche la fleur qui a cette lettre : le pistolet à eau l'arrose.","La bonne fleur se réveille et sourit."],say:()=>aSay()},
  vm:{t:"Voyelle magique",ic:"play5",l:["Pose une voyelle de couleur sur la lettre.","Écoute : le son change à chaque voyelle !","Touche Défi pour trouver le son que dit la voix."],say:()=>vSay()},
  mm:{t:"La maison des lettres",ic:"mais",l:["Écoute bien la lettre.","Touche la maison qui a cette lettre sur sa porte.","Le bonhomme y va tout seul !"],say:()=>M&&mSay()},
- lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}}};
+ lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}},
+ ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()}};
 let H=null;
 function helpOpen(g,quiet){
   H=g;const h=HELP[g];$("hpi").innerHTML=document.querySelector(`#${h.ic} .pic`)?.innerHTML||"";
@@ -1322,7 +1430,7 @@ function helpFirst(g){const vu=store.get("aide_vue",[]);if(!vu.includes(g)){vu.p
 document.querySelectorAll(".hlp").forEach(b=>b.onclick=()=>helpOpen(b.dataset.h));
 $("hps").innerHTML=$("hsay").innerHTML;$("hps").onclick=helpSay;$("hpc").onclick=helpClose;
 $("hp").onclick=e=>{if(e.target.id==="hp")helpClose()};
-$("play").addEventListener("click",()=>helpFirst("gm"));$("play2").addEventListener("click",()=>helpFirst("bm"));$("play3").addEventListener("click",()=>helpFirst("cm"));$("play4").addEventListener("click",()=>helpFirst("am"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("mais").addEventListener("click",()=>helpFirst("mm"));$("loto").addEventListener("click",()=>helpFirst("lm"));
+$("play").addEventListener("click",()=>helpFirst("gm"));$("play2").addEventListener("click",()=>helpFirst("bm"));$("play3").addEventListener("click",()=>helpFirst("cm"));$("play4").addEventListener("click",()=>helpFirst("am"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("mais").addEventListener("click",()=>helpFirst("mm"));$("loto").addEventListener("click",()=>helpFirst("lm"));$("memo").addEventListener("click",()=>helpFirst("ym"));
 /* installation (version publiée hors de Claude) */
 let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
@@ -1343,6 +1451,7 @@ document.addEventListener("keydown",e=>{
   if(!$("vm").hidden){if(e.key==="Escape")vClose();else if(VM&&VM.libre&&e.key==="ArrowLeft")vLet(1);else if(VM&&VM.libre&&e.key==="ArrowRight")vLet(-1);return}
   if(!$("mm").hidden){if(e.key==="Escape")mClose();return}
   if(!$("lm").hidden){if(e.key==="Escape")lClose();return}
+  if(!$("ym").hidden){if(e.key==="Escape")$("ysel").hidden?yOpen():yClose();return}
   if($("ov").hidden)return;
   if($("ov").hidden){if(!$("pth").hidden&&e.key==="Escape")goHome();return}
   if(e.key==="Escape")close();
@@ -1562,7 +1671,7 @@ Object.assign(HELP,{
 /* étapes */
 let ST=null,SQ=null;
 const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart(),lm:()=>lStart()};
-function hideAll(){["gm","bm","cm","am","vm","mm","lm","st","win","jx","ov","pth","tr"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
+function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","st","win","jx","ov","pth","tr"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
 function stGo(x){if(!PID)return pfOpen(true);const s=actStep(x);ST={x,s,a:0,ok:0,tot:0,L:[],W:[],nv:1};revDone=revDone||x.t==="r";stRun()}
 function stRun(){
   const a=ST.s.a[ST.a];hideAll();

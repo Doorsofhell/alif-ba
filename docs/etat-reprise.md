@@ -13,6 +13,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.13 | Chapitre 3 « L'atelier des mots » (soukoun), page parents « Vérifier les sons » | livrée (PR #17) |
 | v0.14 | Coin « Mes trésors », « ? » sur toutes les pages, option consignes vocales | voir PR |
 | v0.16 | Jeu « Loto des sons » : 3 difficultés × 10 niveaux (lettres, syllabes, jumelles + soukoun), tuile dans Jeux ; GAMES.lm prêt pour une étape du parcours | voir PR |
+| v0.20 | Jeu « Memory des lettres » : 3 difficultés × 10 niveaux (section #ym, tuile #memo, clé alifba.memory_prog) | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
 - CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.
@@ -33,6 +34,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
 - v0.15 : tableau de bord sans défilement à 5 tailles × clair/sombre, sans erreur console ; compteur de temps vérifié avec horloge simulée.
+- v0.20 : Memory Facile 1→10 joué (déblocage niveau par niveau), erreur de paire, Difficile niveau 10 (16 cartes) à 6 tailles × clair/sombre, 7 jeux libres ouverts/fermés sans erreur JS.
 - v0.13 : 18 étapes des 3 chapitres jouées de bout en bout ; page Vérifier les sons sans débordement.
 - v0.12 : chapitres 1 et 2 joués de bout en bout (13 étapes) ; erreurs → consolidation puis suite ; carte et démos sans débordement (390×844, 844×390, 360×640).
 - Chapitre 1 joué de bout en bout (7 étapes, enchaînements, réussite, page du livre, carte finale).
@@ -40,6 +42,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - Jeux libres : fin, niveaux, retour à Jeux ; toucher-poser dans Construis le mot ; suivi par profil.
 
 ## Reste
+- Demande Youssef (15/12) : ~10 niveaux × 3 difficultés pour chaque jeu ; fait pour Memory seulement. Memory pas encore utilisé dans les étapes du parcours.
 - Voyelles longues ا و ي et chadda : en attente d'enregistrements natifs (aucun fichier). Puis tanwin, article, bibliothèque (mots et petites phrases).
 - Animation des raccords dans Construis le mot ; lettres non liantes ا د ذ ر ز و (chapitre 2).
 - Audio (v0.19) : 29 mots sur 84 enregistrés (Antura, provenance data/audio-antura.json) ; 55 en synthèse faute de fichier Antura exact (8 variantes écartées : تُفَّاحَة, ظُفْر, نَمِر, يَد, بَطَّة, وَرْدَة, شَجَرَة, قِطّ). Contrôle technique fait, validation phonétique des 20 nouveaux à faire par Youssef. Soukoun : fichiers Antura *_sukun, nature (consonne seule ou أَبْ) non vérifiée à l'oreille. Antura a aussi 15 tanwin, aucune voyelle longue ni chadda.
