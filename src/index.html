@@ -781,6 +781,26 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 @media(orientation:landscape) and (max-height:500px){#xl .xz{flex-direction:row;align-items:center;justify-content:center;gap:10px 24px}#xl .xq{flex-direction:column}#xl .xa{flex:0 1 auto;width:auto}#xl .xm{position:absolute;bottom:2px;left:0;right:0}#xl .mz{--mcs:clamp(48px,min(calc((100vw - 300px)/var(--C)),calc((100dvh - 100px)/var(--R))),92px)}#xr .xz{gap:6px}#xr .rch{gap:8px}}
 @media(prefers-reduced-motion:reduce){.mc.go{animation:none}.rtk .cm2{transition:none}}
 @media(prefers-reduced-motion:reduce){.xg *{animation:none!important;transition:none!important}}
+#spl{position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .3s;font-weight:800;font-size:clamp(18px,5vw,24px);text-align:center;padding:16px}#spl.out{opacity:0;pointer-events:none}#spl svg{width:min(230px,44dvh,70vw);height:auto;overflow:visible}
+#spl .dts i{display:inline-block;animation:mblink 1.2s infinite}#spl .dts i:nth-child(2){animation-delay:.2s}#spl .dts i:nth-child(3){animation-delay:.4s}
+@media(prefers-reduced-motion:reduce){#spl *{animation:none!important}}
+#spl .st{display:none}
+#spl svg[data-s=idle] .i,#spl svg[data-s=think] .t,#spl svg[data-s=ok] .o,#spl svg[data-s=ko] .k{display:inline}
+#spl .hd{transform-origin:100px 170px}
+#spl .ear{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s}
+#spl .eye,#spl .pu,#spl .star,#spl .tear,#spl .dot{transform-box:fill-box;transform-origin:center}
+#spl svg[data-s=idle] .hd{animation:mbreathe 3.4s ease-in-out infinite}
+#spl svg[data-s=think] .hd{animation:mtilt 3s ease-in-out infinite}
+#spl svg[data-s=ok] .hd{animation:mjump .7s ease-in-out infinite}
+#spl svg[data-s=ko] .hd{animation:mslump 2.6s ease-in-out infinite}
+#spl svg[data-s=idle] .ear.r{animation:mtwitch 5s infinite}
+#spl svg[data-s=think] .ear.l{transform:rotate(-4deg)}#spl svg[data-s=think] .ear.r{transform:rotate(16deg)}
+#spl svg[data-s=ok] .ear.l{animation:mwigL .35s ease-in-out infinite alternate}#spl svg[data-s=ok] .ear.r{animation:mwigR .35s ease-in-out infinite alternate}
+#spl svg[data-s=ko] .ear.l{transform:rotate(-20deg)}#spl svg[data-s=ko] .ear.r{transform:rotate(20deg)}
+#spl svg[data-s=idle] .eye,#spl svg[data-s=think] .eye{animation:mblink 4s infinite}
+#spl svg[data-s=idle] .pu{animation:mglance 7s ease-in-out infinite}
+#spl svg[data-s=think] .pu{animation:mlook 2.6s ease-in-out infinite}
+#spl svg[data-s=ko] .pu{transform:translateY(6px)}
 #mas .st{display:none}
 #mas svg[data-s=idle] .i,#mas svg[data-s=think] .t,#mas svg[data-s=ok] .o,#mas svg[data-s=ko] .k{display:inline}
 #mas .hd{transform-origin:100px 170px}
@@ -1282,6 +1302,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.51",d:"16 décembre 2026",n:["À l'ouverture : un écran avec la tête du renard qui réfléchit pendant qu'il cherche les nouveautés, puis « Nouvelle version ! » avant le rechargement."]},
  {v:"0.50",d:"16 décembre 2026",n:["Les consignes sont dites par le renard : il apparaît dans la fenêtre d'aide de chaque jeu.","Les jeux reprennent tout l'écran. Le renard flotte au-dessus et se place tout seul là où il ne cache rien ; tu peux aussi le déplacer du doigt. Toucher le renard = demander de l'aide."]},
  {v:"0.49",d:"16 décembre 2026",n:["Mise à jour automatique : l'application cherche une nouvelle version à chaque ouverture et au retour au premier plan, puis se recharge toute seule une fois."]},
  {v:"0.48",d:"16 décembre 2026",n:["Le parcours devient un vrai jeu à niveaux : boutons brillants numérotés, étoiles sous chaque étape réussie, chemin blanc et doré.","Des jeux bonus en branches autour du chemin : quand une étape est réussie, le jeu à côté s'ouvre, au choix.","Nouveau bouton « guide » (carte en haut) : les 4 univers dans l'ordre, avec tous les jeux rangés et numérotés pour savoir quoi faire ensuite."]},
@@ -2462,8 +2483,8 @@ let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
 window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
 $("inst").onclick=async()=>{if(!ask)return;ask.prompt();try{await ask.userChoice}catch(e){}ask=null;$("inst").hidden=true};
-if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){{const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=1;location.reload()}});
-  navigator.serviceWorker.register("sw.js").then(r=>{const up=()=>r.update().catch(()=>{});up();document.addEventListener("visibilitychange",()=>{if(!document.hidden)up()})}).catch(()=>{})}}
+if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){{const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=1;window.SPLSHOW&&window.SPLSHOW("Nouvelle version !");setTimeout(()=>location.reload(),600)}});
+  navigator.serviceWorker.register("sw.js").then(r=>{const up=()=>r.update().catch(()=>{}).then(()=>{window.UPDOK=true});up();document.addEventListener("visibilitychange",()=>{if(!document.hidden)up()})}).catch(()=>{})}}
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf sl fq zt lv".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
@@ -2850,6 +2871,10 @@ const FOXE=(s,k="mclip")=>`<svg viewBox="0 0 240 220" data-s="${s}" role="img" a
 <path class="tear" d="M62,128 Q57,138 62,142 Q67,138 62,128Z" fill="#2F8CFF"/></g>
 </g></g></svg>`;
 const MG="lv gm vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm".split(" "),MASON=()=>store.get("mas",true)!==false;
+function mkSpl(m){let e=document.getElementById("spl");if(!e){e=document.createElement("div");e.id="spl";e.setAttribute("role","status");document.body.appendChild(e)}
+  e.className="";e.innerHTML=FOXE("think")+`<span>${m}<span class="dts" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>`;return e}
+window.SPLSHOW=mkSpl;
+{const e=mkSpl("Le renard cherche les nouveautés"),t0=Date.now(),fin=()=>{e.classList.add("out");setTimeout(()=>e.remove(),350)},chk=()=>{const el=Date.now()-t0;if(el>=3000||(el>=1100&&(window.UPDOK||!navigator.serviceWorker)))fin();else setTimeout(chk,100)};chk()}
 const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="button";d.setAttribute("aria-label","Demander de l'aide au renard");d.hidden=true;d.innerHTML=FOXE("idle");document.body.appendChild(d);const sv=d.firstChild;let tm,pt,man=null,moved=false,cur=null;
  const top=()=>MG.map(i=>document.getElementById(i)).filter(e=>e&&!e.hidden).pop();
  function set(s,ms){clearTimeout(tm);sv.dataset.s=s;if(ms)tm=setTimeout(()=>set("idle"),ms)}
