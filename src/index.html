@@ -467,6 +467,44 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #am.paused .fl{animation-play-state:paused}
 @media(orientation:portrait){#am{--h:52%}#agd{align-items:center}}
 @media(prefers-reduced-motion:reduce){.fl{animation:none}}
+/* jeu Lettres qui tombent (v0.24) */
+#fq{background:linear-gradient(light-dark(#bfe6ff,#1d2b52),light-dark(#e9f6ff,#2a3566) 82%,light-dark(#7fd36b,#245a3a) 82%);overflow:hidden}
+#fq .bar{position:relative;z-index:3}
+#tpr{display:flex;gap:6px;align-items:center}#tpr i{width:14px;height:14px;border-radius:50%;background:var(--line)}#tpr i.ok{background:var(--leaf)}#tpr i.now{background:var(--sun);transform:scale(1.3)}
+#tst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}#tst svg{width:34px;height:34px}
+#tsp{position:absolute;left:12px;top:84px;z-index:3;width:var(--s);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}
+#tsp svg{width:58%;height:58%}
+#tz{position:absolute;top:calc(var(--s) + 96px);left:0;right:0;bottom:calc(var(--w) * .9);clip-path:inset(0 -50vw -100vh -50vw)}
+@media(orientation:landscape){#tz{top:84px;left:calc(var(--s) + 24px)}}
+#fq{--s:max(56px,min(88px,11dvh));--w:max(80px,min(24vw,15dvh,120px))}#tz.n4{--w:max(80px,min(21vw,13dvh,110px))}
+.tf{position:absolute;top:-30%;left:calc(var(--x) - var(--w) / 2);width:var(--w);aspect-ratio:1;padding:0;background:none;box-shadow:none;border-radius:50%;animation:tfall var(--d) linear var(--dl) infinite}
+#tz.n4 .tf{width:var(--w)}
+.tf .in{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 -8px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.12);position:relative}
+.tf .in::before{content:"";position:absolute;top:-10%;left:52%;width:24%;height:22%;background:#20b486;border-radius:0 70% 0 70%}
+.tf b{font-size:calc(var(--w) * .58);line-height:1.8;color:#fff;margin-top:-.1em;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tf.no .in{animation:tshake .5s}
+.tf.got{animation:none;transition:top .6s ease-in,left .6s ease-in,transform .6s ease-in;pointer-events:none;z-index:2}
+@keyframes tfall{from{top:-30%}to{top:100%}}
+@keyframes tshake{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+#tbas{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:calc(var(--w) * 1.9);z-index:1;pointer-events:none}
+#tbas .fox{display:block;width:62%;margin:0 auto -18%}
+#tbas>svg{display:block;width:100%}
+#fq.paused .tf{animation-play-state:paused}
+#tbend{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#tbend[hidden],#tlv[hidden]{display:none}
+#tlv{position:absolute;inset:76px 0 0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3dvh,24px);padding:8px 12px}
+#tdf{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tdf{min-height:56px;min-width:min(30vw,150px);padding:6px 14px;border-radius:28px;font-weight:800;font-size:clamp(18px,4.6vw,24px);background:var(--card);color:var(--c);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#000);border:4px solid var(--c)}
+.tdf.on{background:var(--c);color:#fff}.tdf:disabled{opacity:.4}
+#tln{display:grid;grid-template-columns:repeat(5,max(56px,min(15.5vw,13dvh,104px)));gap:clamp(6px,1.6dvh,16px)}
+.tln{aspect-ratio:1;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:clamp(26px,5dvh,38px);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 60%,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:2px;padding:0}
+.tln i{display:flex;gap:1px}.tln i svg{width:clamp(12px,2.4dvh,18px);height:clamp(12px,2.4dvh,18px)}
+.tln:disabled{background:var(--line);box-shadow:none;color:#fff}.tln.cur{animation:pulse 1.2s infinite}
+@media(orientation:landscape){#tln{grid-template-columns:repeat(10,max(64px,min(8.4vw,15dvh,92px)))}.tln{min-width:64px}}#tbend h2{margin:0;font-size:56px;line-height:1}
+#tbend .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}#tbend .stars svg{width:44px;height:44px;animation:win .5s backwards}
+#tbend .row{display:flex;gap:clamp(10px,3vw,20px)}#tbend .rb{width:min(88px,20vw);height:min(88px,20vw)}#tbend .rb svg{width:48px;height:48px}
+#tbend .again{background:var(--leaf);box-shadow:0 5px 0 #138a66;color:#fff}
+@media(prefers-reduced-motion:reduce){.tf{animation:none;top:var(--y)}}
 /* jeu Voyelle magique (v0.9) */
 #vm{overflow:hidden}
 #vm .bar{align-items:center}
@@ -527,6 +565,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #nav #par .ring{position:absolute;inset:0;width:100%;height:100%}
 #jx .bar h2{flex:1;margin:0 12px;text-align:center}#jx .say{margin:0}
 #jx .tiles{flex:1;min-height:0;padding:0 max(16px,4vw) 16px;grid-auto-rows:minmax(0,1fr);max-width:900px;width:100%;margin:0 auto}
+@media(orientation:landscape) and (max-height:600px){#jx .tiles{grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}#jx .tile{flex-direction:column;gap:3px;padding:4px;font-size:min(16px,2.3vw);line-height:1.1}#jx .tile .pic{height:min(50cqh,70cqw)}}
 #st{background:linear-gradient(var(--bg),color-mix(in srgb,var(--sky) 12%,var(--bg)))}
 #stpr{display:flex;gap:6px}#stpr i{width:22px;height:10px;border-radius:5px;background:var(--line)}#stpr i.ok{background:var(--leaf)}#stpr i.now{background:var(--sun)}
 #stn{font-weight:800;color:var(--soft);font-size:15px;max-width:30vw;text-align:right;line-height:1.2}
@@ -634,6 +673,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <button class="tile" id="play4" style="--c:#1597b8" aria-label="Arrose la lettre"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="26" height="14" rx="6" fill="#ffc23a"/><rect x="32" y="19" width="10" height="7" rx="3" fill="#2f8cff"/><rect x="12" y="26" width="9" height="16" rx="4" fill="#ff6b5b"/><circle cx="18" cy="21" r="4" fill="#bfe6ff"/><path d="M44 12q3 4 0 6q-3-2 0-6zM40 6q2.5 3.5 0 5q-2.5-1.5 0-5z" fill="#2f8cff"/></svg></span><span>Arrose la lettre</span></button>
     <button class="tile" id="play5" style="--c:#f29a1f" aria-label="Voyelle magique"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30q0 10 16 10t16-10" fill="none" stroke="#2a1f3d" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="32" r="3" fill="#2a1f3d"/><path d="M14 16l16-5" stroke="#ff5b4d" stroke-width="4.5" stroke-linecap="round"/><path d="M38 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffc23a"/></svg></span><span>Voyelle magique</span></button>
     <button class="tile" id="mais" style="--c:var(--coral)" aria-label="La maison des lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22L24 7l18 15z" fill="#7a4a2c"/><rect x="9" y="21" width="30" height="21" rx="3" fill="#ff6b5b"/><rect x="18" y="25" width="12" height="17" rx="6" fill="#fff4dc"/><circle cx="24" cy="34" r="2.6" fill="#2a1f3d"/></svg></span><span>La maison des lettres</span></button>
+    <button class="tile" id="play6" style="--c:#0f9d8a" aria-label="Lettres qui tombent"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="12" r="8" fill="#ff6b5b"/><circle cx="34" cy="22" r="8" fill="#8a5cf6"/><path d="M14 22v5M34 32v4" stroke="#0f9d8a" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 3"/><path d="M8 34h32l-4 10H12z" fill="#ffc23a"/><path d="M8 34h32" stroke="#d79b16" stroke-width="3" stroke-linecap="round"/></svg></span><span>Lettres qui tombent</span></button>
     <button class="tile" id="loto" style="--c:var(--grape)" aria-label="Loto des sons"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="6" fill="#fff" stroke="#2a1f3d" stroke-width="3"/><g fill="#d9ccff"><rect x="11" y="11" width="7" height="7" rx="2"/><rect x="20.5" y="11" width="7" height="7" rx="2"/><rect x="30" y="11" width="7" height="7" rx="2"/><rect x="11" y="20.5" width="7" height="7" rx="2"/><rect x="30" y="20.5" width="7" height="7" rx="2"/><rect x="20.5" y="30" width="7" height="7" rx="2"/><rect x="30" y="30" width="7" height="7" rx="2"/></g><circle cx="24" cy="24" r="5" fill="#ff6b5b" stroke="#2a1f3d" stroke-width="2"/><circle cx="14.5" cy="33.5" r="5" fill="#20b486" stroke="#2a1f3d" stroke-width="2"/></svg></span>Loto des sons</button>
     <button class="tile" id="memo" style="--c:#8a5cf6" aria-label="Memory des lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="18" height="26" rx="4" fill="#8a5cf6" transform="rotate(-8 13 21)"/><circle cx="13" cy="21" r="4" fill="#ffc23a" transform="rotate(-8 13 21)"/><rect x="24" y="12" width="20" height="28" rx="4" fill="#fff" stroke="#2a1f3d" stroke-width="2.5" transform="rotate(7 34 26)"/><text x="34" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#2a1f3d" transform="rotate(7 34 26)">ب</text></svg></span><span>Memory</span></button>
     <button class="tile" id="kpt" style="--c:#20b486" aria-label="Chasse aux points"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22q0 12 16 12t16-12" fill="none" stroke="#2a1f3d" stroke-width="5" stroke-linecap="round"/><circle cx="19" cy="12" r="4" fill="#ff6b5b"/><circle cx="29" cy="12" r="4" fill="#ff6b5b"/><circle cx="24" cy="42" r="4" fill="#ff6b5b" opacity=".35"/></svg></span><span>Chasse aux points</span></button>
@@ -836,6 +876,27 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     </div>
   </div>
 </section>
+<section class="ov" id="fq" hidden aria-label="Lettres qui tombent">
+  <div class="bar" style="align-items:center">
+    <span class="bl2"><button class="rb" id="tcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="fq" aria-label="Comment on joue ?"><b>?</b></button></span>
+    <div id="tpr" aria-hidden="true"></div>
+    <div id="tst" aria-live="polite"></div>
+  </div>
+  <button id="tsp" aria-label="Réécouter la lettre"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div id="tz"></div>
+  <div id="tbas" aria-hidden="true"><span class="fox"></span><svg viewBox="0 0 120 50"><path d="M4 6h112l-12 42H16z" fill="#c8823f"/><path d="M4 6h112" stroke="#8f5a2a" stroke-width="8" stroke-linecap="round"/><path d="M14 20h92M18 34h84" stroke="#8f5a2a" stroke-width="3" opacity=".5"/></svg></div>
+  <div id="tlv" hidden><div id="tdf"></div><div id="tln"></div></div>
+  <div id="tbend" hidden>
+    <h2>Bravo !</h2>
+    <div class="stars" id="tsts"></div>
+    <div class="row">
+      <button class="rb" id="thm" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
+      <button class="rb" id="tlb" aria-label="Choisir un niveau"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="7" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="6" cy="16" r="2.6"/><circle cx="12" cy="16" r="2.6"/><circle cx="18" cy="16" r="2.6"/></g></svg></button>
+      <button class="rb again" id="tag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="rb again" id="tnx" aria-label="Niveau suivant"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
 <section class="ov" id="mm" hidden aria-label="La maison des lettres">
   <div class="bar" style="align-items:center">
     <span class="bl2"><button class="rb" id="mcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="mm" aria-label="Comment on joue ?"><b>?</b></button></span>
@@ -950,6 +1011,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.24",d:"15 décembre 2026",n:["Nouveau jeu « Lettres qui tombent » : la voix dit une lettre, touche le bon fruit qui tombe du ciel et il atterrit dans le panier du renard.","3 difficultés de 10 niveaux : plus de fruits, plus rapides, de nouvelles lettres, puis les lettres sœurs (ب ت ث) pour les plus forts.","Pas de chrono ni d'échec : un fruit qui touche l'herbe repart du haut. 8 bonnes réponses du premier coup ouvrent le niveau suivant.","Page Jeux sur téléphone en largeur : toutes les tuiles tiennent sur 2 rangées."]},
  {v:"0.23",d:"15 décembre 2026",n:["Sur ordinateur, la touche Échap dans un jeu ou sur l'écran de choix des niveaux ramène à la page Jeux (avant, elle renvoyait jusqu'au parcours)."]},
  {v:"0.22",d:"15 décembre 2026",n:["Nouveau jeu « Vrai ou faux » : une lettre s'affiche, la voix dit un son. C'est le même ? Touche le vert (vrai) ou le rouge (faux).","Les pièges utilisent les lettres sœurs (ب ت ث…) pour bien entendre la différence ; après une réponse, on réentend la lettre affichée.","3 difficultés de 10 niveaux chacune : Facile (lettres bien différentes), Moyen (lettres sœurs), Difficile (syllabes avec les voyelles). 6 bonnes réponses sur 8 pour passer au niveau suivant ; chaque enfant a sa progression.","Correction : l'écran du Loto était mal fermé, ce qui pouvait cacher les jeux suivants."]},
  {v:"0.21",d:"15 décembre 2026",n:["Nouveau jeu « Chasse aux points » : ب ت ث se ressemblent, seuls les points changent. La lettre est dite, touche celle qui a les bons points et ils se posent sur la grande lettre.","3 difficultés de 10 niveaux : Facile (lettres seules), Moyen (une lettre intruse, début de mot), Difficile (début, milieu et fin de mot, avec ن et ي).","Chaque niveau réussi donne jusqu'à 3 étoiles et ouvre le suivant ; les lettres jumelles arrivent peu à peu : ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ."]},
@@ -1318,6 +1380,74 @@ $("agd").addEventListener("click",e=>{
 $("asp").onclick=aSay;$("play4").onclick=aStart;$("aag").onclick=aStart;
 function aClose(){if(ST)setTimeout(stQuit);$("am").hidden=true;refresh();A=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play4").focus()}
 $("acl").onclick=aClose;$("ahm").onclick=aClose;
+/* jeu Lettres qui tombent (v0.24) : la voix dit une lettre, toucher le bon fruit qui tombe ; il va dans le panier du renard */
+const TCOL=["#ff6b5b","#8a5cf6","#2f8cff","#ff4f9a"];
+let T=null;
+/* 3 difficultés × 10 niveaux : nombre de fruits, vitesse, lettres connues, puis lettres sœurs (ب ت ث) comme pièges */
+const TDIF=[{n:"Facile",c:"var(--leaf)"},{n:"Moyen",c:"var(--sky)"},{n:"Difficile",c:"var(--grape)"}];
+function tPar(d,n){return d===0?{nv:n<=3?2:3,sp:12-(n-1)*.3,p:order.slice(0,4+2*n),sis:0}
+  :d===1?{nv:n<=5?3:4,sp:9-(n-1)*.25,p:order.slice(0,Math.min(28,10+2*n)),sis:n>=8?1:0}
+  :{nv:4,sp:7.5-(n-1)*.25,p:order,sis:n>=8?2:n>=4?1:0}}
+const tProg=()=>store.get("tombent_prog",[1,0,0]),tBest=()=>store.get("tombent_best",{});
+function tMenu(d){
+  const u=tProg();if(d==null)d=u[2]?2:u[1]?1:0;T=null;
+  $("tz").innerHTML="";$("tpr").innerHTML="";$("tst").innerHTML="";$("tbend").hidden=true;$("fq").hidden=false;$("tlv").hidden=false;
+  $("tdf").innerHTML=TDIF.map((x,k)=>`<button class="tdf${k===d?" on":""}" data-d="${k}" style="--c:${x.c}"${u[k]?"":" disabled"}>${x.n}</button>`).join("");
+  const be=tBest();
+  $("tln").innerHTML=Array.from({length:10},(_,k)=>{const n=k+1,ok=n<=u[d],st=be[d+"-"+n]||0;
+    return `<button class="tln${ok&&n===u[d]&&!st?" cur":""}" data-n="${n}" style="--c:${TDIF[d].c}" aria-label="${TDIF[d].n}, niveau ${n}"${ok?"":" disabled"}>${ok?n:'<svg viewBox="0 0 24 24" width="40%"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>'}<i>${STAR.repeat(st)}</i></button>`}).join("");
+  $("tlv").dataset.d=d;
+}
+$("tdf").onclick=e=>{const b=e.target.closest(".tdf");if(!b)return;const d=+b.dataset.d;tMenu(d);sayFr(TDIF[d].n)};
+$("tln").onclick=e=>{const b=e.target.closest(".tln");if(b)tStart(+$("tlv").dataset.d,+b.dataset.n)};
+function tStart(d,n){
+  if(d==null){d=T.d;n=T.n}const q=tPar(d,n);
+  let t=shuf(q.p);while(t.length<ROUNDS)t=t.concat(shuf(q.p));
+  T={t:t.slice(0,ROUNDS),d,n,nv:q.nv,sp:q.sp,sis:q.sis,p:q.p,i:0,stars:0,first:0,miss:false,busy:false};
+  $("tbas").querySelector(".fox").innerHTML=FOXS;
+  $("fq").hidden=false;$("tbend").hidden=true;$("tlv").hidden=true;tRound();
+}
+function tRound(){
+  const l=T.t[T.i];T.miss=false;T.busy=false;
+  const d=shuf(order.filter(o=>o.id!==l.id&&fam(o.id)===fam(l.id))).slice(0,T.sis);
+  const others=shuf(T.p.filter(o=>fam(o.id)!==fam(l.id))).concat(shuf(order.filter(o=>fam(o.id)!==fam(l.id))));
+  for(const o of others){if(d.length>=T.nv-1)break;if(!d.some(x=>x.id===o.id||fam(x.id)===fam(o.id)))d.push(o)}
+  const it=shuf([l,...d]),st=shuf(it.map((_,k)=>k/T.nv));
+  /* la bonne lettre part toujours du haut de l'écran, les autres sont déjà en chemin */
+  const k0=it.indexOf(l),z=st.indexOf(0);[st[k0],st[z]]=[st[z],st[k0]];
+  $("tz").className=T.nv>3?"n4":"";
+  $("tz").innerHTML=it.map((o,k)=>`<button class="tf" data-id="${o.id}" style="--x:${(k+.5)*100/T.nv}%;--c:${TCOL[k%4]};--d:${T.sp}s;--dl:-${(st[k]*T.sp+.01).toFixed(2)}s;--y:${10+st[k]*50}%" aria-label="Lettre ${k+1}"><span class="in"><b class="ar" lang="ar" dir="rtl">${esc(o.lettre)}</b></span></button>`).join("");
+  $("tpr").innerHTML=T.t.map((_,k)=>`<i class="${k<T.i?"ok":k===T.i?"now":""}"></i>`).join("");
+  $("tst").innerHTML=STAR+T.stars;
+  tSay();
+}
+function tSay(){if(!T)return;const l=T.t[T.i];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("tsp"))}
+function tEnd(){
+  $("tpr").innerHTML=T.t.map(()=>`<i class="ok"></i>`).join("");$("tz").innerHTML="";$("tbend").hidden=false;
+  $("tsts").innerHTML=Array.from({length:T.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
+  const u=tProg(),be=tBest(),k=T.d+"-"+T.n,sc=T.first>=9?3:T.first>=7?2:1;be[k]=Math.max(be[k]||0,sc);store.set("tombent_best",be);
+  if(T.first>=8){if(T.n<10)u[T.d]=Math.max(u[T.d],T.n+1);else if(T.d<2)u[T.d+1]=Math.max(u[T.d+1],1);store.set("tombent_prog",u)}
+  const nx=T.n<10?(u[T.d]>T.n):(T.d<2&&u[T.d+1]>0);$("tnx").hidden=!nx;
+  chime();confetti($("tbend"));(nx?$("tnx"):$("tag")).focus();
+}
+$("tz").addEventListener("click",e=>{
+  const b=e.target.closest(".tf");if(!b||!T||T.busy)return;
+  const l=T.t[T.i];
+  if(+b.dataset.id===l.id){
+    T.busy=true;T.stars++;trk("L"+l.id,!T.miss);if(!T.miss)T.first++;mark(l);
+    const z=$("tz").getBoundingClientRect(),r=b.getBoundingClientRect(),k=$("tbas").getBoundingClientRect();
+    b.style.top=(r.top-z.top)+"px";b.style.left=(r.left-z.left)+"px";b.classList.add("got");void b.offsetWidth;
+    b.style.top=(k.top-z.top+k.height*.35-r.height/2)+"px";b.style.left=(k.left-z.left+k.width/2-r.width/2)+"px";b.style.transform="scale(.45)";
+    try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+    chime();confetti(b);flyStar(b,"tst");
+    setTimeout(()=>{if(T){$("tst").innerHTML=STAR+T.stars;bump($("tst"))}},800);
+    setTimeout(()=>{if(!T||$("fq").hidden)return;T.i++;T.i<ROUNDS?tRound():tEnd()},1700);
+  }else{T.miss=true;trkE("L"+l.id,+b.dataset.id);b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(()=>{if(T&&!T.busy)tSay()},500)}
+});
+$("tsp").onclick=tSay;$("play6").onclick=()=>tMenu();$("tag").onclick=()=>tStart();$("tlb").onclick=()=>tMenu(T&&T.d);
+$("tnx").onclick=()=>T.n<10?tStart(T.d,T.n+1):tMenu(T.d+1);
+function tClose(){$("fq").hidden=true;refresh();T=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play6").focus()}
+$("tcl").onclick=tClose;$("thm").onclick=tClose;
 /* jeu Voyelle magique (v0.9) : poser une voyelle sur la lettre change son son ; jeu libre + défi */
 const MOUTH={a:'<ellipse cx="40" cy="22" rx="22" ry="20" fill="currentColor"/><ellipse cx="40" cy="32" rx="12" ry="8" fill="#ff7a8a"/>',i:'<path d="M8 12q32 34 64 0z" fill="currentColor"/>',ou:'<circle cx="40" cy="23" r="13" fill="none" stroke="currentColor" stroke-width="8"/>',soukoun:'<path d="M18 23h44" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',x:'<path d="M22 16q18 16 36 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>'};
 let VM=null;
@@ -1662,7 +1792,8 @@ const HELP={
  lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}},
  ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()},
  pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}},
- vf:{t:"Vrai ou faux",ic:"vrai",l:["Choisis facile, moyen ou difficile : 10 niveaux dans chacun.","Regarde la lettre et écoute le son. C'est le même ? Touche le vert : vrai.","Pas le même ? Touche le rouge : faux."],say:()=>VF&&!VF.busy&&$("vfe").hidden&&vfSay()}};
+ vf:{t:"Vrai ou faux",ic:"vrai",l:["Choisis facile, moyen ou difficile : 10 niveaux dans chacun.","Regarde la lettre et écoute le son. C'est le même ? Touche le vert : vrai.","Pas le même ? Touche le rouge : faux."],say:()=>VF&&!VF.busy&&$("vfe").hidden&&vfSay()},
+ fq:{t:"Lettres qui tombent",ic:"play6",l:["Écoute bien la lettre.","Choisis Facile, Moyen ou Difficile, puis un niveau.","Touche le fruit qui a cette lettre : il tombe dans le panier du renard.","Pas de panique : les fruits retombent du ciel !"],say:()=>tSay()}};
 let H=null;
 function helpOpen(g,quiet){
   H=g;const h=HELP[g];$("hpi").innerHTML=document.querySelector(`#${h.ic} .pic`)?.innerHTML||"";
@@ -1675,7 +1806,7 @@ function helpFirst(g){const vu=store.get("aide_vue",[]);if(!vu.includes(g)){vu.p
 document.querySelectorAll(".hlp").forEach(b=>b.onclick=()=>helpOpen(b.dataset.h));
 $("hps").innerHTML=$("hsay").innerHTML;$("hps").onclick=helpSay;$("hpc").onclick=helpClose;
 $("hp").onclick=e=>{if(e.target.id==="hp")helpClose()};
-$("play").addEventListener("click",()=>helpFirst("gm"));$("play2").addEventListener("click",()=>helpFirst("bm"));$("play3").addEventListener("click",()=>helpFirst("cm"));$("play4").addEventListener("click",()=>helpFirst("am"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("mais").addEventListener("click",()=>helpFirst("mm"));$("loto").addEventListener("click",()=>helpFirst("lm"));$("memo").addEventListener("click",()=>helpFirst("ym"));$("kpt").addEventListener("click",()=>helpFirst("pc"));$("vrai").addEventListener("click",()=>helpFirst("vf"));
+$("play").addEventListener("click",()=>helpFirst("gm"));$("play2").addEventListener("click",()=>helpFirst("bm"));$("play3").addEventListener("click",()=>helpFirst("cm"));$("play4").addEventListener("click",()=>helpFirst("am"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("mais").addEventListener("click",()=>helpFirst("mm"));$("loto").addEventListener("click",()=>helpFirst("lm"));$("memo").addEventListener("click",()=>helpFirst("ym"));$("kpt").addEventListener("click",()=>helpFirst("pc"));$("vrai").addEventListener("click",()=>helpFirst("vf"));$("play6").addEventListener("click",()=>helpFirst("fq"));
 /* installation (version publiée hors de Claude) */
 let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
@@ -1683,7 +1814,7 @@ window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
 $("inst").onclick=async()=>{if(!ask)return;ask.prompt();try{await ask.userChoice}catch(e){}ask=null;$("inst").hidden=true};
 if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
+  if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf fq".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
   if(!$("cv").hidden){if(e.key==="Escape")$("cvc").click();return}
   if(!$("pq").hidden){if(e.key==="Escape")$("pqc").click();return}
@@ -1696,6 +1827,7 @@ document.addEventListener("keydown",e=>{
   if(!$("am").hidden){if(e.key==="Escape")aClose();return}
   if(!$("vm").hidden){if(e.key==="Escape")vClose();else if(VM&&VM.libre&&e.key==="ArrowLeft")vLet(1);else if(VM&&VM.libre&&e.key==="ArrowRight")vLet(-1);return}
   if(!$("mm").hidden){if(e.key==="Escape")mClose();return}
+  if(!$("fq").hidden){if(e.key==="Escape")$("tlv").hidden?tMenu(T&&T.d):tClose();return}
   if(!$("lm").hidden){if(e.key==="Escape")lClose();return}
   if(!$("ym").hidden){if(e.key==="Escape")$("ysel").hidden?yOpen():yClose();return}
   if(!$("pc").hidden){if(e.key==="Escape")kClose();return}
@@ -1919,7 +2051,7 @@ Object.assign(HELP,{
 /* étapes */
 let ST=null,SQ=null;
 const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart(),lm:()=>lStart(),vf:()=>vfStart()};
-function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","st","win","jx","vf","ov","pth","tr"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
+function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","fq","st","win","jx","vf","ov","pth","tr"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
 function stGo(x){if(!PID)return pfOpen(true);const s=actStep(x);ST={x,s,a:0,ok:0,tot:0,L:[],W:[],nv:1};revDone=revDone||x.t==="r";stRun()}
 function stRun(){
   const a=ST.s.a[ST.a];hideAll();
@@ -1995,7 +2127,7 @@ $("wmap").onclick=stQuit;
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)return;
   if(!$("tb").hidden)$("tb").hidden=true;else if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
-  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
+  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf fq".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
 CHI=nextAct().c;renderMap();rwBar();
 if(!PID)setTimeout(()=>pfOpen(false),300);
 }

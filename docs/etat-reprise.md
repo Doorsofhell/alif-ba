@@ -15,6 +15,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.16 | Jeu « Loto des sons » : 3 difficultés × 10 niveaux (lettres, syllabes, jumelles + soukoun), tuile dans Jeux ; GAMES.lm prêt pour une étape du parcours | voir PR |
 | v0.20 | Jeu « Memory des lettres » : 3 difficultés × 10 niveaux (section #ym, tuile #memo, clé alifba.memory_prog) | voir PR |
 | v0.22 | Jeu « Vrai ou faux » (3 difficultés × 10 niveaux, progression par profil `alifba.vf_nv.<id>`) + section Loto refermée (cachait Chasse aux points) | livrée (PR #27) |
+| v0.24 | Jeu « Lettres qui tombent » : 3 difficultés × 10 niveaux (section #fq, tuile #play6, clés alifba.tombent_prog / tombent_best) | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
 - CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.
@@ -39,6 +40,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
 - v0.23 : Échap depuis Memory (choix et partie), Écoute et touche, Loto, Construis le mot, Vrai ou faux → Jeux puis parcours ; Échap dans une étape → carte.
+- v0.24 : partie complète Lettres qui tombent à 6 tailles (clair/sombre), déblocage du niveau 2, Difficile 10 (4 fruits, sœurs), cibles ≥ 80 px, Bravo en 360 px ; tous les jeux ouverts/fermés, Jeux sans défilement.
 - v0.15 : tableau de bord sans défilement à 5 tailles × clair/sombre, sans erreur console ; compteur de temps vérifié avec horloge simulée.
 - v0.20 : Memory Facile 1→10 joué (déblocage niveau par niveau), erreur de paire, Difficile niveau 10 (16 cartes) à 6 tailles × clair/sombre, 7 jeux libres ouverts/fermés sans erreur JS.
 - v0.13 : 18 étapes des 3 chapitres jouées de bout en bout ; page Vérifier les sons sans débordement.

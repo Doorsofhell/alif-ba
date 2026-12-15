@@ -1,5 +1,11 @@
 # Nouveautés
 
+## v0.24 — 15 décembre 2026
+- Nouveau jeu « Lettres qui tombent » : la voix dit une lettre, touche le bon fruit qui tombe du ciel et il atterrit dans le panier du renard.
+- 3 difficultés de 10 niveaux : plus de fruits, plus rapides, de nouvelles lettres, puis les lettres sœurs (ب ت ث) pour les plus forts.
+- Pas de chrono ni d'échec : un fruit qui touche l'herbe repart du haut. 8 bonnes réponses du premier coup ouvrent le niveau suivant.
+- Page Jeux sur téléphone en largeur : toutes les tuiles tiennent sur 2 rangées.
+
 ## v0.23 — 15 décembre 2026
 - Sur ordinateur, la touche Échap dans un jeu ou sur l'écran de choix des niveaux ramène à la page Jeux (avant, elle renvoyait jusqu'au parcours).
 
@@ -7,6 +13,8 @@
 - Nouveau jeu « Vrai ou faux » : une lettre s'affiche, la voix dit un son. C'est le même ? Touche le vert (vrai) ou le rouge (faux).
 - Les pièges utilisent les lettres sœurs (ب ت ث…) pour bien entendre la différence ; après une réponse, on réentend la lettre affichée.
 - 3 difficultés de 10 niveaux chacune : Facile (lettres bien différentes), Moyen (lettres sœurs), Difficile (syllabes avec les voyelles). 6 bonnes réponses sur 8 pour passer au niveau suivant ; chaque enfant a sa progression.
+
+## v0.21 — 15 décembre 2026
 - Nouveau jeu « Chasse aux points » : ب ت ث se ressemblent, seuls les points changent. La lettre est dite, touche celle qui a les bons points et ils se posent sur la grande lettre.
 - 3 difficultés de 10 niveaux : Facile (lettres seules), Moyen (une lettre intruse, début de mot), Difficile (début, milieu et fin de mot, avec ن et ي).
 - Chaque niveau réussi donne jusqu'à 3 étoiles et ouvre le suivant ; les lettres jumelles arrivent peu à peu : ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ.
