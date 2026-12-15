@@ -381,6 +381,24 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 .hlp:active{box-shadow:0 1px 0 #1f64bd}
 #hp{position:fixed;inset:0;background:rgba(20,14,40,.55);display:grid;place-items:center;padding:16px;z-index:10}
 #hp[hidden]{display:none}
+#lv{position:fixed;inset:0;background:rgba(20,14,40,.55);display:grid;place-items:center;padding:12px;z-index:9}
+#lv[hidden]{display:none}
+#lv .box{background:var(--card);border-radius:32px;max-width:560px;width:100%;max-height:calc(100dvh - 24px);overflow:hidden;padding:min(18px,2.2dvh) 18px;display:flex;flex-direction:column;align-items:stretch;gap:min(14px,2dvh);box-shadow:0 10px 0 var(--line)}
+#lv .lvh{display:flex;align-items:center;gap:10px}#lv .lvh .rb{width:52px;height:52px;flex:none}#lv .lvh .rb svg{width:30px;height:30px}#lv .lvh .rb b{font-size:26px}
+#lv .hic{width:min(56px,9dvh);aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}#lv .hic svg{width:74%;height:74%}
+#lv h2{margin:0;flex:1;font-size:clamp(18px,3.6dvh,26px);line-height:1.1;text-align:center}
+#lvd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#lvd button{min-height:max(48px,min(64px,10dvh));border-radius:20px;background:var(--bg);font:inherit;font-weight:800;font-size:clamp(14px,min(2.8dvh,4vw),19px);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;box-shadow:0 4px 0 var(--line);color:inherit}
+#lvd button svg{width:22px;height:22px;flex:none}#lvd button.on{background:var(--c);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 68%,#000)}
+#lvg{display:grid;grid-template-columns:repeat(5,1fr);gap:min(10px,1.6dvh)}
+#lvg button{min-height:max(52px,min(72px,12dvh));border-radius:18px;background:var(--bg);font:inherit;font-weight:800;font-size:clamp(20px,4dvh,28px);line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 var(--line);color:inherit}
+#lvg button i{display:flex;height:14px}#lvg button i svg{width:14px;height:14px}
+#lvg button.on{outline:4px solid var(--c);outline-offset:2px}#lvg button:disabled{opacity:.45}#lvg button:disabled svg{width:22px;height:22px}
+#lvp{min-height:max(56px,min(76px,12dvh));border-radius:40px;background:var(--leaf);color:#fff;font:inherit;font-weight:800;font-size:clamp(20px,3.8dvh,28px);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 #138a66}#lvp svg{width:34px;height:34px}
+@media(orientation:landscape) and (max-height:520px){#lv .box{max-width:760px}#lvg{grid-template-columns:repeat(10,1fr)}}
+@media(orientation:portrait){#gch.n4{display:grid;grid-template-columns:repeat(2,auto);gap:clamp(10px,3vw,20px)}#gch.n4 .gc{width:clamp(96px,30vw,170px);max-height:27dvh;aspect-ratio:auto;height:27dvh}}
+@media(orientation:landscape){#gch.n4 .gc{width:clamp(80px,19vw,170px)}}
+.lvm{margin:0;font-weight:800;font-size:clamp(17px,3dvh,22px);text-align:center;max-width:420px}
 #hp .box{background:var(--card);border-radius:32px;max-width:520px;width:100%;max-height:calc(100dvh - 32px);overflow:hidden;padding:min(22px,2.4dvh) 22px;display:flex;flex-direction:column;align-items:center;gap:min(12px,1.4dvh);text-align:center;box-shadow:0 10px 0 var(--line)}
 #hp .hic{width:min(84px,11dvh);aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center}
 #hp .hic svg{width:72%;height:72%}
@@ -710,6 +728,14 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <h2 id="hpt"></h2>
     <ol id="hpl"></ol>
     <div class="row"><button class="rb" id="hps" aria-label="Réécouter l'aide"></button><button class="rb ok" id="hpc" aria-label="J'ai compris"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+</div>
+<div id="lv" hidden role="dialog" aria-modal="true" aria-labelledby="lvt">
+  <div class="box">
+    <div class="lvh"><button class="rb" id="lvx" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><span class="hic" id="lvi" aria-hidden="true"></span><h2 id="lvt"></h2><button class="rb hlp" data-h="lv" aria-label="Comment on choisit ?"><b>?</b></button></div>
+    <div id="lvd" role="group" aria-label="Difficulté"></div>
+    <div id="lvg" role="group" aria-label="Niveaux"></div>
+    <button id="lvp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span id="lvpt"></span></button>
   </div>
 </div>
 <div id="nv" hidden role="dialog" aria-modal="true" aria-labelledby="nvtt">
@@ -1057,16 +1083,16 @@ function flyStar(el,tgt="gst"){
 }
 function pool(){if(ST)return ST.L;const n2=store.get("jeu_niveau",1)>=2;return order.filter(l=>l.niveau===1||n2)}
 function gStart(){
-  const p=pool();let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
-  G={t:t.slice(0,ROUNDS),i:0,stars:0,first:0,miss:false,busy:false};
+  const cf=ST?null:lvCur("gm"),tr=cf&&lvTour(order,cf.n),p=pool();let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
+  G={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:tr&&tr.pool,i:0,stars:0,first:0,miss:false,busy:false};
   $("gm").hidden=false;$("gend").hidden=true;$("gbody").hidden=false;$("gbody2").style.display="none";gRound();
 }
 function gRound(){
   const l=G.t[G.i];G.miss=false;G.busy=false;
   const others=shuf((ST?ST.L:order).filter(o=>fam(o.id)!==fam(l.id)&&o.id!==l.id&&(l.niveau===2||o.niveau===1)));
-  const d=[];for(const o of others){if(d.length===2)break;if(!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}
-  const c=shuf([l,...d]),cols=shuf(COLS);
-  $("gch").innerHTML=c.map((o,k)=>`<button class="gc" data-id="${o.id}" style="--c:${cols[k]}" aria-label="Lettre ${k+1}">${o.mot&&o.mot.image?`<img src="${esc(o.mot.image)}" alt="" draggable="false">`:""}<b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("");
+  let d=[];if(G.cf)d=lvDis(l,G.pool,G.cf.d>1?3:2,G.cf.d===3);else for(const o of others){if(d.length===2)break;if(!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}
+  const c=shuf([l,...d]),cols=shuf(COLS),img=!G.cf||G.cf.d<3;$("gch").classList.toggle("n4",c.length>3);
+  $("gch").innerHTML=c.map((o,k)=>`<button class="gc" data-id="${o.id}" style="--c:${cols[k]}" aria-label="Lettre ${k+1}">${img&&o.mot&&o.mot.image?`<img src="${esc(o.mot.image)}" alt="" draggable="false">`:""}<b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("");
   $("gpr").innerHTML=G.t.map((_,k)=>`<i class="${k<G.i?"ok":k===G.i?"now":""}"></i>`).join("");
   $("gst").innerHTML=STAR+G.stars;
   gSay();
@@ -1076,7 +1102,7 @@ function gEnd(){
   if(ST)return stNext(G);
   $("gpr").innerHTML=G.t.map(()=>`<i class="ok"></i>`).join("");$("gbody").hidden=true;$("gbody2").style.display="grid";$("gend").hidden=false;
   $("gsts").innerHTML=Array.from({length:G.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
-  if(G.first>=8&&store.get("jeu_niveau",1)<2)store.set("jeu_niveau",2);
+  lvEnd("gm",G.first,$("gend"));
   chime();confetti($("gend"));$("gag").focus();
 }
 $("gch").addEventListener("click",e=>{
@@ -1089,7 +1115,7 @@ $("gch").addEventListener("click",e=>{
   }else{G.miss=true;trkE("L"+l.id,o.id);b.classList.add("no");b.disabled=true}
 });
 $("gsp").onclick=gSay;
-$("play").onclick=gStart;
+$("play").onclick=()=>lvOpen("gm");
 $("gag").onclick=gStart;
 function gClose(){if(ST)setTimeout(stQuit);$("gm").hidden=true;refresh();G=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play").focus()}
 $("gcl").onclick=gClose;$("ghm").onclick=gClose;
@@ -1097,38 +1123,42 @@ $("gcl").onclick=gClose;$("ghm").onclick=gClose;
 const VOY=[{k:"a",m:"\u064E",c:"#ff5b4d"},{k:"i",m:"\u0650",c:"#2f8cff"},{k:"ou",m:"\u064F",c:"#20b486"},{k:"soukoun",m:"\u0652",c:"#8a8f98"}];
 let B=null;
 function bStart(){
-  const n2=store.get("ballons_niveau",1)>=2,p=ST?ST.L:order.filter(l=>l.id!==1&&(l.niveau===1||n2)&&l.audio.syllabes);
-  const nv=n2?4:3;let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
+  const cf=ST?null:lvCur("bm"),tr=cf&&lvTour(order.filter(l=>l.id!==1&&l.audio.syllabes),cf.n),p=ST?ST.L:tr.pool;
+  const nv=cf&&cf.d>1?4:3;let t=tr?tr.t:shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
   const VS=ST&&ST.vs?VOY.filter(v=>ST.vs.includes(v.k)):null;
-  B={ml:!!ST&&!VS,VS,t:t.slice(0,ROUNDS).map(l=>({l,v:VS?VS[Math.random()*VS.length|0]:ST?VOY[0]:VOY[Math.random()*nv|0]})),nv,i:0,stars:0,first:0,miss:false,busy:false};
+  B={ml:!!ST&&!VS,VS,t:t.slice(0,ROUNDS).map(l=>({l,v:VS?VS[Math.random()*VS.length|0]:ST?VOY[0]:VOY[Math.random()*nv|0]})),nv,mx:!!cf&&cf.d===3,pool:p,i:0,stars:0,first:0,miss:false,busy:false};
   $("bm").hidden=false;$("gend2").hidden=true;bRound();
 }
 function bRound(){
   const {l}=B.t[B.i];B.miss=false;B.busy=false;
-  const vs=B.ml?shuf([l,...shuf(ST.L.filter(o=>o.id!==l.id)).slice(0,2)]).map(o=>({k:""+o.id,m:VOY[0].m,c:VOY[o.id%3].c,o})):shuf(B.VS||VOY.slice(0,B.nv)),w=100/vs.length;
+  const vs=B.mx?bMix(B.t[B.i]):B.ml?shuf([l,...shuf(ST.L.filter(o=>o.id!==l.id)).slice(0,2)]).map(o=>({k:""+o.id,m:VOY[0].m,c:VOY[o.id%3].c,o})):shuf(B.VS||VOY.slice(0,B.nv)),w=100/vs.length;
   $("bsky").innerHTML=vs.map((v,k)=>{const d=10+k*1.3+Math.random(),y=30+(k%2)*22;
     return `<button class="bl" data-k="${v.k}" style="--c:${v.c};left:calc(${w*k+w/2}% - clamp(40px,11vw,65px));--d:${d}s;--dl:-${(d*(.42+(k%2)*.12)).toFixed(2)}s;--y:${y}" aria-label="Ballon ${k+1}"><b class="ar" lang="ar">${esc((v.o||l).lettre+v.m)}</b></button>`}).join("");
   $("bpr").innerHTML=B.t.map((_,k)=>`<i class="${k<B.i?"ok":k===B.i?"now":""}"></i>`).join("");
   $("bst").innerHTML=STAR+B.stars;
   bSay();
 }
+/* niveau difficile : même lettre avec une autre voyelle, lettre sœur avec la même voyelle, couleurs mélangées (la couleur ne trahit plus la voyelle) */
+function bMix({l,v}){const ov=shuf(VOY.filter(x=>x!==v)),sis=shuf(order.filter(o=>o.id!==l.id&&o.id!==1&&o.audio.syllabes&&fam(o.id)===fam(l.id))),oth=shuf(B.pool.filter(o=>o.id!==l.id)),cols=shuf(COLS);
+  const s=sis[0]||oth[0]||l,s2=sis[1]||oth.find(o=>o!==s)||l;
+  return shuf([[l,v],[l,ov[0]],[s,v],[s2,ov[1]]]).map(([o,x],k)=>({k:o.id+x.k,m:x.m,c:cols[k%cols.length],o}))}
 function bSay(){const {l,v}=B.t[B.i];play(l.audio.syllabes[v.k],l.lettre+v.m);bump($("bsp"))}
 function bEnd(){
   if(ST)return stNext(B);
   $("bpr").innerHTML=B.t.map(()=>`<i class="ok"></i>`).join("");$("bsky").innerHTML="";$("gend2").hidden=false;
   $("bsts").innerHTML=Array.from({length:B.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
-  if(B.first>=8&&store.get("ballons_niveau",1)<2)store.set("ballons_niveau",2);
+  lvEnd("bm",B.first,$("gend2"));
   chime();confetti($("gend2"));$("bag").focus();
 }
 $("bsky").addEventListener("click",e=>{
   const b=e.target.closest(".bl");if(!b||!B||B.busy||b.classList.contains("no"))return;
-  if(b.dataset.k===(B.ml?""+B.t[B.i].l.id:B.t[B.i].v.k)){
+  if(b.dataset.k===(B.mx?B.t[B.i].l.id+B.t[B.i].v.k:B.ml?""+B.t[B.i].l.id:B.t[B.i].v.k)){
     B.busy=true;B.stars++;if(!B.miss)B.first++;trk("S"+B.t[B.i].l.id+B.t[B.i].v.k,!B.miss);confetti(b);flyStar(b,"bst");b.classList.add("yes");chime();
     setTimeout(()=>{$("bst").innerHTML=STAR+B.stars;bump($("bst"))},800);
     setTimeout(()=>{if($("bm").hidden)return;B.i++;B.i<ROUNDS?bRound():bEnd()},1600);
   }else{B.miss=true;trkE("S"+B.t[B.i].l.id+B.t[B.i].v.k);b.classList.add("no");b.disabled=true;setTimeout(()=>{if(B&&!B.busy)bSay()},500)}
 });
-$("bsp").onclick=bSay;$("play2").onclick=bStart;$("bag").onclick=bStart;
+$("bsp").onclick=bSay;$("play2").onclick=()=>lvOpen("bm");$("bag").onclick=bStart;
 function bClose(){if(ST)setTimeout(stQuit);$("bm").hidden=true;refresh();B=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play2").focus()}
 $("bcl").onclick=bClose;$("bhm").onclick=bClose;
 /* jeu Construis le mot (v0.7) : glisser les lettres (ou les voyelles) dans les cases */
@@ -1214,17 +1244,17 @@ $("ccl").onclick=cClose;$("chm").onclick=cClose;
 /* jeu Arrose la lettre */
 const PET=["#ff4f9a","#ffc23a","#8a5cf6","#ff6b5b"];
 let A=null;
-const flower=(o,k)=>`<button class="fl" data-id="${o.id}" style="--c:${PET[k%4]};--d:${(5.5+k*.7)/(A.nv>3?1.6:1)}s;--dl:-${k*1.9}s" aria-label="Fleur ${k+1}"><svg viewBox="0 0 200 330"><path d="M100 320V150" stroke="#20b486" stroke-width="10"/><path d="M100 250q-40-10-50-40q40 0 50 30M100 270q40-10 50-40q-40 0-50 30" fill="#20b486"/><g class="hd">${[0,60,120,180,240,300].map(a=>`<ellipse class="pt" cx="100" cy="40" rx="34" ry="46" transform="rotate(${a} 100 100)"/>`).join("")}<circle cx="100" cy="100" r="68" fill="#fff6d6"/><text x="100" y="92" lang="ar">${esc(o.lettre)}</text><g class="fc"><circle cx="78" cy="132" r="5" fill="#2a1f3d"/><circle cx="122" cy="132" r="5" fill="#2a1f3d"/><path d="M86 144q14 12 28 0" stroke="#2a1f3d" stroke-width="4" fill="none" stroke-linecap="round"/></g></g><path d="M58 300h84l-10 30H68z" fill="#d9714a"/></svg></button>`;
+const flower=(o,k)=>`<button class="fl" data-id="${o.id}" style="--c:${PET[k%4]};--d:${(5.5+k*.7)/(A.nv>3?1.6:1)/(A.cf&&A.cf.d===3?1.3:1)}s;--dl:-${k*1.9}s" aria-label="Fleur ${k+1}"><svg viewBox="0 0 200 330"><path d="M100 320V150" stroke="#20b486" stroke-width="10"/><path d="M100 250q-40-10-50-40q40 0 50 30M100 270q40-10 50-40q-40 0-50 30" fill="#20b486"/><g class="hd">${[0,60,120,180,240,300].map(a=>`<ellipse class="pt" cx="100" cy="40" rx="34" ry="46" transform="rotate(${a} 100 100)"/>`).join("")}<circle cx="100" cy="100" r="68" fill="#fff6d6"/><text x="100" y="92" lang="ar">${esc(o.lettre)}</text><g class="fc"><circle cx="78" cy="132" r="5" fill="#2a1f3d"/><circle cx="122" cy="132" r="5" fill="#2a1f3d"/><path d="M86 144q14 12 28 0" stroke="#2a1f3d" stroke-width="4" fill="none" stroke-linecap="round"/></g></g><path d="M58 300h84l-10 30H68z" fill="#d9714a"/></svg></button>`;
 function aStart(){
-  const n2=store.get("arrose_niveau",1)>=2,p=ST?ST.L:order.filter(l=>l.niveau===1||n2);
+  const cf=ST?null:lvCur("am"),tr=cf&&lvTour(order,cf.n),p=ST?ST.L:tr.pool;
   let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
-  A={t:t.slice(0,ROUNDS),nv:ST?Math.min(3,ST.L.length):n2?4:3,i:0,stars:0,first:0,run:0,miss:false,busy:false};
+  A={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:p,nv:ST?Math.min(3,ST.L.length):cf.d>1?4:3,i:0,stars:0,first:0,run:0,miss:false,busy:false};
   $("am").hidden=false;$("gend4").hidden=true;aRound();
 }
 function aRound(){
   const l=A.t[A.i];A.miss=false;A.busy=false;$("agun").firstChild.style.transform="";
   const others=shuf((ST?ST.L:order).filter(o=>fam(o.id)!==fam(l.id)&&(l.niveau===2||o.niveau===1)));
-  const d=[];for(const o of others){if(d.length===A.nv-1)break;if(!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}
+  let d=[];if(A.cf)d=lvDis(l,A.pool,A.nv-1,A.cf.d===3);else for(const o of others){if(d.length===A.nv-1)break;if(!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}
   $("agd").className=A.nv>3?"n4":"";$("agd").innerHTML=shuf([l,...d]).map(flower).join("");
   $("apr").innerHTML=A.t.map((_,k)=>`<i class="${k<A.i?"ok":k===A.i?"now":""}"></i>`).join("");
   $("ast").innerHTML=STAR+A.stars;
@@ -1246,7 +1276,7 @@ function aEnd(){
   if(ST)return stNext(A);
   $("apr").innerHTML=A.t.map(()=>`<i class="ok"></i>`).join("");$("agd").innerHTML="";$("gend4").hidden=false;
   $("asts").innerHTML=Array.from({length:A.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
-  if(A.first>=8&&store.get("arrose_niveau",1)<2)store.set("arrose_niveau",2);
+  lvEnd("am",A.first,$("gend4"));
   chime();confetti($("gend4"));$("aag").focus();
 }
 $("agd").addEventListener("click",e=>{
@@ -1262,24 +1292,24 @@ $("agd").addEventListener("click",e=>{
     }else{A.miss=true;trkE("L"+l.id,+b.dataset.id);A.run=0;A.busy=false;b.classList.remove("no");void b.offsetWidth;b.classList.add("no");setTimeout(()=>{if(A&&!A.busy)aSay()},500)}
   },450);
 });
-$("asp").onclick=aSay;$("play4").onclick=aStart;$("aag").onclick=aStart;
+$("asp").onclick=aSay;$("play4").onclick=()=>lvOpen("am");$("aag").onclick=aStart;
 function aClose(){if(ST)setTimeout(stQuit);$("am").hidden=true;refresh();A=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play4").focus()}
 $("acl").onclick=aClose;$("ahm").onclick=aClose;
 /* jeu Voyelle magique (v0.9) : poser une voyelle sur la lettre change son son ; jeu libre + défi */
 const MOUTH={a:'<ellipse cx="40" cy="22" rx="22" ry="20" fill="currentColor"/><ellipse cx="40" cy="32" rx="12" ry="8" fill="#ff7a8a"/>',i:'<path d="M8 12q32 34 64 0z" fill="currentColor"/>',ou:'<circle cx="40" cy="23" r="13" fill="none" stroke="currentColor" stroke-width="8"/>',soukoun:'<path d="M18 23h44" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',x:'<path d="M22 16q18 16 36 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>'};
 let VM=null;
-const vPool=()=>ST?ST.L:order.filter(l=>l.id!==1&&l.audio.syllabes&&(l.niveau===1||store.get("voyelle_niveau",1)>=2));
+const vPool=()=>ST?ST.L:order.filter(l=>l.id!==1&&l.audio.syllabes);
 function vDraw(v){const l=VM.l;$("vl").innerHTML=(v?`<span style="color:${v.c}">${esc(l.lettre+v.m)}</span>`:"")+`<span class="k">${esc(l.lettre)}</span>`;$("vmo").innerHTML=MOUTH[v?v.k:"x"];VM.v=v;
   const done=store.get("voyelle_lettres",[]).includes(l.id);$("vsr").hidden=!(VM.libre&&done);$("vsr").innerHTML=STAR}
 function vHop(){const b=$("vbd");b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop")}
 function vSnd(v){play(VM.l.audio.syllabes[v.k],VM.l.lettre+v.m)}
-function vTray(n){$("vtr").innerHTML=VOY.slice(0,n).map(v=>`<button class="vv" data-k="${v.k}" style="--c:${v.c}" aria-label="Voyelle ${v.k}"><span class="ar" lang="ar">ـ${v.m}ـ</span></button>`).join("")}
+function vTray(n,plain){$("vtr").innerHTML=VOY.slice(0,n).map(v=>`<button class="vv" data-k="${v.k}" style="--c:${plain?"#6b5b8a":v.c}" aria-label="Voyelle ${v.k}"><span class="ar" lang="ar">ـ${v.m}ـ</span></button>`).join("")}
 function vOpen(){VM={libre:true,i:0,p:vPool(),l:null,v:null,tried:new Set};$("vm").hidden=false;$("gend3").hidden=true;vLibre()}
 function vLibre(){VM.libre=true;$("vm").classList.add("libre");vTray(4);vLet(0)}
 function vLet(d){VM.i=(VM.i+d+VM.p.length)%VM.p.length;VM.l=VM.p[VM.i];VM.tried=new Set;vDraw(null);vHop();play(VM.l.audio.lettre,NOMS_AR[VM.l.id-1])}
-function vDefi(){const n2=store.get("voyelle_niveau",1)>=2,nv=ST?ST.nv:n2?4:3;let t=shuf(VM.p);while(t.length<ROUNDS)t=t.concat(shuf(VM.p));
-  Object.assign(VM,{libre:false,t:t.slice(0,ROUNDS).map(l=>({l,v:VOY[Math.random()*nv|0]})),nv,r:0,stars:0,first:0,streak:0,miss:false,busy:false});
-  $("vm").classList.remove("libre");$("gend3").hidden=true;vTray(nv);vRound()}
+function vDefi(){const cf=ST?null:lvCur("vm"),nv=ST?ST.nv:cf.d>1?4:3,tr=cf&&lvTour(VM.p,cf.n);let t=tr?tr.t:shuf(VM.p);while(t.length<ROUNDS)t=t.concat(shuf(VM.p));
+  Object.assign(VM,{libre:false,cf,t:t.slice(0,ROUNDS).map(l=>({l,v:VOY[Math.random()*nv|0]})),nv,r:0,stars:0,first:0,streak:0,miss:false,busy:false});
+  $("vm").classList.remove("libre");$("gend3").hidden=true;vTray(nv,cf&&cf.d===3);vRound()}
 function vRound(){const q=VM.t[VM.r];VM.l=q.l;VM.miss=false;VM.busy=false;vDraw(null);
   $("vpr").innerHTML=VM.t.map((_,k)=>`<i class="${k<VM.r?"ok":k===VM.r?"now":""}"></i>`).join("");$("vst").innerHTML=STAR+VM.stars;vSay()}
 function vSay(){if(VM&&!VM.libre){const q=VM.t[VM.r];play(q.l.audio.syllabes[q.v.k],q.l.lettre+q.v.m);bump($("vsp"))}}
@@ -1293,7 +1323,7 @@ function vPut(btn){if(!VM||VM.busy)return;const v=VOY.find(x=>x.k===btn.dataset.
   }else{VM.miss=true;trkE("S"+VM.l.id+VM.t[VM.r].v.k);VM.streak=0;btn.classList.remove("back");void btn.offsetWidth;btn.classList.add("back");setTimeout(()=>{if(VM&&!VM.busy)vSay()},600)}}
 function vEnd(){if(ST)return stNext({first:VM.first,t:VM.t});$("vpr").innerHTML=VM.t.map(()=>`<i class="ok"></i>`).join("");$("gend3").hidden=false;
   $("vsts").innerHTML=Array.from({length:VM.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
-  if(VM.first>=8&&store.get("voyelle_niveau",1)<2){store.set("voyelle_niveau",2);VM.p=vPool()}chime();confetti($("gend3"));$("vag").focus()}
+  lvEnd("vm",VM.first,$("gend3"));chime();confetti($("gend3"));$("vag").focus()}
 function vClose(){if(ST)setTimeout(stQuit);$("vm").hidden=true;refresh();VM=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("play5").focus()}
 {let dr=null;const over=(x,y)=>{const r=$("vbd").getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom};
  $("vtr").addEventListener("pointerdown",e=>{const b=e.target.closest(".vv");if(!b)return;dr={b,x:e.clientX,y:e.clientY,g:null};b.setPointerCapture(e.pointerId)});
@@ -1304,7 +1334,7 @@ function vClose(){if(ST)setTimeout(stQuit);$("vm").hidden=true;refresh();VM=null
  $("vtr").addEventListener("keydown",e=>{const b=e.target.closest(".vv");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();vPut(b)}})}
 $("vbd").onclick=()=>{if(!VM)return;if(VM.libre){VM.v?vSnd(VM.v):play(VM.l.audio.lettre,NOMS_AR[VM.l.id-1]);vHop()}else vSay()};
 $("vbd").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("vbd").click()}};
-$("vnx").onclick=()=>vLet(1);$("vpv").onclick=()=>vLet(-1);$("vdef").onclick=vDefi;$("vsp").onclick=vSay;$("vag").onclick=vDefi;
+$("vnx").onclick=()=>vLet(1);$("vpv").onclick=()=>vLet(-1);$("vdef").onclick=()=>lvOpen("vm");$("vsp").onclick=vSay;$("vag").onclick=vDefi;
 $("play5").onclick=vOpen;$("vcl").onclick=vClose;$("vhm").onclick=vClose;
 /* jeu La maison des lettres : la voix dit une lettre, on touche la maison dont la porte la porte, le bonhomme y marche */
 let M=null;
@@ -1313,14 +1343,14 @@ const MPOS={l:{W:1000,H:620,s:[500,580],3:[[170,260],[500,200],[830,260]],4:[[13
 const HCOL=["#ff6b5b","#2f8cff","#8a5cf6","#ff4f9a"];
 const KID='<g class="k1"><rect x="-9" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g><g class="k2"><rect x="2" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g><rect x="-15" y="-56" width="30" height="38" rx="12" fill="#ffc23a"/><circle cy="-74" r="18" fill="#f2c29b"/><path d="M-18 -78a18 18 0 0136 0z" fill="#20b486"/><circle cx="-6" cy="-72" r="2.6" fill="#2a1f3d"/><circle cx="6" cy="-72" r="2.6" fill="#2a1f3d"/><path d="M-6 -64q6 5 12 0" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/>';
 function mStart(){
-  const n2=store.get("maisons_niveau",1)>=2,p=ST?ST.L:order.filter(l=>l.niveau===1||n2);let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
-  M={t:t.slice(0,ROUNDS),n:ST?Math.min(4,ST.L.length):n2?4:3,n2,i:0,stars:0,first:0,miss:false,busy:false,c:[],no:new Set()};
+  const cf=ST?null:lvCur("mm"),tr=cf&&lvTour(order,cf.n),p=ST?ST.L:tr.pool;let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
+  M={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:p,n:ST?Math.min(4,ST.L.length):cf.d>1?4:3,n2:store.get("maisons_niveau",1)>=2,i:0,stars:0,first:0,miss:false,busy:false,c:[],no:new Set()};
   $("mm").hidden=false;$("mend").hidden=true;mRound();
 }
 function mRound(){
   const l=M.t[M.i];M.miss=false;M.busy=false;M.no=new Set();$("mwd").hidden=true;
   const others=shuf((ST?ST.L:order).filter(o=>fam(o.id)!==fam(l.id)&&o.id!==l.id&&(M.n2||o.niveau===1)));
-  const d=[];for(const o of others){if(d.length===M.n-1)break;if(!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}
+  let d=[];if(M.cf)d=lvDis(l,M.pool,M.n-1,M.cf.d===3);else for(const o of others){if(d.length===M.n-1)break;if(!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}
   M.c=shuf([l,...d]);mDraw();
   $("mpr").innerHTML=M.t.map((_,k)=>`<i class="${k<M.i?"ok":k===M.i?"now":""}"></i>`).join("");
   $("mst").innerHTML=STAR+M.stars;mSay();
@@ -1357,13 +1387,13 @@ function mEnd(){
   if(ST)return stNext(M);
   $("mpr").innerHTML=M.t.map(()=>`<i class="ok"></i>`).join("");$("mwd").hidden=true;$("mend").hidden=false;
   $("msts").innerHTML=Array.from({length:M.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
-  if(M.first>=8&&store.get("maisons_niveau",1)<2)store.set("maisons_niveau",2);
+  lvEnd("mm",M.first,$("mend"));
   chime();confetti($("mend"));$("mag").focus();
 }
 $("msc").addEventListener("click",e=>{const g=e.target.closest(".hs");if(g)mPick(+g.dataset.k)});
 $("msc").addEventListener("keydown",e=>{const g=e.target.closest(".hs");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();mPick(+g.dataset.k)}});
 new ResizeObserver(()=>{if(M&&!M.busy&&!$("mm").hidden&&$("mend").hidden)mDraw()}).observe($("msc"));
-$("msp").onclick=()=>M&&mSay();$("mais").onclick=mStart;$("mag").onclick=mStart;
+$("msp").onclick=()=>M&&mSay();$("mais").onclick=()=>lvOpen("mm");$("mag").onclick=mStart;
 function mClose(){if(ST)setTimeout(stQuit);$("mm").hidden=true;refresh();M=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("mais").focus()}
 $("mcl").onclick=mClose;$("mhm").onclick=mClose;
 /* v0.16 : jeu Loto des sons — un carton de 9 cases, la voix tire un son, on pose un jeton */
@@ -1533,6 +1563,44 @@ $("kch").addEventListener("click",e=>{const b=e.target.closest(".ko");if(b)kPick
 $("ksp").onclick=()=>K&&!K.busy&&kSay();$("kpt").onclick=kOpen;$("kag").onclick=()=>kStart(K.n);$("knx").onclick=()=>{KD=(K.n+1)/10|0;kStart(K.n+1)};$("klb").onclick=()=>{KD=K.n/10|0;$("kend").hidden=true;K=null;kLv()};
 function kClose(){$("pc").hidden=true;refresh();K=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("kpt").focus()}
 $("kcl").onclick=kClose;$("khm").onclick=kClose;
+/* v0.15 : 3 difficultés × 10 niveaux pour les jeux libres (Écoute et touche, Ballons, Arrose, Voyelle magique, Maison) ; suivi par profil */
+const LVD=[{t:"Facile",c:"#20b486"},{t:"Moyen",c:"#2f8cff"},{t:"Difficile",c:"#8a5cf6"}];
+const LVK=[4,6,8,10,13,16,19,22,25,28];
+const LVG={gm:{t:"Écoute et touche",ic:"play",go:()=>gStart()},bm:{t:"Ballons de syllabes",ic:"play2",go:()=>bStart()},am:{t:"Arrose la lettre",ic:"play4",go:()=>aStart()},
+ vm:{t:"Voyelle magique",ic:"play5",go:()=>vDefi()},mm:{t:"La maison des lettres",ic:"mais",go:()=>mStart()}};
+const lvKey=g=>"niv."+(PID||"x")+"."+g;
+function lvGet(g){const o=store.get(lvKey(g),null)||{};o.d=o.d||1;o.n=o.n||1;o.s=o.s||{};for(const d of [1,2,3])o.s[d]=o.s[d]||Array(10).fill(0);return o}
+const lvOpenTo=(o,d)=>{const i=o.s[d].indexOf(0);return i<0?10:i+1};
+function lvCur(g){const o=lvGet(g);return{d:o.d,n:Math.min(o.n,lvOpenTo(o,o.d))}}
+/* tirage : la moitié des manches sur les lettres nouvelles du niveau, le reste en révision */
+function lvTour(src,n){const cut=k=>Math.max(3,Math.round(src.length*LVK[k]/28)),pool=src.slice(0,cut(n-1)),nw=n>1?src.slice(cut(n-2),cut(n-1)):pool;
+  let a=shuf(nw),b=shuf(pool);while(a.length<ROUNDS/2)a=a.concat(shuf(nw));while(b.length<ROUNDS)b=b.concat(shuf(pool));
+  const t=a.slice(0,ROUNDS/2);for(const x of b){if(t.length>=ROUNDS)break;t.push(x)}return{t:shuf(t),pool}}
+/* intrus : formes différentes (facile, moyen) ; au niveau difficile, d'abord une lettre sœur (ب ت ث…) */
+function lvDis(l,pool,k,sis){const d=[],all=shuf(pool).concat(shuf(order));
+  if(sis)for(const o of all){if(d.length>=Math.min(2,k))break;if(o.id!==l.id&&fam(o.id)===fam(l.id)&&!d.includes(o))d.push(o)}
+  for(const o of all){if(d.length>=k)break;if(o.id!==l.id&&fam(o.id)!==fam(l.id)&&!d.includes(o)&&!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}return d}
+let LVg=null;
+const LVI=['<path d="M4 20h4v-5H4z" fill="currentColor"/><path d="M10 20h4V10h-4zM16 20h4V4h-4z" fill="currentColor" opacity=".25"/>','<path d="M4 20h4v-5H4zM10 20h4V10h-4z" fill="currentColor"/><path d="M16 20h4V4h-4z" fill="currentColor" opacity=".25"/>','<path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V4h-4z" fill="currentColor"/>'];
+const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+function lvDraw(){const o=lvGet(LVg),c=lvCur(LVg),op=lvOpenTo(o,o.d),col=LVD[o.d-1].c;$("lv").style.setProperty("--c",col);
+  $("lvd").innerHTML=LVD.map((x,k)=>`<button data-d="${k+1}" class="${o.d===k+1?"on":""}" style="--c:${x.c}" aria-pressed="${o.d===k+1}"><svg viewBox="0 0 24 24" aria-hidden="true">${LVI[k]}</svg>${x.t}</button>`).join("");
+  $("lvg").innerHTML=o.s[o.d].map((st,k)=>{const n=k+1,lk=n>op;return `<button data-n="${n}" class="${n===c.n?"on":""}" ${lk?"disabled":""} aria-label="Niveau ${n}${lk?", fermé":st?", "+st+" étoiles":""}">${lk?LOCK:n}<i>${Array.from({length:st},()=>STAR).join("")}</i></button>`}).join("");
+  $("lvpt").textContent="Jouer · niveau "+c.n}
+function lvOpen(g){LVg=g;HELP.lv.ic=LVG[g].ic;$("lvi").innerHTML=document.querySelector(`#${LVG[g].ic} .pic`)?.innerHTML||"";$("lvt").textContent=LVG[g].t;lvDraw();$("lv").hidden=false;$("lvp").focus()}
+function lvClose(){$("lv").hidden=true;const g=LVg;LVg=null;if(g&&$(g).hidden)$(LVG[g].ic)?.focus()}
+$("lvd").onclick=e=>{const b=e.target.closest("button");if(!b)return;const o=lvGet(LVg);o.d=+b.dataset.d;o.n=lvOpenTo(o,o.d);store.set(lvKey(LVg),o);lvDraw()};
+$("lvg").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const o=lvGet(LVg);o.n=+b.dataset.n;store.set(lvKey(LVg),o);lvDraw()};
+$("lvp").onclick=()=>{const g=LVg;$("lv").hidden=true;LVg=null;LVG[g].go();helpFirst(g)};
+$("lvx").onclick=lvClose;$("lv").onclick=e=>{if(e.target.id==="lv")lvClose()};
+/* fin de partie : étoiles 3/2/1 à 90/70/60 % du premier coup, niveau réussi dès 60 %, le bouton Rejouer passe au niveau suivant */
+function lvEnd(g,first,box){const o=lvGet(g),c=lvCur(g),r=first/ROUNDS,st=r>=.9?3:r>=.7?2:r>=.6?1:0,ok=st>0;
+  o.s[c.d][c.n-1]=Math.max(o.s[c.d][c.n-1],st);let msg;
+  if(ok&&c.n<10){o.d=c.d;o.n=c.n+1;msg=`Niveau ${c.n} réussi ! Le niveau ${c.n+1} t'attend.`}
+  else if(ok&&c.d<3){o.d=c.d+1;o.n=lvOpenTo(o,o.d);msg=`Niveau 10 réussi ! À toi le niveau ${LVD[c.d].t} !`}
+  else if(ok)msg="Tous les niveaux sont réussis, champion !";
+  else{o.d=c.d;o.n=c.n;msg=`Encore un essai pour le niveau ${c.n} !`}
+  store.set(lvKey(g),o);let p=box.querySelector(".lvm");if(!p){p=document.createElement("p");p.className="lvm";p.dir="ltr";box.querySelector(".stars").after(p)}p.textContent=msg;return ok}
 /* aide des jeux : icône « ? », fenêtre avec consigne lue et écrite ; ouverte seule au premier lancement */
 const HELP={
  gm:{t:"Écoute et touche",ic:"play",l:["Écoute bien la lettre.","Touche la carte de cette lettre.","Le haut-parleur jaune répète le son."],say:()=>gSay()},
@@ -1543,7 +1611,8 @@ const HELP={
  mm:{t:"La maison des lettres",ic:"mais",l:["Écoute bien la lettre.","Touche la maison qui a cette lettre sur sa porte.","Le bonhomme y va tout seul !"],say:()=>M&&mSay()},
  lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}},
  ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()},
- pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}}};
+ pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}},
+ lv:{t:"Choisis ton niveau",ic:"play",l:["Choisis Facile, Moyen ou Difficile.","Touche un niveau : les niveaux gagnés ont des étoiles.","Touche Jouer ! Gagne un niveau pour ouvrir le suivant."],say:()=>{}}};
 let H=null;
 function helpOpen(g,quiet){
   H=g;const h=HELP[g];$("hpi").innerHTML=document.querySelector(`#${h.ic} .pic`)?.innerHTML||"";
@@ -1556,7 +1625,7 @@ function helpFirst(g){const vu=store.get("aide_vue",[]);if(!vu.includes(g)){vu.p
 document.querySelectorAll(".hlp").forEach(b=>b.onclick=()=>helpOpen(b.dataset.h));
 $("hps").innerHTML=$("hsay").innerHTML;$("hps").onclick=helpSay;$("hpc").onclick=helpClose;
 $("hp").onclick=e=>{if(e.target.id==="hp")helpClose()};
-$("play").addEventListener("click",()=>helpFirst("gm"));$("play2").addEventListener("click",()=>helpFirst("bm"));$("play3").addEventListener("click",()=>helpFirst("cm"));$("play4").addEventListener("click",()=>helpFirst("am"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("mais").addEventListener("click",()=>helpFirst("mm"));$("loto").addEventListener("click",()=>helpFirst("lm"));$("memo").addEventListener("click",()=>helpFirst("ym"));$("kpt").addEventListener("click",()=>helpFirst("pc"));
+$("play3").addEventListener("click",()=>helpFirst("cm"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("loto").addEventListener("click",()=>helpFirst("lm"));$("memo").addEventListener("click",()=>helpFirst("ym"));$("kpt").addEventListener("click",()=>helpFirst("pc"));
 /* installation (version publiée hors de Claude) */
 let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
@@ -1570,6 +1639,7 @@ document.addEventListener("keydown",e=>{
   if(!$("tb").hidden||!$("sn").hidden){if(e.key==="Escape"){$("tb").hidden=true;$("sn").hidden=true}return}
   if(!$("pp").hidden){if(e.key==="Escape")$("ppc").click();return}
   if(!$("hp").hidden){if(e.key==="Escape")helpClose();return}
+  if(!$("lv").hidden){if(e.key==="Escape")lvClose();return}
   if(!$("gm").hidden){if(e.key==="Escape")gClose();return}
   if(!$("bm").hidden){if(e.key==="Escape")bClose();return}
   if(!$("cm").hidden){if(e.key==="Escape")cClose();return}
