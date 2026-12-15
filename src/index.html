@@ -697,22 +697,28 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 .xm{min-height:1.3em;font-size:20px;font-weight:800;text-align:center;margin:0}
 .xe{flex:1;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center}
 .xg.paused .fish,.xg.paused .wg,.xg.paused .fb,.xg.paused .fish b{animation-play-state:paused}
-.pond{position:relative;width:100%;height:100%;max-height:min(62dvh,420px);border-radius:32px;background:linear-gradient(#bfe3ff,#5aa9f5);overflow:hidden;box-shadow:inset 0 -10px 0 rgba(0,0,0,.08)}
+.pond{--sk:52px;position:relative;width:100%;height:100%;max-height:min(62dvh,420px);border-radius:32px;background:linear-gradient(#8fcbff,#3f8fe0);overflow:hidden;box-shadow:inset 0 -10px 0 rgba(0,0,0,.08)}
 .wgs{display:flex;flex-wrap:wrap;gap:min(16px,3vw);justify-content:center}
 .wg{width:min(104px,26vw);height:min(120px,16dvh);min-height:80px;border-radius:18px 18px 8px 8px;background:var(--c);display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.2);position:relative;animation:bob 1.2s var(--dl) ease-in-out infinite alternate}
 .wg::after{content:"";position:absolute;left:12%;right:12%;bottom:-14px;height:14px;background:radial-gradient(circle at 15% 50%,#2a1f3d 8px,transparent 9px),radial-gradient(circle at 85% 50%,#2a1f3d 8px,transparent 9px)}
 .wg b{background:#fff;color:#2a1f3d;width:68%;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:clamp(34px,10vw,50px);line-height:1.8}
-.fish{position:absolute;top:calc((var(--ln) + .5)*100%/var(--L) - 40px);width:124px;height:80px;padding:0;background:none;--a:calc(var(--hf)*50% + 2%);--b:calc(var(--hf)*50% + 50% - 128px);left:var(--a);animation:swim var(--du) var(--dl) linear infinite alternate;z-index:1;color:var(--c);filter:drop-shadow(0 5px 0 rgba(0,0,0,.18))}
-.fish.solo{--a:2%;--b:calc(100% - 128px)}
+.fish{position:absolute;top:calc((var(--ln) + .5)*100%/var(--L) - 40px);width:124px;height:80px;padding:0;background:none;--a:0px;--b:calc(100% - 124px);left:var(--a);animation:swim var(--du) var(--dl) linear infinite alternate,sway 2.6s var(--dl) ease-in-out infinite alternate;z-index:1;color:var(--c);filter:drop-shadow(0 5px 0 rgba(0,0,0,.18))}
 .fb{position:absolute;inset:0;animation:face calc(var(--du)*2) var(--dl) linear infinite}.fb svg{width:100%;height:100%;display:block}
 .fish b{position:absolute;left:42px;top:14px;width:52px;height:52px;background:#fff;color:#2a1f3d;border-radius:50%;display:grid;place-items:center;font-size:34px;line-height:1.8;animation:face calc(var(--du)*2) var(--dl) linear infinite}
 @keyframes swim{from{left:var(--a)}to{left:var(--b)}}
 @keyframes face{0%,49.99%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
 .fish.no{opacity:.4}.fish.no svg{animation:shake .45s}.fish.yes{animation:none}
-.rod{position:absolute;left:50%;top:28px;width:170px;height:9px;border-radius:5px;background:linear-gradient(90deg,#8a5a2b,#5b3a1a);transform-origin:0 50%;transform:rotate(-26deg);z-index:2;pointer-events:none}
+.rod{position:absolute;left:35%;top:22px;width:100px;height:7px;border-radius:5px;background:linear-gradient(90deg,#8a5a2b,#5b3a1a);transform-origin:0 50%;transform:rotate(18deg);z-index:2;pointer-events:none}
 .ln{position:absolute;height:3px;background:#fff;transform-origin:0 50%;z-index:3;pointer-events:none;transition:width .35s}
-.ln::after{content:"";position:absolute;right:-7px;top:-5px;width:12px;height:12px;border:3px solid #ddd;border-top-color:transparent;border-radius:50%}
-.ln.idle{left:50%;top:32px;width:44px;transform:rotate(90deg)}
+.ln::after{content:"";position:absolute;right:-17px;top:-11px;width:20px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M0 11H7C13 11 16 14 14 19C13 21 11 21 9 19M9 19l1-4' fill='none' stroke='%23f2f2f2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.ln.idle{left:35%;top:26px;width:60px;transform:rotate(90deg)}
+.wz{position:absolute;left:0;right:0;top:calc(var(--sk) + 6px);bottom:40px}
+.sky{position:absolute;left:0;right:0;top:0;height:var(--sk);background:linear-gradient(#bfe6ff,#fff1cf);border-radius:32px 32px 0 0;overflow:hidden}.sky svg{width:100%;height:100%}
+.wave{position:absolute;left:0;right:0;top:calc(var(--sk) - 8px);height:16px;z-index:0;background:radial-gradient(circle at 10px 12px,#8fcbff 9px,transparent 10px) 0 0/20px 16px repeat-x}
+.boat{position:absolute;left:calc(35% + 52px);top:calc(var(--sk) - 28px);width:96px;height:34px;z-index:1;pointer-events:none}
+.sand{position:absolute;left:0;right:0;bottom:0;height:34px;background:#f1d79e;border-radius:50% 50% 0 0/14px 14px 0 0;z-index:0}
+.weed{position:absolute;bottom:22px;width:26px;height:64px;z-index:0;transform-origin:50% 100%;animation:sway2 3s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sway{to{margin-top:12px}}@keyframes sway2{to{transform:rotate(9deg)}}
 .bub{position:absolute;bottom:-20px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:bub 7s linear infinite}
 @keyframes bub{to{transform:translateY(-420px)}}
 @keyframes bob{to{transform:translateY(-6px)}}
@@ -727,7 +733,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 .xim{width:min(84px,13dvh);height:min(84px,13dvh);border-radius:16px;background:#fff;object-fit:contain}.xqc:has(.xim){display:flex;align-items:center;gap:10px;text-align:start}
 .wg.lit{outline:5px solid var(--sun);transform:scale(1.1);animation:none}.wg.dim{opacity:.5;animation:none}span.wg{cursor:default}
 .wgs,.pos{width:100%}.wgs{margin-bottom:18px}.pos{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.xb.tx{width:min(30vw,170px);font-size:clamp(20px,5.5vw,28px);font-weight:800;color:#fff;padding:0 6px}
-@media(orientation:landscape) and (max-height:500px){#xp .xz{align-items:stretch}#xp .xa{align-self:stretch}.pond{max-height:none;height:100%;min-height:calc(var(--L)*88px)}.fish{min-height:80px}.xa:has(.pos){flex-direction:column;flex-wrap:nowrap}.wg{height:80px}}
+@media(orientation:landscape) and (max-height:500px){#xp .xz{align-items:stretch}#xp .xa{align-self:stretch}.pond{max-height:none;height:100%;min-height:calc(var(--L)*82px + 56px)}.wz{bottom:0}.sand{height:20px}.weed{display:none}.fish{min-height:80px}.xa:has(.pos){flex-direction:column;flex-wrap:nowrap}.wg{height:80px}}
 @media(prefers-reduced-motion:reduce){.xg *{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1129,6 +1135,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.38",d:"15 décembre 2026",n:["Pêche aux lettres : un décor (ciel, soleil, nuage, bateau, sable, algues), des poissons plus bas qui nagent sur toute la largeur et bougent de haut en bas, et une canne à pêche avec un vrai hameçon."]},
  {v:"0.37",d:"15 décembre 2026",n:["Trace la lettre : validation plus tolérante pour un doigt d'enfant (crayon plus large, il suffit de bien suivre le milieu des traits, sans déborder)."]},
  {v:"0.36",d:"15 décembre 2026",n:["Trace la lettre : suivre l'intérieur de la lettre suffit, il n'est plus nécessaire de la remplir entièrement.","Une palette de couleurs permet de choisir la couleur du crayon, comme dans Paint."]},
  {v:"0.35",d:"15 décembre 2026",n:["Pêche aux lettres : de vrais poissons qui nagent dans les deux sens, une canne à pêche dont la ligne accroche le poisson touché et le remonte, des bulles."]},
@@ -2127,14 +2134,14 @@ function xcBuild(d,n){const tm=Math.min(28,Math.round(6+n*2.2)),sh=[4,3,2][d-1],
 function xcSing(r,full){const tk=++X.tok,i=X.i,s=xS(),ns=s.querySelectorAll(".nt:not(.q)");
  (function go(k){if(!X||X.tok!==tk||X.i!==i)return;ns.forEach(x=>x.classList.remove("on"));if(k>=r.seq.length)return;ns[k].classList.add("on");xHear(xLet(r.seq[k]));setTimeout(()=>go(k+1),1150)})(0)}
 /* canne à pêche : la ligne part du bout de la canne, accroche le poisson puis le remonte */
-function xpCast(b){const pd=b.parentNode,pr=pd.getBoundingClientRect(),br=b.getBoundingClientRect(),cs=getComputedStyle(b),tx=pr.width/2,ty=32,fx=br.left+br.width/2-pr.left,fy=br.top+br.height/2-pr.top;
- pd.querySelector(".ln.idle")?.remove();b.style.animation="none";b.style.left=cs.left;b.style.top=cs.top;b.querySelectorAll(".fb,b").forEach(e=>e.style.animation="none");
+function xpCast(b){const wz=b.parentNode,pd=wz.parentNode,pr=pd.getBoundingClientRect(),zr=wz.getBoundingClientRect(),ox=zr.left-pr.left,oy=zr.top-pr.top,br=b.getBoundingClientRect(),cs=getComputedStyle(b),tx=pr.width*.35,ty=26,fx=br.left+br.width/2-pr.left,fy=br.top+br.height/2-pr.top;
+ pd.querySelector(".ln.idle")?.remove();b.style.animation="none";b.style.left=cs.left;b.style.top=cs.top;b.style.marginTop=cs.marginTop;b.querySelectorAll(".fb,b").forEach(e=>e.style.animation="none");
  const l=document.createElement("div");l.className="ln";const len=Math.hypot(fx-tx,fy-ty);l.style.cssText=`left:${tx}px;top:${ty}px;width:0;transform:rotate(${Math.atan2(fy-ty,fx-tx)}rad)`;pd.appendChild(l);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{l.style.width=len+"px"}));
- setTimeout(()=>{b.style.transition="left .7s ease-in,top .7s ease-in,transform .7s,opacity .7s";l.style.transition="width .7s ease-in";l.style.width="0px";b.style.left=(tx-62)+"px";b.style.top=(ty-40)+"px";b.style.transform="scale(.3)";b.style.opacity="0"},420)}
+ setTimeout(()=>{b.style.transition="left .7s ease-in,top .7s ease-in,transform .7s,opacity .7s";l.style.transition="width .7s ease-in";l.style.width="0px";b.style.left=(tx-62-ox)+"px";b.style.top=(ty-40-oy)+"px";b.style.marginTop="0px";b.style.transform="scale(.3)";b.style.opacity="0"},420)}
 const XR={
- xp:{draw(r,s){const N=r.c.length,L=Math.ceil(N/2),du=[16,11,8][X.d-1];s.querySelector(".xqc").textContent="Quelle lettre ?";
-  s.querySelector(".xa").innerHTML=`<div class="pond" style="--L:${L}"><span class="bub" style="left:12%;animation-delay:-2s"></span><span class="bub" style="left:46%;animation-delay:-5s"></span><span class="bub" style="left:80%;animation-delay:-3s"></span><div class="rod"></div><div class="ln idle"></div>`+r.c.map((o,k)=>`<button class="fish${k===N-1&&N%2?" solo":""}" data-id="${o.id}" style="--ln:${k>>1};--hf:${k&1};--du:${du+k%3}s;--dl:${-(k*3%du)}s;--c:${COLS[k%6]}" aria-label="Poisson ${k+1}"><span class="fb"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M30 40L4 14Q12 40 4 66z" fill="currentColor"/><path d="M58 14Q74 -2 92 14z" fill="currentColor"/><ellipse cx="72" cy="40" rx="44" ry="30" fill="currentColor"/><path d="M60 62q14 8 30 0" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="3" stroke-linecap="round"/><circle cx="102" cy="32" r="7" fill="#fff"/><circle cx="104" cy="33" r="3.5" fill="#2a1f3d"/><path d="M103 48q6 4 11 0" fill="none" stroke="#2a1f3d" stroke-width="2.5" stroke-linecap="round"/></svg><b class="ar" lang="ar">${esc(o.lettre)}</b></span></button>`).join("")+`</div>`},
+ xp:{draw(r,s){const N=r.c.length,L=Math.ceil(N/2),du=[12,9,6][X.d-1];s.querySelector(".xqc").textContent="Quelle lettre ?";
+  s.querySelector(".xa").innerHTML=`<div class="pond" style="--L:${L}"><div class="sky"><svg viewBox="0 0 300 52" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="262" cy="24" r="13" fill="#ffc23a"/><g fill="#fff"><ellipse cx="46" cy="28" rx="22" ry="9"/><ellipse cx="64" cy="22" rx="14" ry="9"/><ellipse cx="170" cy="18" rx="18" ry="7"/></g></svg></div><div class="wave"></div><svg class="boat" viewBox="0 0 96 34" aria-hidden="true"><path d="M4 6h88l-14 24H18z" fill="#c0794a"/><path d="M8 11h80" stroke="#8a5530" stroke-width="3"/></svg><div class="sand"></div><svg class="weed" style="left:7%" viewBox="0 0 26 64" aria-hidden="true"><path d="M13 64C2 48 24 40 13 24S18 6 13 2" fill="none" stroke="#20b486" stroke-width="6" stroke-linecap="round"/></svg><svg class="weed" style="left:84%;animation-delay:-1.2s" viewBox="0 0 26 64" aria-hidden="true"><path d="M13 64C24 48 2 40 13 24S8 6 13 2" fill="none" stroke="#139a6f" stroke-width="6" stroke-linecap="round"/></svg><span class="bub" style="left:12%;animation-delay:-2s"></span><span class="bub" style="left:46%;animation-delay:-5s"></span><span class="bub" style="left:80%;animation-delay:-3s"></span><div class="rod"></div><div class="ln idle"></div><div class="wz" style="--L:${L}">`+r.c.map((o,k)=>`<button class="fish${k===N-1&&N%2?" solo":""}" data-id="${o.id}" style="--ln:${k>>1};--hf:${k&1};--du:${du+k%3}s;--dl:${-((k&1?du+k:0)+(k>>1)*3)}s;--c:${COLS[k%6]}" aria-label="Poisson ${k+1}"><span class="fb"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M30 40L4 14Q12 40 4 66z" fill="currentColor"/><path d="M58 14Q74 -2 92 14z" fill="currentColor"/><ellipse cx="72" cy="40" rx="44" ry="30" fill="currentColor"/><path d="M60 62q14 8 30 0" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="3" stroke-linecap="round"/><circle cx="102" cy="32" r="7" fill="#fff"/><circle cx="104" cy="33" r="3.5" fill="#2a1f3d"/><path d="M103 48q6 4 11 0" fill="none" stroke="#2a1f3d" stroke-width="2.5" stroke-linecap="round"/></svg><b class="ar" lang="ar">${esc(o.lettre)}</b></span></button>`).join("")+`</div></div>`},
   say(r){xHear(r.l,xS().querySelector(".xsp"))},
   pick(b,r){const o=xLet(+b.dataset.id);xHear(o);const ok=o.id===r.l.id;if(ok)xpCast(b);xAns(b,ok,r.l.id,o.id)}},
  xt:{draw(r,s){if(X.d>1){const m=r.m;s.querySelector(".xqc").innerHTML=`<img class="xim" src="${esc(m.image)}" alt="" draggable="false"><span>${X.d===2?`Touche la lettre du <b>${XP[r.p]}</b> du mot.`:"Où est la lettre allumée : début, milieu ou fin du mot ?"}</span>`;
