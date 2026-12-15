@@ -262,10 +262,10 @@
    "raison": "autre mot"
   },
   {
-   "alifba": "تَ تِ تُ تْ (syllabe_03_*)",
-   "antura_id": "teh_fathah/kasrah/dammah/sukun",
-   "antura_arabe": "تَ تِ تُ تْ",
-   "raison": "v0.28.1 : Youssef entend « k » ; provenance confirmée (corrélation 1,0 avec teh_*), c'est la prise Antura elle-même. Retirées des jeux, synthèse sur la fiche, en attente d'un nouvel enregistrement (comme lettre_03 en v0.26.1)."
+   "alifba": "ثَاء et ثَ ثِ ثُ ثْ (lettre_04, syllabe_04_*)",
+   "antura_id": "theh__lettername, theh_*",
+   "antura_arabe": "ثاء ثَ ثِ ثُ ثْ",
+   "raison": "v0.28.3 : Youssef entend « k » sur ث (provenance theh_* confirmée, corrélation ≈ 1). Retirés, synthèse en attendant un nouvel enregistrement. Les syllabes ت retirées en v0.28.1 sur un signalement mal attribué sont rétablies."
   }
  ]
 }

@@ -22,6 +22,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.27 | Touche Retour du téléphone = écran précédent (popstate → Échap, garde history si hors écran principal) ; version à côté du titre (#vno3) | voir PR |
 | v0.26 | 3 difficultés × 10 niveaux pour Écoute et touche, Ballons, Arrose, Voyelle magique (Défi), Maison : écran commun #lv (lvOpen/lvCur/lvEnd, LVG), clé alifba.niv.<profil>.<jeu> | voir PR |
 | v0.28 | Écran de niveaux unique #lv pour tous les jeux : adaptateurs LVG[g].pg(d)→{o,s} / play(d,n) sur les clés existantes ; nouvelles clés memory_best, vf_best.<profil> | voir PR |
+| v0.29 | Chameau guide (CAMS, fin de partie lvEnd, option cam) + Réglages sonores : volume vol, vitesse vit (mkA, ttsU), voix française = consignes_auto | recette 390×844 et 1200×800 | 
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
 - CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.
@@ -73,4 +74,4 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - Écrire un terme arabe dans une consigne : [[id]] (ids du lexique : fatha kasra damma soukoun chadda L1..L28). sayFr/sayC/fr passent tous par voix() : segments fr (synthèse) / audio (fichier), pause 120 ms, jeton VXT ; tout son (play) ou fermeture (vxStop) annule la suite. txt() pour l'écrit.
 - Contrôle fait : provenance de chaque fichier (corrélation avec l'original Antura, meilleure correspondance sur 51). Écoute humaine NON faite. Manquant : tanwin (تَنْوِين). Futur : consignes fixes enregistrées par une voix bilingue.
 - window.ABT exposé seulement sur localhost (recette Playwright).
-- v0.28.1 : syllabes ت (syllabe_03_*) retirées (Youssef entend « k », provenance teh_* Antura confirmée) ; ت n'a plus aucun son Antura. Nouvel enregistrement de ت à fournir.
+- v0.28.3 : c'est ث qui sonne « k » (Youssef s'était trompé de lettre en v0.28.1) : lettre_04, syllabe_04_*, lexique L4 → synthèse, ث hors jeux de syllabes ; syllabes ت rétablies. Nom de ت toujours en synthèse (v0.26.1) : à réécouter, peut-être signalé à tort aussi. Nouvel enregistrement de ث à fournir.

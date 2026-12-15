@@ -420,11 +420,11 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #lvg button{min-height:max(52px,min(72px,12dvh));border-radius:18px;background:var(--bg);font:inherit;font-weight:800;font-size:clamp(20px,4dvh,28px);line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 var(--line);color:inherit}
 #lvg button i{display:flex;height:14px}#lvg button i svg{width:14px;height:14px}
 #lvg button.on{outline:4px solid var(--c);outline-offset:2px}#lvg button:disabled{opacity:.45}#lvg button:disabled svg{width:22px;height:22px}
-#lvp{min-height:max(56px,min(76px,12dvh));border-radius:40px;background:var(--leaf);color:#fff;font:inherit;font-weight:800;font-size:clamp(20px,3.8dvh,28px);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 #138a66}#lvp svg{width:34px;height:34px}
+#lvp{min-height:max(56px,min(76px,12dvh));border-radius:40px;background:var(--leaf);color:#fff;font:inherit;font-weight:800;font-size:clamp(20px,3.8dvh,28px);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 #138a66}#lvp svg{width:34px;height:34px}#lvf{min-height:48px;border-radius:30px;background:var(--bg);font:inherit;font-weight:800;font-size:clamp(16px,2.8dvh,20px);color:inherit;box-shadow:0 4px 0 var(--line)}#lvf[hidden]{display:none}
 @media(orientation:landscape) and (max-height:520px){#lv .box{max-width:760px}#lvg{grid-template-columns:repeat(10,1fr)}}
 @media(orientation:portrait){#gch.n4{display:grid;grid-template-columns:repeat(2,auto);gap:clamp(10px,3vw,20px)}#gch.n4 .gc{width:clamp(96px,30vw,170px);max-height:27dvh;aspect-ratio:auto;height:27dvh}}
 @media(orientation:landscape){#gch.n4 .gc{width:clamp(80px,19vw,170px)}}
-.lvm{margin:0;font-weight:800;font-size:clamp(17px,3dvh,22px);text-align:center;max-width:420px}
+.cam{display:inline-block;width:clamp(48px,9dvh,72px);vertical-align:middle;margin:0 8px 0 0;cursor:pointer}.cam svg{display:block;width:100%;height:auto}.lvm.cm{display:flex;align-items:center;justify-content:center}.rg{display:flex;flex-wrap:wrap;gap:8px}.rg button[aria-pressed=true]{background:var(--leaf);color:#fff}.pcam{display:flex;align-items:center;gap:10px;margin:0 0 6px}.pcam .cam{margin:0}.pcam p{margin:0!important}.lvm{margin:0;font-weight:800;font-size:clamp(17px,3dvh,22px);text-align:center;max-width:420px}
 #hp .box{background:var(--card);border-radius:32px;max-width:520px;width:100%;max-height:calc(100dvh - 32px);overflow:hidden;padding:min(22px,2.4dvh) 22px;display:flex;flex-direction:column;align-items:center;gap:min(12px,1.4dvh);text-align:center;box-shadow:0 10px 0 var(--line)}
 #hp .hic{width:min(84px,11dvh);aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center}
 #hp .hic svg{width:72%;height:72%}
@@ -804,6 +804,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <div id="lvd" role="group" aria-label="Difficulté"></div>
     <div id="lvg" role="group" aria-label="Niveaux"></div>
     <button id="lvp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span id="lvpt"></span></button>
+    <button id="lvf" hidden></button>
   </div>
 </div>
 <div id="nv" hidden role="dialog" aria-modal="true" aria-labelledby="nvtt">
@@ -1039,7 +1040,10 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
- {v:"0.29",d:"15 décembre 2026",n:["Construis le mot passe à 3 difficultés de 10 niveaux : Facile (lettres qui manquent), Moyen (mots de 3 puis 4 lettres), Difficile (voyelles, lettres et voyelles, puis dictée sans image).","Chaque niveau donne jusqu'à 3 étoiles ; 6 mots réussis du premier coup sur 10 ouvrent le niveau suivant."]},
+ {v:"0.30",d:"15 décembre 2026",n:["Construis le mot passe à 3 difficultés de 10 niveaux : Facile (lettres qui manquent), Moyen (mots de 3 puis 4 lettres), Difficile (voyelles, lettres et voyelles, puis dictée sans image).","Chaque niveau donne jusqu'à 3 étoiles ; 6 mots réussis du premier coup sur 10 ouvrent le niveau suivant."]},
+ {v:"0.29",d:"15 décembre 2026",n:["Le chameau, nouveau guide des jeux : il apparaît à la fin de chaque partie pour encourager (et le dit à voix haute si les consignes vocales sont activées). Le renard reste le compagnon de l'aventure.","Coin des parents > Réglages : volume (doux, moyen, fort), vitesse de la voix (lente, normale, rapide), voix en français, et chameau guide activable."]},
+ {v:"0.28.3",d:"15 décembre 2026",n:["C'était la lettre ث qui se prononçait « k » : son nom et ses syllabes ثَ ثِ ثُ ثْ passent par la voix de synthèse et sortent des jeux de syllabes en attendant un nouvel enregistrement. Les syllabes de ت reviennent dans les jeux."]},
+ {v:"0.28.2",d:"15 décembre 2026",n:["Voyelle magique s'ouvre maintenant comme tous les autres jeux : sur l'écran des niveaux (Facile, Moyen, Difficile).", "Le jeu libre avec les voyelles reste disponible avec le bouton « Jouer librement avec les voyelles », sous Jouer."]},
  {v:"0.28.1",d:"15 décembre 2026",n:["La lettre ت ne se prononce plus « k » : ses syllabes تَ تِ تُ تْ, dont l'enregistrement était fautif, sont retirées des jeux en attendant un nouvel enregistrement."]},
  {v:"0.28",d:"15 décembre 2026",n:["Un seul écran pour choisir son niveau dans tous les jeux : Loto des sons, Memory des lettres, Chasse aux points, Vrai ou faux et Lettres qui tombent utilisent maintenant le même écran que les autres jeux (Facile, Moyen, Difficile, 10 niveaux, étoiles, gros bouton Jouer).", "Les niveaux déjà gagnés sont gardés.", "Le bouton « Choisir un niveau » en fin de partie ouvre ce même écran."]},
  {v:"0.27",d:"15 décembre 2026",n:["Sur téléphone, la touche Retour ramène à l'écran d'avant (jeu, niveaux, fiche, coin des parents…) au lieu de fermer l'application. Sur l'écran principal, elle quitte comme avant.","Le numéro de version s'affiche à côté du titre, en haut de l'écran."]},
@@ -1111,7 +1115,7 @@ if(hasTTS){pick();speechSynthesis.addEventListener?.("voiceschanged",()=>{pick()
 let snd=null,VXT=0;
 const LEX=DATA.lex||{};
 function vxStop(){VXT++;try{if(hasTTS)speechSynthesis.cancel();if(snd){const o=snd;snd=null;o.onerror=null;o.onended=null;o.pause()}}catch(e){}}
-function ttsU(t,l){const u=new SpeechSynthesisUtterance(t);if(l==="fr"){u.lang="fr-FR";const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=.95}else{u.lang=ar?ar.lang:"ar-SA";if(ar)u.voice=ar;u.rate=.75}return u}
+function ttsU(t,l){const u=new SpeechSynthesisUtterance(t);if(l==="fr"){u.lang="fr-FR";const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=.95*VIT()}else{u.lang=ar?ar.lang:"ar-SA";if(ar)u.voice=ar;u.rate=.75*VIT()}u.volume=VOL();return u}
 function tts(t,l,go){if(!hasTTS||!t){go();return}try{const u=ttsU(t,l);u.onend=go;u.onerror=go;setTimeout(go,t.length*(l==="fr"?90:160)+1500);speechSynthesis.speak(u)}catch(e){go()}}
 function say(t){vxStop();tts(t,"ar",()=>{})}
 /* consignes en segments : « texte [[terme]] texte » -> [{langue:"fr",texte},{audio:"fatha"},…] ; à l'écran, [[terme]] devient son libellé français */
@@ -1124,12 +1128,18 @@ function voix(t,fn){vxStop();const tk=VXT,S=Array.isArray(t)?t:cSegs(t);let i=0;
     if(!g.audio)return tts(g.texte,"fr",go);
     const e=LEX[g.audio];if(!e)return go();
     if(!e.a||store.get("sons_ko",[]).includes("T"+g.audio))return tts(e.ar,"ar",go);
-    const a=snd=new Audio(e.a);let f=0;const ko=()=>{if(f++||tk!==VXT)return;snd=null;sonKO(e.a);tts(e.ar,"ar",go)};
+    const a=snd=mkA(e.a);let f=0;const ko=()=>{if(f++||tk!==VXT)return;snd=null;sonKO(e.a);tts(e.ar,"ar",go)};
     a.onended=go;a.onerror=ko;a.play().catch(err=>{if(!err||err.name!=="AbortError")ko()})};
   next()}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)vxStop();});
 /* consignes vocales en français (voix du navigateur) */
 const CA=()=>store.get("consignes_auto",false);
+/* v0.29 réglages sonores + chameau guide */
+const VOLS=[["Doux",.4],["Moyen",.7],["Fort",1]],VITS=[["Lente",.8],["Normale",1],["Rapide",1.2]];
+const VOL=()=>store.get("vol",1),VIT=()=>store.get("vit",1),CAMON=()=>store.get("cam",true);
+const mkA=src=>{const a=new Audio(src);a.volume=VOL();a.playbackRate=VIT();return a};
+const CAMS=`<svg viewBox="0 0 80 72" aria-hidden="true"><path d="M14 30c0-9 6-16 12-9 5-8 12-3 14 6 4-1 8 0 11 3l3-14c1-4 6-3 6 1l-2 17c5 3 8 9 8 16v10H62V50H30v14h-6V50h-6v14h-6z" fill="#e0a85a"/><path d="M12 28c-7 0-10 4-10 8 0 3 2 4 5 4h10z" fill="#e0a85a"/><path d="M26 21c-2-9 6-14 12-7 3 4 3 9 1 13" fill="#e0a85a" stroke="#c98a3a" stroke-width="2"/><circle cx="9" cy="34" r="2.4" fill="#2a1f3d"/><path d="M4 39h6" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/><path d="M26 52h30" stroke="#c98a3a" stroke-width="3" opacity=".6"/></svg>`;
+function camSay(t){if(CAMON())sayC(t)}
 function sayC(t){if(CA())sayFr(t)}
 function sayFr(t){voix(t)}
 const SAY_HOME="Choisis un jeu !",SAY_PATH="Touche une lettre. Celle qui brille est la prochaine !";
@@ -1137,7 +1147,7 @@ const SAY_HOME="Choisis un jeu !",SAY_PATH="Touche une lettre. Celle qui brille 
 function play(src,fallback){
   vxStop();
   if(!src){say(fallback);return}
-  const a=snd=new Audio(src);
+  const a=snd=mkA(src);
   const ko=e=>{if(snd!==a||(e&&e.name==="AbortError"))return;snd=null;sonKO(src);say(fallback)};
   a.onerror=()=>ko();a.play().catch(ko);
 }
@@ -1550,7 +1560,7 @@ function vClose(){if(ST)setTimeout(stQuit);$("vm").hidden=true;refresh();VM=null
 $("vbd").onclick=()=>{if(!VM)return;if(VM.libre){VM.v?vSnd(VM.v):play(VM.l.audio.lettre,NOMS_AR[VM.l.id-1]);vHop()}else vSay()};
 $("vbd").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("vbd").click()}};
 $("vnx").onclick=()=>vLet(1);$("vpv").onclick=()=>vLet(-1);$("vdef").onclick=()=>lvOpen("vm");$("vsp").onclick=vSay;$("vag").onclick=vDefi;
-$("play5").onclick=vOpen;$("vcl").onclick=vClose;$("vhm").onclick=vClose;
+$("play5").onclick=()=>lvOpen("vm");$("vcl").onclick=vClose;$("vhm").onclick=vClose;
 /* jeu La maison des lettres : la voix dit une lettre, on touche la maison dont la porte la porte, le bonhomme y marche */
 let M=null;
 const MPOS={l:{W:1000,H:620,s:[500,580],3:[[170,260],[500,200],[830,260]],4:[[130,270],[380,200],[620,200],[870,270]]},
@@ -1783,7 +1793,7 @@ $("kcl").onclick=kClose;$("khm").onclick=kClose;
 const LVD=[{t:"Facile",c:"#20b486"},{t:"Moyen",c:"#2f8cff"},{t:"Difficile",c:"#8a5cf6"}];
 const LVK=[4,6,8,10,13,16,19,22,25,28];
 const LVG={gm:{t:"Écoute et touche",ic:"play",go:()=>gStart()},bm:{t:"Ballons de syllabes",ic:"play2",go:()=>bStart()},am:{t:"Arrose la lettre",ic:"play4",go:()=>aStart()},
- vm:{t:"Voyelle magique",ic:"play5",go:()=>vDefi()},mm:{t:"La maison des lettres",ic:"mais",go:()=>mStart()},
+ vm:{t:"Voyelle magique",ic:"play5",go:()=>{if(!VM)vOpen();vDefi()},free:()=>{if(!VM)vOpen();else{$("gend3").hidden=true;vLibre()}},ft:"Jouer librement avec les voyelles"},mm:{t:"La maison des lettres",ic:"mais",go:()=>mStart()},
  lm:{t:"Loto des sons",ic:"loto",pg:d=>{const g=lProg()[d];return{o:Array.from({length:10},(_,k)=>k<g.u),s:Array.from({length:10},(_,k)=>g.s[k+1]||0)}},play:(d,n)=>lStart(d,n)},
  fq:{t:"Lettres qui tombent",ic:"play6",pg:d=>{const u=tProg()[d-1],be=tBest();return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>be[(d-1)+"-"+(k+1)]||0)}},play:(d,n)=>tStart(d-1,n)},
  ym:{t:"Memory des lettres",ic:"memo",pg:d=>{const u=yProg()[d],b=store.get("memory_best",{});return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>b[d+"-"+(k+1)]||(k+1<u?1:0))}},play:(d,n)=>yStart(d,n)},
@@ -1812,7 +1822,7 @@ function lvDraw(){const c=LVs,P=lvP(LVg,c.d);$("lv").style.setProperty("--c",LVD
   $("lvd").innerHTML=LVD.map((x,k)=>`<button data-d="${k+1}" class="${c.d===k+1?"on":""}" style="--c:${x.c}" aria-pressed="${c.d===k+1}" ${lvNext(LVg,k+1)?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true">${LVI[k]}</svg>${x.t}</button>`).join("");
   $("lvg").innerHTML=P.s.map((st,k)=>{const n=k+1,lk=!P.o[k];return `<button data-n="${n}" class="${n===c.n?"on":""}" ${lk?"disabled":""} aria-label="Niveau ${n}${lk?", fermé":st?", "+st+" étoiles":""}">${lk?LOCK:n}<i>${Array.from({length:st},()=>STAR).join("")}</i></button>`}).join("");
   $("lvpt").textContent="Jouer · niveau "+c.n}
-function lvOpen(g,d){LVg=g;const G=LVG[g];
+function lvOpen(g,d){LVg=g;const G=LVG[g];$("lvf").hidden=!G.free;$("lvf").textContent=G.ft||"";
   if(G.pg){d=d||store.get("nivd."+(PID||"x")+"."+g,1);if(!lvNext(g,d))d=1;LVs={d,n:lvNext(g,d)||1}}else{const c=lvCur(g);if(d&&d!==c.d){const o=lvGet(g);o.d=d;o.n=lvOpenTo(o,d);store.set(lvKey(g),o)}LVs=lvCur(g)}
   HELP.lv.ic=LVG[g].ic;$("lvi").innerHTML=document.querySelector(`#${LVG[g].ic} .pic`)?.innerHTML||"";$("lvt").textContent=LVG[g].t;lvDraw();$("lv").hidden=false;$("lvp").focus()}
 function lvClose(){$("lv").hidden=true;const g=LVg;LVg=null;if(g&&$(g).hidden)$(LVG[g].ic)?.focus()}
@@ -1820,6 +1830,7 @@ function lvSave(){if(LVG[LVg].pg)return store.set("nivd."+(PID||"x")+"."+LVg,LVs
 $("lvd").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;LVs={d:+b.dataset.d,n:lvNext(LVg,+b.dataset.d)};lvSave();lvDraw();sayFr(LVD[LVs.d-1].t)};
 $("lvg").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;LVs.n=+b.dataset.n;lvSave();lvDraw()};
 $("lvp").onclick=()=>{const g=LVg,{d,n}=LVs;$("lv").hidden=true;LVg=null;LVG[g].pg?LVG[g].play(d,n):LVG[g].go();helpFirst(g)};
+$("lvf").onclick=()=>{const g=LVg;$("lv").hidden=true;LVg=null;LVG[g].free();helpFirst(g)};
 $("lvx").onclick=lvClose;$("lv").onclick=e=>{if(e.target.id==="lv")lvClose()};
 /* fin de partie : étoiles 3/2/1 à 90/70/60 % du premier coup, niveau réussi dès 60 %, le bouton Rejouer passe au niveau suivant */
 function lvEnd(g,first,box){const o=lvGet(g),c=lvCur(g),r=first/ROUNDS,st=r>=.9?3:r>=.7?2:r>=.6?1:0,ok=st>0;
@@ -1828,7 +1839,7 @@ function lvEnd(g,first,box){const o=lvGet(g),c=lvCur(g),r=first/ROUNDS,st=r>=.9?
   else if(ok&&c.d<3){o.d=c.d+1;o.n=lvOpenTo(o,o.d);msg=`Niveau 10 réussi ! À toi le niveau ${LVD[c.d].t} !`}
   else if(ok)msg="Tous les niveaux sont réussis, champion !";
   else{o.d=c.d;o.n=c.n;msg=`Encore un essai pour le niveau ${c.n} !`}
-  store.set(lvKey(g),o);let p=box.querySelector(".lvm");if(!p){p=document.createElement("p");p.className="lvm";p.dir="ltr";box.querySelector(".stars").after(p)}p.textContent=msg;return ok}
+  store.set(lvKey(g),o);let p=box.querySelector(".lvm");if(!p){p=document.createElement("p");p.className="lvm";p.dir="ltr";box.querySelector(".stars").after(p)}p.innerHTML=(CAMON()?`<span class="cam" role="img" aria-label="Le chameau">${CAMS}</span>`:"")+`<span>${esc(msg)}</span>`;p.classList.toggle("cm",CAMON());camSay(msg);return ok}
 /* jeu Vrai ou faux (v0.14) : une lettre (ou syllabe) est montrée, la voix dit un son ; même son ? vrai / faux */
 let VF=null;
 const vfSrc=o=>o.v?o.l.audio.syllabes[o.v.k]:o.l.audio&&o.l.audio.lettre,vfTxt=o=>o.v?o.l.lettre+o.v.m:NOMS_AR[o.l.id-1],vfK=o=>o.v?"S"+o.l.id+o.v.k:"L"+o.l.id;
@@ -2068,12 +2079,19 @@ function ppFill(){const x=prof();if(!x||!P){$("pst").innerHTML=`<p>Aucun enfant 
 <div class="plg"><div><span>Acquises</span>${by.acquis.join(" ")||"–"}</div><div><span>À revoir</span>${by.revoir.join(" ")||"–"}</div><div><span>En entraînement</span>${by.entrainement.join(" ")||"–"}</div><div><span>Découvertes</span>${vu.join(" ")||"–"}</div></div>
 <details><summary>Règles du suivi</summary><p style="font-size:13px;color:var(--soft)">Règle actuelle (simple et réglable, non validée scientifiquement) : une lettre est « acquise » après 3 réussites sans aide, sur au moins 2 jours. Une erreur sur une lettre acquise la remet « à revoir ». Les étoiles sont une récompense de jeu, pas une mesure de maîtrise.</p></details>
 <div class="r"><button id="ptb">Ouvrir le tableau de bord</button></div>`;
-  $("pre").innerHTML=`<h3>Consignes</h3><div class="r"><button id="pca" aria-pressed="${CA()}">Lues automatiquement : ${CA()?"oui":"non"}</button></div><p>Sinon, l'enfant touche « ? » pour entendre et lire l'aide.</p>
+  $("pre").innerHTML=`<div class="pcam"><span class="cam" aria-hidden="true">${CAMS}</span><p>Le chameau guide et encourage l'enfant dans les jeux. Le renard reste son compagnon d'aventure.</p></div><div class="r"><button id="pcm" aria-pressed="${CAMON()}">Chameau guide : ${CAMON()?"oui":"non"}</button></div>
+<h3>Volume</h3><div class="rg" id="pvo">${VOLS.map(([n,v])=>`<button data-v="${v}" aria-pressed="${VOL()===v}">${n}</button>`).join("")}</div>
+<h3>Vitesse de la voix</h3><div class="rg" id="pvi">${VITS.map(([n,v])=>`<button data-v="${v}" aria-pressed="${VIT()===v}">${n}</button>`).join("")}</div><div class="r"><button id="pte">Tester le son</button></div>
+<h3>Voix en français</h3><div class="r"><button id="pca" aria-pressed="${CA()}">Consignes dites à voix haute : ${CA()?"oui":"non"}</button></div><p>Sinon, l'enfant touche « ? » pour entendre et lire l'aide.</p>
 <h3>Sons</h3><div class="r"><button id="psn">Vérifier les sons</button></div><p>Écouter chaque syllabe et signaler un son faux.${P.son?` Sons non joués sur cet appareil : ${P.son}.`:""}</p>`;
   $("pen").innerHTML=`<h3>Qui joue ?</h3><div class="r">${avatar(x)}<b>${esc(x.nom)}</b><button id="pch">Changer d'enfant</button></div>
 <h3>Ajouter un enfant</h3><div class="r"><input id="pnew" placeholder="Prénom" maxlength="16" aria-label="Prénom du nouvel enfant"><button id="padd">Ajouter</button></div>
 <h3>Recommencer</h3><div class="r"><button id="prz" class="dz">Effacer la progression de ${esc(x.nom)}</button></div>`;
   $("pch").onclick=()=>pfOpen(false);$("ptb").onclick=tbOpen;$("psn").onclick=snOpen;$("pca").onclick=()=>{store.set("consignes_auto",!CA());ppFill();ppTab("pre")};
+  $("pcm").onclick=()=>{store.set("cam",!CAMON());ppFill();ppTab("pre")};
+  $("pvo").onclick=e=>{const b=e.target.closest("button");if(b){store.set("vol",+b.dataset.v);ppFill();ppTab("pre");voix("Voilà le volume !")}};
+  $("pvi").onclick=e=>{const b=e.target.closest("button");if(b){store.set("vit",+b.dataset.v);ppFill();ppTab("pre");voix("Voilà la vitesse !")}};
+  $("pte").onclick=()=>play(order[0]&&order[0].audio&&order[0].audio.lettre,"alif");
   $("padd").onclick=()=>{const n=$("pnew").value.trim();if(!n)return $("pnew").focus();let id=n.toLowerCase().replace(/[^a-z0-9]/g,"")||"e";while(PRO.some(p=>p.id===id))id+="1";PRO.push({id,nom:n,c:PRO.length});store.set("profils",PRO);$("pnew").value="";pfOpen(false)};
   let arm=0;$("prz").onclick=()=>{if(!arm){arm=1;$("prz").textContent="Toucher encore pour confirmer";setTimeout(()=>{arm=0;$("prz")&&($("prz").textContent="Effacer la progression de "+x.nom)},4000);return}
     try{localStorage.removeItem("alifba.p."+PID)}catch(e){}loadP();renderMap();rwBar();ppFill();ppTab("pen")};
@@ -2206,7 +2224,7 @@ function stItem(intro){
   if(t&&CA())fr(t,()=>stSnd());else if(t!=="")stSnd();
 }
 $("stq").onclick=()=>{if(SQ)fr(HELP.st.l[0],()=>stSnd())};
-if(location.hostname==="localhost")window.ABT={fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix};/* recette automatique seulement */
+if(location.hostname==="localhost")window.ABT={fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON};/* recette automatique seulement */
 function stSnd(){if(!SQ||$("st").hidden)return;const k=SQ.a.k,x=SQ.q[SQ.i];
   if(k==="dec"||k==="frm"){play(x.audio.lettre,NOMS_AR[x.id-1]);$("stl")&&bump($("stl"))}
   else if(k==="fat"){const a=SQ.a;play(x.audio.lettre,NOMS_AR[x.id-1]);setTimeout(()=>{if(SQ&&SQ.q[SQ.i]===x&&!$("st").hidden){play(x.audio.syllabes[a.v||"a"],x.lettre+VM_(SQ.a));bump($("sts"))}},1300)}

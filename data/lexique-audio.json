@@ -13,6 +13,11 @@
    "id": "L3",
    "ar": "تَاء",
    "raison": "15/12/2026 : l'enregistrement Antura de tâ' s'entend « kâf » (signalé par Youssef à l'écoute, confirmé par comparaison MFCC) ; synthèse vocale arabe en attendant un nouvel enregistrement"
+  },
+  {
+   "id": "L4",
+   "ar": "ثَاء",
+   "raison": "15/12/2026 : Youssef entend « k » sur ث (précisé après un premier signalement attribué à ت) ; synthèse vocale arabe en attendant un nouvel enregistrement"
   }
  ],
  "termes": [
@@ -48,7 +53,7 @@
    "type": "lettre",
    "ar": "ثَاء",
    "fr": "thâ'",
-   "audio": "audio/lettre_04.mp3",
+   "audio": null,
    "antura": "theh__lettername.wav",
    "correlation": 0.96
   },

@@ -1,7 +1,14 @@
 # Nouveautés
 
-## v0.29 — 15 décembre 2026
+## v0.30 — 15 décembre 2026
 - Construis le mot : écran de choix commun, 3 difficultés × 10 niveaux. Facile : 1 lettre manquante (pointillé aux niveaux 1-3), puis 2. Moyen : mots de 3 lettres, puis de 4 lettres, lettres sœurs en piège. Difficile : voyelles seules (1-3), lettres puis voyelles (4-7), dictée sans image (8-10).
+
+## v0.28.3 — 15 décembre 2026
+- C'était la lettre ث qui se prononçait « k » : son nom et ses syllabes ثَ ثِ ثُ ثْ passent par la voix de synthèse et sortent des jeux de syllabes en attendant un nouvel enregistrement. Les syllabes de ت reviennent dans les jeux.
+
+## v0.28.2 — 15 décembre 2026
+- Voyelle magique s'ouvre maintenant comme tous les autres jeux : sur l'écran des niveaux (Facile, Moyen, Difficile).
+- Le jeu libre avec les voyelles reste disponible avec le bouton « Jouer librement avec les voyelles », sous Jouer.
 
 ## v0.28.1 — 15 décembre 2026
 - La lettre ت ne se prononce plus « k » : ses syllabes تَ تِ تُ تْ, dont l'enregistrement était fautif, sont retirées des jeux en attendant un nouvel enregistrement.
