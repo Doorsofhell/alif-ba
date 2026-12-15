@@ -1,5 +1,7 @@
 # État de reprise
 
+v0.55 (16/12) : aventure des jeux = pages CHI>=CHAP.length (AVW 30 mondes, AVG jeux par difficulté, renderAv, avN/avSt/avOpen). Progression lue via lvP(g,d). Test : Playwright seulement ; flow.js trop long (>100 s).
+
 v0.48 (16/12) : parcours façon jeu à niveaux (CSS .nd brillants), satellites bonus BON[chap][étape] (jeu ouvert si étape réussie), guide #gd (UNI). Testé Playwright seulement. Piste : chemin plus sinueux/ramifié.
 
 Mis à jour : 15/12/2026 · fil « Construire le parcours d'aventure Alif Ba »

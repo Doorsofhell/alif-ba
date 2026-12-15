@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.55 — 16 décembre 2026
+- Aventure des jeux façon Candy Crush : 30 mondes (3 difficultés × 10 niveaux), 8 jeux par monde, 3 étoiles pour ouvrir le niveau suivant, chemin en S, décors pré / village au soir / forêt de nuit.
+
 ## v0.54 — 16 décembre 2026
 - Mise à jour uniquement au démarrage (plus de vérification au retour au premier plan, plus de rechargement en cours de jeu).
 
