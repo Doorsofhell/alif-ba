@@ -709,9 +709,14 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 .notes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .nt{min-width:64px;height:76px;padding:0 6px;border-radius:18px;background:var(--card);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;font-size:44px;line-height:1.8;transition:transform .2s,background .2s}
 .nt.on{background:var(--sun);transform:translateY(-8px)}.nt.q{background:transparent;border:4px dashed var(--grape);box-shadow:none}.nt.q.yes{background:var(--leaf);border-style:solid;color:#fff}
-.xb{width:min(150px,28vw);height:min(120px,18dvh);min-height:80px;border-radius:26px;background:var(--c);box-shadow:0 8px 0 rgba(0,0,0,.2);display:grid;place-items:center;transition:transform .15s,opacity .3s}.xb b{background:#fff;color:#2a1f3d;width:70%;height:70%;border-radius:50%;display:grid;place-items:center;font-size:clamp(34px,9vw,52px);line-height:1.8}
+.xb{width:min(150px,28vw);height:min(120px,18dvh);min-height:80px;border-radius:26px;background:var(--c);box-shadow:0 8px 0 rgba(0,0,0,.2);display:grid;place-items:center;transition:transform .15s,opacity .3s}.xb b{background:#fff;color:#2a1f3d;height:78%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(34px,9vw,52px);line-height:1.8}
 .xb:active{transform:translateY(4px)}.xb.yes{outline:5px solid var(--leaf);animation:win .45s}.xb.no{opacity:.35;animation:shake .45s}
-@media(orientation:landscape) and (max-height:500px){.xz{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 24px}.xq{flex-direction:column}.xa{flex:1 1 55%}.xm{position:absolute;bottom:4px;left:0;right:0}.xsp{width:64px;height:64px}.nt{height:62px;font-size:36px}}
+.xe[hidden],.xz[hidden]{display:none}
+@media(orientation:landscape) and (max-height:500px){.xsp{width:64px;height:64px}.nt{height:62px;font-size:36px}.xm{min-height:1.2em;font-size:18px}#xp .xz{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 24px}#xp .xq{flex-direction:column}#xp .xa{flex:1 1 55%}#xp .xm{position:absolute;bottom:4px;left:0;right:0}.xqc{font-size:20px}.xb{height:80px}}
+.xim{width:min(84px,13dvh);height:min(84px,13dvh);border-radius:16px;background:#fff;object-fit:contain}.xqc:has(.xim){display:flex;align-items:center;gap:10px;text-align:start}
+.wg.lit{outline:5px solid var(--sun);transform:scale(1.1);animation:none}.wg.dim{opacity:.5;animation:none}span.wg{cursor:default}
+.wgs,.pos{width:100%}.wgs{margin-bottom:18px}.pos{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.xb.tx{width:min(30vw,170px);font-size:clamp(20px,5.5vw,28px);font-weight:800;color:#fff;padding:0 6px}
+@media(orientation:landscape) and (max-height:500px){#xp .xz{align-items:stretch}#xp .xa{align-self:stretch}.pond{max-height:none;height:100%;min-height:calc(var(--L)*88px)}.fish{min-height:80px}.xa:has(.pos){flex-direction:column;flex-wrap:nowrap}.wg{height:80px}}
 @media(prefers-reduced-motion:reduce){.xg *{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1112,7 +1117,8 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
- {v:"0.32",d:"15 décembre 2026",n:["Construis le mot passe à 3 difficultés de 10 niveaux : Facile (lettres qui manquent), Moyen (mots de 3 puis 4 lettres), Difficile (voyelles, lettres et voyelles, puis dictée sans image).","Chaque niveau donne jusqu'à 3 étoiles ; 6 mots réussis du premier coup sur 10 ouvrent le niveau suivant."]},
+ {v:"0.33",d:"15 décembre 2026",n:["Construis le mot passe à 3 difficultés de 10 niveaux : Facile (lettres qui manquent), Moyen (mots de 3 puis 4 lettres), Difficile (voyelles, lettres et voyelles, puis dictée sans image).","Chaque niveau donne jusqu'à 3 étoiles ; 6 mots réussis du premier coup sur 10 ouvrent le niveau suivant."]},
+ {v:"0.32",d:"15 décembre 2026",n:["Train des formes : 3 difficultés. Facile = le wagon différent ; Moyen = le train est un mot, touche la lettre du début, du milieu ou de la fin ; Difficile = une lettre est allumée, dis où elle est dans le mot.","Pêche aux lettres : poissons plus grands (80 px minimum) en position paysage."]},
  {v:"0.31",d:"15 décembre 2026",n:["Trois nouveaux jeux dans Jeux, chacun avec 3 difficultés de 10 niveaux : Pêche aux lettres (attrape le poisson qui porte la lettre entendue), Train des formes (trouve le wagon différent) et Chanson de l'alphabet (quelle lettre vient après ?)."]},
  {v:"0.30",d:"15 décembre 2026",n:["Nouveau jeu « Trace la lettre » : suis la lettre du doigt, une barre verte se remplit, le renard te félicite.","3 difficultés × 10 niveaux : modèle bien visible (Facile), pâle (Moyen), puis qui disparaît (Difficile)."]},
  {v:"0.29",d:"15 décembre 2026",n:["Le chameau, nouveau guide des jeux : il apparaît à la fin de chaque partie pour encourager (et le dit à voix haute si les consignes vocales sont activées). Le renard reste le compagnon de l'aventure.","Coin des parents > Réglages : volume (doux, moyen, fort), vitesse de la voix (lente, normale, rapide), voix en français, et chameau guide activable."]},
@@ -2073,7 +2079,15 @@ function xEnd(){const s=xS(),e=s.querySelector(".xe");s.querySelector(".xpr").in
  lvEnd(X.g,X.first,e);chime();confetti(e);e.querySelector(".xag").focus()}
 function xClose(){if(!X)return;const g=X.g;X=null;$(g).hidden=true;vxStop();refresh();$(XS[g].ic).focus()}
 /* train : intrus parmi des wagons de même forme (familles FAM) */
-function xtBuild(d,n){const pool=d===1?order.slice(0,Math.max(6,LVK[n-1])):order.slice(0,Math.min(28,d===2?10+2*n:18+n)),out=[];
+const XP=["début","milieu","fin"];
+function xtWords(n){const w=MOTS.filter(m=>m.b.length>=3&&m.b.length<=5).map(m=>({m,k:Math.max(...[...m.b].map(c=>order.indexOf(byCh[c])))}));w.sort((a,b)=>a.k-b.k||a.m.b.length-b.m.b.length);return w.slice(0,Math.max(6,Math.round(w.length*n/10))).map(x=>x.m)}
+function xtBuild(d,n){
+ if(d>1){const ws=xtWords(n),out=[];let t=shuf(ws);while(t.length<ROUNDS)t=t.concat(shuf(ws));
+  for(const m of t.slice(0,ROUNDS)){const L=[...m.b].map(c=>byCh[c]),la=L.length-1;let ix,p;
+   if(d===2){p=Math.random()*3|0;if(p===1&&L.length!==3)p=Math.random()<.5?0:2;ix=p===0?0:p===1?1:la}
+   else{ix=Math.random()*L.length|0;p=ix===0?0:ix===la?2:1}
+   out.push({m,L,ix,p})}return out}
+ const pool=d===1?order.slice(0,Math.max(6,LVK[n-1])):order.slice(0,Math.min(28,d===2?10+2*n:18+n)),out=[];
  const fs=FAM.map(f=>f.map(id=>byId[id]).filter(l=>pool.includes(l))).filter(a=>a.length>=2);
  for(let i=0;i<ROUNDS;i++){const want=d===1?2:d===2?3:3+(Math.random()<.5?1:0);let c=fs.filter(a=>a.length>=want),s=want;
   if(!c.length){s=Math.max(...fs.map(a=>a.length));c=fs.filter(a=>a.length>=s)}
@@ -2092,17 +2106,20 @@ const XR={
   s.querySelector(".xa").innerHTML=`<div class="pond" style="--L:${L}">`+r.c.map((o,k)=>`<button class="fish${k===N-1&&N%2?" solo":""}" data-id="${o.id}" style="--ln:${k>>1};--hf:${k&1};--du:${du+k%3}s;--dl:${-(k*3%du)}s;--c:${COLS[k%6]}" aria-label="Poisson ${k+1}"><b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("")+`</div>`},
   say(r){xHear(r.l,xS().querySelector(".xsp"))},
   pick(b,r){const o=xLet(+b.dataset.id);xHear(o);xAns(b,o.id===r.l.id,r.l.id,o.id)}},
- xt:{draw(r,s){s.querySelector(".xqc").textContent="Quel wagon est différent ?";
+ xt:{draw(r,s){if(X.d>1){const m=r.m;s.querySelector(".xqc").innerHTML=`<img class="xim" src="${esc(m.image)}" alt="" draggable="false"><span>${X.d===2?`Touche la lettre du <b>${XP[r.p]}</b> du mot.`:"Où est la lettre allumée : début, milieu ou fin du mot ?"}</span>`;
+  s.querySelector(".xa").innerHTML=`<div class="wgs" dir="rtl">`+r.L.map((o,k)=>X.d===2?`<button class="wg" data-i="${k}" style="--c:${COLS[k%6]};--dl:${-k*.3}s" aria-label="Wagon ${k+1}"><b class="ar" lang="ar">${esc(o.lettre)}</b></button>`:`<span class="wg ${k===r.ix?"lit":"dim"}" style="--c:${COLS[k%6]};--dl:${-k*.3}s"><b class="ar" lang="ar">${esc(o.lettre)}</b></span>`).join("")+`</div>`+(X.d===3?`<div class="pos">`+XP.map((t,k)=>`<button class="xb tx" data-p="${k}" style="--c:${COLS[k]}">${t}</button>`).join("")+`</div>`:"");return}
+  s.querySelector(".xqc").textContent="Quel wagon est différent ?";
   s.querySelector(".xa").innerHTML=`<div class="wgs">`+r.w.map((o,k)=>`<button class="wg" data-id="${o.id}" style="--c:${COLS[k%6]};--dl:${-k*.3}s" aria-label="Wagon ${k+1}"><b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("")+`</div>`},
-  say(r,a){a?sayC("Quel wagon est différent des autres ?"):sayFr("Quel wagon est différent des autres ?")},
-  pick(b,r){const o=xLet(+b.dataset.id);xHear(o);xAns(b,o.id===r.odd,r.odd,o.id,"Les autres wagons se ressemblent.")}},
+  say(r,a){if(X.d>1){play(r.m.au,r.m.arabe);bump(xS().querySelector(".xsp"));return}a?sayC("Quel wagon est différent des autres ?"):sayFr("Quel wagon est différent des autres ?")},
+  pick(b,r){if(X.d>1){const t=r.L[r.ix],ok=X.d===2?+b.dataset.i===r.ix:+b.dataset.p===r.p;if(X.d===2)xHear(r.L[+b.dataset.i]);xAns(b,ok,t.id,X.d===2?r.L[+b.dataset.i].id:undefined,"C'est la lettre du "+XP[r.p]+" du mot.");if(ok)setTimeout(()=>X&&!xS().hidden&&play(r.m.au,r.m.arabe),700);return}
+  const o=xLet(+b.dataset.id);xHear(o);xAns(b,o.id===r.odd,r.odd,o.id,"Les autres wagons se ressemblent.")}},
  xc:{draw(r,s){s.querySelector(".xqc").innerHTML=`<div class="notes" dir="rtl">`+r.seq.map(j=>`<span class="nt ar" lang="ar">${esc(xLet(j).lettre)}</span>`).join("")+`<span class="nt q ar" lang="ar">؟</span></div>`;
   s.querySelector(".xa").innerHTML=r.c.map((j,k)=>`<button class="xb" data-id="${j}" style="--c:${COLS[k%6]}" aria-label="Lettre ${k+1}"><b class="ar" lang="ar">${esc(xLet(j).lettre)}</b></button>`).join("")},
   say(r,a){if(a&&X.d===3)return;xcSing(r)},
   pick(b,r){const o=xLet(+b.dataset.id),ok=o.id===r.t;X.tok++;xHear(o);if(ok){const q=xS().querySelector(".nt.q");q.textContent=o.lettre;q.classList.add("yes");xS().querySelectorAll(".nt.on").forEach(x=>x.classList.remove("on"))}xAns(b,ok,r.t,o.id)}}};
 Object.assign(HELP,{
  xp:{t:"Pêche aux lettres",ic:"xpe",l:["Écoute bien la lettre.","Touche le poisson qui porte cette lettre : tu l'attrapes !","Le haut-parleur jaune répète le son.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xp"&&!X.busy&&XR.xp.say(X.t[X.i])},
- xt:{t:"Train des formes",ic:"xtr",l:["Regarde bien les lettres des wagons.","Presque tous les wagons ont la même forme, avec des points différents.","Touche le wagon qui n'est pas comme les autres.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xt"&&!X.busy&&XR.xt.say(X.t[X.i])},
+ xt:{t:"Train des formes",ic:"xtr",l:["Facile : touche le wagon qui n'est pas comme les autres (presque tous ont la même forme).","Moyen : le train est un mot. Touche la lettre du début, du milieu ou de la fin.","Difficile : une lettre est allumée. Dis si elle est au début, au milieu ou à la fin du mot.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xt"&&!X.busy&&XR.xt.say(X.t[X.i])},
  xc:{t:"Chanson de l'alphabet",ic:"xch",l:["Écoute la chanson : les lettres s'allument l'une après l'autre.","Quelle lettre vient après ? Touche-la.","Le haut-parleur jaune rechante la chanson.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xc"&&!X.busy&&XR.xc.say(X.t[X.i])}});
 let H=null;
 function helpOpen(g,quiet){
