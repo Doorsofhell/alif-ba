@@ -283,9 +283,10 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 .ct.vo{font-size:calc(var(--t)*.75)}
 .ct.dg{transition:none;position:relative;z-index:9;cursor:grabbing}
 .ct.no{animation:wob .4s}
+.cs.err{animation:wob .4s 2;border-color:var(--coral);background:color-mix(in srgb,var(--coral) 18%,var(--card))}
 @keyframes wob{30%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
 @media(max-height:520px){#cbd{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center}#cpic{max-height:42dvh;flex:none;height:42dvh}#csl{--s:min(14vw,26dvh,112px)}#ctr{width:100%;--t:min(12vw,22dvh,96px)}}
-@media(prefers-reduced-motion:reduce){#cpic.hop,.ct.no,.cs.pop{animation:none}}
+@media(prefers-reduced-motion:reduce){#cpic.hop,.ct.no,.cs.pop,.cs.err{animation:none}}
 #cm.paused{pointer-events:none}
 /* jeu Arrose la lettre */
 #am{background:linear-gradient(light-dark(#bfe6ff,#1d2b52) 0 var(--h),light-dark(#7fd36b,#245a3a) var(--h));--h:60%;overflow:hidden}
@@ -665,6 +666,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.14.1",d:"15 décembre 2026",n:["Construis le mot : il y a toujours des lettres en trop, c'est à l'enfant de trouver la bonne.","En cas d'erreur, la case tremble en rouge et la lettre retourne dans le plateau : à l'enfant de chercher la bonne."]},
  {v:"0.14",d:"15 décembre 2026",n:["Nouveau coin « Mes trésors » (onglet Trésors) : étoiles gagnées, étapes réussies par chapitre, pages du petit livre et toutes les lettres colorées selon ce que l'enfant sait déjà.", "Un bouton « ? » sur toutes les pages : il lit l'aide à voix haute et l'affiche par écrit.", "Coin des parents : option « Consignes lues automatiquement » (désactivée par défaut) ; l'aide reste disponible avec « ? »."]},
  {v:"0.13",d:"15 décembre 2026",n:["Nouveau chapitre « L'atelier des mots » en 5 étapes : les lettres ك et ز, soukoun (le petit rond qui se tait), le défi des 4 signes, puis assembler et lire كَلْب et مَوْز.", "Coin des parents : nouvelle page « Vérifier les sons » pour écouter chaque syllabe et signaler un son faux ; il n'est alors plus utilisé dans les exercices notés."]},
  {v:"0.12",d:"15 décembre 2026",n:["Nouveau chapitre « Le village des voyelles » en 6 étapes : kasra (le petit trait dessous), damma (le petit rond), le défi des voyelles, les lettres د ر و, les lettres qui ne donnent pas la main, puis lire وَلَد.", "Le parcours passe tout seul d'un chapitre à l'autre ; chaque chapitre a sa page dans le petit livre.", "Ballons de syllabes et Voyelle magique servent maintenant aussi dans les étapes, avec seulement les voyelles déjà apprises.", "Conseils de prononciation plus clairs pour ح ص ض ع ; ضِرْس est traduit « molaire »."]},
@@ -911,7 +913,7 @@ function cRound(){
     let hide=C.nv===1?[Math.random()*w.length|0]:C.nv===2&&w.length===3?shuf([0,1,2]).slice(0,2):w.map((_,i)=>i);
     C.need=hide.length;
     $("csl").innerHTML=w.map((c,i)=>hide.includes(i)?`<div class="cs${C.nv===1?" g":""}" data-i="${i}" data-c="${c}"><span class="ar" lang="ar">${C.nv===1?esc(cform(m.b,i,c)):""}</span></div>`:`<div class="cs f"><span class="ar" lang="ar">${esc(cform(m.b,i,c))}</span></div>`).join("");
-    const ex=[],nex=C.nv===1?0:C.nv===2?1:2;
+    const ex=[],nex=C.nv===1?2:3;
     if(C.nv===3&&!ST){const f=SOEURS.find(s=>w.some(c=>s.includes(c)));const sc=f&&[...f].filter(c=>!w.includes(c));if(sc&&sc.length)ex.push(shuf(sc)[0])}
     const oth=shuf((ST?ST.L:order).map(l=>l.lettre).filter(c=>c!=="ا"&&!w.includes(c)&&!ex.includes(c)));while(ex.length<nex&&oth.length)ex.push(oth.pop());
     tiles=shuf(hide.map(i=>w[i]).concat(ex)).map(c=>({c,t:c}));
@@ -956,7 +958,8 @@ $("ctr").addEventListener("pointermove",e=>{if(!CD||e.pointerId!==CD.id)return;C
 function cUp(e){if(!CD||e.pointerId!==CD.id)return;const t=CD.t,tap=Math.hypot(e.clientX-CD.x,e.clientY-CD.y)<12;CD=null;t.classList.remove("dg");
   t.style.visibility="hidden";const s=e.type!=="pointerup"?null:tap?[...$("csl").querySelectorAll(".cs[data-c]:not(.ok)")].sort((a,b)=>a.dataset.i-b.dataset.i)[0]:document.elementFromPoint(e.clientX,e.clientY)?.closest(".cs");t.style.visibility="";
   t.style.transform="";if(!C||C.busy)return;
-  if(!cDrop(t,s)){if(s){C.miss=true}t.classList.remove("no");void t.offsetWidth;t.classList.add("no");
+  if(!cDrop(t,s)){t.classList.remove("no");void t.offsetWidth;t.classList.add("no");
+    if(s&&s.dataset.c&&!s.classList.contains("ok")){C.miss=true;s.classList.remove("err");void s.offsetWidth;s.classList.add("err");setTimeout(()=>s.classList.remove("err"),850);return}
     if(!s){const c=t.dataset.c;const l=byCh[c];if(l)play(l.audio.lettre,NOMS_AR[l.id-1])}}}
 $("ctr").addEventListener("pointerup",cUp);$("ctr").addEventListener("pointercancel",cUp);
 $("cpic").onclick=cSay;$("play3").onclick=cStart;$("cag").onclick=cStart;

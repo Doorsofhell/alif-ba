@@ -142,3 +142,10 @@ Règle permanente (Youssef) : chaque jeu a son aide.
 - [ ] Trésors : total d'étoiles, barre d'étapes par chapitre, pages du livre (fermées = livre gris), lettres : jaune ★ acquise, bleu entraînement, corail à revoir, blanc découverte ; toucher = nom de la lettre ; cibles ≥ 48 px.
 - [ ] « ? » sur carte, Jeux, Mes lettres, fiche lettre, étape, réussite, Trésors et jeux : aide écrite + lue.
 - [ ] Option parents consignes_auto (défaut non) : aucune consigne lue toute seule (accueil, Jeux, étape, Bravo, aide du 1er lancement) ; sons des lettres et aide « ? » toujours joués.
+
+## v0.14.1 — Construis le mot : lettres en trop et correction animée (15/12/2026)
+Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
+- [ ] Toujours des lettres en trop : 2 au niveau 1, 3 aux niveaux 2 et 3 (dont une lettre sœur au niveau 3) ; niveau 4 : les 4 voyelles.
+- [ ] Lâcher une mauvaise lettre sur une case : la lettre tremble, la case tremble en rouge, la lettre retourne dans le plateau ; rien ne se place tout seul.
+- [ ] Lâcher une lettre hors des cases : elle revient, sans compter d'erreur.
+- [ ] Le plateau de lettres tient sans défilement aux 6 tailles.
