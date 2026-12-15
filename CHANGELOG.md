@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.37 — 15 décembre 2026
+- Trace la lettre : validation plus tolérante (crayon plus large, il suffit de bien suivre le milieu des traits).
+
 ## v0.36 — 15 décembre 2026
 - Trace la lettre : suivre l'intérieur de la lettre suffit, sans la remplir entièrement.
 - Palette de couleurs pour choisir la couleur du crayon.
