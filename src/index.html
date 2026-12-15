@@ -479,6 +479,25 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 #stz{padding:0 16px}#stq{font-size:19px}#stf{position:absolute;inset:auto 0 0 0;pointer-events:none}#stf>*{pointer-events:auto}
 .wb{display:grid;grid-template-columns:auto 1fr;column-gap:20px;max-width:760px;text-align:left}.wb .fox{grid-row:1/4}.wb>*:not(.fox){grid-column:2}.wb .row{justify-content:flex-start}
 }
+/* v0.17 : défi du jour, série, médailles, autocollants */
+#trb{grid-template-rows:auto auto auto auto minmax(0,1fr)}
+#nvt .dot{position:absolute;top:4px;right:calc(50% - 22px);width:12px;height:12px;border-radius:50%;background:var(--coral);border:2px solid var(--card)}#nvt .dot[hidden]{display:none}
+#trs .fl{display:flex;align-items:center;gap:2px;margin-right:10px}
+#trd{display:flex;gap:8px;align-items:stretch}
+#dfj{flex:1;min-height:56px;border-radius:20px;background:var(--coral);color:#fff;font-weight:800;font-size:clamp(17px,2.6dvh,21px);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 #c94a3d;padding:0 10px}
+#dfj svg{width:34px;height:34px;flex:none}#dfj.ok{background:var(--leaf);box-shadow:0 5px 0 #138a66}
+#trd .tb{width:64px;min-height:56px;border-radius:18px;background:var(--card);box-shadow:0 4px 0 var(--line);display:grid;place-items:center;font-weight:800;position:relative;flex:none}
+#trd .tb.on{background:var(--sky);color:#fff;box-shadow:0 4px 0 #1f64bd}#trd .tb b{font-size:30px;line-height:1.8}#trd .tb img{width:40px;height:40px}
+#trd .tb i{position:absolute;bottom:-6px;right:-6px;font-style:normal;font-size:13px;min-width:24px;height:24px;border-radius:12px;background:#ff8a3d;color:#fff;display:grid;place-items:center;padding:0 4px}
+#trm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;min-height:48px;padding:4px;border-radius:18px;background:var(--card);box-shadow:0 3px 0 var(--line)}
+.bdg{aspect-ratio:1;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:clamp(16px,2.8dvh,24px);display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);min-width:0;width:100%;max-width:52px;max-height:7dvh;margin:auto;line-height:1}
+.bdg.off{background:var(--line);color:var(--soft);box-shadow:none;opacity:.55}
+#trg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px;min-height:0}#trg[hidden],#trl[hidden]{display:none}
+#trg button,#trg span{border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);min-height:0;min-width:0;display:grid;place-items:center;padding:3px;overflow:hidden}
+#trg img{width:100%;height:100%;object-fit:contain;min-height:0}#trg span{background:none;box-shadow:none;border:2px dashed var(--line)}
+@media(max-width:480px){#trg{grid-template-columns:repeat(6,minmax(0,1fr))}#tr .bar h2{visibility:hidden;margin:0}}
+#wrw{display:flex;align-items:center;gap:10px;font-weight:800}#wrw[hidden]{display:none}#wrw img{width:min(64px,9dvh)}#wrw .bdg{width:min(52px,8dvh);min-height:0;flex:none;margin:0}
+@media(orientation:landscape) and (max-height:600px){#trb{grid-template-rows:auto auto auto minmax(0,1fr)}#trc{grid-area:1/1}#trd{grid-area:2/1}#trm{grid-area:3/1}#trp{grid-area:4/1}#trl,#trg{grid-area:1/2/5/3}#dfj,#trd .tb{min-height:48px}.bdg{min-height:0}#trc{gap:2px}}
 </style>
 </head>
 <body>
@@ -493,7 +512,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
   <div id="map"><svg id="mpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="nodes"></div></div>
   <div id="hbot">
     <button class="go" id="cont"><b class="ar" lang="ar" dir="rtl" id="contl"></b><span id="contt">Continuer</span></button>
-    <nav id="nav"><button id="nvp" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c5 0 3-6 8-6s3-7 8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="4" cy="19" r="2.6" fill="currentColor"/><path d="M18 3v6l4-2z" fill="#ff6b5b"/></svg><span>Parcours</span></button><button id="nvj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#2f8cff"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#20b486"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#8a5cf6"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#ffc23a"/></svg><span>Jeux</span></button><button id="nvt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.5 11h-11z" fill="#ffc23a"/><path d="M4 6h16v3H4z" fill="#ff6b5b"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0" fill="none" stroke="#ff6b5b" stroke-width="2"/><path d="M12 6v14" stroke="#fff" stroke-width="2"/></svg><span>Trésors</span></button><button id="par" aria-label="Coin des parents : garder le doigt appuyé 2 secondes"><svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor"/><path d="M2 20c0-4 3-6.5 6-6.5s6 2.5 6 6.5zM13 20c0-3 1.5-5 3.5-5s4.5 2 4.5 5z" fill="currentColor"/></svg><span>Parents</span></button></nav>
+    <nav id="nav"><button id="nvp" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c5 0 3-6 8-6s3-7 8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="4" cy="19" r="2.6" fill="currentColor"/><path d="M18 3v6l4-2z" fill="#ff6b5b"/></svg><span>Parcours</span></button><button id="nvj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#2f8cff"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#20b486"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#8a5cf6"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#ffc23a"/></svg><span>Jeux</span></button><button id="nvt"><span class="dot" id="nvtd" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.5 11h-11z" fill="#ffc23a"/><path d="M4 6h16v3H4z" fill="#ff6b5b"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0" fill="none" stroke="#ff6b5b" stroke-width="2"/><path d="M12 6v14" stroke="#fff" stroke-width="2"/></svg><span>Trésors</span></button><button id="par" aria-label="Coin des parents : garder le doigt appuyé 2 secondes"><svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor"/><path d="M2 20c0-4 3-6.5 6-6.5s6 2.5 6 6.5zM13 20c0-3 1.5-5 3.5-5s4.5 2 4.5 5z" fill="currentColor"/></svg><span>Parents</span></button></nav>
   </div>
 </main>
 <section class="ov" id="jx" hidden aria-label="Jeux">
@@ -555,7 +574,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 
 <section class="ov" id="tr" hidden aria-label="Mes trésors">
   <div class="bar" style="align-items:center"><span class="bl2"><button class="rb" id="trh" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="tr" aria-label="Aide"><b>?</b></button></span><h2 class="jt">Mes trésors</h2><span id="trs"></span></div>
-  <div id="trb"><div id="trc"></div><div id="trp"></div><div id="trl"></div></div>
+  <div id="trb"><div id="trc"></div><div id="trd"><button id="dfj"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4" fill="#fff4dc" stroke="#2a1f3d" stroke-width="2"/><path d="M4 12h24" stroke="#ffc23a" stroke-width="5"/><path d="M10 3v6M22 3v6" stroke="#2a1f3d" stroke-width="2.6" stroke-linecap="round"/><path d="M16 14.5l2 4 4.4.6-3.2 3 .8 4.4-4-2.2-4 2.2.8-4.4-3.2-3 4.4-.6z" fill="#ff6b5b"/></svg><span id="dfjt">Défi du jour</span></button><button class="tb on" id="tbl" aria-label="Mes lettres" aria-pressed="true"><b class="ar" lang="ar">ب</b></button><button class="tb" id="tbs" aria-label="Mes autocollants" aria-pressed="false"><img src="img/05.svg" alt=""><i id="tbn"></i></button></div><button id="trm"></button><div id="trp"></div><div id="trl"></div><div id="trg" hidden></div></div>
 </section>
 <section class="ov" id="st" hidden aria-label="Une petite étape">
   <div class="bar" style="align-items:center"><span class="bl2"><button class="rb" id="stcl" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg></button><button class="rb hlp" data-h="st" aria-label="Comment on joue ?"><b>?</b></button></span><div id="stpr" aria-hidden="true"></div><span id="stn"></span></div>
@@ -569,6 +588,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <h2 id="wt"></h2><p id="wm"></p>
     <div class="stars" id="wst"></div>
     <div id="wpg" hidden></div>
+    <div id="wrw" hidden></div>
     <div id="wnx"></div>
     <button class="go" id="wgo">Continuer</button>
     <div class="row"><button class="rb hlp" data-h="win" aria-label="Aide"><b>?</b></button><button class="rb" id="wre" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rb" id="wmap" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg></button></div>
@@ -602,10 +622,10 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <div class="row"><button class="rb" id="hps" aria-label="Réécouter l'aide"></button><button class="rb ok" id="hpc" aria-label="J'ai compris"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
 </div>
-<div id="nv" hidden role="dialog" aria-modal="true" aria-labelledby="nvt">
+<div id="nv" hidden role="dialog" aria-modal="true" aria-labelledby="nvtt">
   <div class="box">
     <button class="rb" id="nvc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-    <h2 id="nvt">Nouveautés</h2>
+    <h2 id="nvtt">Nouveautés</h2>
     <p class="ver">Version installée : <b id="vno2"></b></p>
     <ol id="nvl"></ol>
   </div>
@@ -747,6 +767,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.17",d:"15 décembre 2026",n:["Défi du jour (bouton rouge dans Mes trésors) : un petit défi chaque jour sur les lettres déjà vues, avec un autocollant à gagner. Un point rouge sur Trésors rappelle qu'il n'est pas encore fait.", "Album d'autocollants : chaque étape réussie pour la première fois et chaque défi du jour donnent une image-mot à collectionner ; on la touche pour entendre le mot.", "8 médailles (premier pas, chapitres terminés, 3 et 7 jours de suite, 5 défis, 10 lettres bien connues) et une flamme qui compte les jours de suite.", "Les nouveaux autocollants et médailles s'affichent sur l'écran Bravo.", "Coin des parents : série, défis, autocollants et médailles de l'enfant."]},
  {v:"0.16",d:"15 décembre 2026",n:["Nouveau jeu « Loto des sons » : un carton de 9 lettres, la boule jaune dit un son, on le trouve et on pose un jeton.","Carton plein : Loto !","3 difficultés de 10 niveaux : Facile (lettres), Moyen (syllabes ba, bi, bou), Difficile (lettres jumelles et soukoun). Réussir 6 cases sur 9 du premier coup ouvre le niveau suivant.","Après deux essais, la bonne case clignote pour aider."]},
  {v:"0.15",d:"15 décembre 2026",n:["Coin des parents : nouveau « Tableau de bord » avec les lettres acquises, le temps de jeu des 7 derniers jours, la part réussie sans aide et les points faibles (lettres à revoir, confusions, syllabes difficiles)."]},
  {v:"0.14.1",d:"15 décembre 2026",n:["Construis le mot : il y a toujours des lettres en trop, c'est à l'enfant de trouver la bonne.","En cas d'erreur, la case tremble en rouge et la lettre retourne dans le plateau : à l'enfant de chercher la bonne."]},
@@ -1344,7 +1365,7 @@ loadP();
 const prof=()=>PRO.find(x=>x.id===PID);
 const avatar=x=>`<span class="av" style="--c:${AVC[x.c%AVC.length]}">${esc(x.nom.slice(0,1).toUpperCase())}</span>`;
 function trk(k,ok){if(!P)return;const it=P.it[k]||(P.it[k]={o:0,h:0,e:0,d:[],cs:0});
-  if(ok){it.o++;it.cs++;const d=today();if(!it.d.includes(d)){it.d.push(d);it.d=it.d.slice(-5)}if(it.rv&&it.cs>=2)it.rv=0}else{it.h++;P.aide++}saveP()}
+  if(ok){it.o++;it.cs++;const d=today();rwDay();if(!it.d.includes(d)){it.d.push(d);it.d=it.d.slice(-5)}if(it.rv&&it.cs>=2)it.rv=0}else{it.h++;P.aide++}saveP()}
 function trkE(k,conf){if(!P)return;const it=P.it[k]||(P.it[k]={o:0,h:0,e:0,d:[],cs:0});
   const was=stat(it);it.e++;it.cs=0;if(was==="acquis"||(it.e>=3&&it.e>it.o))it.rv=1;
   if(conf){const c=k+">"+conf;P.cf[c]=(P.cf[c]||0)+1}saveP()}
@@ -1363,6 +1384,7 @@ function nextAct(){
   return{t:"r",c:PLAY.length-1,ids:[...known],all:1};
 }
 function actStep(x){
+  if(x.t==="d")return dfStep();
   if(x.t==="r"){const ids=x.all?shuf(x.ids).slice(0,4):[...new Set([...x.ids,...shuf(CHAP[0].L.filter(id=>!x.ids.includes(id))).slice(0,Math.max(0,3-x.ids.length))])];
     return{n:x.all?"Je révise":"Petite révision",ic:byId[ids[0]].lettre,rev:1,a:[{k:"gm",ids,n:5}]}}
   const s=CHAP[x.c].s[x.i];if(x.t!=="c")return s;
@@ -1399,7 +1421,7 @@ $("jxh").onclick=()=>{$("jx").hidden=true;renderMap();$("nvj").focus()};
 $("nvp").onclick=()=>{CHI=nextAct().c;renderMap();sayC("Voici ton aventure. Touche Continuer !")};
 /* profils */
 function pfOpen(go){$("pfl").innerHTML=PRO.map(x=>`<button data-id="${esc(x.id)}">${avatar(x)}<span>${esc(x.nom)}</span></button>`).join("");$("pf").hidden=false;$("pf").dataset.go=go?1:"";sayC("Qui joue ?");$("pfl").firstChild?.focus()}
-$("pfl").onclick=e=>{const b=e.target.closest("button");if(!b)return;PID=b.dataset.id;store.set("profil",PID);loadP();revDone=false;$("pf").hidden=true;CHI=nextAct().c;renderMap();
+$("pfl").onclick=e=>{const b=e.target.closest("button");if(!b)return;PID=b.dataset.id;store.set("profil",PID);loadP();revDone=false;rwBar();$("pf").hidden=true;CHI=nextAct().c;renderMap();
   const x=prof();sayFr("Bonjour "+x.nom+" !");if($("pf").dataset.go)setTimeout(()=>stGo(nextAct()),900);if(!$("pp").hidden)ppFill()};
 $("pf").onclick=e=>{if(e.target.id==="pf"&&PID)$("pf").hidden=true};
 $("prof").onclick=()=>pfOpen(false);
@@ -1414,13 +1436,14 @@ function ppFill(){const x=prof();if(!x||!P){$("pst").innerHTML=`<p>Aucun enfant 
   $("pst").innerHTML=`<p><b>${esc(x.nom)}</b> · ${esc(done)}</p>
 <p>Prochaine activité conseillée : <b>${esc(na.n)}</b>${nx.t==="c"?" (consolidation)":nx.t==="r"?" (révision)":""}</p>
 <p>Découvertes : ${vu.join(" ")||"–"}<br>En entraînement : ${by.entrainement.join(" ")||"–"}<br>Acquises : ${by.acquis.join(" ")||"–"}<br>À revoir : ${by.revoir.join(" ")||"–"}</p>
+<p>Série : ${serie()} jour(s) · Défis du jour : ${rwR().dj.length} · Autocollants : ${rwR().st.length}/${MOTS.length} · Médailles : ${rwR().b.length}/${BADGES.length}</p>
 <p>Réussites avec aide : ${P.aide} · Confusions : ${cf||"–"} · Sons non joués : ${P.son}</p>
 <details><summary>Règles du suivi</summary><p style="font-size:13px;color:var(--soft)">Règle actuelle (simple et réglable, non validée scientifiquement) : une lettre est « acquise » après 3 réussites sans aide, sur au moins 2 jours. Une erreur sur une lettre acquise la remet « à revoir ». Les étoiles sont une récompense de jeu, pas une mesure de maîtrise.</p></details>
 <div class="r"><button id="pca" aria-pressed="${CA()}">Consignes lues automatiquement : ${CA()?"oui":"non"}</button><button id="ptb">Tableau de bord</button><button id="psn">Vérifier les sons</button><button id="pch">Changer d'enfant</button><input id="pnew" placeholder="Prénom" maxlength="16" aria-label="Prénom du nouvel enfant"><button id="padd">Ajouter</button><button id="prz" class="dz">Effacer la progression de ${esc(x.nom)}</button></div>`;
   $("pch").onclick=()=>pfOpen(false);$("ptb").onclick=tbOpen;$("psn").onclick=snOpen;$("pca").onclick=()=>{store.set("consignes_auto",!CA());ppFill()};
   $("padd").onclick=()=>{const n=$("pnew").value.trim();if(!n)return $("pnew").focus();let id=n.toLowerCase().replace(/[^a-z0-9]/g,"")||"e";while(PRO.some(p=>p.id===id))id+="1";PRO.push({id,nom:n,c:PRO.length});store.set("profils",PRO);$("pnew").value="";pfOpen(false)};
   let arm=0;$("prz").onclick=()=>{if(!arm){arm=1;$("prz").textContent="Toucher encore pour confirmer";setTimeout(()=>{arm=0;$("prz")&&($("prz").textContent="Effacer la progression de "+x.nom)},4000);return}
-    try{localStorage.removeItem("alifba.p."+PID)}catch(e){}loadP();renderMap();ppFill()};
+    try{localStorage.removeItem("alifba.p."+PID)}catch(e){}loadP();renderMap();rwBar();ppFill()};
 }
 $("par").addEventListener("pointerdown",ppFill);$("par").addEventListener("keydown",ppFill);
 /* tableau de bord parent */
@@ -1454,11 +1477,50 @@ $("snf").onclick=()=>$("snf").setAttribute("aria-pressed",$("snf").getAttribute(
 $("snc").onclick=()=>{$("sn").hidden=true};
 /* coin des trésors (enfant) */
 function trOpen(){const x=prof();$("tr").hidden=false;
-  const stars=P?Object.values(P.s).reduce((a,q)=>a+(q.st||0),0):0;$("trs").innerHTML=STAR+stars;
+  const stars=P?Object.values(P.s).reduce((a,q)=>a+(q.st||0),0):0;const sn=serie();$("trs").innerHTML=(sn?`<span class="fl" role="img" aria-label="${sn} jour${sn>1?"s":""} de suite">${FLAME}${sn}</span>`:"")+STAR+stars;trExtra();
   $("trc").innerHTML=PLAY.map((c,k)=>{const n=c.s.filter((_,i)=>sDone(i,k)).length;return `<div class="trk"><span>${esc(c.t)}</span><i role="img" aria-label="${n} sur ${c.s.length}"><b style="width:${100*n/c.s.length}%"></b></i></div>`}).join("");
   $("trp").innerHTML=PLAY.map((c,k)=>cDone(k)?`<button data-c="${k}" aria-label="Page : ${esc(c.page.fr)}"><img src="${esc(c.page.img)}" alt=""><span class="ar" lang="ar" dir="rtl">${esc(c.page.w)}</span></button>`:`<button class="lk" data-c="${k}" aria-label="Page fermée">${BOOK}</button>`).join("");
   $("trl").innerHTML=order.map(l=>{const s=P?stat(P.it["L"+l.id]):"",cl=s==="acquis"?"aq":s==="revoir"?"rv":s?"en":P&&P.vu.includes(l.id)?"dv":"";return `<button class="${cl}" data-id="${l.id}" aria-label="${esc(l.nom)}"><b class="ar" lang="ar">${esc(l.lettre)}</b>${cl==="aq"?STAR:""}</button>`}).join("");
   sayC(x?"Voici tes trésors, "+x.nom+" !":"Voici tes trésors !");$("trh").focus()}
+/* v0.17 : défi du jour, série, autocollants, médailles (clé r du profil) */
+const rwR=()=>{if(!P)return null;P.r=P.r||{st:[],b:[],j:[],dj:[]};return P.r};
+function rwDay(){const r=rwR();if(!r)return;const d=today();if(!r.j.includes(d)){r.j.push(d);r.j=r.j.slice(-60)}}
+function serie(){const r=rwR();if(!r||!r.j.length)return 0;const set=new Set(r.j),D=new Date();let n=0;
+  if(!set.has(today()))D.setDate(D.getDate()-1);while(set.has(D.toISOString().slice(0,10))){n++;D.setDate(D.getDate()-1)}return n}
+const known=()=>{const k=[...new Set(PLAY.flatMap((ch,c)=>ch.s.flatMap((x,i)=>sDone(i,c)?x.a.flatMap(a=>a.ids||[]):[])))];return k.length>=3?k:CHAP[0].L.slice()};
+function dfStep(){const k=known(),w=k.filter(id=>stat(P&&P.it["L"+id])==="revoir"),ids=[...new Set([...w,...shuf(k)])].slice(0,4);
+  return{n:"Défi du jour",ic:"★",rev:1,df:1,a:[{k:"gm",ids,n:5},{k:"am",ids,n:4}]}}
+const dfDone=()=>{const r=rwR();return!!r&&r.dj.includes(today())};
+const nAcq=()=>Object.keys(P.it).filter(k=>/^L\d+$/.test(k)&&stat(P.it[k])==="acquis").length;
+const BADGES=[{id:"pas",g:"1",c:"#20B486",t:"Premier pas : ta première étape réussie",ok:()=>Object.values(P.s).some(q=>q.d)},
+ {id:"c0",g:"ب",c:"#2F8CFF",t:"Le jardin des lettres terminé",ok:()=>cDone(0)},
+ {id:"c1",g:"وَ",c:"#8A5CF6",t:"Le village des voyelles terminé",ok:()=>cDone(1)},
+ {id:"c2",g:"كْ",c:"#FF6B5B",t:"L'atelier des mots terminé",ok:()=>cDone(2)},
+ {id:"s3",g:"3",c:"#ff8a3d",t:"Trois jours de suite",ok:()=>serie()>=3},
+ {id:"s7",g:"7",c:"#e0452f",t:"Sept jours de suite",ok:()=>serie()>=7},
+ {id:"d5",g:"★",c:"#d79b16",t:"Cinq défis du jour réussis",ok:()=>rwR().dj.length>=5},
+ {id:"l10",g:"10",c:"#138a66",t:"Dix lettres bien connues",ok:()=>nAcq()>=10}];
+const isAr=g=>/[؀-ۿ]/.test(g)?' lang="ar" dir="rtl"':"";
+function rwSticker(){const r=rwR(),own=new Set(r.st),k=new Set(known().map(id=>byId[id].lettre));
+  const m=MOTS.find(m=>!own.has(m.arabe)&&[...m.b].every(c=>k.has(c)))||MOTS.find(m=>!own.has(m.arabe));if(m){r.st.push(m.arabe);return m}}
+function rwWin(s,solid){if(!P)return"";const r=rwR();rwDay();let m=null;
+  if(s.df&&solid&&!dfDone()){r.dj.push(today());r.dj=r.dj.slice(-60);m=rwSticker()}else if(ST.first)m=rwSticker();
+  const nb=BADGES.filter(b=>!r.b.includes(b.id)&&b.ok());nb.forEach(b=>r.b.push(b.id));saveP();rwBar();
+  if(!m&&!nb.length)return"";setTimeout(()=>{if(!$("win").hidden)sayFr(m?"Un nouvel autocollant pour ton album !":"Une nouvelle médaille !")},3500);
+  return(m?`<img src="${esc(m.image)}" alt=""><span>Nouvel autocollant !</span>`:"")+nb.map(b=>`<span class="bdg" style="--c:${b.c}"${isAr(b.g)}>${esc(b.g)}</span>`).join("")+(nb.length&&!m?"<span>Nouvelle médaille !</span>":"")}
+function rwBar(){$("nvtd").hidden=!PID||dfDone()}
+const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff8a3d"/><path d="M12 13c1 2 3 3 3 5a3 3 0 01-6 0c0-2 2-3 3-5z" fill="#ffc23a"/></svg>';
+let TRS=0;
+function trExtra(){if(!P)return;const r=rwR(),ok=dfDone();$("dfj").classList.toggle("ok",ok);$("dfjt").textContent=ok?"Défi réussi !":"Défi du jour";
+  $("trm").innerHTML=BADGES.map(b=>`<span class="bdg${r.b.includes(b.id)?"":" off"}" style="--c:${b.c}"${isAr(b.g)}>${esc(b.g)}</span>`).join("");$("trm").setAttribute("aria-label","Mes médailles : "+r.b.length+" sur "+BADGES.length);
+  $("tbn").textContent=r.st.length||"";const per=innerWidth<=480&&innerHeight>innerWidth?24:28,sl=r.st.slice(-per).reverse().map(a=>MOTS.find(m=>m.arabe===a)).filter(Boolean);
+  $("trg").innerHTML=sl.map(m=>`<button data-w="${esc(m.arabe)}" aria-label="${esc(m.francais||m.arabe)}"><img src="${esc(m.image)}" alt=""></button>`).join("")+"<span></span>".repeat(per-sl.length);
+  trTab(TRS)}
+function trTab(k){TRS=k;$("trl").hidden=!!k;$("trg").hidden=!k;$("tbl").classList.toggle("on",!k);$("tbs").classList.toggle("on",!!k);$("tbl").setAttribute("aria-pressed",!k);$("tbs").setAttribute("aria-pressed",!!k)}
+$("tbl").onclick=()=>{trTab(0);sayFr("Mes lettres")};$("tbs").onclick=()=>{trTab(1);const n=rwR()?.st.length||0;sayFr(n?"Mon album : "+n+" autocollant"+(n>1?"s":"")+" !":"Ton album est vide. Réussis une étape ou le défi du jour pour gagner un autocollant !")};
+$("dfj").onclick=()=>{if(!PID)return pfOpen(false);if(dfDone()){bump($("dfj"));return sayFr("Bravo, tu as déjà réussi le défi d'aujourd'hui ! Reviens demain pour un nouveau défi.")}stGo({t:"d",c:CHI})};
+$("trg").onclick=e=>{const b=e.target.closest("button");if(!b)return;bump(b);const m=MOTS.find(m=>m.arabe===b.dataset.w);m&&play(m.au,m.arabe)};
+$("trm").onclick=()=>{bump($("trm"));const r=rwR(),own=BADGES.filter(b=>r.b.includes(b.id)),nx=BADGES.find(b=>!r.b.includes(b.id));sayFr((own.length?"Tes médailles : "+own.map(b=>b.t).join(". ")+".":"Pas encore de médaille.")+(nx?" Prochaine médaille : "+nx.t+".":""))};
 $("nvt").onclick=trOpen;$("trh").onclick=()=>{$("tr").hidden=true;$("nvt").focus()};
 $("trp").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("lk")){bump(b);sayFr("Termine le chapitre pour gagner cette page !");return}CHI=+b.dataset.c;openBook()};
 $("trl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const l=byId[+b.dataset.id];play(l.audio.lettre,NOMS_AR[l.id-1]);bump(b)};
@@ -1468,7 +1530,7 @@ Object.assign(HELP,{
  pth:{t:"Mes lettres",ic:"lets",l:["Touche une lettre pour l'écouter et voir ses mots.","Celle qui brille est la prochaine à découvrir."],say:()=>{}},
  ov:{t:"Une lettre",ic:"lets",l:["Touche la grande lettre pour entendre son nom.","Fais glisser les images pour entendre d'autres mots.","Les flèches changent de lettre."],say:()=>{}},
  win:{t:"Bravo !",ic:"nvt",l:["Continuer : l'activité suivante.","La flèche ronde : rejouer cette étape.","La carte : revenir à ton aventure."],say:()=>{}},
- tr:{t:"Mes trésors",ic:"nvt",l:["Les barres montrent tes étapes réussies.","Touche une page pour lire ton petit livre.","Lettres en jaune avec une étoile : tu les connais bien. En bleu : tu t'entraînes. En rouge : à revoir."],say:()=>{}}});
+ tr:{t:"Mes trésors",ic:"nvt",l:["Le défi du jour : un petit jeu chaque jour, et un autocollant à gagner.","La flamme compte tes jours de suite. Touche une médaille pour l'écouter.","Les barres montrent tes étapes réussies.","Touche une page pour lire ton petit livre.","Lettres en jaune avec une étoile : tu les connais bien. En bleu : tu t'entraînes. En rouge : à revoir."],say:()=>{}}});
 /* étapes */
 let ST=null,SQ=null;
 const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart(),lm:()=>lStart()};
@@ -1530,11 +1592,13 @@ HELP.st={t:"Une petite étape",ic:"nvp",l:[],say:()=>stSnd()};
 function stWin(){
   const s=ST.s,x=ST.x,r=ST.tot?ST.ok/ST.tot:1,stars=r>=.9?3:r>=.7?2:1,solid=r>=.6,nm=prof()?.nom||"";hideAll();
   let pg=false;
+  ST.first=P&&!s.rev&&solid&&!(P.s[KEY(x.c,x.i)]||{}).d;
   if(P&&!s.rev){const k=KEY(x.c,x.i),q=P.s[k]||{};P.s[k]={d:solid?1:q.d||0,c:solid?0:1,st:Math.max(q.st||0,stars),n:(q.n||0)+1};
     P.pgs=P.pgs||(P.pg?[0]:[]);if(solid&&!P.pgs.includes(x.c)&&cDone(x.c)){P.pgs.push(x.c);pg=CHAP[x.c].page}saveP()}
   const msg=!ST.tot?"Tu as découvert de nouvelles choses !":r>=.9?"Tu as tout trouvé tout seul !":solid?"Bien joué ! Parfois avec un petit coup de pouce.":"Tu progresses ! On va s'entraîner encore un peu.";
   $("wt").textContent="Bravo "+nm+" !";$("wm").textContent=msg;
   $("wst").innerHTML=[1,2,3].map(k=>k<=stars?STAR:STAR.replace("<svg",'<svg class="off"')).join("");
+  const rw=rwWin(s,solid);$("wrw").hidden=!rw;if(rw)$("wrw").innerHTML=rw;
   $("wpg").hidden=!pg;if(pg)$("wpg").innerHTML=`<img src="${esc(pg.img)}" alt=""><span>Nouvelle page dans ton petit livre !</span>`;
   const nx=nextAct(),na=actStep(nx);ST.nx=nx;CHI=nx.c;
   $("wnx").innerHTML=`<span>Ensuite :</span><b class="ar" lang="ar" dir="rtl">${esc(na.ic)}</b><span>${esc(na.n)}</span>`;
@@ -1547,7 +1611,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
   if(!$("tb").hidden)$("tb").hidden=true;else if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
   else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
-CHI=nextAct().c;renderMap();
+CHI=nextAct().c;renderMap();rwBar();
 if(!PID)setTimeout(()=>pfOpen(false),300);
 }
 </script>
