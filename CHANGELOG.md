@@ -1,12 +1,17 @@
 # Nouveautés
 
+## v0.50 — 16 décembre 2026
+- Consignes dites par le renard (fenêtre d'aide). Jeux en plein écran ; renard flottant qui évite les éléments (ou se déplace au doigt) ; toucher = aide.
+
 ## v0.49 — 16 décembre 2026
 - Mise à jour automatique de l'application (vérification à l'ouverture et au retour au premier plan, un seul rechargement).
 
-## v0.47 — 16 décembre 2026
+## v0.48 — 16 décembre 2026
 - Parcours « jeu à niveaux » : boutons brillants numérotés, étoiles sous chaque étape, chemin blanc et doré.
 - Jeux bonus en branches : chaque étape réussie ouvre un jeu à côté du chemin, au choix.
 - Bouton guide (carte) : les 4 univers dans l'ordre avec tous les jeux numérotés.
+
+## v0.47 — 16 décembre 2026
 - Renard : emplacement réservé (bande en bas, ou à gauche en paysage), jamais de chevauchement ; toucher le renard = aide du jeu.
 
 ## v0.46 — 16 décembre 2026
