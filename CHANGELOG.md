@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## v0.44 — 15 décembre 2026
+- Mot mystère : le mot complet s'affiche avec les lettres liées.
+
+## v0.44 — 15 décembre 2026
 - Renard expressif (attente, réflexion, succès, échec) en coin des jeux ; réglable dans Parents > Réglages.
 
 ## v0.43 — 15 décembre 2026
