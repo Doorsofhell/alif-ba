@@ -121,12 +121,7 @@
       "audio": {
         "lettre": null,
         "mot": null,
-        "syllabes": {
-          "a": "audio/syllabe_03_a.mp3",
-          "i": "audio/syllabe_03_i.mp3",
-          "ou": "audio/syllabe_03_ou.mp3",
-          "soukoun": "audio/syllabe_03_soukoun.mp3"
-        }
+        "syllabes": null
       },
       "mots_plus": [
         {
