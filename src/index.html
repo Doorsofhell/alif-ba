@@ -490,8 +490,8 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 /* jeu Lettres qui tombent (v0.24) */
 #fq{background:linear-gradient(light-dark(#bfe6ff,#1d2b52),light-dark(#e9f6ff,#2a3566) 82%,light-dark(#7fd36b,#245a3a) 82%);overflow:hidden}
 #fq .bar{position:relative;z-index:3}
-#tpr{display:flex;gap:6px;align-items:center}#tpr i{width:14px;height:14px;border-radius:50%;background:var(--line)}#tpr i.ok{background:var(--leaf)}#tpr i.now{background:var(--sun);transform:scale(1.3)}
-#tst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}#tst svg{width:34px;height:34px}
+#tpr,#zpr{display:flex;gap:6px;align-items:center}#tpr,#zpr i{width:14px;height:14px;border-radius:50%;background:var(--line)}#tpr,#zpr i.ok{background:var(--leaf)}#tpr,#zpr i.now{background:var(--sun);transform:scale(1.3)}
+#tst,#zst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}#tst,#zst svg{width:34px;height:34px}
 #tsp{position:absolute;left:12px;top:84px;z-index:3;width:var(--s);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}
 #tsp svg{width:58%;height:58%}
 #tz{position:absolute;top:calc(var(--s) + 96px);left:0;right:0;bottom:calc(var(--w) * .9);clip-path:inset(0 -50vw -100vh -50vw)}
@@ -510,6 +510,22 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #tbas .fox{display:block;width:62%;margin:0 auto -18%}
 #tbas>svg{display:block;width:100%}
 #fq.paused .tf{animation-play-state:paused}
+#zt{background:var(--bg);overflow:hidden;--s:max(56px,min(80px,10dvh))}
+#zt .bar{position:relative;z-index:3}
+#zbox{position:absolute;inset:calc(var(--s) + 92px) 12px 12px;display:grid;place-items:center}
+#zcv{position:relative;width:min(100%,calc(100dvh - var(--s) - 120px));aspect-ratio:1;max-height:100%;border-radius:28px;background:var(--card);box-shadow:0 6px 0 var(--line)}
+#zcv canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:28px;touch-action:none}
+#zsp,#zrs{position:absolute;top:calc(var(--s) + 14px);width:var(--s);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+#zsp{left:12px;background:var(--sun);box-shadow:0 7px 0 #d79b16}#zrs{right:12px;background:var(--card);box-shadow:0 6px 0 var(--line);color:var(--coral)}
+#zsp svg,#zrs svg{width:58%;height:58%}
+#zpg{position:absolute;left:calc(var(--s) + 30px);right:calc(var(--s) + 30px);top:calc(var(--s) + 14px + var(--s)/2 - 9px);height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+#zpg i{display:block;height:100%;width:0;background:var(--leaf);transition:width .15s}
+#zend{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#zend[hidden]{display:none}#zend h2{margin:0;font-size:56px;line-height:1}
+#zend .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}#zend .stars svg{width:44px;height:44px;animation:win .5s backwards}
+#zend .row{display:flex;gap:clamp(10px,3vw,20px)}#zend .rb{width:min(88px,20vw);height:min(88px,20vw)}#zend .rb svg{width:48px;height:48px}
+#zend .again{background:var(--leaf);box-shadow:0 5px 0 #138a66;color:#fff}
+@media(orientation:landscape){#zbox{inset:calc(var(--s) + 20px) 12px 12px calc(var(--s) + 30px)}#zcv{width:min(100%,calc(100dvh - var(--s) - 40px))}#zsp{top:calc(var(--s) + 20px)}#zrs{top:calc(var(--s) + 20px + var(--s) + 14px);right:auto;left:12px}#zsp{left:12px}#zpg{top:auto;left:calc(var(--s) + 30px);right:12px;bottom:auto;top:calc(var(--s)*.5 + 8px);display:none}}
 #tbend{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
 #tbend[hidden],#tlv[hidden]{display:none}
 #tlv{position:absolute;inset:76px 0 0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3dvh,24px);padding:8px 12px}
@@ -697,6 +713,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <button class="tile" id="loto" style="--c:var(--grape)" aria-label="Loto des sons"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="6" fill="#fff" stroke="#2a1f3d" stroke-width="3"/><g fill="#d9ccff"><rect x="11" y="11" width="7" height="7" rx="2"/><rect x="20.5" y="11" width="7" height="7" rx="2"/><rect x="30" y="11" width="7" height="7" rx="2"/><rect x="11" y="20.5" width="7" height="7" rx="2"/><rect x="30" y="20.5" width="7" height="7" rx="2"/><rect x="20.5" y="30" width="7" height="7" rx="2"/><rect x="30" y="30" width="7" height="7" rx="2"/></g><circle cx="24" cy="24" r="5" fill="#ff6b5b" stroke="#2a1f3d" stroke-width="2"/><circle cx="14.5" cy="33.5" r="5" fill="#20b486" stroke="#2a1f3d" stroke-width="2"/></svg></span>Loto des sons</button>
     <button class="tile" id="memo" style="--c:#8a5cf6" aria-label="Memory des lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="18" height="26" rx="4" fill="#8a5cf6" transform="rotate(-8 13 21)"/><circle cx="13" cy="21" r="4" fill="#ffc23a" transform="rotate(-8 13 21)"/><rect x="24" y="12" width="20" height="28" rx="4" fill="#fff" stroke="#2a1f3d" stroke-width="2.5" transform="rotate(7 34 26)"/><text x="34" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#2a1f3d" transform="rotate(7 34 26)">ب</text></svg></span><span>Memory</span></button>
     <button class="tile" id="kpt" style="--c:#20b486" aria-label="Chasse aux points"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22q0 12 16 12t16-12" fill="none" stroke="#2a1f3d" stroke-width="5" stroke-linecap="round"/><circle cx="19" cy="12" r="4" fill="#ff6b5b"/><circle cx="29" cy="12" r="4" fill="#ff6b5b"/><circle cx="24" cy="42" r="4" fill="#ff6b5b" opacity=".35"/></svg></span><span>Chasse aux points</span></button>
+    <button class="tile" id="trace" style="--c:#ff7a3d" aria-label="Trace la lettre"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c8-18 22-18 32-4" fill="none" stroke="#ff7a3d" stroke-width="6" stroke-linecap="round"/><path d="M8 34c8-18 22-18 32-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="8" cy="34" r="4" fill="#20b486"/><path d="M36 8l6 6-18 18-8 2 2-8z" fill="#ffc23a" stroke="#d79b16" stroke-width="2" stroke-linejoin="round"/></svg></span><span>Trace la lettre</span></button>
     <button class="tile" id="vrai" style="--c:#5b6ee1" aria-label="Vrai ou faux"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="24" r="11" fill="#20b486"/><path d="M9 24l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="24" r="11" fill="#ff6b5b"/><path d="M30 20l8 8M38 20l-8 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span><span>Vrai ou faux</span></button>
   </div>
 </section>
@@ -905,6 +922,27 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     </div>
   </div>
 </section>
+<section class="ov" id="zt" hidden aria-label="Trace la lettre">
+  <div class="bar" style="align-items:center">
+    <span class="bl2"><button class="rb" id="zcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="zt" aria-label="Comment on joue ?"><b>?</b></button></span>
+    <div id="zpr" aria-hidden="true"></div>
+    <div id="zst" aria-live="polite"></div>
+  </div>
+  <button id="zsp" aria-label="Réécouter la lettre"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button id="zrs" aria-label="Effacer et recommencer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div id="zpg" aria-hidden="true"><i></i></div>
+  <div id="zbox"><div id="zcv"><canvas id="zg"></canvas><canvas id="zu"></canvas></div></div>
+  <div id="zend" hidden>
+    <h2>Bravo !</h2>
+    <div class="stars" id="zsts"></div>
+    <div class="row">
+      <button class="rb" id="zhm" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
+      <button class="rb" id="zlb" aria-label="Choisir un niveau"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="7" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="6" cy="16" r="2.6"/><circle cx="12" cy="16" r="2.6"/><circle cx="18" cy="16" r="2.6"/></g></svg></button>
+      <button class="rb again" id="zag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="rb again" id="znx" aria-label="Niveau suivant"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
 <section class="ov" id="fq" hidden aria-label="Lettres qui tombent">
   <div class="bar" style="align-items:center">
     <span class="bl2"><button class="rb" id="tcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="fq" aria-label="Comment on joue ?"><b>?</b></button></span>
@@ -1040,7 +1078,8 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
- {v:"0.30",d:"15 décembre 2026",n:["Construis le mot passe à 3 difficultés de 10 niveaux : Facile (lettres qui manquent), Moyen (mots de 3 puis 4 lettres), Difficile (voyelles, lettres et voyelles, puis dictée sans image).","Chaque niveau donne jusqu'à 3 étoiles ; 6 mots réussis du premier coup sur 10 ouvrent le niveau suivant."]},
+ {v:"0.31",d:"15 décembre 2026",n:["Construis le mot passe à 3 difficultés de 10 niveaux : Facile (lettres qui manquent), Moyen (mots de 3 puis 4 lettres), Difficile (voyelles, lettres et voyelles, puis dictée sans image).","Chaque niveau donne jusqu'à 3 étoiles ; 6 mots réussis du premier coup sur 10 ouvrent le niveau suivant."]},
+ {v:"0.30",d:"15 décembre 2026",n:["Nouveau jeu « Trace la lettre » : suis la lettre du doigt, une barre verte se remplit, le renard te félicite.","3 difficultés × 10 niveaux : modèle bien visible (Facile), pâle (Moyen), puis qui disparaît (Difficile)."]},
  {v:"0.29",d:"15 décembre 2026",n:["Le chameau, nouveau guide des jeux : il apparaît à la fin de chaque partie pour encourager (et le dit à voix haute si les consignes vocales sont activées). Le renard reste le compagnon de l'aventure.","Coin des parents > Réglages : volume (doux, moyen, fort), vitesse de la voix (lente, normale, rapide), voix en français, et chameau guide activable."]},
  {v:"0.28.3",d:"15 décembre 2026",n:["C'était la lettre ث qui se prononçait « k » : son nom et ses syllabes ثَ ثِ ثُ ثْ passent par la voix de synthèse et sortent des jeux de syllabes en attendant un nouvel enregistrement. Les syllabes de ت reviennent dans les jeux."]},
  {v:"0.28.2",d:"15 décembre 2026",n:["Voyelle magique s'ouvre maintenant comme tous les autres jeux : sur l'écran des niveaux (Facile, Moyen, Difficile).", "Le jeu libre avec les voyelles reste disponible avec le bouton « Jouer librement avec les voyelles », sous Jouer."]},
@@ -1519,6 +1558,51 @@ $("tz").addEventListener("click",e=>{
 $("tsp").onclick=tSay;$("play6").onclick=()=>lvOpen("fq");$("tag").onclick=()=>tStart();$("tlb").onclick=()=>{const d=T?T.d+1:1;tClose();lvOpen("fq",d)};
 $("tnx").onclick=()=>T.n<10?tStart(T.d,T.n+1):tMenu(T.d+1);
 function tClose(){$("fq").hidden=true;refresh();T=null;vxStop();$("play6").focus()}
+/* v0.30 : jeu Trace la lettre — la lettre est un modèle (canvas), l'enfant la suit du doigt ; réussite = part de la lettre couverte */
+let Z=null;const ZW=4,ZPAR=[{cov:.58,out:.55,g:1},{cov:.62,out:.5,g:.35},{cov:.6,out:.5,g:0}];
+const zProg=()=>store.get("trace_prog",[1,0,0]),zBest=()=>store.get("trace_best",{});
+function zPar(d,n){const p=d===0?order.slice(0,4+2*n):d===1?order.slice(0,Math.min(28,10+2*n)):order;return{p,hide:d===2?(n>=5?0:.2):d===1?.35:1,br:[.15,.13,.12][d]-(n-1)*.002}}
+function zStart(d,n){if(d==null){d=Z.d;n=Z.n}const q=zPar(d,n);let t=shuf(q.p);while(t.length<ZW)t=t.concat(shuf(q.p));
+  Z={t:t.slice(0,ZW),d,n,q,i:0,first:0,miss:false,busy:false,st:0};$("zend").hidden=true;$("zt").hidden=false;zRound()}
+function zSize(){const r=$("zcv").getBoundingClientRect(),w=Math.max(120,Math.round(r.width)),dp=Math.min(2,devicePixelRatio||1);return{w,px:Math.round(w*dp)}}
+function zFont(px,l){return `800 ${Math.round(px*.78)}px "Baloo Bhaijaan 2","Noto Naskh Arabic","Geeza Pro",Arial,sans-serif`}
+function zDraw(l,a){const {px}=zSize(),c=$("zg"),x=c.getContext("2d");c.width=c.height=px;x.clearRect(0,0,px,px);x.font=zFont(px);x.textAlign="center";x.textBaseline="middle";x.direction="rtl";
+  x.globalAlpha=a;x.fillStyle=getComputedStyle($("zt")).getPropertyValue("--line")||"#ccc";x.fillStyle="#c9bfe0";x.fillText(l.lettre,px/2,px*.55);
+  x.globalAlpha=1;x.setLineDash([px*.02,px*.03]);x.lineWidth=px*.012;x.strokeStyle="#8a5cf6";if(a>0)x.strokeText(l.lettre,px/2,px*.55)}
+function zMask(l){const {px}=zSize(),S=96,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.font=zFont(S);x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText(l.lettre,S/2,S*.55);
+  const m=x.getImageData(0,0,S,S).data,d=document.createElement("canvas");d.width=d.height=S;const y=d.getContext("2d");y.font=zFont(S);y.textAlign="center";y.textBaseline="middle";y.direction="rtl";y.lineWidth=S*.1;y.lineJoin="round";y.fillText(l.lettre,S/2,S*.55);y.strokeText(l.lettre,S/2,S*.55);
+  return{S,m,dm:y.getImageData(0,0,S,S).data}}
+function zRound(){const l=Z.t[Z.i];Z.miss=false;Z.busy=false;Z.pts=[];Z.l=l;
+  $("zpr").innerHTML=Z.t.map((_,k)=>`<i class="${k<Z.i?"ok":k===Z.i?"now":""}"></i>`).join("");$("zst").innerHTML=STAR+Z.st;
+  requestAnimationFrame(()=>{const {px}=zSize(),u=$("zu");u.width=u.height=px;Z.mk=zMask(l);Z.ink=document.createElement("canvas");Z.ink.width=Z.ink.height=Z.mk.S;
+    zDraw(l,1);$("zpg").firstElementChild.style.width="0";clearTimeout(Z.tm);if(Z.q.hide<1)Z.tm=setTimeout(()=>{if(Z&&Z.l===l&&!Z.busy)zDraw(l,Z.q.hide)},2200);zSay()})}
+function zSay(){if(!Z)return;const l=Z.t[Z.i];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("zsp"))}
+function zClear(){if(!Z||Z.busy)return;const u=$("zu");u.getContext("2d").clearRect(0,0,u.width,u.height);Z.ink.getContext("2d").clearRect(0,0,Z.ink.width,Z.ink.height);Z.miss=true;Z.pts=[];zDraw(Z.l,1);$("zpg").firstElementChild.style.width="0";clearTimeout(Z.tm);if(Z.q.hide<1)Z.tm=setTimeout(()=>{if(Z&&!Z.busy)zDraw(Z.l,Z.q.hide)},2200)}
+function zEval(){const {S,m,dm}=Z.mk,id=Z.ink.getContext("2d").getImageData(0,0,S,S).data;let a=0,b=0,o=0,n=0;
+  for(let i=3;i<id.length;i+=4){const ink=id[i]>60,L=m[i]>60,D=dm[i]>60;if(L){a++;if(ink)b++}if(ink){n++;if(!D)o++}}
+  return{cov:a?b/a:0,out:n?o/n:0,n}}
+(()=>{let dn=false,lp=null;const u=$("zu");
+  const xy=e=>{const r=u.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  function seg(a,b){const w=Z.q.br,x=u.getContext("2d"),k=u.width,i=Z.ink.getContext("2d"),S=Z.ink.width;
+    for(const [c,sz,col] of [[x,k,"#ff7a3d"],[i,S,"#000"]]){c.strokeStyle=col;c.lineWidth=w*sz;c.lineCap=c.lineJoin="round";c.beginPath();c.moveTo(a[0]*sz,a[1]*sz);c.lineTo(b[0]*sz+.01,b[1]*sz);c.stroke()}}
+  function prog(){const r=zEval(),f=Math.min(1,r.cov/ZPAR[Z.d].cov);$("zpg").firstElementChild.style.width=Math.round(f*100)+"%";return r}
+  u.addEventListener("pointerdown",e=>{if(!Z||Z.busy)return;dn=true;u.setPointerCapture(e.pointerId);lp=xy(e);seg(lp,lp);if(Z.d===2&&Z.q.hide<1)zDraw(Z.l,Z.q.hide)});
+  u.addEventListener("pointermove",e=>{if(!dn||!Z||Z.busy)return;const p=xy(e);seg(lp,p);lp=p;prog()});
+  const up=()=>{if(!dn)return;dn=false;if(!Z||Z.busy)return;const r=prog();
+    if(r.cov>=ZPAR[Z.d].cov&&r.out<=ZPAR[Z.d].out){Z.busy=true;zDraw(Z.l,1);const l=Z.l;trk("L"+l.id,!Z.miss);if(!Z.miss)Z.first++;mark(l);Z.st++;chime();confetti($("zcv"));flyStar($("zcv"),"zst");try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}zSay();
+      setTimeout(()=>{if(Z)$("zst").innerHTML=STAR+Z.st},800);setTimeout(()=>{if(!Z||$("zt").hidden)return;Z.i++;Z.i<ZW?zRound():zEnd()},1800)}
+    else if(r.n>0&&r.out>ZPAR[Z.d].out){Z.miss=true;trkE("L"+Z.l.id,Z.l.id);u.classList.remove("no");void u.offsetWidth;setTimeout(()=>{if(Z&&!Z.busy)zClear()},450)}};
+  u.addEventListener("pointerup",up);u.addEventListener("pointercancel",up)})();
+function zEnd(){$("zpr").innerHTML=Z.t.map(()=>`<i class="ok"></i>`).join("");$("zend").hidden=false;
+  const sc=Z.first>=4?3:Z.first>=3?2:1;$("zsts").innerHTML=Array.from({length:sc},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
+  const u=zProg(),be=zBest(),k=Z.d+"-"+Z.n;be[k]=Math.max(be[k]||0,sc);store.set("trace_best",be);
+  if(Z.n<10)u[Z.d]=Math.max(u[Z.d],Z.n+1);else if(Z.d<2)u[Z.d+1]=Math.max(u[Z.d+1],1);store.set("trace_prog",u);
+  $("znx").hidden=!(Z.n<10||Z.d<2);chime();confetti($("zend"));$("znx").hidden?$("zag").focus():$("znx").focus()}
+$("trace").onclick=()=>lvOpen("zt");$("zsp").onclick=zSay;$("zrs").onclick=zClear;$("zag").onclick=()=>zStart();$("zlb").onclick=()=>{const d=Z?Z.d+1:1;zClose();lvOpen("zt",d)};
+$("znx").onclick=()=>Z.n<10?zStart(Z.d,Z.n+1):zStart(Z.d+1,1);
+function zClose(){$("zt").hidden=true;clearTimeout(Z&&Z.tm);refresh();Z=null;vxStop();$("trace").focus()}
+$("zcl").onclick=zClose;$("zhm").onclick=zClose;
+window.addEventListener("resize",()=>{if(Z&&!$("zt").hidden&&!Z.busy)zRound()});
 $("tcl").onclick=tClose;$("thm").onclick=tClose;
 /* jeu Voyelle magique (v0.9) : poser une voyelle sur la lettre change son son ; jeu libre + défi */
 const MOUTH={a:'<ellipse cx="40" cy="22" rx="22" ry="20" fill="currentColor"/><ellipse cx="40" cy="32" rx="12" ry="8" fill="#ff7a8a"/>',i:'<path d="M8 12q32 34 64 0z" fill="currentColor"/>',ou:'<circle cx="40" cy="23" r="13" fill="none" stroke="currentColor" stroke-width="8"/>',soukoun:'<path d="M18 23h44" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>',x:'<path d="M22 16q18 16 36 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>'};
@@ -1798,8 +1882,9 @@ const LVG={gm:{t:"Écoute et touche",ic:"play",go:()=>gStart()},bm:{t:"Ballons d
  fq:{t:"Lettres qui tombent",ic:"play6",pg:d=>{const u=tProg()[d-1],be=tBest();return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>be[(d-1)+"-"+(k+1)]||0)}},play:(d,n)=>tStart(d-1,n)},
  ym:{t:"Memory des lettres",ic:"memo",pg:d=>{const u=yProg()[d],b=store.get("memory_best",{});return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>b[d+"-"+(k+1)]||(k+1<u?1:0))}},play:(d,n)=>yStart(d,n)},
  pc:{t:"Chasse aux points",ic:"kpt",pg:d=>{const pg=kPg();return{o:Array.from({length:10},(_,k)=>kUnl((d-1)*10+k)),s:Array.from({length:10},(_,k)=>pg[(d-1)*10+k]||0)}},play:(d,n)=>{KD=d-1;kStart((d-1)*10+n-1)}},
- vf:{t:"Vrai ou faux",ic:"vrai",pg:d=>{const u=vfNv()[d-1],b=store.get("vf_best."+(PID||"-"),{});return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>b[d+"-"+(k+1)]||(k+1<u?1:0))}},play:(d,n)=>vfStart(d-1,n)},
- cm:{t:"Construis le mot",ic:"play3",go:()=>cStart()}};
+ vf:{t:"Vrai ou faux",ic:"vrai",pg:d=>{const u=vfNv()[d-1],b=store.get("vf_best."+(PID||"-"),{});return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>b[d+"-"+(k+1)]||(k+1<u?1:0))}},play:(d,n)=>vfStart(d-1,n)}};
+LVG.zt={t:"Trace la lettre",ic:"trace",pg:d=>{const u=zProg()[d-1],be=zBest();return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>be[(d-1)+"-"+(k+1)]||0)}},play:(d,n)=>zStart(d-1,n)};
+LVG.cm={t:"Construis le mot",ic:"play3",go:()=>cStart()};
 const lvKey=g=>"niv."+(PID||"x")+"."+g;
 function lvGet(g){const o=store.get(lvKey(g),null)||{};o.d=o.d||1;o.n=o.n||1;o.s=o.s||{};for(const d of [1,2,3])o.s[d]=o.s[d]||Array(10).fill(0);return o}
 const lvOpenTo=(o,d)=>{const i=o.s[d].indexOf(0);return i<0?10:i+1};
@@ -1918,6 +2003,7 @@ const HELP={
  ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()},
  pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}},
  vf:{t:"Vrai ou faux",ic:"vrai",l:["Choisis facile, moyen ou difficile : 10 niveaux dans chacun.","Regarde la lettre et écoute le son. C'est le même ? Touche le vert : vrai.","Pas le même ? Touche le rouge : faux."],say:()=>VF&&!VF.busy&&$("vfe").hidden&&vfSay()},
+ zt:{t:"Trace la lettre",ic:"trace",l:["Écoute bien la lettre.","Pose le doigt sur la lettre et suis-la, sans lever le doigt si tu peux.","La barre verte se remplit. Quand elle est pleine, bravo !","Le rond orange efface pour recommencer."],say:()=>zSay()},
  fq:{t:"Lettres qui tombent",ic:"play6",l:["Écoute bien la lettre.","Choisis Facile, Moyen ou Difficile, puis un niveau.","Touche le fruit qui a cette lettre : il tombe dans le panier du renard.","Pas de panique : les fruits retombent du ciel !"],say:()=>tSay()},
  lv:{t:"Choisis ton niveau",ic:"play",l:["Choisis Facile, Moyen ou Difficile.","Touche un niveau : les niveaux gagnés ont des étoiles.","Touche Jouer ! Gagne un niveau pour ouvrir le suivant."],say:()=>{}}};
 let H=null;
@@ -1940,7 +2026,7 @@ window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
 $("inst").onclick=async()=>{if(!ask)return;ask.prompt();try{await ask.userChoice}catch(e){}ask=null;$("inst").hidden=true};
 if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf fq lv".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
+  if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf fq zt lv".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
   if(!$("cv").hidden){if(e.key==="Escape")$("cvc").click();return}
   if(!$("pq").hidden){if(e.key==="Escape")$("pqc").click();return}
@@ -1955,6 +2041,7 @@ document.addEventListener("keydown",e=>{
   if(!$("vm").hidden){if(e.key==="Escape")vClose();else if(VM&&VM.libre&&e.key==="ArrowLeft")vLet(1);else if(VM&&VM.libre&&e.key==="ArrowRight")vLet(-1);return}
   if(!$("mm").hidden){if(e.key==="Escape")mClose();return}
   if(!$("fq").hidden){if(e.key==="Escape")tClose();return}
+  if(!$("zt").hidden){if(e.key==="Escape")zClose();return}
   if(!$("lm").hidden){if(e.key==="Escape")lClose();return}
   if(!$("ym").hidden){if(e.key==="Escape")yClose();return}
   if(!$("pc").hidden){if(e.key==="Escape")kClose();return}
@@ -2186,7 +2273,7 @@ Object.assign(HELP,{
 /* étapes */
 let ST=null,SQ=null;
 const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart(),lm:()=>lStart(),vf:()=>vfStart()};
-function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","fq","st","win","jx","vf","ov","pth","tr"].forEach(id=>$(id).hidden=true);vxStop();}
+function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","fq","zt","st","win","jx","vf","ov","pth","tr"].forEach(id=>$(id).hidden=true);vxStop();}
 function stGo(x){if(!PID)return pfOpen(true);const s=actStep(x);ST={x,s,a:0,ok:0,tot:0,L:[],W:[],nv:1};revDone=revDone||x.t==="r";stRun()}
 function stRun(){
   const a=ST.s.a[ST.a];hideAll();
@@ -2224,7 +2311,7 @@ function stItem(intro){
   if(t&&CA())fr(t,()=>stSnd());else if(t!=="")stSnd();
 }
 $("stq").onclick=()=>{if(SQ)fr(HELP.st.l[0],()=>stSnd())};
-if(location.hostname==="localhost")window.ABT={fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON};/* recette automatique seulement */
+if(location.hostname==="localhost")window.ABT={fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z};/* recette automatique seulement */
 function stSnd(){if(!SQ||$("st").hidden)return;const k=SQ.a.k,x=SQ.q[SQ.i];
   if(k==="dec"||k==="frm"){play(x.audio.lettre,NOMS_AR[x.id-1]);$("stl")&&bump($("stl"))}
   else if(k==="fat"){const a=SQ.a;play(x.audio.lettre,NOMS_AR[x.id-1]);setTimeout(()=>{if(SQ&&SQ.q[SQ.i]===x&&!$("st").hidden){play(x.audio.syllabes[a.v||"a"],x.lettre+VM_(SQ.a));bump($("sts"))}},1300)}
@@ -2264,9 +2351,9 @@ $("wmap").onclick=stQuit;
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)return;
   if(!$("tb").hidden)$("tb").hidden=true;else if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
-  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf fq lv".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
+  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf fq zt lv".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
 /* v0.27 : touche Retour du téléphone = écran précédent (comme Échap) ; sur l'écran principal, elle quitte */
-const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq mm lm pc ym vf hp nv cv pp lv".split(" ");
+const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf hp nv cv pp lv".split(" ");
 const atRoot=()=>SCR.every(i=>!$(i)||$(i).hidden);
 const guard=()=>{if(!atRoot()&&!(history.state&&history.state.ab))history.pushState({ab:1},"")};
 ["click","keyup"].forEach(t=>document.addEventListener(t,()=>setTimeout(guard),true));

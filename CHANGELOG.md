@@ -1,7 +1,11 @@
 # Nouveautés
 
-## v0.30 — 15 décembre 2026
+## v0.31 — 15 décembre 2026
 - Construis le mot : écran de choix commun, 3 difficultés × 10 niveaux. Facile : 1 lettre manquante (pointillé aux niveaux 1-3), puis 2. Moyen : mots de 3 lettres, puis de 4 lettres, lettres sœurs en piège. Difficile : voyelles seules (1-3), lettres puis voyelles (4-7), dictée sans image (8-10).
+
+## v0.30 — 15 décembre 2026
+- Nouveau jeu « Trace la lettre » : suis la lettre du doigt, une barre verte se remplit.
+- 3 difficultés × 10 niveaux : modèle visible (Facile), pâle (Moyen), puis qui disparaît (Difficile).
 
 ## v0.28.3 — 15 décembre 2026
 - C'était la lettre ث qui se prononçait « k » : son nom et ses syllabes ثَ ثِ ثُ ثْ passent par la voix de synthèse et sortent des jeux de syllabes en attendant un nouvel enregistrement. Les syllabes de ت reviennent dans les jeux.

@@ -261,7 +261,7 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Tuile Voyelle magique : écran des niveaux + bouton « Jouer librement avec les voyelles » ; Jouer lance le Défi au niveau choisi ; le bouton libre ouvre le jeu libre ; Défi (dans le jeu libre) rouvre l'écran des niveaux.
 ## v0.28.1 — ت sans « k » (15/12/2026)
 - [ ] Aucun fichier Antura de ت (lettre_03, syllabe_03_*) n'est joué : Ballons, Voyelle magique, Loto, Vrai ou faux, Vérifier les sons ne proposent pas ت avec voyelle ; la fiche ت passe par la synthèse.
-## v0.30 — Construis le mot : 3 difficultés × 10 niveaux (15/12/2026)
+## v0.31 — Construis le mot : 3 difficultés × 10 niveaux (15/12/2026)
 Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvre l'écran de choix commun.
 - [ ] La tuile ouvre l'écran de niveaux (Facile/Moyen/Difficile, 10 niveaux) ; Jouer lance le niveau choisi ; aide au premier Jouer.
 - [ ] Facile 1-5 : 1 case vide (pointillé en 1-3, 2 puis 3 lettres en trop) ; 6-10 : 2 cases vides, 3 en trop, lettre sœur dès 9.
