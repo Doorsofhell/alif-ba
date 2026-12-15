@@ -202,3 +202,11 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Facile 8 manches, lettres isolées, choix = la famille (ب ت ث puis ج ح خ, د ذ…) ; Moyen 10 manches + 1 intruse, début de mot dès le niveau 6 ; Difficile : début/milieu/fin (tatweel), ب ت ث ن ي ensemble, 4 choix en 2×2.
 - [ ] Fin : étoiles 3/2/1 à 90/75/60 % du premier coup (sinon « Encore un essai ! ») ; boutons Maison, Niveaux, Rejouer, Suivant ; niveau suivant ouvert seulement si ≥ 1 étoile ; difficulté suivante ouverte après le niveau 6 réussi (clé alifba.points_prog).
 - [ ] Sans défilement ni contenu coupé, choix ≥ 80 px : 360×640, 390×844, 844×390, 768×1024, 1200×800, 1366×650, clair et sombre.
+## v0.22 — Jeu « Vrai ou faux » (15/12/2026)
+- [ ] Jeux > tuile « Vrai ou faux » (indigo) : aide « ? » vocale+écrite au premier lancement, puis choix Facile / Moyen / Difficile (1, 2, 3 étoiles, niveau n/10, 10 points), sans débordement aux 6 tailles × clair/sombre.
+- [ ] Partie de 8 manches : lettre (ou syllabe) affichée, son dit (haut-parleur ou carte = réécouter) ; boutons vert ✓ / rouge ✗ ≥ 80 px ; moitié vrai, moitié faux.
+- [ ] Après la réponse : bonne = cadre vert, confettis, étoile ; mauvaise = carte qui tremble ; le bon bouton pulse, phrase écrite, puis la lettre affichée est redite.
+- [ ] Facile = lettres de familles différentes (pool 4 → 22 lettres) ; Moyen = 80 % lettres sœurs (12 → 28) ; Difficile = syllabes a/i (niv. 1-3), +ou (4-6), +soukoun (7-10), sons signalés exclus.
+- [ ] 6/8 du premier coup = niveau suivant, mémorisé par profil (alifba.vf_nv.<profil>) ; sinon « Encore un essai ! » ; Rejouer relance le niveau courant ; Maison / Échap revient à Jeux.
+- [ ] Les 7 autres jeux s'ouvrent et se ferment toujours depuis Jeux.
+- [ ] Chaque <section class="ov"> est fermée (autant de <section que de </section>) : Loto, Chasse aux points, Memory et Vrai ou faux s'ouvrent depuis Jeux.
