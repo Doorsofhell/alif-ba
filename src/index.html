@@ -365,7 +365,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 .go{background:var(--coral);color:#fff;font-weight:800;font-size:clamp(22px,6vw,30px);border-radius:28px;min-height:72px;box-shadow:0 6px 0 #c94a3d;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 22px}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 #c94a3d}
 .go b{font-size:1.2em;line-height:1.8;margin-top:-.2em}
-#nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--card);border-radius:24px;padding:6px;box-shadow:0 4px 0 var(--line)}
+#nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--card);border-radius:24px;padding:6px;box-shadow:0 4px 0 var(--line)}
 #nav button{min-height:56px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:15px;line-height:1.1;position:relative;color:var(--soft)}
 #nav button svg{width:26px;height:26px}#nav button.on{background:color-mix(in srgb,var(--coral) 14%,transparent);color:var(--coral)}
 #nav #par .ring{position:absolute;inset:0;width:100%;height:100%}
@@ -404,7 +404,18 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #bkc{position:absolute;top:12px;right:12px}#bkp img{width:min(220px,40dvh)}#bkp .ar{font-size:56px;line-height:1.8;font-weight:800;display:block}
 #pst{text-align:left;font-size:15px;line-height:1.5;margin-bottom:10px}#pst p{margin:4px 0}#pst .ar{font-size:20px;line-height:1}#pst .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 #pst button{background:var(--bg);border-radius:14px;padding:6px 12px;min-height:48px;font-weight:700;box-shadow:0 3px 0 var(--line)}#pst input{font:inherit;min-height:48px;border-radius:14px;border:2px solid var(--line);padding:0 10px;width:9em;background:var(--card);color:var(--ink)}
-#pst button.dz{color:#c0392b}#sn .box{max-width:640px;padding:14px 16px}#snc{position:absolute;top:10px;right:10px}#sn h2{margin:4px 0 4px}.snh{font-size:13px;margin:0 52px 6px 0;text-align:left}.snv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}.snv button{min-height:48px;padding:0 12px;border-radius:14px;background:var(--bg);font-weight:700}.snv button.on,#snf[aria-pressed=true]{background:var(--sky);color:#fff}#snf[aria-pressed=true]{background:#c0392b}#snl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;direction:rtl}#snl button{min-height:48px;border-radius:12px;background:var(--bg);font-size:26px;line-height:1.8;padding:0}#snl button.ko{background:#c0392b;color:#fff;text-decoration:line-through}#pst summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}#pst p{margin:2px 0}
+#pst button.dz{color:#c0392b}
+header .hlp{opacity:1;width:56px;height:56px}#jx .hlp{margin-right:10px}
+#tr .bar h2{flex:1;margin:0 8px;text-align:center}#trs{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px}#trs svg{width:34px;height:34px}
+#trb{flex:1;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:min(12px,1.6dvh);padding:0 max(16px,4vw) max(16px,2dvh);max-width:900px;width:100%;margin:0 auto}
+#trc{display:flex;flex-direction:column;gap:6px}.trk{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}.trk span{flex:none;width:42%;line-height:1.2}.trk i{flex:1;height:16px;border-radius:8px;background:var(--line);overflow:hidden}.trk i b{display:block;height:100%;background:var(--leaf);border-radius:8px}
+#trp{display:flex;gap:10px;justify-content:center}#trp button{flex:1;max-width:150px;background:var(--card);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:6px;display:flex;flex-direction:column;align-items:center;min-height:48px}
+#trp img{height:min(70px,9dvh)}#trp .ar{font-size:22px;line-height:1.8}#trp button.lk{color:var(--soft)}#trp button.lk svg{height:min(70px,9dvh);width:50px}
+#trl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px;direction:rtl;min-height:0}
+#trl button{position:relative;border-radius:14px;background:var(--card);color:var(--soft);opacity:.45;display:grid;place-items:center;min-height:0}#trl b{font-size:min(30px,4.6dvh);line-height:1.8}
+#trl .dv{opacity:1;color:var(--ink);box-shadow:0 3px 0 var(--line)}#trl .en{opacity:1;background:var(--sky);color:#fff}#trl .aq{opacity:1;background:var(--sun);color:#2a1f3d;box-shadow:0 3px 0 #d79b16}#trl .rv{opacity:1;background:var(--coral);color:#fff}
+@media(max-width:480px){#trl{grid-template-columns:repeat(6,minmax(0,1fr))}}#trl .aq svg{position:absolute;top:-4px;right:-4px;width:18px;height:18px}
+@media(orientation:landscape) and (max-height:600px){#trb{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr)}#trc{grid-area:1/1}#trp{grid-area:2/1;align-items:start}#trl{grid-area:1/2/3/3}#nav button{min-height:48px}}#sn .box{max-width:640px;padding:14px 16px}#snc{position:absolute;top:10px;right:10px}#sn h2{margin:4px 0 4px}.snh{font-size:13px;margin:0 52px 6px 0;text-align:left}.snv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}.snv button{min-height:48px;padding:0 12px;border-radius:14px;background:var(--bg);font-weight:700}.snv button.on,#snf[aria-pressed=true]{background:var(--sky);color:#fff}#snf[aria-pressed=true]{background:#c0392b}#snl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;direction:rtl}#snl button{min-height:48px;border-radius:12px;background:var(--bg);font-size:26px;line-height:1.8;padding:0}#snl button.ko{background:#c0392b;color:#fff;text-decoration:line-through}#pst summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}#pst p{margin:2px 0}
 @media(orientation:landscape) and (max-height:600px){
 header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:48px}.av{width:38px;height:38px}
 #home{grid-template-columns:minmax(0,1fr) clamp(190px,26vw,260px);grid-template-rows:auto minmax(0,1fr)}#chap{grid-area:1/1}#map{grid-area:2/1}#hbot{grid-area:1/2/3/3;align-content:end}
@@ -420,6 +431,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <header>
   <h1><span class="ar" lang="ar">أَلِف بَاء</span></h1>
   <span class="sp"></span>
+<button class="rb hlp" data-h="home" aria-label="Aide"><b>?</b></button>
   <button class="pch" id="prof" aria-label="Changer d'enfant"><span class="av" id="pav"></span><span id="pnm"></span></button>
 </header>
 <main id="home">
@@ -427,11 +439,11 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
   <div id="map"><svg id="mpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="nodes"></div></div>
   <div id="hbot">
     <button class="go" id="cont"><b class="ar" lang="ar" dir="rtl" id="contl"></b><span id="contt">Continuer</span></button>
-    <nav id="nav"><button id="nvp" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c5 0 3-6 8-6s3-7 8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="4" cy="19" r="2.6" fill="currentColor"/><path d="M18 3v6l4-2z" fill="#ff6b5b"/></svg><span>Parcours</span></button><button id="nvj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#2f8cff"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#20b486"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#8a5cf6"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#ffc23a"/></svg><span>Jeux</span></button><button id="par" aria-label="Coin des parents : garder le doigt appuyé 2 secondes"><svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor"/><path d="M2 20c0-4 3-6.5 6-6.5s6 2.5 6 6.5zM13 20c0-3 1.5-5 3.5-5s4.5 2 4.5 5z" fill="currentColor"/></svg><span>Parents</span></button></nav>
+    <nav id="nav"><button id="nvp" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c5 0 3-6 8-6s3-7 8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="4" cy="19" r="2.6" fill="currentColor"/><path d="M18 3v6l4-2z" fill="#ff6b5b"/></svg><span>Parcours</span></button><button id="nvj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#2f8cff"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#20b486"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#8a5cf6"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#ffc23a"/></svg><span>Jeux</span></button><button id="nvt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.5 11h-11z" fill="#ffc23a"/><path d="M4 6h16v3H4z" fill="#ff6b5b"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0" fill="none" stroke="#ff6b5b" stroke-width="2"/><path d="M12 6v14" stroke="#fff" stroke-width="2"/></svg><span>Trésors</span></button><button id="par" aria-label="Coin des parents : garder le doigt appuyé 2 secondes"><svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor"/><path d="M2 20c0-4 3-6.5 6-6.5s6 2.5 6 6.5zM13 20c0-3 1.5-5 3.5-5s4.5 2 4.5 5z" fill="currentColor"/></svg><span>Parents</span></button></nav>
   </div>
 </main>
 <section class="ov" id="jx" hidden aria-label="Jeux">
-  <div class="bar" style="align-items:center"><button class="rb" id="jxh" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><h2 class="jt">Jeux</h2><button class="say" id="hsay" aria-label="Écouter la consigne"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="bar" style="align-items:center"><button class="rb" id="jxh" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><h2 class="jt">Jeux</h2><button class="rb hlp" data-h="jx" aria-label="Aide"><b>?</b></button><button class="say" id="hsay" aria-label="Écouter la consigne"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div class="tiles">
     <button class="tile" id="lets" style="--c:var(--leaf)" aria-label="Mes lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40c10 0 6-12 14-12s6-12 14-12" fill="none" stroke="#20b486" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="10" cy="40" r="5" fill="#20b486"/><circle cx="24" cy="28" r="5" fill="#2f8cff"/><circle cx="38" cy="12" r="5" fill="#ffc23a"/></svg></span><span>Mes lettres</span></button>
     <button class="tile" id="play" style="--c:var(--sky)" aria-label="Écoute et touche"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20a10 10 0 0120 0c0 6-6 8-6 14a6 6 0 01-11 3" fill="none" stroke="#ff6b5b" stroke-width="4.5" stroke-linecap="round"/><path d="M20 20a4 4 0 018 0c0 3-3 3-3 6" fill="none" stroke="#ff6b5b" stroke-width="4" stroke-linecap="round"/></svg></span><span>Écoute et touche</span></button>
@@ -444,13 +456,13 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 </section>
 
 <section class="ov" id="pth" hidden aria-label="Mes lettres">
-  <div class="bar"><button class="rb home" id="pcl" aria-label="Maison"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="say" id="psay" aria-label="Écouter la consigne"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="bar"><button class="rb home" id="pcl" aria-label="Maison"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="pth" aria-label="Aide"><b>?</b></button><button class="say" id="psay" aria-label="Écouter la consigne"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div id="lvs"></div>
 </section>
 
 <section class="ov" id="ov" hidden aria-label="Lettre">
   <div class="bar">
-    <span style="display:flex;gap:12px"><button class="rb home" id="cl" aria-label="Maison"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb" id="cpth" aria-label="Mes lettres"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="18" r="3"/><circle cx="12" cy="10" r="3"/><circle cx="18" cy="4" r="3"/></g></svg></button></span>
+    <span style="display:flex;gap:12px"><button class="rb home" id="cl" aria-label="Maison"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="ov" aria-label="Aide"><b>?</b></button><button class="rb" id="cpth" aria-label="Mes lettres"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="18" r="3"/><circle cx="12" cy="10" r="3"/><circle cx="18" cy="4" r="3"/></g></svg></button></span>
     <span style="display:flex;gap:12px">
       <button class="rb" id="nx" aria-label="Lettre suivante"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="rb" id="pv" aria-label="Lettre précédente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -486,6 +498,10 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 </section>
 
 
+<section class="ov" id="tr" hidden aria-label="Mes trésors">
+  <div class="bar" style="align-items:center"><span class="bl2"><button class="rb" id="trh" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="tr" aria-label="Aide"><b>?</b></button></span><h2 class="jt">Mes trésors</h2><span id="trs"></span></div>
+  <div id="trb"><div id="trc"></div><div id="trp"></div><div id="trl"></div></div>
+</section>
 <section class="ov" id="st" hidden aria-label="Une petite étape">
   <div class="bar" style="align-items:center"><span class="bl2"><button class="rb" id="stcl" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg></button><button class="rb hlp" data-h="st" aria-label="Comment on joue ?"><b>?</b></button></span><div id="stpr" aria-hidden="true"></div><span id="stn"></span></div>
   <p id="stq"></p>
@@ -500,7 +516,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <div id="wpg" hidden></div>
     <div id="wnx"></div>
     <button class="go" id="wgo">Continuer</button>
-    <div class="row"><button class="rb" id="wre" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rb" id="wmap" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg></button></div>
+    <div class="row"><button class="rb hlp" data-h="win" aria-label="Aide"><b>?</b></button><button class="rb" id="wre" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rb" id="wmap" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg></button></div>
   </div>
 </section>
 <div id="sn" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="snt"><div class="box"><button class="rb" id="snc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><h2 id="snt">Vérifier les sons</h2><p class="snh">Touchez pour écouter. Si un son est faux, activez « Signaler » puis touchez-le : il ne sera plus utilisé dans les exercices notés.</p><div class="snv"><button id="snv0" class="on">Soukoun</button><button id="snv1">Fatha</button><button id="snv2">Kasra</button><button id="snv3">Damma</button><button id="snf" aria-pressed="false">Signaler</button></div><div id="snl"></div></div></div>
@@ -649,6 +665,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.14",d:"15 décembre 2026",n:["Nouveau coin « Mes trésors » (onglet Trésors) : étoiles gagnées, étapes réussies par chapitre, pages du petit livre et toutes les lettres colorées selon ce que l'enfant sait déjà.", "Un bouton « ? » sur toutes les pages : il lit l'aide à voix haute et l'affiche par écrit.", "Coin des parents : option « Consignes lues automatiquement » (désactivée par défaut) ; l'aide reste disponible avec « ? »."]},
  {v:"0.13",d:"15 décembre 2026",n:["Nouveau chapitre « L'atelier des mots » en 5 étapes : les lettres ك et ز, soukoun (le petit rond qui se tait), le défi des 4 signes, puis assembler et lire كَلْب et مَوْز.", "Coin des parents : nouvelle page « Vérifier les sons » pour écouter chaque syllabe et signaler un son faux ; il n'est alors plus utilisé dans les exercices notés."]},
  {v:"0.12",d:"15 décembre 2026",n:["Nouveau chapitre « Le village des voyelles » en 6 étapes : kasra (le petit trait dessous), damma (le petit rond), le défi des voyelles, les lettres د ر و, les lettres qui ne donnent pas la main, puis lire وَلَد.", "Le parcours passe tout seul d'un chapitre à l'autre ; chaque chapitre a sa page dans le petit livre.", "Ballons de syllabes et Voyelle magique servent maintenant aussi dans les étapes, avec seulement les voyelles déjà apprises.", "Conseils de prononciation plus clairs pour ح ص ض ع ; ضِرْس est traduit « molaire »."]},
  {v:"0.11",d:"15 décembre 2026",n:["Nouvelle aventure : l'accueil devient une carte « Le jardin des lettres » en 7 étapes, avec l'étape du moment qui brille (« À toi ! ») et le renard compagnon.", "Un seul gros bouton Commencer puis Continuer choisit la bonne activité : étape suivante, consolidation si c'était difficile, ou petite révision des lettres à revoir.", "Chapitre 1 : ب م ل ج, le petit trait fatha, les formes des lettres qui se donnent la main, puis on assemble et on lit جَمَل et جَبَل en choisissant le bon dessin.", "Les jeux s'enchaînent tout seuls dans chaque étape ; écran de réussite avec le prénom, des étoiles selon le résultat et la suite proposée.", "Profils Amir et Iyed (en haut à droite), chacun avec sa progression.", "Un bouton Jeux ouvre tous les jeux libres ; Construis le mot se joue aussi en touchant les lettres.", "Coin des parents : découvertes, acquis, lettres à revoir, aides, confusions, sons non joués, ajout d'un enfant, effacement protégé."]},
@@ -703,6 +720,8 @@ function say(t){
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=ar?ar.lang:"ar-SA";if(ar)u.voice=ar;u.rate=.75;speechSynthesis.speak(u)}catch(e){}
 }
 /* consignes vocales en français (voix du navigateur) */
+const CA=()=>store.get("consignes_auto",false);
+function sayC(t){if(CA())sayFr(t)}
 function sayFr(t){
   if(!hasTTS)return;
   try{if(snd){snd.pause();snd=null}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}
@@ -742,8 +761,8 @@ $("car").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.stopPropagatio
 $("wnx").onclick=()=>goWord(wk+1);$("wpv").onclick=()=>goWord(wk-1);
 function open(i){$("ov").hidden=false;show(i);$("bl").focus({preventScroll:true})}
 function close(){$("ov").hidden=true;if(hasTTS)speechSynthesis.cancel();refresh();($("pth").hidden?$("cont"):document.querySelector(`.t[data-i="${cur}"]`))?.focus()}
-function goHome(){$("ov").hidden=true;$("pth").hidden=true;refresh();sayFr(SAY_HOME);$("cont").focus()}
-function openPath(){$("ov").hidden=true;$("pth").hidden=false;refresh();sayFr(SAY_PATH);const n=document.querySelector(".t.next");n?.scrollIntoView({block:"center"});n?.focus({preventScroll:true})}
+function goHome(){$("ov").hidden=true;$("pth").hidden=true;refresh();sayC(SAY_HOME);$("cont").focus()}
+function openPath(){$("ov").hidden=true;$("pth").hidden=false;refresh();sayC(SAY_PATH);const n=document.querySelector(".t.next");n?.scrollIntoView({block:"center"});n?.focus({preventScroll:true})}
 
 $("lvs").addEventListener("click",e=>{const b=e.target.closest(".t");if(b)open(+b.dataset.i)});
 $("bl").onclick=playLetter;
@@ -1107,14 +1126,14 @@ const HELP={
  vm:{t:"Voyelle magique",ic:"play5",l:["Pose une voyelle de couleur sur la lettre.","Écoute : le son change à chaque voyelle !","Touche Défi pour trouver le son que dit la voix."],say:()=>vSay()},
  mm:{t:"La maison des lettres",ic:"mais",l:["Écoute bien la lettre.","Touche la maison qui a cette lettre sur sa porte.","Le bonhomme y va tout seul !"],say:()=>M&&mSay()}};
 let H=null;
-function helpOpen(g){
+function helpOpen(g,quiet){
   H=g;const h=HELP[g];$("hpi").innerHTML=document.querySelector(`#${h.ic} .pic`)?.innerHTML||"";
   $("hpt").textContent=h.t;$("hpl").innerHTML=h.l.map((t,k)=>`<li><i>${k+1}</i><span>${esc(t)}</span></li>`).join("");
-  $(g).classList.add("paused");$("hp").hidden=false;$("hpc").focus();helpSay();
+  $(g).classList.add("paused");$("hp").hidden=false;$("hpc").focus();if(!quiet)helpSay();
 }
 function helpSay(){if(H)sayFr(HELP[H].t+". "+HELP[H].l.join(" "))}
 function helpClose(){if(!H)return;const g=H;H=null;$("hp").hidden=true;$(g).classList.remove("paused");if(hasTTS)speechSynthesis.cancel();if(!$(g).hidden){HELP[g].say();$(g).querySelector(".hlp")?.focus()}}
-function helpFirst(g){const vu=store.get("aide_vue",[]);if(!vu.includes(g)){vu.push(g);store.set("aide_vue",vu);helpOpen(g)}}
+function helpFirst(g){const vu=store.get("aide_vue",[]);if(!vu.includes(g)){vu.push(g);store.set("aide_vue",vu);helpOpen(g,!CA())}}
 document.querySelectorAll(".hlp").forEach(b=>b.onclick=()=>helpOpen(b.dataset.h));
 $("hps").innerHTML=$("hsay").innerHTML;$("hps").onclick=helpSay;$("hpc").onclick=helpClose;
 $("hp").onclick=e=>{if(e.target.id==="hp")helpClose()};
@@ -1230,11 +1249,11 @@ $("nodes").addEventListener("click",e=>{const b=e.target.closest(".nd");if(!b)re
   else{bump(b);sayFr("Cette étape viendra bientôt. Commence par celle qui brille !")}});
 $("chp").onclick=()=>{CHI=Math.max(0,CHI-1);renderMap()};$("chn").onclick=()=>{CHI=Math.min(CHAP.length-1,CHI+1);renderMap();if(CHAP[CHI].soon)sayFr("Ce chapitre arrive bientôt !")};
 $("cont").onclick=()=>{if(!PID)return pfOpen(true);stGo(nextAct())};
-$("nvj").onclick=()=>{$("jx").hidden=false;sayFr(SAY_HOME);$("jxh").focus()};
+$("nvj").onclick=()=>{$("jx").hidden=false;sayC(SAY_HOME);$("jxh").focus()};
 $("jxh").onclick=()=>{$("jx").hidden=true;renderMap();$("nvj").focus()};
-$("nvp").onclick=()=>{CHI=nextAct().c;renderMap();sayFr("Voici ton aventure. Touche Continuer !")};
+$("nvp").onclick=()=>{CHI=nextAct().c;renderMap();sayC("Voici ton aventure. Touche Continuer !")};
 /* profils */
-function pfOpen(go){$("pfl").innerHTML=PRO.map(x=>`<button data-id="${esc(x.id)}">${avatar(x)}<span>${esc(x.nom)}</span></button>`).join("");$("pf").hidden=false;$("pf").dataset.go=go?1:"";sayFr("Qui joue ?");$("pfl").firstChild?.focus()}
+function pfOpen(go){$("pfl").innerHTML=PRO.map(x=>`<button data-id="${esc(x.id)}">${avatar(x)}<span>${esc(x.nom)}</span></button>`).join("");$("pf").hidden=false;$("pf").dataset.go=go?1:"";sayC("Qui joue ?");$("pfl").firstChild?.focus()}
 $("pfl").onclick=e=>{const b=e.target.closest("button");if(!b)return;PID=b.dataset.id;store.set("profil",PID);loadP();revDone=false;$("pf").hidden=true;CHI=nextAct().c;renderMap();
   const x=prof();sayFr("Bonjour "+x.nom+" !");if($("pf").dataset.go)setTimeout(()=>stGo(nextAct()),900);if(!$("pp").hidden)ppFill()};
 $("pf").onclick=e=>{if(e.target.id==="pf"&&PID)$("pf").hidden=true};
@@ -1252,8 +1271,8 @@ function ppFill(){const x=prof();if(!x||!P){$("pst").innerHTML=`<p>Aucun enfant 
 <p>Découvertes : ${vu.join(" ")||"–"}<br>En entraînement : ${by.entrainement.join(" ")||"–"}<br>Acquises : ${by.acquis.join(" ")||"–"}<br>À revoir : ${by.revoir.join(" ")||"–"}</p>
 <p>Réussites avec aide : ${P.aide} · Confusions : ${cf||"–"} · Sons non joués : ${P.son}</p>
 <details><summary>Règles du suivi</summary><p style="font-size:13px;color:var(--soft)">Règle actuelle (simple et réglable, non validée scientifiquement) : une lettre est « acquise » après 3 réussites sans aide, sur au moins 2 jours. Une erreur sur une lettre acquise la remet « à revoir ». Les étoiles sont une récompense de jeu, pas une mesure de maîtrise.</p></details>
-<div class="r"><button id="psn">Vérifier les sons</button><button id="pch">Changer d'enfant</button><input id="pnew" placeholder="Prénom" maxlength="16" aria-label="Prénom du nouvel enfant"><button id="padd">Ajouter</button><button id="prz" class="dz">Effacer la progression de ${esc(x.nom)}</button></div>`;
-  $("pch").onclick=()=>pfOpen(false);$("psn").onclick=snOpen;
+<div class="r"><button id="pca" aria-pressed="${CA()}">Consignes lues automatiquement : ${CA()?"oui":"non"}</button><button id="psn">Vérifier les sons</button><button id="pch">Changer d'enfant</button><input id="pnew" placeholder="Prénom" maxlength="16" aria-label="Prénom du nouvel enfant"><button id="padd">Ajouter</button><button id="prz" class="dz">Effacer la progression de ${esc(x.nom)}</button></div>`;
+  $("pch").onclick=()=>pfOpen(false);$("psn").onclick=snOpen;$("pca").onclick=()=>{store.set("consignes_auto",!CA());ppFill()};
   $("padd").onclick=()=>{const n=$("pnew").value.trim();if(!n)return $("pnew").focus();let id=n.toLowerCase().replace(/[^a-z0-9]/g,"")||"e";while(PRO.some(p=>p.id===id))id+="1";PRO.push({id,nom:n,c:PRO.length});store.set("profils",PRO);$("pnew").value="";pfOpen(false)};
   let arm=0;$("prz").onclick=()=>{if(!arm){arm=1;$("prz").textContent="Toucher encore pour confirmer";setTimeout(()=>{arm=0;$("prz")&&($("prz").textContent="Effacer la progression de "+x.nom)},4000);return}
     try{localStorage.removeItem("alifba.p."+PID)}catch(e){}loadP();renderMap();ppFill()};
@@ -1268,10 +1287,27 @@ $("snl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=VOY
 [0,1,2,3].forEach(k=>$("snv"+k).onclick=()=>{SNV=k;snDraw()});
 $("snf").onclick=()=>$("snf").setAttribute("aria-pressed",$("snf").getAttribute("aria-pressed")==="true"?"false":"true");
 $("snc").onclick=()=>{$("sn").hidden=true};
+/* coin des trésors (enfant) */
+function trOpen(){const x=prof();$("tr").hidden=false;
+  const stars=P?Object.values(P.s).reduce((a,q)=>a+(q.st||0),0):0;$("trs").innerHTML=STAR+stars;
+  $("trc").innerHTML=PLAY.map((c,k)=>{const n=c.s.filter((_,i)=>sDone(i,k)).length;return `<div class="trk"><span>${esc(c.t)}</span><i role="img" aria-label="${n} sur ${c.s.length}"><b style="width:${100*n/c.s.length}%"></b></i></div>`}).join("");
+  $("trp").innerHTML=PLAY.map((c,k)=>cDone(k)?`<button data-c="${k}" aria-label="Page : ${esc(c.page.fr)}"><img src="${esc(c.page.img)}" alt=""><span class="ar" lang="ar" dir="rtl">${esc(c.page.w)}</span></button>`:`<button class="lk" data-c="${k}" aria-label="Page fermée">${BOOK}</button>`).join("");
+  $("trl").innerHTML=order.map(l=>{const s=P?stat(P.it["L"+l.id]):"",cl=s==="acquis"?"aq":s==="revoir"?"rv":s?"en":P&&P.vu.includes(l.id)?"dv":"";return `<button class="${cl}" data-id="${l.id}" aria-label="${esc(l.nom)}"><b class="ar" lang="ar">${esc(l.lettre)}</b>${cl==="aq"?STAR:""}</button>`}).join("");
+  sayC(x?"Voici tes trésors, "+x.nom+" !":"Voici tes trésors !");$("trh").focus()}
+$("nvt").onclick=trOpen;$("trh").onclick=()=>{$("tr").hidden=true;$("nvt").focus()};
+$("trp").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("lk")){bump(b);sayFr("Termine le chapitre pour gagner cette page !");return}CHI=+b.dataset.c;openBook()};
+$("trl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const l=byId[+b.dataset.id];play(l.audio.lettre,NOMS_AR[l.id-1]);bump(b)};
+Object.assign(HELP,{
+ home:{t:"Mon aventure",ic:"nvp",l:["Touche le gros bouton Continuer pour jouer l'étape qui t'attend.","L'étape qui brille avec le drapeau « À toi ! » est la tienne.","Jeux : tous les jeux libres. Trésors : tes étoiles, tes lettres et ton petit livre."],say:()=>{}},
+ jx:{t:"Les jeux",ic:"nvj",l:["Touche une image pour lancer un jeu.","La maison te ramène à ton aventure."],say:()=>{}},
+ pth:{t:"Mes lettres",ic:"lets",l:["Touche une lettre pour l'écouter et voir ses mots.","Celle qui brille est la prochaine à découvrir."],say:()=>{}},
+ ov:{t:"Une lettre",ic:"lets",l:["Touche la grande lettre pour entendre son nom.","Fais glisser les images pour entendre d'autres mots.","Les flèches changent de lettre."],say:()=>{}},
+ win:{t:"Bravo !",ic:"nvt",l:["Continuer : l'activité suivante.","La flèche ronde : rejouer cette étape.","La carte : revenir à ton aventure."],say:()=>{}},
+ tr:{t:"Mes trésors",ic:"nvt",l:["Les barres montrent tes étapes réussies.","Touche une page pour lire ton petit livre.","Lettres en jaune avec une étoile : tu les connais bien. En bleu : tu t'entraînes. En rouge : à revoir."],say:()=>{}}});
 /* étapes */
 let ST=null,SQ=null;
 const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart()};
-function hideAll(){["gm","bm","cm","am","vm","mm","st","win","jx","ov","pth"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
+function hideAll(){["gm","bm","cm","am","vm","mm","st","win","jx","ov","pth","tr"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
 function stGo(x){if(!PID)return pfOpen(true);const s=actStep(x);ST={x,s,a:0,ok:0,tot:0,L:[],W:[],nv:1};revDone=revDone||x.t==="r";stRun()}
 function stRun(){
   const a=ST.s.a[ST.a];hideAll();
@@ -1306,7 +1342,7 @@ function stItem(intro){
   $("stz").innerHTML=h;
   if(k==="frm"&&!calm()){let j=0;clearInterval(SQ.tm);SQ.tm=setInterval(()=>{const bs=$("stz").querySelectorAll(".frm button");if(!bs.length||$("st").hidden)return clearInterval(SQ.tm);bs.forEach((b,n)=>b.classList.toggle("on",n===j%4));j++},800)}
   const t=intro?FR[a.v&&a.v!=="a"?a.v:k]:k==="lis"?"":null;
-  if(t)fr(t,()=>stSnd());else if(t===null)stSnd();
+  if(t&&CA())fr(t,()=>stSnd());else if(t!=="")stSnd();
 }
 function stSnd(){if(!SQ||$("st").hidden)return;const k=SQ.a.k,x=SQ.q[SQ.i];
   if(k==="dec"||k==="frm"){play(x.audio.lettre,NOMS_AR[x.id-1]);$("stl")&&bump($("stl"))}
@@ -1337,13 +1373,13 @@ function stWin(){
   $("wpg").hidden=!pg;if(pg)$("wpg").innerHTML=`<img src="${esc(pg.img)}" alt=""><span>Nouvelle page dans ton petit livre !</span>`;
   const nx=nextAct(),na=actStep(nx);ST.nx=nx;CHI=nx.c;
   $("wnx").innerHTML=`<span>Ensuite :</span><b class="ar" lang="ar" dir="rtl">${esc(na.ic)}</b><span>${esc(na.n)}</span>`;
-  $("win").hidden=false;if(!calm())setTimeout(()=>confetti($("wt")),100);chime();fr("Bravo "+nm+" ! "+msg);$("wgo").focus();
+  $("win").hidden=false;if(!calm())setTimeout(()=>confetti($("wt")),100);chime();if(CA())fr("Bravo "+nm+" ! "+msg);$("wgo").focus();
 }
 $("wgo").onclick=()=>{const nx=ST&&ST.nx;if(!nx)return stQuit();stGo(nx)};
 $("wre").onclick=()=>{if(ST)stGo(ST.x)};
 $("wmap").onclick=stQuit;
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
-  if(!$("sn").hidden)$("sn").hidden=true;else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
+  if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
   else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
 CHI=nextAct().c;renderMap();
