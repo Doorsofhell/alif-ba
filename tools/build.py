@@ -25,7 +25,7 @@ shutil.copy(root / "src/manifest.webmanifest", dist)
 pre = ["./", "./index.html", "./manifest.webmanifest", "./fonts/BalooBhaijaan2-variable.ttf"]
 pre += ["./icons/" + p.name for p in sorted((dist / "icons").iterdir())]
 for l in keep["lettres"]:
-    for f in (l["audio"]["lettre"], l["audio"]["mot"], l["mot"].get("image"), *[m["image"] for m in l["mots_plus"]]):
+    for f in (l["audio"]["lettre"], l["audio"]["mot"], l["mot"].get("image"), *[m["image"] for m in l["mots_plus"]], *[m.get("audio") for m in l["mots_plus"]]):
         if f:
             assert (dist / f).exists(), f"fichier manquant : {f}"
             pre.append("./" + f)

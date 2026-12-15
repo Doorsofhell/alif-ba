@@ -5,6 +5,9 @@ Enregistrements issus du jeu **Antura and the Letters** (https://github.com/vgwb
 © TH Köln / Cologne Game Lab, Video Games Without Borders & Wixel Studios,
 licence **Creative Commons Attribution 4.0 International (CC BY 4.0)** : http://creativecommons.org/licenses/by/4.0/
 Modifications : silences coupés, volume normalisé, conversion WAV vers MP3 mono 64 kb/s, fichiers renommés.
+v0.19 : 20 mots ajoutés depuis Antura_arabic, commit 4bea1028f6b22b6b3e901414e089602359517168 (Assets/_app/Audio/Resources/AudioArabic/Words), mêmes traitements, vitesse inchangée.
+Correspondances et provenance fichier par fichier : data/audio-antura.json du dépôt Alif Ba.
+Cette licence CC BY 4.0 s'applique aux sons ; elle est distincte de celle du code d'Alif Ba.
 
 ## Images (dossier img/)
 Illustrations dessinées pour Alif Ba (SVG originaux, style « autocollant »), sous la même licence que le projet.

@@ -42,7 +42,8 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 ## Reste
 - Voyelles longues ا و ي et chadda : en attente d'enregistrements natifs (aucun fichier). Puis tanwin, article, bibliothèque (mots et petites phrases).
 - Animation des raccords dans Construis le mot ; lettres non liantes ا د ذ ر ز و (chapitre 2).
-- Audio : 75 mots sur 84 en synthèse vocale (dont جَبَل, وَلَد du parcours) ; enregistrements à fournir. Fichiers soukoun : à contrôler à l'oreille par Youssef via Parents > Vérifier les sons (les signalés sont exclus).
+- Audio (v0.19) : 29 mots sur 84 enregistrés (Antura, provenance data/audio-antura.json) ; 55 en synthèse faute de fichier Antura exact (8 variantes écartées : تُفَّاحَة, ظُفْر, نَمِر, يَد, بَطَّة, وَرْدَة, شَجَرَة, قِطّ). Contrôle technique fait, validation phonétique des 20 nouveaux à faire par Youssef. Soukoun : fichiers Antura *_sukun, nature (consonne seule ou أَبْ) non vérifiée à l'oreille. Antura a aussi 15 tanwin, aucune voyelle longue ni chadda.
+- Lecteur commun play() : garde snd!==a + AbortError ignoré (corrige la synthèse fantôme de l'ancien mot lors d'un changement rapide).
 - Niveaux des jeux libres encore communs à tous les profils.
 - Test sur Android réel et avec les enfants : à faire par Youssef.
 

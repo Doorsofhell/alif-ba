@@ -650,7 +650,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
   <div class="box">
     <button class="rb" id="cvc" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
     <h2 id="cvt">Crédits</h2>
-    <p><b>Sons</b> : enregistrements du jeu <a href="https://github.com/vgwb/Antura_arabic">Antura and the Letters</a>, © TH Köln / Cologne Game Lab, Video Games Without Borders &amp; Wixel Studios, licence <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Modifications : silences coupés, volume normalisé, conversion en MP3, fichiers renommés. Les sons manquants sont dits par la voix de synthèse du navigateur.</p>
+    <p><b>Sons</b> : enregistrements du jeu <a href="https://github.com/vgwb/Antura_arabic">Antura and the Letters</a>, © TH Köln / Cologne Game Lab, Video Games Without Borders &amp; Wixel Studios, licence <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Modifications : silences coupés, volume normalisé, conversion en MP3, fichiers renommés (liste et provenance : data/audio-antura.json). Cette licence des sons est distincte de celle du code. Les sons manquants sont dits par la voix de synthèse du navigateur.</p>
     <p><b>Images</b> : illustrations dessinées spécialement pour Alif Ba.</p>
     <p><b>Police</b> : Baloo Bhaijaan 2 (Ek Type), SIL Open Font License 1.1.</p>
   </div>
@@ -782,6 +782,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.19",d:"15 décembre 2026",n:["29 mots sur 84 ont maintenant une vraie voix arabe enregistrée (20 de plus, dont جَبَل et وَلَد du parcours), même hors connexion.","Un son ne peut plus se superposer à un autre quand on change vite d'écran ou de mot."]},
  {v:"0.18",d:"15 décembre 2026",n:["Coin des parents plus simple : on touche « Parents » puis on répond à une petite multiplication (plus d'appui long).","Coin des parents rangé en 4 onglets : Suivi, Réglages, Enfants, À propos ; le suivi montre l'avancée de chaque chapitre et les lettres acquises ou à revoir.","Plus aucun texte ne peut être sélectionné par erreur dans l'application."]},
  {v:"0.17",d:"15 décembre 2026",n:["Défi du jour (bouton rouge dans Mes trésors) : un petit défi chaque jour sur les lettres déjà vues, avec un autocollant à gagner. Un point rouge sur Trésors rappelle qu'il n'est pas encore fait.", "Album d'autocollants : chaque étape réussie pour la première fois et chaque défi du jour donnent une image-mot à collectionner ; on la touche pour entendre le mot.", "8 médailles (premier pas, chapitres terminés, 3 et 7 jours de suite, 5 défis, 10 lettres bien connues) et une flamme qui compte les jours de suite.", "Les nouveaux autocollants et médailles s'affichent sur l'écran Bravo.", "Coin des parents : série, défis, autocollants et médailles de l'enfant."]},
  {v:"0.16",d:"15 décembre 2026",n:["Nouveau jeu « Loto des sons » : un carton de 9 lettres, la boule jaune dit un son, on le trouve et on pose un jeton.","Carton plein : Loto !","3 difficultés de 10 niveaux : Facile (lettres), Moyen (syllabes ba, bi, bou), Difficile (lettres jumelles et soukoun). Réussir 6 cases sur 9 du premier coup ouvre le niveau suivant.","Après deux essais, la bonne case clignote pour aider."]},
@@ -850,10 +851,13 @@ function sayFr(t){
 }
 const SAY_HOME="Choisis un jeu !",SAY_PATH="Touche une lettre. Celle qui brille est la prochaine !";
 let snd=null;
+/* lecteur commun : un seul son à la fois ; fichier local d'abord, synthèse seulement si le fichier manque ou échoue */
 function play(src,fallback){
-  try{if(hasTTS)speechSynthesis.cancel();if(snd){snd.pause();snd=null}}catch(e){}
+  try{if(hasTTS)speechSynthesis.cancel();if(snd){const o=snd;snd=null;o.onerror=null;o.pause()}}catch(e){}
   if(!src){say(fallback);return}
-  snd=new Audio(src);snd.play().catch(()=>{sonKO(src);say(fallback)});
+  const a=snd=new Audio(src);
+  const ko=e=>{if(snd!==a||(e&&e.name==="AbortError"))return;snd=null;sonKO(src);say(fallback)};
+  a.onerror=()=>ko();a.play().catch(ko);
 }
 function mark(l){if(!heard.has(l.id)){heard.add(l.id);store.set("entendues",[...heard]);const s=document.querySelector(`[data-s="${l.id}"]`);if(s)s.hidden=false}}
 
@@ -1012,7 +1016,7 @@ $("bcl").onclick=bClose;$("bhm").onclick=bClose;
 const NJ="اأإآدذرزوؤءة",HAR=/[ً-ْ]/g,MV=["َ","ِ","ُ","ْ"],MK={"َ":"a","ِ":"i","ُ":"ou","ْ":"soukoun"};
 const SOEURS=["بتثني","جحخ","دذ","رز","سش","صض","طظ","عغ","فق"];
 const byCh={};DATA.lettres.forEach(l=>byCh[l.lettre]=l);
-const MOTS=[];DATA.lettres.forEach(l=>[l.mot,...(l.mots_plus||[])].forEach(m=>{if(!m||!m.image)return;const b=m.arabe.replace(HAR,"").replace(/ّ/g,"");if([...b].every(c=>byCh[c]))MOTS.push({...m,b,au:m===l.mot&&l.audio.mot})}));
+const MOTS=[];DATA.lettres.forEach(l=>[l.mot,...(l.mots_plus||[])].forEach(m=>{if(!m||!m.image)return;const b=m.arabe.replace(HAR,"").replace(/ّ/g,"");if([...b].every(c=>byCh[c]))MOTS.push({...m,b,au:m.audio||(m===l.mot&&l.audio.mot)})}));
 const M2=MOTS.filter(m=>m.b.length===2),M3=MOTS.filter(m=>m.b.length===3);
 /* découpe le mot voyellé : une case par lettre, avec sa voyelle (ou rien : lettre longue, fin de mot) */
 function segs(v){return[...v.matchAll(/(\S)([ً-ْ]*)/g)].map(x=>({c:x[1],m:x[2]}))}

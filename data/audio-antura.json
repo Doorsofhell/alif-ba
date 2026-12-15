@@ -1,0 +1,265 @@
+{
+ "source": {
+  "titre": "Antura and the Letters",
+  "depot": "https://github.com/vgwb/Antura_arabic",
+  "commit": "4bea1028f6b22b6b3e901414e089602359517168",
+  "auteurs": "TH Köln / Cologne Game Lab, Video Games Without Borders & Wixel Studios",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "base": "Assets/_manage/manage_Database/Datasets/WordData/EA4S_Vocabulary_Database - WordData.json"
+ },
+ "traitement": "silences de début/fin réduits (marge 80 ms / 150 ms), volume harmonisé vers -17 LUFS avec limiteur -1,5 dB, MP3 mono 44,1 kHz 64 kb/s, renommés mot_<lettre>_<rang>.mp3 ; vitesse inchangée",
+ "deja_integres": "lettre_NN (nom), syllabe_NN_{a,i,ou,soukoun}, signe_*, mot_05/08/09/13/18/19/20/22/24 (v0.2)",
+ "mots_v019": [
+  {
+   "fichier": "audio/mot_01_2.mp3",
+   "alifba": "أَسَد",
+   "francais": "lion",
+   "antura_id": "lion",
+   "antura_arabe": "أسَد",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/lion.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_01_3.mp3",
+   "alifba": "أَنْف",
+   "francais": "nez",
+   "antura_id": "nose",
+   "antura_arabe": "أنْف",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/nose.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_02_2.mp3",
+   "alifba": "بَيْت",
+   "francais": "maison",
+   "antura_id": "house",
+   "antura_arabe": "بَيْت",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/house.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_02_3.mp3",
+   "alifba": "بَاب",
+   "francais": "porte",
+   "antura_id": "door",
+   "antura_arabe": "باب",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/door.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_04_2.mp3",
+   "alifba": "ثَلْج",
+   "francais": "neige",
+   "antura_id": "snow",
+   "antura_arabe": "ثَلْج",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/snow.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_04_3.mp3",
+   "alifba": "ثُوم",
+   "francais": "ail",
+   "antura_id": "garlic",
+   "antura_arabe": "ثوم",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/garlic.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_05_2.mp3",
+   "alifba": "جَزَر",
+   "francais": "carottes",
+   "antura_id": "carrot",
+   "antura_arabe": "جَزَر",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/carrot.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_05_3.mp3",
+   "alifba": "جَبَل",
+   "francais": "montagne",
+   "antura_id": "mountain",
+   "antura_arabe": "جَبَل",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/mountain.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_06_2.mp3",
+   "alifba": "حُوت",
+   "francais": "baleine",
+   "antura_id": "whale",
+   "antura_arabe": "حوت",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/whale.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_07_2.mp3",
+   "alifba": "خُبْز",
+   "francais": "pain",
+   "antura_id": "bread",
+   "antura_arabe": "خُبْز",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/bread.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_10_3.mp3",
+   "alifba": "رِجْل",
+   "francais": "pied",
+   "antura_id": "leg",
+   "antura_arabe": "رِجْل",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/leg.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_18_2.mp3",
+   "alifba": "عِنَب",
+   "francais": "raisin",
+   "antura_id": "grapes",
+   "antura_arabe": "عِنَب",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/grapes.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_18_3.mp3",
+   "alifba": "عُصْفُور",
+   "francais": "moineau",
+   "antura_id": "bird",
+   "antura_arabe": "عُصْفور",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/bird.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_19_3.mp3",
+   "alifba": "غَيْمَة",
+   "francais": "nuage",
+   "antura_id": "cloud",
+   "antura_arabe": "غَيمَة",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/cloud.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_20_3.mp3",
+   "alifba": "فَأْر",
+   "francais": "souris",
+   "antura_id": "mouse",
+   "antura_arabe": "فأر",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/mouse.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_21_3.mp3",
+   "alifba": "قَلَم",
+   "francais": "crayon",
+   "antura_id": "pencil",
+   "antura_arabe": "قَلَم",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/pencil.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_22_2.mp3",
+   "alifba": "كُرَة",
+   "francais": "ballon",
+   "antura_id": "ball",
+   "antura_arabe": "كُرَة",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/ball.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_22_3.mp3",
+   "alifba": "كِتَاب",
+   "francais": "livre",
+   "antura_id": "book",
+   "antura_arabe": "كِتاب",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/book.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_23_2.mp3",
+   "alifba": "لِسَان",
+   "francais": "langue",
+   "antura_id": "tongue",
+   "antura_arabe": "لِسان",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/tongue.wav",
+   "correspondance": "vocalisation écrite incomplète dans Antura, même mot",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  },
+  {
+   "fichier": "audio/mot_27_2.mp3",
+   "alifba": "وَلَد",
+   "francais": "garçon",
+   "antura_id": "kid",
+   "antura_arabe": "وَلَد",
+   "source": "Assets/_app/Audio/Resources/AudioArabic/Words/kid.wav",
+   "correspondance": "exacte",
+   "controle": "technique (décodage, niveau, durée) ; validation phonétique restante"
+  }
+ ],
+ "ecartes": [
+  {
+   "alifba": "تُفَّاحَة",
+   "antura_id": "apple",
+   "antura_arabe": "تُفّاح",
+   "raison": "collectif (tuffâh) ≠ une pomme (tuffâha)"
+  },
+  {
+   "alifba": "ظُفْر",
+   "antura_id": "nail",
+   "antura_arabe": "ظَفَر",
+   "raison": "vocalisation différente (zafar ≠ zoufr)"
+  },
+  {
+   "alifba": "نَمِر",
+   "antura_id": "tiger",
+   "antura_arabe": "نَمْر",
+   "raison": "vocalisation différente (namr ≠ namir)"
+  },
+  {
+   "alifba": "يَد",
+   "antura_id": "hand",
+   "antura_arabe": "يَدّ",
+   "raison": "chadda écrite dans Antura : incertain, à écouter avant usage"
+  },
+  {
+   "alifba": "بَطَّة",
+   "antura_id": "ducks",
+   "antura_arabe": "بَطْ",
+   "raison": "pluriel/collectif"
+  },
+  {
+   "alifba": "وَرْدَة",
+   "antura_id": "flower",
+   "antura_arabe": "وَرْد",
+   "raison": "collectif (fleurs)"
+  },
+  {
+   "alifba": "شَجَرَة",
+   "antura_id": "tree",
+   "antura_arabe": "شَجَر",
+   "raison": "collectif (arbres)"
+  },
+  {
+   "alifba": "قِطّ",
+   "antura_id": "cat",
+   "antura_arabe": "هر",
+   "raison": "autre mot"
+  }
+ ]
+}
