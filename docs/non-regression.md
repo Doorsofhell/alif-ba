@@ -267,3 +267,10 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 
 ## v0.32 — Train des formes par position, poissons paysage (15/12/2026)
 - [ ] Train Facile = wagon différent ; Moyen = toucher la lettre du début/milieu/fin ; Difficile = lettre allumée + 3 boutons ; panneau de fin invisible pendant la partie ; poissons ≥ 80 px en 844×390.
+## v0.33 — Construis le mot : 3 difficultés × 10 niveaux (15/12/2026)
+Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvre l'écran de choix commun.
+- [ ] La tuile ouvre l'écran de niveaux (Facile/Moyen/Difficile, 10 niveaux) ; Jouer lance le niveau choisi ; aide au premier Jouer.
+- [ ] Facile 1-5 : 1 case vide (pointillé en 1-3, 2 puis 3 lettres en trop) ; 6-10 : 2 cases vides, 3 en trop, lettre sœur dès 9.
+- [ ] Moyen 1-5 : mot de 3 lettres entier ; 6-10 : mots de 4 lettres ; lettres sœurs dès Moyen 3 et 8.
+- [ ] Difficile 1-3 : voyelles seules ; 4-7 : lettres puis voyelles sur le même mot ; 8-10 : haut-parleur jaune au lieu de l'image (dictée), l'image apparaît à la fin.
+- [ ] Fin : message de niveau dans Bravo, étoiles par niveau (≥ 6/10 du premier coup), Rejouer lance le niveau suivant ; mode histoire inchangé.

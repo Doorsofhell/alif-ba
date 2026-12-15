@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.33 — 15 décembre 2026
+- Construis le mot : écran de choix commun, 3 difficultés × 10 niveaux. Facile : 1 lettre manquante (pointillé aux niveaux 1-3), puis 2. Moyen : mots de 3 lettres, puis de 4 lettres, lettres sœurs en piège. Difficile : voyelles seules (1-3), lettres puis voyelles (4-7), dictée sans image (8-10).
+
 ## v0.32 — 15 décembre 2026
 - Train des formes : Facile = le wagon différent ; Moyen = touche la lettre du début, du milieu ou de la fin du mot ; Difficile = une lettre est allumée, dis où elle est dans le mot.
 - Pêche aux lettres : poissons d'au moins 80 px en paysage.

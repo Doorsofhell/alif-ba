@@ -344,13 +344,13 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 .bl b{color:#fff;font-size:clamp(52px,14vw,80px);line-height:1;font-weight:800;margin-top:-.2em}
 .bl.no{filter:grayscale(1);opacity:.4}.bl.no b{transform:scale(.75)}
 .bl.yes{animation:boom .4s forwards}
-#bm #gend2,#cm #gend3,#am #gend4{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
-#bm #gend2[hidden],#cm #gend3[hidden],#am #gend4[hidden]{display:none}
-#gend2 h2,#gend4 h2{margin:0;font-size:56px;line-height:1}
-#gend2 .stars,#gend3 .stars,#gend4 .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}
-#gend2 .stars svg,#gend3 .stars svg,#gend4 .stars svg{width:44px;height:44px;animation:win .5s backwards}
-#gend2 .row,#gend3 .row,#gend4 .row{display:flex;gap:20px}#gend2 .rb,#gend3 .rb,#gend4 .rb{width:88px;height:88px}#gend2 .rb svg,#gend3 .rb svg,#gend4 .rb svg{width:48px;height:48px}
-#gend2 .again,#gend4 .again{background:var(--leaf);box-shadow:0 5px 0 #138a66;color:#fff}
+#bm #gend2,#cm #cend,#am #gend4{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#bm #gend2[hidden],#cm #cend[hidden],#am #gend4[hidden]{display:none}
+#gend2 h2,#cend h2,#gend4 h2{margin:0;font-size:56px;line-height:1}
+#gend2 .stars,#cend .stars,#gend3 .stars,#gend4 .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}
+#gend2 .stars svg,#cend .stars svg,#gend3 .stars svg,#gend4 .stars svg{width:44px;height:44px;animation:win .5s backwards}
+#gend2 .row,#cend .row,#gend3 .row,#gend4 .row{display:flex;gap:20px}#gend2 .rb,#cend .rb,#gend3 .rb,#gend4 .rb{width:88px;height:88px}#gend2 .rb svg,#cend .rb svg,#gend3 .rb svg,#gend4 .rb svg{width:48px;height:48px}
+#gend2 .again,#cend .again,#gend4 .again{background:var(--leaf);box-shadow:0 5px 0 #138a66;color:#fff}
 @keyframes rise{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 300px))}}
 @keyframes boom{to{transform:scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bl{animation:none!important;bottom:auto;top:calc(var(--y) * 1%)}}
@@ -441,6 +441,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #cm{overflow:hidden}
 #cbd{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.2dvh;padding:0 12px 1.5dvh}
 #cpic{flex:1 1 auto;min-height:0;max-height:32dvh;aspect-ratio:1;background:var(--card);border-radius:28px;box-shadow:0 6px 0 var(--line);padding:3%;display:grid;place-items:center}
+#cpic.ear{background:var(--sun);box-shadow:0 6px 0 #d79b16;border-radius:50%;max-height:24dvh}#cpic.ear svg{width:60%;height:60%}
 #cpic img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 #cpic.hop{animation:hop .5s 2}
 @keyframes hop{50%{transform:translateY(-14px) rotate(-4deg)}}
@@ -932,7 +933,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <div id="csl"></div>
     <div id="ctr"></div>
   </div>
-  <div id="gend3" hidden>
+  <div id="cend" hidden>
     <h2>Bravo !</h2>
     <div class="stars" id="csts"></div>
     <div class="row">
@@ -1116,6 +1117,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.33",d:"15 décembre 2026",n:["Construis le mot passe à 3 difficultés de 10 niveaux : Facile (lettres qui manquent), Moyen (mots de 3 puis 4 lettres), Difficile (voyelles, lettres et voyelles, puis dictée sans image).","Chaque niveau donne jusqu'à 3 étoiles ; 6 mots réussis du premier coup sur 10 ouvrent le niveau suivant."]},
  {v:"0.32",d:"15 décembre 2026",n:["Train des formes : 3 difficultés. Facile = le wagon différent ; Moyen = le train est un mot, touche la lettre du début, du milieu ou de la fin ; Difficile = une lettre est allumée, dis où elle est dans le mot.","Pêche aux lettres : poissons plus grands (80 px minimum) en position paysage."]},
  {v:"0.31",d:"15 décembre 2026",n:["Trois nouveaux jeux dans Jeux, chacun avec 3 difficultés de 10 niveaux : Pêche aux lettres (attrape le poisson qui porte la lettre entendue), Train des formes (trouve le wagon différent) et Chanson de l'alphabet (quelle lettre vient après ?)."]},
  {v:"0.30",d:"15 décembre 2026",n:["Nouveau jeu « Trace la lettre » : suis la lettre du doigt, une barre verte se remplit, le renard te félicite.","3 difficultés × 10 niveaux : modèle bien visible (Facile), pâle (Moyen), puis qui disparaît (Difficile)."]},
@@ -1396,33 +1398,43 @@ const M2=MOTS.filter(m=>m.b.length===2),M3=MOTS.filter(m=>m.b.length===3);
 function segs(v){return[...v.matchAll(/(\S)([ً-ْ]*)/g)].map(x=>({c:x[1],m:x[2]}))}
 const M4=M3.filter(m=>!m.arabe.includes("ّ")&&segs(m.arabe).every(g=>g.m.length<2));
 function cform(w,i,ch){const p=i>0&&!NJ.includes(w[i-1]),n=i<w.length-1&&!NJ.includes(w[i]);return(p?"‍":"")+ch+(n?"‍":"")}
+const W4=MOTS.filter(m=>m.b.length===4);
+/* réglages d'une partie : ancien niveau (histoire, 1-4) ou difficulté d (1-3) × niveau n (1-10) */
+function cOld(nv){return nv===1?{p:M2.concat(M3),h:1,gh:1,ex:2}:nv===2?{p:M2.concat(M2,M3),h:2,ex:3}:nv===3?{p:M3,h:9,ex:3,so:!ST}:{p:M4,h:0,vo:1}}
+function cCfg(d,n){
+  if(d===1)return n<=5?{p:M2.concat(M3),h:1,gh:n<=3,ex:n<=3?2:3}:{p:M2.concat(M3),h:2,ex:3,so:n>=9};
+  if(d===2)return n<=5?{p:M3,h:9,ex:3,so:n>=3}:{p:W4,h:9,ex:n<10?3:4,so:n>=8};
+  return n<=3?{p:M4,h:0,vo:1}:n<=7?{p:M4,h:9,ex:3,so:1,vo:1}:{p:n<10?M3:M3.concat(W4),h:9,ex:3,so:1,di:1};
+}
 let C=null;
 function cStart(){
-  const nv=ST?ST.nv:Math.min(4,store.get("mots_niveau",1)),pool=ST?ST.W:nv===1?M2.concat(M3):nv===2?M2.concat(M2,M3):nv===3?M3:M4;
-  let t=shuf(pool);while(t.length<ROUNDS)t=t.concat(shuf(pool));
-  C={nv,t:t.slice(0,ROUNDS),i:0,stars:0,first:0,miss:false,busy:false,need:0};
-  $("cm").hidden=false;$("gend3").hidden=true;$("cbd").hidden=false;$("cbd").style.display="";cRound();
+  const L=ST?null:lvCur("cm"),k=ST?cOld(ST.nv):cCfg(L.d,L.n);
+  const pool=ST?ST.W:k.p;let t=shuf(pool);while(t.length<ROUNDS)t=t.concat(shuf(pool));
+  C={k,L,t:t.slice(0,ROUNDS),i:0,stars:0,first:0,miss:false,busy:false,need:0,ph:0};
+  $("cm").hidden=false;$("cend").hidden=true;$("cbd").hidden=false;$("cbd").style.display="";cRound();
 }
+const EAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg>';
+function cPic(show){const m=C.t[C.i];$("cpic").classList.toggle("ear",!show);$("cpic").innerHTML=show?`<img src="${esc(m.image)}" alt="" draggable="false">`:EAR}
+function cTiles(tiles){const cols=shuf(COLS);
+  $("ctr").innerHTML=tiles.map((o,k)=>`<button class="ct ar${o.vo?" vo":""}" lang="ar" data-c="${o.c}" style="--c:${cols[k%cols.length]}" aria-label="${o.vo?"Voyelle":"Lettre"} ${k+1}">${esc(o.t)}</button>`).join("")}
+/* phase voyelles : les lettres sont posées, on glisse fatha, kasra, damma ou soukoun */
+function cVow(){const m=C.t[C.i],w=[...m.b],g=segs(m.arabe);C.ph=1;C.need=0;
+  $("csl").innerHTML=w.map((c,i)=>{const v=g[i]&&g[i].m;if(v)C.need++;return `<div class="cs f${v?" v":""}" data-i="${i}"${v?` data-c="${v}"`:""}><span class="ar" lang="ar">${esc(cform(m.b,i,c))}</span></div>`}).join("")+`<div id="cwd" class="ar" lang="ar"></div>`;
+  cTiles(MV.map(v=>({c:v,t:"◌"+v,vo:1})))}
 function cRound(){
-  const m=C.t[C.i],w=[...m.b],g=segs(m.arabe);C.miss=false;C.busy=false;
-  $("cpic").innerHTML=`<img src="${esc(m.image)}" alt="" draggable="false">`;$("cpic").classList.remove("hop");
-  $("csl").classList.remove("done");let tiles=[];
-  if(C.nv===4){
-    C.need=0;$("csl").innerHTML=w.map((c,i)=>{const v=g[i]&&g[i].m;if(v)C.need++;return `<div class="cs f${v?" v":""}" data-i="${i}"${v?` data-c="${v}"`:""}><span class="ar" lang="ar">${esc(cform(m.b,i,c))}</span></div>`}).join("");
-    tiles=MV.map(v=>({c:v,t:"◌"+v,vo:1}));
-  }else{
-    let hide=C.nv===1?[Math.random()*w.length|0]:C.nv===2&&w.length===3?shuf([0,1,2]).slice(0,2):w.map((_,i)=>i);
+  const m=C.t[C.i],w=[...m.b],k=C.k;C.miss=false;C.busy=false;C.ph=0;
+  cPic(!k.di);$("cpic").classList.remove("hop");$("csl").classList.remove("done");
+  if(!k.h)cVow();
+  else{
+    const hide=k.h===1?[Math.random()*w.length|0]:k.h===2&&w.length>2?shuf(w.map((_,i)=>i)).slice(0,2):w.map((_,i)=>i);
     C.need=hide.length;
-    $("csl").innerHTML=w.map((c,i)=>hide.includes(i)?`<div class="cs${C.nv===1?" g":""}" data-i="${i}" data-c="${c}"><span class="ar" lang="ar">${C.nv===1?esc(cform(m.b,i,c)):""}</span></div>`:`<div class="cs f"><span class="ar" lang="ar">${esc(cform(m.b,i,c))}</span></div>`).join("");
-    const ex=[],nex=C.nv===1?2:3;
-    if(C.nv===3&&!ST){const f=SOEURS.find(s=>w.some(c=>s.includes(c)));const sc=f&&[...f].filter(c=>!w.includes(c));if(sc&&sc.length)ex.push(shuf(sc)[0])}
-    const oth=shuf((ST?ST.L:order).map(l=>l.lettre).filter(c=>c!=="ا"&&!w.includes(c)&&!ex.includes(c)));while(ex.length<nex&&oth.length)ex.push(oth.pop());
-    tiles=shuf(hide.map(i=>w[i]).concat(ex)).map(c=>({c,t:c}));
+    $("csl").innerHTML=w.map((c,i)=>hide.includes(i)?`<div class="cs${k.gh?" g":""}" data-i="${i}" data-c="${c}"><span class="ar" lang="ar">${k.gh?esc(cform(m.b,i,c)):""}</span></div>`:`<div class="cs f"><span class="ar" lang="ar">${esc(cform(m.b,i,c))}</span></div>`).join("")+`<div id="cwd" class="ar" lang="ar"></div>`;
+    const ex=[];
+    if(k.so){const f=SOEURS.find(s=>w.some(c=>s.includes(c)));const sc=f&&[...f].filter(c=>!w.includes(c));if(sc&&sc.length)ex.push(shuf(sc)[0])}
+    const oth=shuf((ST?ST.L:order).map(l=>l.lettre).filter(c=>c!=="ا"&&!w.includes(c)&&!ex.includes(c)));while(ex.length<k.ex&&oth.length)ex.push(oth.pop());
+    cTiles(shuf(hide.map(i=>w[i]).concat(ex)).map(c=>({c,t:c})));
   }
-  $("csl").insertAdjacentHTML("beforeend",`<div id="cwd" class="ar" lang="ar"></div>`);
-  const cols=shuf(COLS);
-  $("ctr").innerHTML=tiles.map((o,k)=>`<button class="ct ar${o.vo?" vo":""}" lang="ar" data-c="${o.c}" style="--c:${cols[k%cols.length]}" aria-label="${o.vo?"Voyelle":"Lettre"} ${k+1}">${esc(o.t)}</button>`).join("");
-  $("cpr").innerHTML=C.t.map((_,k)=>`<i class="${k<C.i?"ok":k===C.i?"now":""}"></i>`).join("");
+  $("cpr").innerHTML=C.t.map((_,j)=>`<i class="${j<C.i?"ok":j===C.i?"now":""}"></i>`).join("");
   $("cst").innerHTML=STAR+C.stars;
   cSay();
 }
@@ -1431,9 +1443,9 @@ function cSyl(c,v){const l=byCh[c],k=MK[v];play(k&&l.audio.syllabes&&l.audio.syl
 function cDrop(t,s){
   const m=C.t[C.i],i=s?+s.dataset.i:-1;
   if(!s||!s.dataset.c||s.classList.contains("ok")||s.dataset.c!==t.dataset.c)return false;
-  if(C.nv===4){s.classList.remove("v");s.classList.add("ok");s.querySelector("span").textContent=cform(m.b,i,m.b[i]+t.dataset.c);cSyl(m.b[i],t.dataset.c)}
+  if(C.ph===1){s.classList.remove("v");s.classList.add("ok");s.querySelector("span").textContent=cform(m.b,i,m.b[i]+t.dataset.c);cSyl(m.b[i],t.dataset.c)}
   else{s.classList.remove("g");s.classList.add("f","ok");s.querySelector("span").textContent=cform(m.b,i,t.dataset.c);t.remove();const l=byCh[t.dataset.c];play(l.audio.lettre,NOMS_AR[l.id-1])}
-  bump(s);if(--C.need===0)cWin();return true;
+  bump(s);if(--C.need===0){if(C.ph===0&&C.k.vo&&C.k.h)setTimeout(()=>{if(C&&!$("cm").hidden)cVow()},500);else cWin()}return true;
 }
 function cWin(){
   C.busy=true;C.stars++;if(!C.miss)C.first++;trk("W"+C.t[C.i].b,!C.miss);
@@ -1441,17 +1453,17 @@ function cWin(){
   setTimeout(()=>{if(!C||$("cm").hidden)return;$("csl").classList.add("done");let k=0;const wd=$("cwd");
     const step=()=>{if(!C||$("cm").hidden)return;if(k<g.length){wd.innerHTML=g.map((x,j)=>j===k?`<span class="sy">${esc(x.c+x.m)}</span>`:esc(x.c+x.m)).join("");
         const v=g[k].m;if(MK[v])cSyl(g[k].c,v);k++;setTimeout(step,MK[v]?850:350)}
-      else{wd.textContent=m.arabe;cSay();$("cpic").classList.add("hop");chime();confetti($("cpic"));flyStar($("cpic"),"cst");
+      else{wd.textContent=m.arabe;cSay();cPic(true);$("cpic").classList.add("hop");chime();confetti($("cpic"));flyStar($("cpic"),"cst");
         setTimeout(()=>{if(C){$("cst").innerHTML=STAR+C.stars;bump($("cst"))}},800);
         setTimeout(()=>{if(!C||$("cm").hidden)return;C.i++;C.i<ROUNDS?cRound():cEnd()},2600)}};
     step()},450);
 }
 function cEnd(){
   if(ST)return stNext(C);
-  $("cpr").innerHTML=C.t.map(()=>`<i class="ok"></i>`).join("");$("cbd").style.display="none";$("gend3").hidden=false;
+  $("cpr").innerHTML=C.t.map(()=>`<i class="ok"></i>`).join("");$("cbd").style.display="none";$("cend").hidden=false;
   $("csts").innerHTML=Array.from({length:C.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
-  if(C.first>=8&&store.get("mots_niveau",1)<4)store.set("mots_niveau",store.get("mots_niveau",1)+1);
-  chime();confetti($("gend3"));$("cag").focus();
+  if(C.L)lvEnd("cm",C.first,$("cend"));
+  chime();confetti($("cend"));$("cag").focus();
 }
 let CD=null;
 $("ctr").addEventListener("pointerdown",e=>{const t=e.target.closest(".ct");if(!t||!C||C.busy)return;e.preventDefault();CD={t,x:e.clientX,y:e.clientY,id:e.pointerId};t.classList.add("dg");try{t.setPointerCapture(e.pointerId)}catch(_){}});
@@ -1463,7 +1475,7 @@ function cUp(e){if(!CD||e.pointerId!==CD.id)return;const t=CD.t,tap=Math.hypot(e
     if(s&&s.dataset.c&&!s.classList.contains("ok")){C.miss=true;s.classList.remove("err");void s.offsetWidth;s.classList.add("err");setTimeout(()=>s.classList.remove("err"),850);return}
     if(!s){const c=t.dataset.c;const l=byCh[c];if(l)play(l.audio.lettre,NOMS_AR[l.id-1])}}}
 $("ctr").addEventListener("pointerup",cUp);$("ctr").addEventListener("pointercancel",cUp);
-$("cpic").onclick=cSay;$("play3").onclick=cStart;$("cag").onclick=cStart;
+$("cpic").onclick=cSay;$("play3").onclick=()=>lvOpen("cm");$("cag").onclick=cStart;
 function cClose(){if(ST)setTimeout(stQuit);$("cm").hidden=true;refresh();C=null;vxStop();$("play3").focus()}
 $("ccl").onclick=cClose;$("chm").onclick=cClose;
 /* jeu Arrose la lettre */
@@ -1913,6 +1925,7 @@ const LVG={gm:{t:"Écoute et touche",ic:"play",go:()=>gStart()},bm:{t:"Ballons d
  pc:{t:"Chasse aux points",ic:"kpt",pg:d=>{const pg=kPg();return{o:Array.from({length:10},(_,k)=>kUnl((d-1)*10+k)),s:Array.from({length:10},(_,k)=>pg[(d-1)*10+k]||0)}},play:(d,n)=>{KD=d-1;kStart((d-1)*10+n-1)}},
  vf:{t:"Vrai ou faux",ic:"vrai",pg:d=>{const u=vfNv()[d-1],b=store.get("vf_best."+(PID||"-"),{});return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>b[d+"-"+(k+1)]||(k+1<u?1:0))}},play:(d,n)=>vfStart(d-1,n)}};
 LVG.zt={t:"Trace la lettre",ic:"trace",pg:d=>{const u=zProg()[d-1],be=zBest();return{o:Array.from({length:10},(_,k)=>k<u),s:Array.from({length:10},(_,k)=>be[(d-1)+"-"+(k+1)]||0)}},play:(d,n)=>zStart(d-1,n)};
+LVG.cm={t:"Construis le mot",ic:"play3",go:()=>cStart()};
 const lvKey=g=>"niv."+(PID||"x")+"."+g;
 function lvGet(g){const o=store.get(lvKey(g),null)||{};o.d=o.d||1;o.n=o.n||1;o.s=o.s||{};for(const d of [1,2,3])o.s[d]=o.s[d]||Array(10).fill(0);return o}
 const lvOpenTo=(o,d)=>{const i=o.s[d].indexOf(0);return i<0?10:i+1};
@@ -2120,7 +2133,7 @@ function helpFirst(g){const vu=store.get("aide_vue",[]);if(!vu.includes(g)){vu.p
 document.querySelectorAll(".hlp").forEach(b=>b.onclick=()=>helpOpen(b.dataset.h));
 $("hps").innerHTML=$("hsay").innerHTML;$("hps").onclick=helpSay;$("hpc").onclick=helpClose;
 $("hp").onclick=e=>{if(e.target.id==="hp")helpClose()};
-$("play3").addEventListener("click",()=>helpFirst("cm"));
+$("play5").addEventListener("click",()=>helpFirst("vm"));
 /* installation (version publiée hors de Claude) */
 let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
