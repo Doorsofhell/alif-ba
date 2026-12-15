@@ -259,3 +259,8 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 
 ## v0.28.2 — Voyelle magique ouverte par l'écran des niveaux (15/12/2026)
 - [ ] Tuile Voyelle magique : écran des niveaux + bouton « Jouer librement avec les voyelles » ; Jouer lance le Défi au niveau choisi ; le bouton libre ouvre le jeu libre ; Défi (dans le jeu libre) rouvre l'écran des niveaux.
+
+## v0.31 — Pêche aux lettres, Train des formes, Chanson de l'alphabet (15/12/2026)
+- [ ] Tuiles dans Jeux ; écran de niveaux #lv ; Maison, Réécouter (haut-parleur), « ? » ; Échap/Retour ramènent à Jeux.
+- [ ] Partie complète des 3 jeux (Facile et Difficile) sans défilement ni débordement à 390×844, 844×390, 1024×768 ; fin = étoiles + niveau suivant.
+- [ ] Les 12 autres jeux s'ouvrent toujours.
