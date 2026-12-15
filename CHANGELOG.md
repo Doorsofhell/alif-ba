@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.25 — 15 décembre 2026
+- Les noms arabes dans les consignes (fatha, kasra, damma, soukoun) sont dits par une voix arabe enregistrée (Antura), au milieu de la phrase en français, au lieu d'être lus « à la française ».
+- Consignes en segments (français / terme arabe / français) jouées dans l'ordre, sans superposition, arrêtées au changement d'écran ; toucher la consigne écrite la rejoue depuis le début.
+- Lexique audio partagé : data/lexique-audio.json (28 noms de lettres + 5 signes), pré-chargé pour le hors connexion. Parents : Vérifier les sons > Termes.
+
 ## v0.24 — 15 décembre 2026
 - Nouveau jeu « Lettres qui tombent » : la voix dit une lettre, touche le bon fruit qui tombe du ciel et il atterrit dans le panier du renard.
 - 3 difficultés de 10 niveaux : plus de fruits, plus rapides, de nouvelles lettres, puis les lettres sœurs (ب ت ث) pour les plus forts.

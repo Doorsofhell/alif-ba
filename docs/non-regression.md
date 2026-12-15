@@ -221,3 +221,12 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Difficile niveaux 4 à 10 : 1 puis 2 lettres sœurs (ب ت ث ن ي…) parmi les fruits ; ailleurs jamais deux lettres de même forme.
 - [ ] 8 réussites du premier coup ouvrent le niveau suivant (niveau 10 → difficulté suivante) ; Bravo : Maison, Niveaux, Rejouer, Suivant (si ouvert), tient en 360 px.
 - [ ] Maison, Réécouter, « ? » (ouvert seul la 1re fois, met la chute en pause) ; Échap : partie → choix des niveaux → Jeux.
+
+
+## v0.25 — Prononciation arabe des consignes (15/12/2026)
+- [ ] Consigne vocale activée, étape « Le petit trait » : « Voici le petit trait » (voix française) puis فَتْحَة (voix arabe enregistrée, ح audible) puis la suite en français, sans chevauchement ni long blanc.
+- [ ] Idem kasra (كَسْرَة), damma (ضَمَّة : ض emphatique, م doublé), soukoun (سُكُون).
+- [ ] Quitter l'étape pendant la consigne : plus aucun son. Toucher la consigne écrite : elle repart du début.
+- [ ] Le texte écrit affiche « fatha », « kasra »… jamais de [[ ]].
+- [ ] Parents > Vérifier les sons > Termes : 33 boutons (28 lettres + 5 signes) sans défilement ; ح (ḥā’) et ه (hā’) bien distincts ; شَدَّة avec د doublé ; « Signaler » remplace le fichier par la synthèse arabe.
+- [ ] Mode avion après une première visite : les termes arabes sont joués.

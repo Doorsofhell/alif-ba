@@ -1,0 +1,312 @@
+{
+ "role": "Lexique audio partagé des termes arabes prononcés dans les consignes françaises. Dans un texte de consigne, [[id]] renvoie à une entrée : l'écran affiche « fr », la voix joue « audio ».",
+ "source": "Antura and the Letters (CC BY 4.0), dossier Assets/_app/Audio/Resources/AudioArabic/Letters, commit 4bea102",
+ "controle": "15/12/2026 : provenance vérifiée pour chaque fichier (corrélation du signal avec l'enregistrement Antura nommé, meilleure correspondance parmi les 51 noms de lettres et de signes ; titres Antura : fatḥah, ḍammah, ḥā’ ≠ hā’). Écoute humaine : à faire (page Parents > Vérifier les sons > Termes).",
+ "ecoute_validee": false,
+ "manquants": [
+  {
+   "id": "tanwin",
+   "ar": "تَنْوِين",
+   "raison": "aucun enregistrement du mot seul dans Antura (seulement « fatḥah tanwin », etc.) ; pas utilisé dans les consignes actuelles"
+  }
+ ],
+ "termes": [
+  {
+   "id": "L1",
+   "type": "lettre",
+   "ar": "أَلِف",
+   "fr": "alif",
+   "audio": "audio/lettre_01.mp3",
+   "antura": "alef__lettername.wav",
+   "correlation": 0.96
+  },
+  {
+   "id": "L2",
+   "type": "lettre",
+   "ar": "بَاء",
+   "fr": "bâ'",
+   "audio": "audio/lettre_02.mp3",
+   "antura": "beh__lettername.wav",
+   "correlation": 0.92
+  },
+  {
+   "id": "L3",
+   "type": "lettre",
+   "ar": "تَاء",
+   "fr": "tâ'",
+   "audio": "audio/lettre_03.mp3",
+   "antura": "teh__lettername.wav",
+   "correlation": 0.98
+  },
+  {
+   "id": "L4",
+   "type": "lettre",
+   "ar": "ثَاء",
+   "fr": "thâ'",
+   "audio": "audio/lettre_04.mp3",
+   "antura": "theh__lettername.wav",
+   "correlation": 0.96
+  },
+  {
+   "id": "L5",
+   "type": "lettre",
+   "ar": "جِيم",
+   "fr": "djîm",
+   "audio": "audio/lettre_05.mp3",
+   "antura": "jeem__lettername.wav",
+   "correlation": 0.98
+  },
+  {
+   "id": "L6",
+   "type": "lettre",
+   "ar": "حَاء",
+   "fr": "ḥâ'",
+   "audio": "audio/lettre_06.mp3",
+   "antura": "hah__lettername.wav",
+   "correlation": 0.92
+  },
+  {
+   "id": "L7",
+   "type": "lettre",
+   "ar": "خَاء",
+   "fr": "khâ'",
+   "audio": "audio/lettre_07.mp3",
+   "antura": "khah__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L8",
+   "type": "lettre",
+   "ar": "دَال",
+   "fr": "dâl",
+   "audio": "audio/lettre_08.mp3",
+   "antura": "dal__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L9",
+   "type": "lettre",
+   "ar": "ذَال",
+   "fr": "dhâl",
+   "audio": "audio/lettre_09.mp3",
+   "antura": "thal__lettername.wav",
+   "correlation": 0.97
+  },
+  {
+   "id": "L10",
+   "type": "lettre",
+   "ar": "رَاء",
+   "fr": "râ'",
+   "audio": "audio/lettre_10.mp3",
+   "antura": "reh__lettername.wav",
+   "correlation": 0.97
+  },
+  {
+   "id": "L11",
+   "type": "lettre",
+   "ar": "زَاي",
+   "fr": "zây",
+   "audio": "audio/lettre_11.mp3",
+   "antura": "zain__lettername.wav",
+   "correlation": 0.97
+  },
+  {
+   "id": "L12",
+   "type": "lettre",
+   "ar": "سِين",
+   "fr": "sîn",
+   "audio": "audio/lettre_12.mp3",
+   "antura": "seen__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L13",
+   "type": "lettre",
+   "ar": "شِين",
+   "fr": "chîn",
+   "audio": "audio/lettre_13.mp3",
+   "antura": "sheen__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L14",
+   "type": "lettre",
+   "ar": "صَاد",
+   "fr": "ṣâd",
+   "audio": "audio/lettre_14.mp3",
+   "antura": "sad__lettername.wav",
+   "correlation": 1.0
+  },
+  {
+   "id": "L15",
+   "type": "lettre",
+   "ar": "ضَاد",
+   "fr": "ḍâd",
+   "audio": "audio/lettre_15.mp3",
+   "antura": "dad__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L16",
+   "type": "lettre",
+   "ar": "طَاء",
+   "fr": "ṭâ'",
+   "audio": "audio/lettre_16.mp3",
+   "antura": "tah__lettername.wav",
+   "correlation": 1.0
+  },
+  {
+   "id": "L17",
+   "type": "lettre",
+   "ar": "ظَاء",
+   "fr": "ẓâ'",
+   "audio": "audio/lettre_17.mp3",
+   "antura": "zah__lettername.wav",
+   "correlation": 1.0
+  },
+  {
+   "id": "L18",
+   "type": "lettre",
+   "ar": "عَيْن",
+   "fr": "ʿayn",
+   "audio": "audio/lettre_18.mp3",
+   "antura": "ain__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L19",
+   "type": "lettre",
+   "ar": "غَيْن",
+   "fr": "ghayn",
+   "audio": "audio/lettre_19.mp3",
+   "antura": "ghain__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L20",
+   "type": "lettre",
+   "ar": "فَاء",
+   "fr": "fâ'",
+   "audio": "audio/lettre_20.mp3",
+   "antura": "feh__lettername.wav",
+   "correlation": 0.98
+  },
+  {
+   "id": "L21",
+   "type": "lettre",
+   "ar": "قَاف",
+   "fr": "qâf",
+   "audio": "audio/lettre_21.mp3",
+   "antura": "qaf__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L22",
+   "type": "lettre",
+   "ar": "كَاف",
+   "fr": "kâf",
+   "audio": "audio/lettre_22.mp3",
+   "antura": "kaf__lettername.wav",
+   "correlation": 0.94
+  },
+  {
+   "id": "L23",
+   "type": "lettre",
+   "ar": "لَام",
+   "fr": "lâm",
+   "audio": "audio/lettre_23.mp3",
+   "antura": "lam__lettername.wav",
+   "correlation": 0.98
+  },
+  {
+   "id": "L24",
+   "type": "lettre",
+   "ar": "مِيم",
+   "fr": "mîm",
+   "audio": "audio/lettre_24.mp3",
+   "antura": "meem__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L25",
+   "type": "lettre",
+   "ar": "نُون",
+   "fr": "noûn",
+   "audio": "audio/lettre_25.mp3",
+   "antura": "noon__lettername.wav",
+   "correlation": 1.0
+  },
+  {
+   "id": "L26",
+   "type": "lettre",
+   "ar": "هَاء",
+   "fr": "hâ'",
+   "audio": "audio/lettre_26.mp3",
+   "antura": "heh__lettername.wav",
+   "correlation": 0.98
+  },
+  {
+   "id": "L27",
+   "type": "lettre",
+   "ar": "وَاو",
+   "fr": "wâw",
+   "audio": "audio/lettre_27.mp3",
+   "antura": "waw__lettername.wav",
+   "correlation": 0.99
+  },
+  {
+   "id": "L28",
+   "type": "lettre",
+   "ar": "يَاء",
+   "fr": "yâ'",
+   "audio": "audio/lettre_28.mp3",
+   "antura": "yeh__lettername.wav",
+   "correlation": 0.97
+  },
+  {
+   "id": "fatha",
+   "type": "signe",
+   "ar": "فَتْحَة",
+   "fr": "fatha",
+   "audio": "audio/signe_fathah.mp3",
+   "antura": "fathah__lettername.wav",
+   "correlation": 0.96
+  },
+  {
+   "id": "kasra",
+   "type": "signe",
+   "ar": "كَسْرَة",
+   "fr": "kasra",
+   "audio": "audio/signe_kasrah.mp3",
+   "antura": "kasrah__lettername.wav",
+   "correlation": 0.97
+  },
+  {
+   "id": "damma",
+   "type": "signe",
+   "ar": "ضَمَّة",
+   "fr": "damma",
+   "audio": "audio/signe_dammah.mp3",
+   "antura": "dammah__lettername.wav",
+   "correlation": 1.0
+  },
+  {
+   "id": "soukoun",
+   "type": "signe",
+   "ar": "سُكُون",
+   "fr": "soukoun",
+   "audio": "audio/signe_sukun.mp3",
+   "antura": "sukun__lettername.wav",
+   "correlation": 1.0
+  },
+  {
+   "id": "chadda",
+   "type": "signe",
+   "ar": "شَدَّة",
+   "fr": "chadda",
+   "audio": "audio/signe_shaddah.mp3",
+   "antura": "shaddah__lettername.wav",
+   "correlation": 0.95
+  }
+ ]
+}
