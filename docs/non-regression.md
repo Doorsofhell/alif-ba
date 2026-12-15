@@ -182,3 +182,10 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Suivi : barres par chapitre, « À faire ensuite », série et récompenses, lettres acquises / à revoir / en entraînement / découvertes, bouton Tableau de bord (Échap le ferme sans fermer le coin).
 - [ ] Réglages : consignes lues automatiquement (oui/non), Vérifier les sons. Enfants : changer, ajouter, effacer (double toucher).
 - [ ] Aucun texte sélectionnable (appui long sur un texte, double clic), sauf le champ Prénom.
+
+## v0.19 — Enregistrements Antura (15/12/2026)
+- [ ] Les 29 mots listés comme enregistrés (9 de v0.2 + 20 de data/audio-antura.json) jouent leur fichier mot_*.mp3, sans synthèse, sur la fiche, dans Construis le mot et dans les lectures du parcours.
+- [ ] Les 55 autres mots restent en synthèse (aucun fichier Antura exact) ; aucun n'est présenté comme enregistré.
+- [ ] Changer vite de mot, de lettre ou d'écran : jamais deux sons en même temps, pas de voix de synthèse qui part après coup, aucune erreur console.
+- [ ] Hors connexion après une première ouverture : les 29 mots enregistrés sont joués depuis le cache.
+- [ ] tools/build.py échoue si un fichier audio référencé manque.

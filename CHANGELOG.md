@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.19 — 15 décembre 2026
+- 29 mots sur 84 ont maintenant une vraie voix arabe enregistrée (20 de plus, dont جَبَل et وَلَد du parcours), même hors connexion.
+- Un son ne peut plus se superposer à un autre quand on change vite d'écran ou de mot.
+
 ## v0.18 — 15 décembre 2026
 - Coin des parents plus simple : on touche « Parents » puis on répond à une petite multiplication (plus d'appui long).
 - Coin des parents rangé en 4 onglets : Suivi, Réglages, Enfants, À propos ; le suivi montre l'avancée de chaque chapitre et les lettres acquises ou à revoir.

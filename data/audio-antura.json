@@ -10,7 +10,7 @@
  },
  "traitement": "silences de début/fin réduits (marge 80 ms / 150 ms), volume harmonisé vers -17 LUFS avec limiteur -1,5 dB, MP3 mono 44,1 kHz 64 kb/s, renommés mot_<lettre>_<rang>.mp3 ; vitesse inchangée",
  "deja_integres": "lettre_NN (nom), syllabe_NN_{a,i,ou,soukoun}, signe_*, mot_05/08/09/13/18/19/20/22/24 (v0.2)",
- "mots_v016": [
+ "mots_v019": [
   {
    "fichier": "audio/mot_01_2.mp3",
    "alifba": "أَسَد",
