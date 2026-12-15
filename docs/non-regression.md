@@ -253,8 +253,9 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Fin de partie : « Choisir un niveau » (Loto, Lettres qui tombent, Chasse aux points) et Retour/Niveaux (Memory) ouvrent l'écran commun ; Échap ferme l'écran puis revient à Jeux.
 - [ ] Sans défilement ni contenu coupé : 360×640, 390×844, 844×390, 768×1024, 1280×800, clair et sombre.
 
-## v0.28.1 — ت sans « k » (15/12/2026)
-- [ ] Aucun fichier Antura de ت (lettre_03, syllabe_03_*) n'est joué : Ballons, Voyelle magique, Loto, Vrai ou faux, Vérifier les sons ne proposent pas ت avec voyelle ; la fiche ت passe par la synthèse.
+## v0.28.3 — ث sans « k » (15/12/2026)
+- [ ] Aucun fichier Antura de ث (lettre_04, syllabe_04_*) n'est joué : nom et lexique L4 en synthèse ; Ballons, Voyelle magique, Loto, Vrai ou faux, Vérifier les sons ne proposent pas ث avec voyelle.
+- [ ] ت : nom en synthèse (v0.26.1), syllabes تَ تِ تُ تْ de nouveau jouées et proposées dans les jeux.
 
 ## v0.28.2 — Voyelle magique ouverte par l'écran des niveaux (15/12/2026)
 - [ ] Tuile Voyelle magique : écran des niveaux + bouton « Jouer librement avec les voyelles » ; Jouer lance le Défi au niveau choisi ; le bouton libre ouvre le jeu libre ; Défi (dans le jeu libre) rouvre l'écran des niveaux.
