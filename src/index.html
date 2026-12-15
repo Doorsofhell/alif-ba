@@ -1303,6 +1303,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.54",d:"16 décembre 2026",n:["La recherche de mise à jour n'a lieu qu'au démarrage : jamais pendant que tu joues, jamais au retour sur l'application."]},
  {v:"0.53",d:"16 décembre 2026",n:["Écran d'ouverture : le renard réfléchit et de petites phrases amusantes défilent pendant qu'il cherche la dernière version (environ 2 secondes)."]},
  {v:"0.52",d:"16 décembre 2026",n:["Les mises à jour arrivent tout de suite : l'application ne réutilise plus une vieille copie de la page gardée par le navigateur."]},
  {v:"0.51",d:"16 décembre 2026",n:["À l'ouverture : un écran avec la tête du renard qui réfléchit pendant qu'il cherche les nouveautés, puis « Nouvelle version ! » avant le rechargement."]},
@@ -2486,8 +2487,8 @@ let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
 window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
 $("inst").onclick=async()=>{if(!ask)return;ask.prompt();try{await ask.userChoice}catch(e){}ask=null;$("inst").hidden=true};
-if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){{const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=1;window.SPLSHOW&&window.SPLSHOW("Nouvelle version !");setTimeout(()=>location.reload(),600)}});
-  navigator.serviceWorker.register("sw.js").then(r=>{const up=()=>r.update().catch(()=>{}).then(()=>{window.UPDOK=true});up();document.addEventListener("visibilitychange",()=>{if(!document.hidden)up()})}).catch(()=>{})}}
+if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){{const had=!!navigator.serviceWorker.controller,T0=Date.now();let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl&&Date.now()-T0<6000){rl=1;window.SPLSHOW&&window.SPLSHOW("Nouvelle version !");setTimeout(()=>location.reload(),600)}});
+  navigator.serviceWorker.register("sw.js").then(r=>{const up=()=>r.update().catch(()=>{}).then(()=>{window.UPDOK=true});up()}).catch(()=>{})}}
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf sl fq zt lv".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
