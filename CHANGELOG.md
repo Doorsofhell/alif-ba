@@ -1,6 +1,6 @@
 # Nouveautés
 
-## v0.44 — 15 décembre 2026
+## v0.45 — 15 décembre 2026
 - Mot mystère : le mot complet s'affiche avec les lettres liées.
 
 ## v0.44 — 15 décembre 2026
