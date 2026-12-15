@@ -24,6 +24,10 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - Build : tools/build.py injecte désormais formes et se_lie_a_gauche.
 
 - v0.15 Tableau de bord parent : fenêtre #tb (tbOpen) depuis Parents ; temps actif P.t[date] en secondes (60 jours max), compté par tranches de 15 s si visible et touché < 60 s.
+## v0.17 — défi du jour et récompenses (bloc « v0.17 » dans src/index.html)
+- Clé r du profil : {st autocollants (mots arabes), b médailles, j jours d'activité (60 max), dj jours de défi réussi}. Jour d'activité = réussite (trk) ou fin d'étape.
+- Défi = étape x.t="d" (dfStep, rev:1 donc n'écrit pas P.s) ; autocollant si réussi (≥ 60 %) une fois par jour ; autocollant aussi à la 1re réussite d'une étape.
+- Album : 24/28 derniers affichés (pas encore de pages au-delà).
 
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
 - v0.15 : tableau de bord sans défilement à 5 tailles × clair/sombre, sans erreur console ; compteur de temps vérifié avec horloge simulée.

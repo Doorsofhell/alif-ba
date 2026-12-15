@@ -164,3 +164,13 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] 6/9 du premier coup ouvre le niveau suivant ; étoiles 3/2/1 (8, 6, moins) ; boutons fin Maison / Niveaux / Rejouer / Suivant.
 - [ ] Les 30 niveaux donnent 9 cases distinctes avec son ; syllabes signalées (sons_ko) exclues.
 - [ ] Sans défilement ni coupe : choix, jeu, fin en 360×640, 390×844, 844×390, 768×1024, 1280×800, 1366×650, clair et sombre.
+
+## v0.17 — Défi du jour et récompenses (15/12/2026)
+- [ ] Point rouge sur l'onglet Trésors tant que le défi du jour n'est pas réussi ; il disparaît après.
+- [ ] Mes trésors > Défi du jour : Écoute et touche (5) puis Arrose la lettre (4) sur les lettres déjà vues (celles « à revoir » d'abord), puis écran Bravo avec « Nouvel autocollant ! ».
+- [ ] Défi déjà réussi : le bouton devient vert « Défi réussi ! » et la voix dit de revenir demain.
+- [ ] Une étape réussie pour la première fois donne un autocollant ; la rejouer n'en redonne pas.
+- [ ] Flamme = jours de suite avec une activité (aujourd'hui ou hier compris) ; médailles grisées tant qu'elles ne sont pas gagnées ; toucher la rangée de médailles les lit.
+- [ ] Onglets ب (lettres) / autocollant (album, le plus récent d'abord, touche = mot dit).
+- [ ] Mes trésors sans défilement ni contenu coupé, onglet lettres et album (6 tailles, clair/sombre).
+- [ ] Changer d'enfant ou effacer sa progression met à jour le point rouge et les récompenses.

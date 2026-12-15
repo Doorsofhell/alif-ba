@@ -1,5 +1,12 @@
 # Nouveautés
 
+## v0.17 — 15 décembre 2026
+- Défi du jour (bouton rouge dans Mes trésors) : un petit défi chaque jour sur les lettres déjà vues, avec un autocollant à gagner. Un point rouge sur Trésors rappelle qu'il n'est pas encore fait.
+- Album d'autocollants : chaque étape réussie pour la première fois et chaque défi du jour donnent une image-mot à collectionner ; on la touche pour entendre le mot.
+- 8 médailles (premier pas, chapitres terminés, 3 et 7 jours de suite, 5 défis, 10 lettres bien connues) et une flamme qui compte les jours de suite.
+- Les nouveaux autocollants et médailles s'affichent sur l'écran Bravo.
+- Coin des parents : série, défis, autocollants et médailles de l'enfant.
+
 ## v0.16 — 15 décembre 2026
 - Nouveau jeu « Loto des sons » : un carton de 9 lettres, la boule jaune dit un son, on le trouve et on pose un jeton.
 - Carton plein : Loto !
