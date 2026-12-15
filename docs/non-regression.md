@@ -246,3 +246,9 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Retour (history.back) dans un jeu, l'écran des niveaux, la fiche lettre, Jeux, Trésors, une étape, l'aide, le coin des parents : revient à l'écran d'avant, comme Échap.
 - [ ] Retour sur l'écran principal (carte) : quitte / page précédente du navigateur.
 - [ ] « vX.Y » visible à côté du titre, aucun débordement aux 6 tailles.
+
+## v0.28 — écran de niveaux unique (15/12/2026)
+- [ ] Loto, Memory, Chasse aux points, Vrai ou faux, Lettres qui tombent : la tuile ouvre l'écran commun (Facile/Moyen/Difficile, 10 niveaux, cadenas, étoiles, « Jouer · niveau N ») ; leur ancien écran de choix n'apparaît plus.
+- [ ] Progression existante conservée (clés loto_prog, tombent_prog/tombent_best, memory_prog, points_prog, vf_nv.<profil>) ; difficultés encore fermées grisées (Lettres qui tombent, Chasse aux points).
+- [ ] Fin de partie : « Choisir un niveau » (Loto, Lettres qui tombent, Chasse aux points) et Retour/Niveaux (Memory) ouvrent l'écran commun ; Échap ferme l'écran puis revient à Jeux.
+- [ ] Sans défilement ni contenu coupé : 360×640, 390×844, 844×390, 768×1024, 1280×800, clair et sombre.
