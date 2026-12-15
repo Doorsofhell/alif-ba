@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.27 — 15 décembre 2026
+- Touche Retour du téléphone : revient à l'écran d'avant au lieu de fermer l'application ; sur l'écran principal, elle quitte.
+- Numéro de version affiché à côté du titre.
+
 ## v0.26.1 — 15 décembre 2026
 - La lettre ت se prononce bien « tâ' » partout : l'ancien enregistrement, qui s'entendait « kâf », est remplacé par la voix de l'appareil en attendant un nouvel enregistrement.
 
