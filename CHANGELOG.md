@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.26 — 15 décembre 2026
+- Écoute et touche, Ballons de syllabes, Arrose la lettre, Voyelle magique (Défi) et La maison des lettres ont maintenant 3 difficultés de 10 niveaux : Facile, Moyen, Difficile.
+- À chaque niveau, de nouvelles lettres arrivent (dans l'ordre d'apprentissage) et les anciennes sont révisées.
+- Moyen : 4 choix au lieu de 3. Difficile : des lettres sœurs (ب ت ث…) parmi les choix, plus d'images ni de couleurs qui aident, fleurs plus rapides, ballons qui mélangent lettres et voyelles.
+- Un niveau réussi (6 bonnes réponses du premier coup sur 10) donne jusqu'à 3 étoiles et ouvre le suivant ; Rejouer lance directement le niveau suivant. La progression est gardée pour chaque enfant.
 ## v0.25 — 15 décembre 2026
 - Les noms arabes dans les consignes (fatha, kasra, damma, soukoun) sont dits par une voix arabe enregistrée (Antura), au milieu de la phrase en français, au lieu d'être lus « à la française ».
 - Consignes en segments (français / terme arabe / français) jouées dans l'ordre, sans superposition, arrêtées au changement d'écran ; toucher la consigne écrite la rejoue depuis le début.

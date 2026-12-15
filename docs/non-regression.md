@@ -230,3 +230,10 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Le texte écrit affiche « fatha », « kasra »… jamais de [[ ]].
 - [ ] Parents > Vérifier les sons > Termes : 33 boutons (28 lettres + 5 signes) sans défilement ; ح (ḥā’) et ه (hā’) bien distincts ; شَدَّة avec د doublé ; « Signaler » remplace le fichier par la synthèse arabe.
 - [ ] Mode avion après une première visite : les termes arabes sont joués.
+## v0.26 — 3 difficultés × 10 niveaux pour 5 jeux (15/12/2026)
+- [ ] Jeux > Écoute et touche, Ballons, Arrose, Maison, et Voyelle magique > Défi : l'écran « niveaux » s'ouvre (icône du jeu, Facile/Moyen/Difficile, 10 niveaux, cadenas, étoiles, gros bouton « Jouer · niveau N », Maison, « ? »).
+- [ ] Facile 3 choix ; Moyen 4 choix (Écoute et touche en 2×2 en portrait) ; Difficile : lettre sœur parmi les choix, Écoute et touche sans images, fleurs plus rapides, ballons lettre+voyelle mélangées aux couleurs neutres, voyelles grises dans le Défi.
+- [ ] Fin : message « Niveau N réussi ! Le niveau N+1 t'attend. » (≥ 6/10 du premier coup, étoiles 3/2/1 à 90/70/60 %) ou « Encore un essai pour le niveau N ! » ; Rejouer lance le niveau proposé ; après le niveau 10 on passe à la difficulté suivante.
+- [ ] Progression séparée par profil (clé alifba.niv.<profil>.<jeu>) ; aide « ? » à la 1re partie lancée.
+- [ ] Parcours : les étapes qui utilisent ces jeux n'affichent pas l'écran des niveaux et se jouent comme avant.
+- [ ] Sans défilement ni contenu coupé : 360×640, 390×844, 844×390, 768×1024, 1280×800, clair et sombre.

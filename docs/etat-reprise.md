@@ -17,6 +17,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.20 | Jeu « Memory des lettres » : 3 difficultés × 10 niveaux (section #ym, tuile #memo, clé alifba.memory_prog) | voir PR |
 | v0.22 | Jeu « Vrai ou faux » (3 difficultés × 10 niveaux, progression par profil `alifba.vf_nv.<id>`) + section Loto refermée (cachait Chasse aux points) | livrée (PR #27) |
 | v0.24 | Jeu « Lettres qui tombent » : 3 difficultés × 10 niveaux (section #fq, tuile #play6, clés alifba.tombent_prog / tombent_best) | voir PR |
+| v0.26 | 3 difficultés × 10 niveaux pour Écoute et touche, Ballons, Arrose, Voyelle magique (Défi), Maison : écran commun #lv (lvOpen/lvCur/lvEnd, LVG), clé alifba.niv.<profil>.<jeu> | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
 - CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.
