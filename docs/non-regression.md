@@ -211,7 +211,26 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 - [ ] Les 7 autres jeux s'ouvrent et se ferment toujours depuis Jeux.
 - [ ] Chaque <section class="ov"> est fermée (autant de <section que de </section>) : Loto, Chasse aux points, Memory et Vrai ou faux s'ouvrent depuis Jeux.
 
-## v0.23 — 3 difficultés × 10 niveaux pour 5 jeux (15/12/2026)
+## v0.23 — Échap dans les jeux (15/12/2026)
+- [ ] Échap dans un jeu libre (ou sur un écran de choix de niveau) ramène à Jeux ; Échap sur Jeux ramène au parcours ; Memory : jeu → choix → Jeux.
+## v0.24 — Jeu « Lettres qui tombent » (15/12/2026)
+- [ ] Jeux : tuile verte « Lettres qui tombent » ; la grille tient sans défilement (6 tailles, clair/sombre).
+- [ ] Le jeu s'ouvre sur le choix Facile / Moyen / Difficile et 10 niveaux ; seuls les niveaux ouverts sont touchables (cadenas sinon), avec les étoiles gagnées.
+- [ ] Une partie = 10 manches ; la voix dit la lettre ; 2 à 4 fruits (≥ 80 px) tombent ; la bonne lettre part du haut ; un fruit qui touche l'herbe repart du haut (pas d'échec).
+- [ ] Bon fruit : il vole dans le panier du renard, son joyeux, étoile ; mauvais : il tremble et la lettre est redite.
+- [ ] Difficile niveaux 4 à 10 : 1 puis 2 lettres sœurs (ب ت ث ن ي…) parmi les fruits ; ailleurs jamais deux lettres de même forme.
+- [ ] 8 réussites du premier coup ouvrent le niveau suivant (niveau 10 → difficulté suivante) ; Bravo : Maison, Niveaux, Rejouer, Suivant (si ouvert), tient en 360 px.
+- [ ] Maison, Réécouter, « ? » (ouvert seul la 1re fois, met la chute en pause) ; Échap : partie → choix des niveaux → Jeux.
+
+
+## v0.25 — Prononciation arabe des consignes (15/12/2026)
+- [ ] Consigne vocale activée, étape « Le petit trait » : « Voici le petit trait » (voix française) puis فَتْحَة (voix arabe enregistrée, ح audible) puis la suite en français, sans chevauchement ni long blanc.
+- [ ] Idem kasra (كَسْرَة), damma (ضَمَّة : ض emphatique, م doublé), soukoun (سُكُون).
+- [ ] Quitter l'étape pendant la consigne : plus aucun son. Toucher la consigne écrite : elle repart du début.
+- [ ] Le texte écrit affiche « fatha », « kasra »… jamais de [[ ]].
+- [ ] Parents > Vérifier les sons > Termes : 33 boutons (28 lettres + 5 signes) sans défilement ; ح (ḥā’) et ه (hā’) bien distincts ; شَدَّة avec د doublé ; « Signaler » remplace le fichier par la synthèse arabe.
+- [ ] Mode avion après une première visite : les termes arabes sont joués.
+## v0.26 — 3 difficultés × 10 niveaux pour 5 jeux (15/12/2026)
 - [ ] Jeux > Écoute et touche, Ballons, Arrose, Maison, et Voyelle magique > Défi : l'écran « niveaux » s'ouvre (icône du jeu, Facile/Moyen/Difficile, 10 niveaux, cadenas, étoiles, gros bouton « Jouer · niveau N », Maison, « ? »).
 - [ ] Facile 3 choix ; Moyen 4 choix (Écoute et touche en 2×2 en portrait) ; Difficile : lettre sœur parmi les choix, Écoute et touche sans images, fleurs plus rapides, ballons lettre+voyelle mélangées aux couleurs neutres, voyelles grises dans le Défi.
 - [ ] Fin : message « Niveau N réussi ! Le niveau N+1 t'attend. » (≥ 6/10 du premier coup, étoiles 3/2/1 à 90/70/60 %) ou « Encore un essai pour le niveau N ! » ; Rejouer lance le niveau proposé ; après le niveau 10 on passe à la difficulté suivante.

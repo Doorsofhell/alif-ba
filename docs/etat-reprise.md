@@ -13,9 +13,11 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.13 | Chapitre 3 « L'atelier des mots » (soukoun), page parents « Vérifier les sons » | livrée (PR #17) |
 | v0.14 | Coin « Mes trésors », « ? » sur toutes les pages, option consignes vocales | voir PR |
 | v0.16 | Jeu « Loto des sons » : 3 difficultés × 10 niveaux (lettres, syllabes, jumelles + soukoun), tuile dans Jeux ; GAMES.lm prêt pour une étape du parcours | voir PR |
+| v0.25 | Prononciation arabe des consignes : lexique audio partagé (data/lexique-audio.json), consignes en segments [[terme]], gestionnaire audio commun voix()/vxStop() | voir PR |
 | v0.20 | Jeu « Memory des lettres » : 3 difficultés × 10 niveaux (section #ym, tuile #memo, clé alifba.memory_prog) | voir PR |
 | v0.22 | Jeu « Vrai ou faux » (3 difficultés × 10 niveaux, progression par profil `alifba.vf_nv.<id>`) + section Loto refermée (cachait Chasse aux points) | livrée (PR #27) |
-| v0.23 | 3 difficultés × 10 niveaux pour Écoute et touche, Ballons, Arrose, Voyelle magique (Défi), Maison : écran commun #lv (lvOpen/lvCur/lvEnd, LVG), clé alifba.niv.<profil>.<jeu> | voir PR |
+| v0.24 | Jeu « Lettres qui tombent » : 3 difficultés × 10 niveaux (section #fq, tuile #play6, clés alifba.tombent_prog / tombent_best) | voir PR |
+| v0.26 | 3 difficultés × 10 niveaux pour Écoute et touche, Ballons, Arrose, Voyelle magique (Défi), Maison : écran commun #lv (lvOpen/lvCur/lvEnd, LVG), clé alifba.niv.<profil>.<jeu> | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
 - CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.
@@ -39,6 +41,8 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - Pas encore d'étape dans le parcours (à prévoir quand ت ث arriveront dans un chapitre).
 
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
+- v0.23 : Échap depuis Memory (choix et partie), Écoute et touche, Loto, Construis le mot, Vrai ou faux → Jeux puis parcours ; Échap dans une étape → carte.
+- v0.24 : partie complète Lettres qui tombent à 6 tailles (clair/sombre), déblocage du niveau 2, Difficile 10 (4 fruits, sœurs), cibles ≥ 80 px, Bravo en 360 px ; tous les jeux ouverts/fermés, Jeux sans défilement.
 - v0.15 : tableau de bord sans défilement à 5 tailles × clair/sombre, sans erreur console ; compteur de temps vérifié avec horloge simulée.
 - v0.20 : Memory Facile 1→10 joué (déblocage niveau par niveau), erreur de paire, Difficile niveau 10 (16 cartes) à 6 tailles × clair/sombre, 7 jeux libres ouverts/fermés sans erreur JS.
 - v0.13 : 18 étapes des 3 chapitres jouées de bout en bout ; page Vérifier les sons sans débordement.
@@ -61,3 +65,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 
 - Fusions parallèles : vérifier après chaque rebase que `<section` et `</section>` sont en nombre égal dans src/index.html (les conflits avalent la fin des sections de jeu).
 - Connu (pas corrigé) : Échap sur l'écran de choix de Memory ne ramène pas à Jeux.
+## v0.25 Lexique audio et consignes en segments
+- Écrire un terme arabe dans une consigne : [[id]] (ids du lexique : fatha kasra damma soukoun chadda L1..L28). sayFr/sayC/fr passent tous par voix() : segments fr (synthèse) / audio (fichier), pause 120 ms, jeton VXT ; tout son (play) ou fermeture (vxStop) annule la suite. txt() pour l'écrit.
+- Contrôle fait : provenance de chaque fichier (corrélation avec l'original Antura, meilleure correspondance sur 51). Écoute humaine NON faite. Manquant : tanwin (تَنْوِين). Futur : consignes fixes enregistrées par une voix bilingue.
+- window.ABT exposé seulement sur localhost (recette Playwright).
