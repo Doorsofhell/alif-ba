@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.32 — 15 décembre 2026
+- Train des formes : Facile = le wagon différent ; Moyen = touche la lettre du début, du milieu ou de la fin du mot ; Difficile = une lettre est allumée, dis où elle est dans le mot.
+- Pêche aux lettres : poissons d'au moins 80 px en paysage.
+
 ## v0.31 — 15 décembre 2026
 - Trois nouveaux jeux dans Jeux, chacun avec 3 difficultés de 10 niveaux : Pêche aux lettres (attrape le poisson qui porte la lettre entendue), Train des formes (trouve le wagon différent) et Chanson de l'alphabet (quelle lettre vient après ?).
 
