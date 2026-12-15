@@ -318,3 +318,6 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.52 — Service worker sans cache HTTP
 - Hors connexion : l'app s'ouvre encore ; en ligne : la page vient du réseau ; aucune erreur console.
+
+## v0.54 — Mise à jour au démarrage seulement
+- Aucun écran du renard ni rechargement après 6 s d'utilisation ou au retour au premier plan.

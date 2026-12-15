@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.54 — 16 décembre 2026
+- Mise à jour uniquement au démarrage (plus de vérification au retour au premier plan, plus de rechargement en cours de jeu).
+
 ## v0.53 — 16 décembre 2026
 - Écran d'ouverture : phrases ludiques qui défilent, durée 1,8 à 3,5 s.
 
