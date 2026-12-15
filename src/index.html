@@ -1248,6 +1248,7 @@ body.mas-on #lv,body.mas-on #gm,body.mas-on #vm,body.mas-on #bm,body.mas-on #cm,
 <script>
 {
 const VERSIONS=[
+ {v:"0.49",d:"16 décembre 2026",n:["Mise à jour automatique : l'application cherche une nouvelle version à chaque ouverture et au retour au premier plan, puis se recharge toute seule une fois."]},
  {v:"0.48",d:"16 décembre 2026",n:["Le parcours devient un vrai jeu à niveaux : boutons brillants numérotés, étoiles sous chaque étape réussie, chemin blanc et doré.","Des jeux bonus en branches autour du chemin : quand une étape est réussie, le jeu à côté s'ouvre, au choix.","Nouveau bouton « guide » (carte en haut) : les 4 univers dans l'ordre, avec tous les jeux rangés et numérotés pour savoir quoi faire ensuite."]},
  {v:"0.47",d:"16 décembre 2026",n:["Le renard a sa propre place réservée (en bas, ou sur le côté en paysage) : il ne cache plus rien et rien ne le cache. Touche-le pour demander de l'aide : il t'explique le jeu."]},
  {v:"0.46",d:"16 décembre 2026",n:["Trace la lettre : la lettre est centrée et réduite si besoin, elle ne touche plus jamais les bords."]},
@@ -2426,7 +2427,8 @@ let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
 window.addEventListener("appinstalled",()=>{$("inst").hidden=true});
 $("inst").onclick=async()=>{if(!ask)return;ask.prompt();try{await ask.userChoice}catch(e){}ask=null;$("inst").hidden=true};
-if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){{const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=1;location.reload()}});
+  navigator.serviceWorker.register("sw.js").then(r=>{const up=()=>r.update().catch(()=>{});up();document.addEventListener("visibilitychange",()=>{if(!document.hidden)up()})}).catch(()=>{})}}
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf sl fq zt lv".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}

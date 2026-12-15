@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.49 — 16 décembre 2026
+- Mise à jour automatique de l'application (vérification à l'ouverture et au retour au premier plan, un seul rechargement).
+
 ## v0.47 — 16 décembre 2026
 - Parcours « jeu à niveaux » : boutons brillants numérotés, étoiles sous chaque étape, chemin blanc et doré.
 - Jeux bonus en branches : chaque étape réussie ouvre un jeu à côté du chemin, au choix.
