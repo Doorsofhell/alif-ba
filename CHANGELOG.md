@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.52 — 16 décembre 2026
+- Mises à jour immédiates : le service worker contourne le cache HTTP (page, installation, fichiers).
+
 ## v0.51 — 16 décembre 2026
 - Écran d'ouverture : renard qui réfléchit pendant la recherche de mise à jour, « Nouvelle version ! » avant rechargement.
 
