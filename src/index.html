@@ -818,9 +818,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 @keyframes mtear{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1;transform:translateY(0) scale(1)}100%{transform:translateY(26px);opacity:0}}
 @keyframes mdots{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.1);opacity:1}}
 
-#mas{position:fixed;left:max(4px,env(safe-area-inset-left));bottom:max(0px,env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border:0;background:none;z-index:60;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#mas[hidden]{display:none}#mas svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}#mas:focus-visible{outline:3px solid #2F8CFF;border-radius:14px}
-body.mas-on #lv,body.mas-on #gm,body.mas-on #vm,body.mas-on #bm,body.mas-on #cm,body.mas-on #am,body.mas-on #fq,body.mas-on #zt,body.mas-on #mm,body.mas-on #lm,body.mas-on #pc,body.mas-on #ym,body.mas-on #vf,body.mas-on #sl,body.mas-on #xp,body.mas-on #xt,body.mas-on #xc,body.mas-on #xr,body.mas-on #xl,body.mas-on #xm{bottom:calc(56px + env(safe-area-inset-bottom))}
-@media(min-aspect-ratio:1/1){body.mas-on #lv,body.mas-on #gm,body.mas-on #vm,body.mas-on #bm,body.mas-on #cm,body.mas-on #am,body.mas-on #fq,body.mas-on #zt,body.mas-on #mm,body.mas-on #lm,body.mas-on #pc,body.mas-on #ym,body.mas-on #vf,body.mas-on #sl,body.mas-on #xp,body.mas-on #xt,body.mas-on #xc,body.mas-on #xr,body.mas-on #xl,body.mas-on #xm{bottom:0;left:calc(60px + env(safe-area-inset-left))}#mas{bottom:auto;top:50%;margin-top:-28px;left:max(2px,env(safe-area-inset-left))}}
+#mas{position:fixed;left:6px;top:6px;width:52px;height:52px;padding:0;border:0;background:none;z-index:60;cursor:pointer;touch-action:none;transition:left .4s ease,top .4s ease;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#mas.dg{transition:none}#mas[hidden]{display:none}#mas svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}#mas:focus-visible{outline:3px solid #2F8CFF;border-radius:14px}
 @media(prefers-reduced-motion:reduce){#mas *{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1248,6 +1246,7 @@ body.mas-on #lv,body.mas-on #gm,body.mas-on #vm,body.mas-on #bm,body.mas-on #cm,
 <script>
 {
 const VERSIONS=[
+ {v:"0.50",d:"16 décembre 2026",n:["Les jeux reprennent tout l'écran. Le renard flotte au-dessus et se place tout seul là où il ne cache rien ; tu peux aussi le déplacer du doigt. Toucher le renard = demander de l'aide."]},
  {v:"0.49",d:"16 décembre 2026",n:["Mise à jour automatique : l'application cherche une nouvelle version à chaque ouverture et au retour au premier plan, puis se recharge toute seule une fois."]},
  {v:"0.48",d:"16 décembre 2026",n:["Le parcours devient un vrai jeu à niveaux : boutons brillants numérotés, étoiles sous chaque étape réussie, chemin blanc et doré.","Des jeux bonus en branches autour du chemin : quand une étape est réussie, le jeu à côté s'ouvre, au choix.","Nouveau bouton « guide » (carte en haut) : les 4 univers dans l'ordre, avec tous les jeux rangés et numérotés pour savoir quoi faire ensuite."]},
  {v:"0.47",d:"16 décembre 2026",n:["Le renard a sa propre place réservée (en bas, ou sur le côté en paysage) : il ne cache plus rien et rien ne le cache. Touche-le pour demander de l'aide : il t'explique le jeu."]},
@@ -2815,12 +2814,25 @@ const FOXE=s=>`<svg viewBox="0 0 240 220" data-s="${s}" role="img" aria-label="R
 <path class="tear" d="M62,128 Q57,138 62,142 Q67,138 62,128Z" fill="#2F8CFF"/></g>
 </g></g></svg>`;
 const MG="lv gm vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm".split(" "),MASON=()=>store.get("mas",true)!==false;
-const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="button";d.setAttribute("aria-label","Demander de l'aide au renard");d.hidden=true;d.innerHTML=FOXE("idle");document.body.appendChild(d);const sv=d.firstChild;let tm;
+const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="button";d.setAttribute("aria-label","Demander de l'aide au renard");d.hidden=true;d.innerHTML=FOXE("idle");document.body.appendChild(d);const sv=d.firstChild;let tm,pt,man=null,moved=false,cur=null;
+ const top=()=>MG.map(i=>document.getElementById(i)).filter(e=>e&&!e.hidden).pop();
  function set(s,ms){clearTimeout(tm);sv.dataset.s=s;if(ms)tm=setTimeout(()=>set("idle"),ms)}
- function sync(){const on=MASON()&&MG.some(i=>{const e=document.getElementById(i);return e&&!e.hidden});if(d.hidden===on){d.hidden=!on;document.body.classList.toggle("mas-on",on);if(on)set("think",1300)}}
- d.onclick=()=>{const s=MG.map(i=>document.getElementById(i)).filter(e=>e&&!e.hidden).pop(),h=s&&s.querySelector(".hlp");set("think",1300);if(h)h.click()};
+ function mv(x,y){d.style.left=x+"px";d.style.top=y+"px"}
+ /* place le renard là où il gêne le moins : coins et bords, score = surface recouverte */
+ function place(){if(d.hidden||man)return;const s=top();if(!s)return;const W=innerWidth,H=innerHeight,S=52,m=6,els=[...s.querySelectorAll("button,canvas,img,svg,h1,h2,h3,p,input,[role=button]")].filter(e=>!d.contains(e)&&e.offsetParent!==null).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0&&r.width*r.height<W*H*.35);
+  const xs=[m,(W-S)/2,W-S-m],ys=[m,(H-S)/2,H-S-m],c=[];xs.forEach((x,i)=>ys.forEach((y,j)=>{if(i===1&&j===1)return;c.push([x,y,(i===0&&j===2?0:1)+(j===1?.5:0)])}));
+  let best=null;for(const [x,y,w] of c){let a=0;for(const r of els){const ox=Math.min(x+S,r.right)-Math.max(x,r.left),oy=Math.min(y+S,r.bottom)-Math.max(y,r.top);if(ox>0&&oy>0)a+=ox*oy}a+=w;if(!best||a<best[0])best=[a,x,y]}
+  if(best)mv(best[1],best[2])}
+ let pq=0;function later(){clearTimeout(pq);pq=setTimeout(place,300)}
+ function sync(){const e=top(),on=MASON()&&!!e;if(d.hidden===on){d.hidden=!on;if(on){set("think",1300);man=null;place()}}if(on&&e!==cur){cur=e;man=null;later()}if(!on)cur=null}
+ d.onpointerdown=e=>{pt={x:e.clientX,y:e.clientY,l:d.offsetLeft,t:d.offsetTop};moved=false};
+ d.onpointermove=e=>{if(!pt)return;const dx=e.clientX-pt.x,dy=e.clientY-pt.y;if(!moved&&Math.hypot(dx,dy)>8){moved=true;d.classList.add("dg");d.setPointerCapture(e.pointerId)}if(moved){man=1;mv(Math.max(0,Math.min(innerWidth-52,pt.l+dx)),Math.max(0,Math.min(innerHeight-52,pt.t+dy)))}};
+ d.onpointerup=d.onpointercancel=()=>{pt=null;d.classList.remove("dg")};
+ d.onclick=()=>{if(moved){moved=false;return}const s=top(),h=s&&s.querySelector(".hlp");set("think",1300);if(h)h.click()};
+ addEventListener("resize",()=>{man=null;later()});
  new MutationObserver(ms=>{for(const m of ms){if(m.attributeName==="hidden"){sync();continue}if(d.hidden||m.target===d||d.contains(m.target))continue;const c=m.target.classList,o=" "+(m.oldValue||"")+" ",h=w=>o.includes(" "+w+" ");
   if((c.contains("yes")&&!h("yes"))||(c.contains("ok")&&!h("ok")))set("ok",1700);else if((c.contains("no")&&!h("no"))||(c.contains("shk")&&!h("shk")))set("ko",1700)}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","hidden"],attributeOldValue:true});
+ new MutationObserver(()=>{if(!d.hidden)later()}).observe(document.body,{subtree:true,childList:true});
  return{set,sync}})();
 }
 </script>

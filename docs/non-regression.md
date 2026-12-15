@@ -311,3 +311,4 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.49 — Mise à jour automatique
 - Nouvelle version déployée : l'app ouverte se recharge une seule fois, sans boucle ; première installation sans rechargement ; hors connexion sans erreur.
+- v0.50 : jeux plein écran, renard flottant (place() choisit coin/bord au moins recouvert, déplaçable au doigt, toucher = aide). Test : sec plein écran + zéro recouvrement, 19 jeux × 3 tailles.
