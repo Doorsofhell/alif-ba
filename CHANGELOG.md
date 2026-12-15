@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.53 — 16 décembre 2026
+- Écran d'ouverture : phrases ludiques qui défilent, durée 1,8 à 3,5 s.
+
 ## v0.52 — 16 décembre 2026
 - Mises à jour immédiates : le service worker contourne le cache HTTP (page, installation, fichiers).
 

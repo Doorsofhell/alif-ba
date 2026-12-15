@@ -782,6 +782,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 @media(prefers-reduced-motion:reduce){.mc.go{animation:none}.rtk .cm2{transition:none}}
 @media(prefers-reduced-motion:reduce){.xg *{animation:none!important;transition:none!important}}
 #spl{position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .3s;font-weight:800;font-size:clamp(18px,5vw,24px);text-align:center;padding:16px}#spl.out{opacity:0;pointer-events:none}#spl svg{width:min(230px,44dvh,70vw);height:auto;overflow:visible}
+#spl>span.pop{animation:spop .45s ease-out}@keyframes spop{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
 #spl .dts i{display:inline-block;animation:mblink 1.2s infinite}#spl .dts i:nth-child(2){animation-delay:.2s}#spl .dts i:nth-child(3){animation-delay:.4s}
 @media(prefers-reduced-motion:reduce){#spl *{animation:none!important}}
 #spl .st{display:none}
@@ -1302,6 +1303,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.53",d:"16 décembre 2026",n:["Écran d'ouverture : le renard réfléchit et de petites phrases amusantes défilent pendant qu'il cherche la dernière version (environ 2 secondes)."]},
  {v:"0.52",d:"16 décembre 2026",n:["Les mises à jour arrivent tout de suite : l'application ne réutilise plus une vieille copie de la page gardée par le navigateur."]},
  {v:"0.51",d:"16 décembre 2026",n:["À l'ouverture : un écran avec la tête du renard qui réfléchit pendant qu'il cherche les nouveautés, puis « Nouvelle version ! » avant le rechargement."]},
  {v:"0.50",d:"16 décembre 2026",n:["Les consignes sont dites par le renard : il apparaît dans la fenêtre d'aide de chaque jeu.","Les jeux reprennent tout l'écran. Le renard flotte au-dessus et se place tout seul là où il ne cache rien ; tu peux aussi le déplacer du doigt. Toucher le renard = demander de l'aide."]},
@@ -2875,7 +2877,9 @@ const MG="lv gm vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm".split(" "
 function mkSpl(m){let e=document.getElementById("spl");if(!e){e=document.createElement("div");e.id="spl";e.setAttribute("role","status");document.body.appendChild(e)}
   e.className="";e.innerHTML=FOXE("think")+`<span>${m}<span class="dts" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>`;return e}
 window.SPLSHOW=mkSpl;
-{const e=mkSpl("Le renard cherche les nouveautés"),t0=Date.now(),fin=()=>{e.classList.add("out");setTimeout(()=>e.remove(),350)},chk=()=>{const el=Date.now()-t0;if(el>=3000||(el>=1100&&(window.UPDOK||!navigator.serviceWorker)))fin();else setTimeout(chk,100)};chk()}
+{const PH=["Le renard cherche les nouveautés","Il renifle les nouvelles lettres","Il fait briller les étoiles","Il prépare ton aventure","Presque prêt !"],e=mkSpl(PH[0]),t0=Date.now();let k=0;
+  const iv=setInterval(()=>{const q=e.querySelector("span");if(q){k=Math.min(k+1,PH.length-1);q.firstChild.textContent=PH[k];q.classList.remove("pop");void q.offsetWidth;q.classList.add("pop")}},900),
+  fin=()=>{clearInterval(iv);e.classList.add("out");setTimeout(()=>e.remove(),350)},chk=()=>{const el=Date.now()-t0;if(el>=3500||(el>=1800&&(window.UPDOK||!navigator.serviceWorker)))fin();else setTimeout(chk,100)};chk()}
 const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="button";d.setAttribute("aria-label","Demander de l'aide au renard");d.hidden=true;d.innerHTML=FOXE("idle");document.body.appendChild(d);const sv=d.firstChild;let tm,pt,man=null,moved=false,cur=null;
  const top=()=>MG.map(i=>document.getElementById(i)).filter(e=>e&&!e.hidden).pop();
  function set(s,ms){clearTimeout(tm);sv.dataset.s=s;if(ms)tm=setTimeout(()=>set("idle"),ms)}
