@@ -213,3 +213,11 @@ Remplace (v0.7) : « aucune lettre en trop » au niveau 1.
 
 ## v0.23 — Échap dans les jeux (15/12/2026)
 - [ ] Échap dans un jeu libre (ou sur un écran de choix de niveau) ramène à Jeux ; Échap sur Jeux ramène au parcours ; Memory : jeu → choix → Jeux.
+## v0.24 — Jeu « Lettres qui tombent » (15/12/2026)
+- [ ] Jeux : tuile verte « Lettres qui tombent » ; la grille tient sans défilement (6 tailles, clair/sombre).
+- [ ] Le jeu s'ouvre sur le choix Facile / Moyen / Difficile et 10 niveaux ; seuls les niveaux ouverts sont touchables (cadenas sinon), avec les étoiles gagnées.
+- [ ] Une partie = 10 manches ; la voix dit la lettre ; 2 à 4 fruits (≥ 80 px) tombent ; la bonne lettre part du haut ; un fruit qui touche l'herbe repart du haut (pas d'échec).
+- [ ] Bon fruit : il vole dans le panier du renard, son joyeux, étoile ; mauvais : il tremble et la lettre est redite.
+- [ ] Difficile niveaux 4 à 10 : 1 puis 2 lettres sœurs (ب ت ث ن ي…) parmi les fruits ; ailleurs jamais deux lettres de même forme.
+- [ ] 8 réussites du premier coup ouvrent le niveau suivant (niveau 10 → difficulté suivante) ; Bravo : Maison, Niveaux, Rejouer, Suivant (si ouvert), tient en 360 px.
+- [ ] Maison, Réécouter, « ? » (ouvert seul la 1re fois, met la chute en pause) ; Échap : partie → choix des niveaux → Jeux.
