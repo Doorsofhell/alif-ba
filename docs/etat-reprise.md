@@ -1,5 +1,7 @@
 # État de reprise
 
+v0.48 (16/12) : parcours façon jeu à niveaux (CSS .nd brillants), satellites bonus BON[chap][étape] (jeu ouvert si étape réussie), guide #gd (UNI). Testé Playwright seulement. Piste : chemin plus sinueux/ramifié.
+
 Mis à jour : 15/12/2026 · fil « Construire le parcours d'aventure Alif Ba »
 
 Bibliothèque PDF de référence (nospetitsmusulmans.com) : voir docs/bibliotheque-pdf.md.
