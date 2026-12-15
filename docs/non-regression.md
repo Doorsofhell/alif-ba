@@ -315,3 +315,6 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.51 — Écran d'ouverture renard
 - Dure 1,1 à 3 s puis disparaît ; ne bloque jamais l'accès ; absent au retour au premier plan ; 5 tailles sans défilement.
+
+## v0.52 — Service worker sans cache HTTP
+- Hors connexion : l'app s'ouvre encore ; en ligne : la page vient du réseau ; aucune erreur console.
