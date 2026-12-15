@@ -2,15 +2,17 @@
 
 Mis à jour : 15/12/2026 · fil « Construire le parcours d'aventure Alif Ba »
 
-En ligne : voir le dernier run Pages ; dernière version livrée : v0.11 (PR à venir sur main).
+En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignable depuis Claude).
 
 | Version | Contenu | État |
 |---|---|---|
 | v0.7 à v0.10 | Construis le mot, Arrose la lettre, Voyelle magique, Maison des lettres | livrées |
 | v0.10.1 | Écoute et touche tient en paysage téléphone | livrée (PR #14) |
-| v0.11 | Parcours d'aventure, chapitre 1 « Le jardin des lettres » | voir PR |
+| v0.11 | Parcours d'aventure, chapitre 1 « Le jardin des lettres » | livrée (PR #15) |
+| v0.12 | Chapitre 2 « Le village des voyelles », conseils ح ص ض ع, ضِرْس = molaire | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
+- CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = Bientôt.
 - CHAP : chapitre 1 = ب م ل ج, 7 étapes (découverte, Écoute et touche, Arrose, Maison, fatha + Ballons en mode lettres, formes + Construis niv. 1, assemblage niv. 3, lecture + sens par image). Chapitre 2 « Le village des voyelles » affiché « Bientôt ».
 - Mode étape : variable ST ; les jeux lisent ST.L (lettres), ST.W (mots), ST.nv, ROUNDS ; xEnd → stNext ; xClose → stQuit.
 - Suivi par profil : alifba.profils, alifba.profil, alifba.p.<id> = {s étapes, it items L<id>/S<id><voy>/W<mot>/R<mot>, cf confusions, vu, son, aide, pg}.
@@ -18,14 +20,15 @@ En ligne : voir le dernier run Pages ; dernière version livrée : v0.11 (PR à 
 - Build : tools/build.py injecte désormais formes et se_lie_a_gauche.
 
 ## Tests effectués (contrôles automatiques Playwright, pas d'appareil réel ni d'enfant)
+- v0.12 : chapitres 1 et 2 joués de bout en bout (13 étapes) ; erreurs → consolidation puis suite ; carte et démos sans débordement (390×844, 844×390, 360×640).
 - Chapitre 1 joué de bout en bout (7 étapes, enchaînements, réussite, page du livre, carte finale).
 - Affichage sans défilement ni contenu coupé : 5 tailles × clair/sombre (carte, Jeux, étape, réussite, parents) ; 7 jeux libres inchangés.
 - Jeux libres : fin, niveaux, retour à Jeux ; toucher-poser dans Construis le mot ; suivi par profil.
 
 ## Reste
-- Chapitre 2 (village des voyelles : kasra, damma, voyelles longues), puis soukoun/chadda, atelier des mots, bibliothèque.
+- Chapitre 3 (voyelles longues ا و ي, soukoun, chadda), atelier des mots, bibliothèque.
 - Animation des raccords dans Construis le mot ; lettres non liantes ا د ذ ر ز و (chapitre 2).
-- Audio : جَبَل et 74 autres mots en synthèse vocale ; à enregistrer. Conseils ح ص ض ع, ضِرْس « molaire » non traités.
+- Audio : 75 mots sur 84 en synthèse vocale (dont جَبَل, وَلَد du parcours) ; enregistrements à fournir. Fichiers soukoun : décodables, prononciation à contrôler à l'oreille (impossible pour Claude).
 - Niveaux des jeux libres encore communs à tous les profils.
 - Test sur Android réel et avec les enfants : à faire par Youssef.
 
