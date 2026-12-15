@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.51 — 16 décembre 2026
+- Écran d'ouverture : renard qui réfléchit pendant la recherche de mise à jour, « Nouvelle version ! » avant rechargement.
+
 ## v0.50 — 16 décembre 2026
 - Consignes dites par le renard (fenêtre d'aide). Jeux en plein écran ; renard flottant qui évite les éléments (ou se déplace au doigt) ; toucher = aide.
 
