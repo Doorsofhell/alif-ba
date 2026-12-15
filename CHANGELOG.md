@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.35 — 15 décembre 2026
+- Pêche aux lettres : de vrais poissons qui nagent dans les deux sens, une canne à pêche dont la ligne accroche le poisson touché et le remonte, des bulles.
+
 ## v0.34 — 15 décembre 2026
 - Trace la lettre : validation seulement quand toute la lettre est surlignée (points et voyelles compris) et que le tracé ne déborde pas : un gribouillage ou un tracé décalé ne passe plus.
 

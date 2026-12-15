@@ -274,3 +274,6 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Moyen 1-5 : mot de 3 lettres entier ; 6-10 : mots de 4 lettres ; lettres sœurs dès Moyen 3 et 8.
 - [ ] Difficile 1-3 : voyelles seules ; 4-7 : lettres puis voyelles sur le même mot ; 8-10 : haut-parleur jaune au lieu de l'image (dictée), l'image apparaît à la fin.
 - [ ] Fin : message de niveau dans Bravo, étoiles par niveau (≥ 6/10 du premier coup), Rejouer lance le niveau suivant ; mode histoire inchangé.
+
+## v0.35 — Pêche aux lettres : poissons et canne (15/12/2026)
+- [ ] Poissons reconnaissables (queue, œil), lettre jamais inversée ; bonne réponse : la ligne accroche et remonte le poisson ; mauvaise : poisson grisé, partie continue ; ≥ 80 px, sans défilement (390×844, 844×390).
