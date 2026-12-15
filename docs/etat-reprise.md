@@ -61,7 +61,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 
 ## Reste
 - Demande Youssef (15/12) : ~10 niveaux × 3 difficultés pour chaque jeu ; fait pour Memory seulement. Memory pas encore utilisé dans les étapes du parcours.
-- Voyelles longues ا و ي et chadda : en attente d'enregistrements natifs (aucun fichier). Puis tanwin, article, bibliothèque (mots et petites phrases).
+- Voyelles longues, tanwin, hamza, ة : jeu v0.38 en synthèse (aucun natif) ; à remplacer par des enregistrements natifs. Chadda, article, bibliothèque : à faire.
 - Animation des raccords dans Construis le mot ; lettres non liantes ا د ذ ر ز و (chapitre 2).
 - Audio (v0.19) : 29 mots sur 84 enregistrés (Antura, provenance data/audio-antura.json) ; 55 en synthèse faute de fichier Antura exact (8 variantes écartées : تُفَّاحَة, ظُفْر, نَمِر, يَد, بَطَّة, وَرْدَة, شَجَرَة, قِطّ). Contrôle technique fait, validation phonétique des 20 nouveaux à faire par Youssef. Soukoun : fichiers Antura *_sukun, nature (consonne seule ou أَبْ) non vérifiée à l'oreille. Antura a aussi 15 tanwin, aucune voyelle longue ni chadda.
 - Lecteur commun play() : garde snd!==a + AbortError ignoré (corrige la synthèse fantôme de l'ancien mot lors d'un changement rapide).
@@ -79,6 +79,7 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 - window.ABT exposé seulement sur localhost (recette Playwright).
 - v0.28.3 : c'est ث qui sonne « k » (Youssef s'était trompé de lettre en v0.28.1) : lettre_04, syllabe_04_*, lexique L4 → synthèse, ث hors jeux de syllabes ; syllabes ت rétablies. Nom de ت toujours en synthèse (v0.26.1) : à réécouter, peut-être signalé à tort aussi. Nouvel enregistrement de ث à fournir.
 
+| v0.38 | Jeu « Sons longs » (section #sl, tuile #slt, LVG.sl, clés alifba.sl_nv.<profil>/sl_best.<profil>) : voyelles longues, tanwin, hamza, ة ; 3 × 10 niveaux ; sons en SYNTHÈSE à contrôler (Parents > Vérifier les sons > À contrôler, clés sons_ko S…) | recette Playwright 5 tailles |
 | v0.35 | Pêche aux lettres : poissons SVG, canne à pêche (xpCast), bulles | voir PR |
 
 | v0.38 | Pêche : décor, poissons mobiles, hameçon | voir PR |
