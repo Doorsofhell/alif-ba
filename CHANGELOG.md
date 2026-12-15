@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.28 — 15 décembre 2026
+- Un seul écran pour choisir son niveau dans tous les jeux : Loto des sons, Memory des lettres, Chasse aux points, Vrai ou faux et Lettres qui tombent utilisent maintenant le même écran que les autres jeux (Facile, Moyen, Difficile, 10 niveaux, étoiles, gros bouton Jouer).
+- Les niveaux déjà gagnés sont gardés.
+- Le bouton « Choisir un niveau » en fin de partie ouvre ce même écran.
+
 ## v0.27 — 15 décembre 2026
 - Touche Retour du téléphone : revient à l'écran d'avant au lieu de fermer l'application ; sur l'écran principal, elle quitte.
 - Numéro de version affiché à côté du titre.
