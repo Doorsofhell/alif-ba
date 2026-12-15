@@ -289,3 +289,8 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.40 — Pêche : hameçon dans la bouche, synchro (15/12/2026)
 - [ ] Bon poisson : il s'arrête, l'hameçon est à sa bouche (poisson tourné à droite comme à gauche), la ligne et le poisson remontent ensemble vers le bateau ; lettre jamais inversée.
+## v0.41 — Course du chameau, Labyrinthe alphabet
+- [ ] Jeux : tuiles « Course du chameau » et « Labyrinthe alphabet » → écran de niveaux #lv, 3 difficultés × 10 niveaux, étoiles, déblocage.
+- [ ] Course : lettre (Facile), syllabe (Moyen/Difficile) ; bonne carte = le chameau avance, mauvaise = grise ; rival gris dès Moyen ; fin Bravo.
+- [ ] Labyrinthe : cases qui brillent = touchables ; lettre suivante dans l'ordre de l'alphabet ; Difficile sans lettre affichée (audio) ; fin Bravo.
+- [ ] Aucun défilement, rien de coupé (390×844, 360×640, 844×390, 1200×800, clair/sombre) ; cases ≥ 48 px ; « ? », Maison, Réécouter.
