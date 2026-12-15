@@ -2,6 +2,8 @@
 
 Mis à jour : 15/12/2026 · fil « Construire le parcours d'aventure Alif Ba »
 
+Bibliothèque PDF de référence (nospetitsmusulmans.com) : voir docs/bibliotheque-pdf.md.
+
 En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignable depuis Claude).
 
 | Version | Contenu | État |
