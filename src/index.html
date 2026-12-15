@@ -681,6 +681,37 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 @media(max-width:480px){#trg{grid-template-columns:repeat(6,minmax(0,1fr))}#tr .bar h2{visibility:hidden;margin:0}}
 #wrw{display:flex;align-items:center;gap:10px;font-weight:800}#wrw[hidden]{display:none}#wrw img{width:min(64px,9dvh)}#wrw .bdg{width:min(52px,8dvh);min-height:0;flex:none;margin:0}
 @media(orientation:landscape) and (max-height:600px){#trb{grid-template-rows:auto auto auto minmax(0,1fr)}#trc{grid-area:1/1}#trd{grid-area:2/1}#trm{grid-area:3/1}#trp{grid-area:4/1}#trl,#trg{grid-area:1/2/5/3}#dfj,#trd .tb{min-height:48px}.bdg{min-height:0}#trc{gap:2px}}
+/* v0.29 jeux Pêche, Train, Chanson */
+.xg{overflow:hidden}.xg .bar{position:relative;z-index:3}
+.xg .xpr{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.xg .xpr i{width:12px;height:12px;border-radius:50%;background:var(--line)}.xg .xpr i.ok{background:var(--leaf)}.xg .xpr i.now{background:var(--sun);transform:scale(1.3)}
+.xg .xst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:22px}.xg .xst svg{width:30px;height:30px}
+.xz{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:min(14px,2dvh);padding:0 16px 14px;position:relative}
+.xq{display:flex;align-items:center;gap:14px;max-width:100%}.xqc{font-size:clamp(20px,5.5vw,28px);font-weight:800;text-align:center}
+.xsp{flex:none;width:84px;height:84px;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}.xsp svg{width:58%;height:58%}.xsp.pop{animation:pulse .5s}
+.xa{flex:1;min-height:0;width:100%;max-width:760px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.xm{min-height:1.3em;font-size:20px;font-weight:800;text-align:center;margin:0}
+.xe{flex:1;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center}
+.xg.paused .fish,.xg.paused .wg{animation-play-state:paused}
+.pond{position:relative;width:100%;height:100%;max-height:min(62dvh,420px);border-radius:32px;background:linear-gradient(#bfe3ff,#5aa9f5);overflow:hidden;box-shadow:inset 0 -10px 0 rgba(0,0,0,.08)}
+.fish{position:absolute;top:calc(var(--ln)*100%/var(--L) + 4px);height:calc(100%/var(--L) - 8px);min-height:60px;width:112px;border-radius:55% 45% 45% 55%;background:var(--c);--a:calc(var(--hf)*50% + 2%);--b:calc(var(--hf)*50% + 50% - 118px);left:var(--a);animation:swim var(--du) var(--dl) ease-in-out infinite alternate;display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.fish.solo{--a:2%;--b:calc(100% - 118px)}
+.fish::after{content:"";position:absolute;right:-16px;top:50%;width:26px;height:34px;margin-top:-17px;background:var(--c);clip-path:polygon(0 50%,100% 0,100% 100%)}
+.fish b{background:#fff;color:#2a1f3d;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:36px;line-height:1.8}
+@keyframes swim{from{left:var(--a)}to{left:var(--b)}}
+.fish.yes{animation:win .6s;outline:5px solid var(--leaf)}.fish.no{opacity:.35}
+.wgs{display:flex;flex-wrap:wrap;gap:min(16px,3vw);justify-content:center}
+.wg{width:min(104px,26vw);height:min(120px,16dvh);min-height:80px;border-radius:18px 18px 8px 8px;background:var(--c);display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.2);position:relative;animation:bob 1.2s var(--dl) ease-in-out infinite alternate}
+.wg::after{content:"";position:absolute;left:12%;right:12%;bottom:-14px;height:14px;background:radial-gradient(circle at 15% 50%,#2a1f3d 8px,transparent 9px),radial-gradient(circle at 85% 50%,#2a1f3d 8px,transparent 9px)}
+.wg b{background:#fff;color:#2a1f3d;width:68%;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:clamp(34px,10vw,50px);line-height:1.8}
+@keyframes bob{to{transform:translateY(-6px)}}
+.wg.yes{animation:win .6s;outline:5px solid var(--leaf)}.wg.no{opacity:.35;animation:shake .45s}
+.notes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.nt{min-width:64px;height:76px;padding:0 6px;border-radius:18px;background:var(--card);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;font-size:44px;line-height:1.8;transition:transform .2s,background .2s}
+.nt.on{background:var(--sun);transform:translateY(-8px)}.nt.q{background:transparent;border:4px dashed var(--grape);box-shadow:none}.nt.q.yes{background:var(--leaf);border-style:solid;color:#fff}
+.xb{width:min(150px,28vw);height:min(120px,18dvh);min-height:80px;border-radius:26px;background:var(--c);box-shadow:0 8px 0 rgba(0,0,0,.2);display:grid;place-items:center;transition:transform .15s,opacity .3s}.xb b{background:#fff;color:#2a1f3d;width:70%;height:70%;border-radius:50%;display:grid;place-items:center;font-size:clamp(34px,9vw,52px);line-height:1.8}
+.xb:active{transform:translateY(4px)}.xb.yes{outline:5px solid var(--leaf);animation:win .45s}.xb.no{opacity:.35;animation:shake .45s}
+@media(orientation:landscape) and (max-height:500px){.xz{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 24px}.xq{flex-direction:column}.xa{flex:1 1 55%}.xm{position:absolute;bottom:4px;left:0;right:0}.xsp{width:64px;height:64px}.nt{height:62px;font-size:36px}}
+@media(prefers-reduced-motion:reduce){.xg *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -714,6 +745,9 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <button class="tile" id="kpt" style="--c:#20b486" aria-label="Chasse aux points"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22q0 12 16 12t16-12" fill="none" stroke="#2a1f3d" stroke-width="5" stroke-linecap="round"/><circle cx="19" cy="12" r="4" fill="#ff6b5b"/><circle cx="29" cy="12" r="4" fill="#ff6b5b"/><circle cx="24" cy="42" r="4" fill="#ff6b5b" opacity=".35"/></svg></span><span>Chasse aux points</span></button>
     <button class="tile" id="trace" style="--c:#ff7a3d" aria-label="Trace la lettre"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c8-18 22-18 32-4" fill="none" stroke="#ff7a3d" stroke-width="6" stroke-linecap="round"/><path d="M8 34c8-18 22-18 32-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="8" cy="34" r="4" fill="#20b486"/><path d="M36 8l6 6-18 18-8 2 2-8z" fill="#ffc23a" stroke="#d79b16" stroke-width="2" stroke-linejoin="round"/></svg></span><span>Trace la lettre</span></button>
     <button class="tile" id="vrai" style="--c:#5b6ee1" aria-label="Vrai ou faux"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="24" r="11" fill="#20b486"/><path d="M9 24l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="24" r="11" fill="#ff6b5b"/><path d="M30 20l8 8M38 20l-8 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span><span>Vrai ou faux</span></button>
+    <button class="tile" id="xpe" style="--c:#2f8cff" aria-label="Pêche aux lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24q10-14 24 0-14 14-24 0z" fill="#ffc23a"/><path d="M30 24l11-9v18z" fill="#ff6b5b"/><circle cx="14" cy="22" r="2.2" fill="#2a1f3d"/></svg></span><span>Pêche aux lettres</span></button>
+    <button class="tile" id="xtr" style="--c:#ff6b5b" aria-label="Train des formes"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="16" width="18" height="16" rx="4" fill="#2f8cff"/><rect x="25" y="16" width="18" height="16" rx="4" fill="#ffc23a"/><circle cx="11" cy="36" r="4" fill="#2a1f3d"/><circle cx="36" cy="36" r="4" fill="#2a1f3d"/></svg></span><span>Train des formes</span></button>
+    <button class="tile" id="xch" style="--c:#8a5cf6" aria-label="Chanson de l'alphabet"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="16" cy="34" rx="7" ry="5" fill="#fff"/><path d="M22 34V10l16 5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="34" cy="31" rx="6" ry="4.5" fill="#fff"/><path d="M40 31V15" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span><span>Chanson de l'alphabet</span></button>
   </div>
 </section>
 
@@ -1077,6 +1111,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.31",d:"15 décembre 2026",n:["Trois nouveaux jeux dans Jeux, chacun avec 3 difficultés de 10 niveaux : Pêche aux lettres (attrape le poisson qui porte la lettre entendue), Train des formes (trouve le wagon différent) et Chanson de l'alphabet (quelle lettre vient après ?)."]},
  {v:"0.30",d:"15 décembre 2026",n:["Nouveau jeu « Trace la lettre » : suis la lettre du doigt, une barre verte se remplit, le renard te félicite.","3 difficultés × 10 niveaux : modèle bien visible (Facile), pâle (Moyen), puis qui disparaît (Difficile)."]},
  {v:"0.29",d:"15 décembre 2026",n:["Le chameau, nouveau guide des jeux : il apparaît à la fin de chaque partie pour encourager (et le dit à voix haute si les consignes vocales sont activées). Le renard reste le compagnon de l'aventure.","Coin des parents > Réglages : volume (doux, moyen, fort), vitesse de la voix (lente, normale, rapide), voix en français, et chameau guide activable."]},
  {v:"0.28.3",d:"15 décembre 2026",n:["C'était la lettre ث qui se prononçait « k » : son nom et ses syllabes ثَ ثِ ثُ ثْ passent par la voix de synthèse et sortent des jeux de syllabes en attendant un nouvel enregistrement. Les syllabes de ت reviennent dans les jeux."]},
@@ -1993,6 +2028,69 @@ const HELP={
  zt:{t:"Trace la lettre",ic:"trace",l:["Écoute bien la lettre.","Pose le doigt sur la lettre et suis-la, sans lever le doigt si tu peux.","La barre verte se remplit. Quand elle est pleine, bravo !","Le rond orange efface pour recommencer."],say:()=>zSay()},
  fq:{t:"Lettres qui tombent",ic:"play6",l:["Écoute bien la lettre.","Choisis Facile, Moyen ou Difficile, puis un niveau.","Touche le fruit qui a cette lettre : il tombe dans le panier du renard.","Pas de panique : les fruits retombent du ciel !"],say:()=>tSay()},
  lv:{t:"Choisis ton niveau",ic:"play",l:["Choisis Facile, Moyen ou Difficile.","Touche un niveau : les niveaux gagnés ont des étoiles.","Touche Jouer ! Gagne un niveau pour ouvrir le suivant."],say:()=>{}}};
+/* v0.29 : Pêche aux lettres (xp), Train des formes (xt), Chanson de l'alphabet (xc) — 3 difficultés × 10 niveaux via l'écran commun #lv */
+const XS={xp:{t:"Pêche aux lettres",ic:"xpe"},xt:{t:"Train des formes",ic:"xtr"},xc:{t:"Chanson de l'alphabet",ic:"xch"}};
+const XHM='<svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg>',
+ XAG='<svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ XSP='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg>';
+let X=null;
+const xS=()=>$(X.g);
+for(const g in XS){const s=document.createElement("section");s.className="ov xg";s.id=g;s.hidden=true;s.setAttribute("aria-label",XS[g].t);
+ s.innerHTML=`<div class="bar" style="align-items:center"><span class="bl2"><button class="rb xh" aria-label="Retour à l'accueil">${XHM}</button><button class="rb hlp" data-h="${g}" aria-label="Comment on joue ?"><b>?</b></button></span><div class="xpr" aria-hidden="true"></div><div class="xst" id="${g}st" aria-live="polite"></div></div>
+<div class="xz"><div class="xq"><button class="xsp" aria-label="Réécouter">${XSP}</button><div class="xqc"></div></div><div class="xa"></div><p class="xm" dir="ltr" aria-live="polite"></p></div>
+<div class="xe" hidden><h2>Bravo !</h2><div class="stars"></div><div class="row"><button class="rb xh2" aria-label="Accueil">${XHM}</button><button class="rb again xag" aria-label="Rejouer">${XAG}</button></div></div>`;
+ document.body.appendChild(s);LVG[g]={t:XS[g].t,ic:XS[g].ic,go:()=>xStart(g)};
+ $(XS[g].ic).onclick=()=>lvOpen(g);s.querySelector(".xh").onclick=s.querySelector(".xh2").onclick=xClose;
+ s.querySelector(".xag").onclick=()=>xStart(g);s.querySelector(".xsp").onclick=()=>X&&!X.busy&&XR[g].say(X.t[X.i]);
+ s.querySelector(".xa").onclick=e=>{const b=e.target.closest("button");if(b&&X&&X.g===g&&!X.busy&&!b.classList.contains("no"))XR[g].pick(b,X.t[X.i])}}
+const xLet=id=>byId[id],xHear=(o,b)=>{play(o.audio&&o.audio.lettre,NOMS_AR[o.id-1]);b&&bump(b)};
+function xStart(g){const cf=lvCur(g),{d,n}=cf,tr=lvTour(order,n);
+ X={g,d,n,i:0,stars:0,first:0,miss:false,busy:false,tok:0,t:g==="xp"?tr.t.map(l=>({l,c:shuf([l,...lvDis(l,tr.pool,[3,4,5][d-1]-1,d===3)])})):g==="xt"?xtBuild(d,n):xcBuild(d,n)};
+ const s=xS();s.hidden=false;s.querySelector(".xe").hidden=true;s.querySelector(".xz").hidden=false;xRound()}
+function xRound(){const s=xS(),r=X.t[X.i];X.miss=false;X.busy=false;X.tok++;s.querySelector(".xm").textContent="";
+ s.querySelector(".xpr").innerHTML=X.t.map((_,k)=>`<i class="${k<X.i?"ok":k===X.i?"now":""}"></i>`).join("");
+ s.querySelector(".xst").innerHTML=STAR+X.stars;XR[X.g].draw(r,s);const i=X.i;setTimeout(()=>X&&X.i===i&&!s.hidden&&XR[X.g].say(r,1),300)}
+function xAns(b,ok,tid,wid,msg){
+ if(ok){X.busy=true;X.tok++;X.stars++;if(!X.miss)X.first++;trk("L"+tid,!X.miss);b.classList.add("yes");chime();confetti(b);flyStar(b,X.g+"st");mark(byId[tid]);xS().querySelector(".xm").textContent="Bravo ! "+(msg||"");
+  const g=X.g;setTimeout(()=>{if(X&&X.g===g){$(g+"st").innerHTML=STAR+X.stars;bump($(g+"st"))}},800);
+  setTimeout(()=>{if(!X||xS().hidden)return;++X.i<X.t.length?xRound():xEnd()},2000)}
+ else{X.miss=true;b.classList.add("no");trkE("L"+tid,wid);xS().querySelector(".xm").textContent="Essaie encore !"}}
+function xEnd(){const s=xS(),e=s.querySelector(".xe");s.querySelector(".xpr").innerHTML=X.t.map(()=>'<i class="ok"></i>').join("");s.querySelector(".xz").hidden=true;e.hidden=false;
+ e.querySelector(".stars").innerHTML=Array.from({length:X.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
+ lvEnd(X.g,X.first,e);chime();confetti(e);e.querySelector(".xag").focus()}
+function xClose(){if(!X)return;const g=X.g;X=null;$(g).hidden=true;vxStop();refresh();$(XS[g].ic).focus()}
+/* train : intrus parmi des wagons de même forme (familles FAM) */
+function xtBuild(d,n){const pool=d===1?order.slice(0,Math.max(6,LVK[n-1])):order.slice(0,Math.min(28,d===2?10+2*n:18+n)),out=[];
+ const fs=FAM.map(f=>f.map(id=>byId[id]).filter(l=>pool.includes(l))).filter(a=>a.length>=2);
+ for(let i=0;i<ROUNDS;i++){const want=d===1?2:d===2?3:3+(Math.random()<.5?1:0);let c=fs.filter(a=>a.length>=want),s=want;
+  if(!c.length){s=Math.max(...fs.map(a=>a.length));c=fs.filter(a=>a.length>=s)}
+  const f=c[Math.random()*c.length|0],same=shuf(f).slice(0,s),os=pool.filter(l=>fam(l.id)!==fam(f[0].id)),o=os[Math.random()*os.length|0];
+  out.push({w:shuf([...same,o]),odd:o.id})}return out}
+/* chanson : quelle lettre vient après ? (ordre alphabétique = id) */
+function xcBuild(d,n){const tm=Math.min(28,Math.round(6+n*2.2)),sh=[4,3,2][d-1],k=[3,4,4][d-1],out=[];
+ for(let i=0;i<ROUNDS;i++){const t=i%2?2+(Math.random()*(tm-1)|0):Math.max(2,tm-(Math.random()*3|0)),a=Math.max(1,t-sh),seq=[];for(let j=a;j<t;j++)seq.push(j);
+  const ban=[...seq,t],ds=[];if(d===3){for(const j of [t+1,t-sh-1])if(j>=1&&j<=28&&!ban.includes(j))ds.push(j)}
+  for(const j of shuf(Array.from({length:28},(_,x)=>x+1))){if(ds.length>=k-1)break;if(!ban.includes(j)&&!ds.includes(j)&&(d>1||Math.abs(j-t)>1))ds.push(j)}
+  out.push({t,seq,c:shuf([t,...ds.slice(0,k-1)])})}return out}
+function xcSing(r,full){const tk=++X.tok,i=X.i,s=xS(),ns=s.querySelectorAll(".nt:not(.q)");
+ (function go(k){if(!X||X.tok!==tk||X.i!==i)return;ns.forEach(x=>x.classList.remove("on"));if(k>=r.seq.length)return;ns[k].classList.add("on");xHear(xLet(r.seq[k]));setTimeout(()=>go(k+1),1150)})(0)}
+const XR={
+ xp:{draw(r,s){const N=r.c.length,L=Math.ceil(N/2),du=[16,11,8][X.d-1];s.querySelector(".xqc").textContent="Quelle lettre ?";
+  s.querySelector(".xa").innerHTML=`<div class="pond" style="--L:${L}">`+r.c.map((o,k)=>`<button class="fish${k===N-1&&N%2?" solo":""}" data-id="${o.id}" style="--ln:${k>>1};--hf:${k&1};--du:${du+k%3}s;--dl:${-(k*3%du)}s;--c:${COLS[k%6]}" aria-label="Poisson ${k+1}"><b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("")+`</div>`},
+  say(r){xHear(r.l,xS().querySelector(".xsp"))},
+  pick(b,r){const o=xLet(+b.dataset.id);xHear(o);xAns(b,o.id===r.l.id,r.l.id,o.id)}},
+ xt:{draw(r,s){s.querySelector(".xqc").textContent="Quel wagon est différent ?";
+  s.querySelector(".xa").innerHTML=`<div class="wgs">`+r.w.map((o,k)=>`<button class="wg" data-id="${o.id}" style="--c:${COLS[k%6]};--dl:${-k*.3}s" aria-label="Wagon ${k+1}"><b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("")+`</div>`},
+  say(r,a){a?sayC("Quel wagon est différent des autres ?"):sayFr("Quel wagon est différent des autres ?")},
+  pick(b,r){const o=xLet(+b.dataset.id);xHear(o);xAns(b,o.id===r.odd,r.odd,o.id,"Les autres wagons se ressemblent.")}},
+ xc:{draw(r,s){s.querySelector(".xqc").innerHTML=`<div class="notes" dir="rtl">`+r.seq.map(j=>`<span class="nt ar" lang="ar">${esc(xLet(j).lettre)}</span>`).join("")+`<span class="nt q ar" lang="ar">؟</span></div>`;
+  s.querySelector(".xa").innerHTML=r.c.map((j,k)=>`<button class="xb" data-id="${j}" style="--c:${COLS[k%6]}" aria-label="Lettre ${k+1}"><b class="ar" lang="ar">${esc(xLet(j).lettre)}</b></button>`).join("")},
+  say(r,a){if(a&&X.d===3)return;xcSing(r)},
+  pick(b,r){const o=xLet(+b.dataset.id),ok=o.id===r.t;X.tok++;xHear(o);if(ok){const q=xS().querySelector(".nt.q");q.textContent=o.lettre;q.classList.add("yes");xS().querySelectorAll(".nt.on").forEach(x=>x.classList.remove("on"))}xAns(b,ok,r.t,o.id)}}};
+Object.assign(HELP,{
+ xp:{t:"Pêche aux lettres",ic:"xpe",l:["Écoute bien la lettre.","Touche le poisson qui porte cette lettre : tu l'attrapes !","Le haut-parleur jaune répète le son.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xp"&&!X.busy&&XR.xp.say(X.t[X.i])},
+ xt:{t:"Train des formes",ic:"xtr",l:["Regarde bien les lettres des wagons.","Presque tous les wagons ont la même forme, avec des points différents.","Touche le wagon qui n'est pas comme les autres.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xt"&&!X.busy&&XR.xt.say(X.t[X.i])},
+ xc:{t:"Chanson de l'alphabet",ic:"xch",l:["Écoute la chanson : les lettres s'allument l'une après l'autre.","Quelle lettre vient après ? Touche-la.","Le haut-parleur jaune rechante la chanson.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xc"&&!X.busy&&XR.xc.say(X.t[X.i])}});
 let H=null;
 function helpOpen(g,quiet){
   H=g;const h=HELP[g];$("hpi").innerHTML=document.querySelector(`#${h.ic} .pic`)?.innerHTML||"";
@@ -2033,6 +2131,7 @@ document.addEventListener("keydown",e=>{
   if(!$("ym").hidden){if(e.key==="Escape")yClose();return}
   if(!$("pc").hidden){if(e.key==="Escape")kClose();return}
   if(!$("vf").hidden){if(e.key==="Escape")vfClose();return}
+  if(X&&!$(X.g).hidden){if(e.key==="Escape")xClose();return}
   if($("ov").hidden){if(!$("pth").hidden&&e.key==="Escape")goHome();return}
   if(e.key==="Escape")close();
   else if(e.key==="ArrowLeft")show(cur+1);
@@ -2260,7 +2359,7 @@ Object.assign(HELP,{
 /* étapes */
 let ST=null,SQ=null;
 const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart(),lm:()=>lStart(),vf:()=>vfStart()};
-function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","fq","zt","st","win","jx","vf","ov","pth","tr"].forEach(id=>$(id).hidden=true);vxStop();}
+function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","fq","zt","st","win","jx","vf","xp","xt","xc","ov","pth","tr"].forEach(id=>$(id).hidden=true);vxStop();}
 function stGo(x){if(!PID)return pfOpen(true);const s=actStep(x);ST={x,s,a:0,ok:0,tot:0,L:[],W:[],nv:1};revDone=revDone||x.t==="r";stRun()}
 function stRun(){
   const a=ST.s.a[ST.a];hideAll();
@@ -2298,7 +2397,7 @@ function stItem(intro){
   if(t&&CA())fr(t,()=>stSnd());else if(t!=="")stSnd();
 }
 $("stq").onclick=()=>{if(SQ)fr(HELP.st.l[0],()=>stSnd())};
-if(location.hostname==="localhost")window.ABT={fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z};/* recette automatique seulement */
+if(location.hostname==="localhost")window.ABT={get X(){return X},store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z};/* recette automatique seulement */
 function stSnd(){if(!SQ||$("st").hidden)return;const k=SQ.a.k,x=SQ.q[SQ.i];
   if(k==="dec"||k==="frm"){play(x.audio.lettre,NOMS_AR[x.id-1]);$("stl")&&bump($("stl"))}
   else if(k==="fat"){const a=SQ.a;play(x.audio.lettre,NOMS_AR[x.id-1]);setTimeout(()=>{if(SQ&&SQ.q[SQ.i]===x&&!$("st").hidden){play(x.audio.syllabes[a.v||"a"],x.lettre+VM_(SQ.a));bump($("sts"))}},1300)}
@@ -2340,7 +2439,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
   else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf fq zt lv".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
 /* v0.27 : touche Retour du téléphone = écran précédent (comme Échap) ; sur l'écran principal, elle quitte */
-const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf hp nv cv pp lv".split(" ");
+const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf xp xt xc hp nv cv pp lv".split(" ");
 const atRoot=()=>SCR.every(i=>!$(i)||$(i).hidden);
 const guard=()=>{if(!atRoot()&&!(history.state&&history.state.ab))history.pushState({ab:1},"")};
 ["click","keyup"].forEach(t=>document.addEventListener(t,()=>setTimeout(guard),true));

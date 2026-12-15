@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.31 — 15 décembre 2026
+- Trois nouveaux jeux dans Jeux, chacun avec 3 difficultés de 10 niveaux : Pêche aux lettres (attrape le poisson qui porte la lettre entendue), Train des formes (trouve le wagon différent) et Chanson de l'alphabet (quelle lettre vient après ?).
+
 ## v0.30 — 15 décembre 2026
 - Nouveau jeu « Trace la lettre » : suis la lettre du doigt, une barre verte se remplit.
 - 3 difficultés × 10 niveaux : modèle visible (Facile), pâle (Moyen), puis qui disparaît (Difficile).
