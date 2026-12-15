@@ -270,6 +270,46 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 #yend .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}#yend .stars svg{width:44px;height:44px;animation:win .5s backwards}
 #yend .row{display:flex;gap:20px}#yend .rb{width:88px;height:88px}#yend .rb svg{width:48px;height:48px}
 @media(prefers-reduced-motion:reduce){#ym *{animation:none!important;transition:none!important}}
+/* v0.14 Chasse aux points */
+#pc .bar{align-items:center}
+#kpr{display:flex;gap:5px;align-items:center}#kpr i{width:16px;height:16px;border-radius:50%;background:var(--line)}#kpr i.ok{background:var(--coral)}#kpr i.now{background:var(--sky);transform:scale(1.3)}
+#kst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}#kst svg{width:34px;height:34px}
+#kgo{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:2dvh;padding:0 16px 16px}
+#kup{display:flex;align-items:center;gap:16px;min-height:0}
+#ksp{width:84px;height:84px;flex:none;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}#ksp svg{width:58%;height:58%}#ksp.pop{animation:pulse .5s}
+#kbig{position:relative;background:var(--card);border-radius:36px;box-shadow:0 8px 0 var(--line);width:min(44dvh,62vw);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.kl{position:relative;display:inline-block;font-weight:800;line-height:1.8}.kl b,.kl i{font-style:normal;font-weight:inherit}.kl b{color:var(--coral)}.kl i{position:absolute;inset:0;color:var(--ink)}
+#kbig{container-type:size}#kbig .kl{font-size:44cqh}#kbig .kl b{visibility:hidden}
+#kbig.ok .kl b{visibility:visible;animation:kdot .6s}.kf b{color:var(--ink)}.kf i{display:none}#kbig .kf i{display:block}#kbig.ok .kf i{display:none}@keyframes kdot{0%{transform:translateY(-30%) scale(1.25);opacity:0}100%{transform:none;opacity:1}}
+#kbig.ok{animation:win .5s}
+#kq{position:absolute;top:10%;right:12%;font-size:min(9dvh,12vw);font-weight:800;color:var(--sky);animation:pulse 1.2s infinite;line-height:1}#kbig.ok #kq{display:none}
+#kwd{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:24px;padding:6px 18px;box-shadow:0 5px 0 var(--line);animation:win .4s}
+#kwd[hidden]{display:none}#kwd img{width:min(80px,11dvh);height:auto}#kwd b{font-size:min(44px,7dvh);line-height:1.8}
+#kch{display:flex;gap:clamp(12px,3vw,24px);justify-content:center}
+.ko{width:min(22dvh,26vw);min-width:80px;aspect-ratio:1;border-radius:28px;background:var(--card);box-shadow:0 7px 0 var(--line);display:grid;place-items:center;overflow:hidden}
+.ko{container-type:size}.ko .kl{font-size:46cqh}
+.ko.yes{outline:6px solid var(--leaf);animation:win .5s}.ko.shk{animation:shake .45s}.ko.no{opacity:.35;pointer-events:none}
+#kwd:not([hidden])~#kch{display:none}
+#klv{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4dvh;padding:76px 16px 16px;text-align:center}
+#klv[hidden]{display:none}#klv h2{margin:0;font-size:min(36px,6dvh);line-height:1.2}
+#kdf{display:flex;gap:min(12px,2vw);flex-wrap:wrap;justify-content:center}.kdf{min-height:56px;padding:6px min(18px,3vw);border-radius:999px;background:var(--card);box-shadow:0 5px 0 var(--line);font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px}
+.kdf.on{background:var(--c);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 68%,#000)}.kdf:disabled{opacity:.4}.kdf i{font-style:normal;letter-spacing:-2px}
+#kgr{display:grid;grid-template-columns:repeat(5,min(72px,15vw,11dvh));gap:min(16px,2.4dvh) min(14px,3vw)}
+.kn{aspect-ratio:1;border-radius:50%;background:var(--card);box-shadow:0 5px 0 var(--line);font-weight:800;font-size:min(28px,5dvh);display:grid;place-items:center;position:relative;min-width:48px}
+.kn.cur{background:var(--sky);color:#fff;box-shadow:0 5px 0 #1f64bd;animation:pulse 1.4s infinite}.kn:disabled{opacity:.35}
+.kn s{position:absolute;bottom:-9px;left:0;right:0;display:flex;justify-content:center;text-decoration:none}.kn s svg{width:18px;height:18px}
+@media(orientation:landscape){#kgr{grid-template-columns:repeat(10,min(64px,8vw,14dvh))}}
+#knx{background:var(--leaf);color:#fff;box-shadow:0 6px 0 #158a66}#knx[hidden]{display:none}
+#kend{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#kend[hidden]{display:none}#kend h2{margin:0;font-size:56px;line-height:1}
+#kend .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}#kend .stars svg{width:44px;height:44px;animation:win .5s backwards}
+#kend .row{display:flex;gap:20px}#kend .rb{width:88px;height:88px}#kend p{margin:0;font-weight:800;font-size:22px}#kend .rb svg{width:48px;height:48px}
+@media(orientation:landscape){#kgo{flex-direction:row;padding-bottom:12px}#kbig{width:min(58dvh,40vw)}#kch{flex-direction:column;gap:2dvh}.ko{width:min(24dvh,18vw);aspect-ratio:auto;height:min(24dvh,18vw)}#kch:has(.ko:nth-child(3)) .ko{height:min(22dvh,18vw)}}
+@media(orientation:landscape) and (max-height:520px){#kch{flex-direction:row}.ko{width:min(30dvh,16vw);height:min(30dvh,16vw)}#kup{flex-direction:column}#ksp{width:64px;height:64px}}
+#kch:has(.ko:nth-child(4)){display:grid;grid-template-columns:repeat(2,auto);flex-direction:row}
+#kch:has(.ko:nth-child(4)) .ko{width:min(15dvh,30vw);height:min(15dvh,30vw);aspect-ratio:1}
+@media(orientation:landscape){#kch:has(.ko:nth-child(4)) .ko{width:min(30dvh,16vw);height:min(30dvh,16vw)}}
+@media(prefers-reduced-motion:reduce){#pc *{animation:none!important;transition:none!important}}
 #bsp{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:3;width:96px;height:96px;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}
 #bsp svg{width:58%;height:58%}#bsp.pulse,#bsp.pop{animation:pulse .5s}
 #bsky{position:absolute;inset:0;z-index:1}
@@ -571,6 +611,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <button class="tile" id="mais" style="--c:var(--coral)" aria-label="La maison des lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22L24 7l18 15z" fill="#7a4a2c"/><rect x="9" y="21" width="30" height="21" rx="3" fill="#ff6b5b"/><rect x="18" y="25" width="12" height="17" rx="6" fill="#fff4dc"/><circle cx="24" cy="34" r="2.6" fill="#2a1f3d"/></svg></span><span>La maison des lettres</span></button>
     <button class="tile" id="loto" style="--c:var(--grape)" aria-label="Loto des sons"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="6" fill="#fff" stroke="#2a1f3d" stroke-width="3"/><g fill="#d9ccff"><rect x="11" y="11" width="7" height="7" rx="2"/><rect x="20.5" y="11" width="7" height="7" rx="2"/><rect x="30" y="11" width="7" height="7" rx="2"/><rect x="11" y="20.5" width="7" height="7" rx="2"/><rect x="30" y="20.5" width="7" height="7" rx="2"/><rect x="20.5" y="30" width="7" height="7" rx="2"/><rect x="30" y="30" width="7" height="7" rx="2"/></g><circle cx="24" cy="24" r="5" fill="#ff6b5b" stroke="#2a1f3d" stroke-width="2"/><circle cx="14.5" cy="33.5" r="5" fill="#20b486" stroke="#2a1f3d" stroke-width="2"/></svg></span>Loto des sons</button>
     <button class="tile" id="memo" style="--c:#8a5cf6" aria-label="Memory des lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="18" height="26" rx="4" fill="#8a5cf6" transform="rotate(-8 13 21)"/><circle cx="13" cy="21" r="4" fill="#ffc23a" transform="rotate(-8 13 21)"/><rect x="24" y="12" width="20" height="28" rx="4" fill="#fff" stroke="#2a1f3d" stroke-width="2.5" transform="rotate(7 34 26)"/><text x="34" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#2a1f3d" transform="rotate(7 34 26)">ب</text></svg></span><span>Memory</span></button>
+    <button class="tile" id="kpt" style="--c:#20b486" aria-label="Chasse aux points"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22q0 12 16 12t16-12" fill="none" stroke="#2a1f3d" stroke-width="5" stroke-linecap="round"/><circle cx="19" cy="12" r="4" fill="#ff6b5b"/><circle cx="29" cy="12" r="4" fill="#ff6b5b"/><circle cx="24" cy="42" r="4" fill="#ff6b5b" opacity=".35"/></svg></span><span>Chasse aux points</span></button>
   </div>
 </section>
 
@@ -810,6 +851,26 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
       <button class="rb" id="lls" aria-label="Choisir un niveau"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="8" r="2.6"/><circle cx="12" cy="8" r="2.6"/><circle cx="18" cy="8" r="2.6"/><circle cx="6" cy="16" r="2.6"/><circle cx="12" cy="16" r="2.6"/><circle cx="18" cy="16" r="2.6"/></g></svg></button>
       <button class="rb again" id="lag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="rb nx" id="lnx" aria-label="Niveau suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<section class="ov" id="pc" hidden aria-label="Chasse aux points">
+  <div class="bar">
+    <span class="bl2"><button class="rb" id="kcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="pc" aria-label="Comment on joue ?"><b>?</b></button></span>
+    <div id="kpr" aria-hidden="true"></div>
+    <div id="kst" aria-live="polite"></div>
+  </div>
+  <div id="kgo">
+    <div id="kup"><button id="ksp" aria-label="Réécouter la lettre"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button><div id="kbig" aria-label="Lettre sans ses points"><span id="kq" aria-hidden="true">?</span></div></div>
+    <div id="kwd" hidden><img alt="" id="kwi"><b class="ar" lang="ar" dir="rtl" id="kwt"></b></div>
+    <div id="kch"></div>
+  </div>
+  <div id="klv" hidden><h2>Chasse aux points</h2><div id="kdf"></div><div id="kgr"></div></div>
+  <div id="kend" hidden>
+    <h2 id="kh">Bravo !</h2><p id="kmsg"></p>
+    <div class="stars" id="ksts"></div>
+    <div class="row">
+      <button class="rb" id="khm" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
+      <button class="rb" id="klb" aria-label="Choisir un niveau"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="7" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="6" cy="16" r="2.6"/><circle cx="12" cy="16" r="2.6"/><circle cx="18" cy="16" r="2.6"/></g></svg></button>
+      <button class="rb again" id="kag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="rb" id="knx" aria-label="Niveau suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </section>
@@ -838,6 +899,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.21",d:"15 décembre 2026",n:["Nouveau jeu « Chasse aux points » : ب ت ث se ressemblent, seuls les points changent. La lettre est dite, touche celle qui a les bons points et ils se posent sur la grande lettre.","3 difficultés de 10 niveaux : Facile (lettres seules), Moyen (une lettre intruse, début de mot), Difficile (début, milieu et fin de mot, avec ن et ي).","Chaque niveau réussi donne jusqu'à 3 étoiles et ouvre le suivant ; les lettres jumelles arrivent peu à peu : ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ."]},
  {v:"0.20",d:"15 décembre 2026",n:["Nouveau jeu « Memory des lettres » : retourne les cartes et trouve chaque paire, une lettre et l'image du mot qui commence par elle.","Chaque carte parle quand on la retourne : le son de la lettre ou le mot.","3 difficultés de 10 niveaux : Facile (premières lettres), Moyen (toutes les lettres), Difficile (lettres sœurs comme ب ت ث et jusqu'à 8 paires). Un niveau réussi ouvre le suivant."]},
  {v:"0.19",d:"15 décembre 2026",n:["29 mots sur 84 ont maintenant une vraie voix arabe enregistrée (20 de plus, dont جَبَل et وَلَد du parcours), même hors connexion.","Un son ne peut plus se superposer à un autre quand on change vite d'écran ou de mot."]},
  {v:"0.18",d:"15 décembre 2026",n:["Coin des parents plus simple : on touche « Parents » puis on répond à une petite multiplication (plus d'appui long).","Coin des parents rangé en 4 onglets : Suivi, Réglages, Enfants, À propos ; le suivi montre l'avancée de chaque chapitre et les lettres acquises ou à revoir.","Plus aucun texte ne peut être sélectionné par erreur dans l'application."]},
@@ -1408,6 +1470,69 @@ $("ysp").onclick=ySay;$("memo").onclick=yOpen;$("yag").onclick=()=>yStart();$("y
 document.querySelectorAll(".yd").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;yStart(d,yProg()[d])});
 function yClose(){$("ym").hidden=true;Y=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("memo").focus()}
 $("ycl").onclick=yOpen;$("yhm").onclick=yOpen;$("ysh").onclick=yClose;
+/* v0.14 jeu Chasse aux points : la voix dit une lettre, on choisit la lettre aux bons points parmi ses jumelles */
+let K=null;
+const KFAM=[["ب","ت","ث"],["ج","ح","خ"],["د","ذ"],["ر","ز"],["س","ش"],["ص","ض"],["ط","ظ"],["ع","غ"]];
+const KSK={"ب":"ٮ","ت":"ٮ","ث":"ٮ","ج":"ح","خ":"ح","ذ":"د","ز":"ر","ش":"س","ض":"ص","ظ":"ط","غ":"ع"};
+const kL=c=>DATA.lettres.find(l=>l.lettre===c);
+const KDF=[["Facile","var(--leaf)"],["Moyen","#f29a1f"],["Difficile","var(--coral)"]];
+const KNJ=new Set(["ا","د","ذ","ر","ز","و"]),ZJ="\u0640";
+/* niveau n (0-29) : difficulté d = n/10, étape s = n%10 ; familles ajoutées une à une ; d1 formes isolées, d2 + intrus et début de mot, d3 formes début/milieu/fin + ن ي */
+function kCfg(n){const d=n/10|0,s=n%10;return{d,s,fc:Math.min(8,Math.max(1,s)),rounds:d?10:8,intrus:d>0,forms:d===0?["i"]:d===1?(s<5?["i"]:["i","d"]):["d","m","f"]}}
+function kForm(c,f){if(f==="i")return c;const j=!KNJ.has(c);if(f==="d")return j?c+ZJ:c;if(f==="m")return j?ZJ+c+ZJ:ZJ+c;return ZJ+c}
+function kGl(c,f="i"){const k=KSK[c]||(c==="ن"||c==="ي"?"ٮ":c);return `<span class="kl ar${f==="i"?"":" kf"}" lang="ar" dir="rtl"><b>${esc(kForm(c,f))}</b><i>${esc(kForm(k,f))}</i></span>`}
+const kPg=()=>store.get("points_prog",{});
+function kUnl(n){if(n%10===0)return n===0||(kPg()[n-5]||0)>0;return(kPg()[n-1]||0)>0}
+let KD=0;
+function kOpen(){const pg=kPg();let n=0;while(n<29&&kUnl(n+1))n++;KD=n/10|0;K=null;$("pc").hidden=false;$("kend").hidden=true;kLv();}
+function kLv(){const pg=kPg();$("klv").hidden=false;$("kpr").innerHTML="";$("kst").innerHTML="";
+  $("kdf").innerHTML=KDF.map(([t,c],d)=>`<button class="kdf${d===KD?" on":""}" style="--c:${c}" data-d="${d}"${kUnl(d*10)?"":" disabled"}><i>${"●".repeat(d+1)}</i>${t}</button>`).join("");
+  let nx=-1;for(let k=0;k<10;k++){const n=KD*10+k;if(kUnl(n)&&!pg[n]){nx=n;break}}
+  $("kgr").innerHTML=Array.from({length:10},(_,k)=>{const n=KD*10+k,st=pg[n]||0;return `<button class="kn${n===nx?" cur":""}" data-n="${n}" aria-label="Niveau ${k+1}"${kUnl(n)?"":" disabled"}>${k+1}${st?`<s>${STAR.repeat(st)}</s>`:""}</button>`}).join("");
+  ($("kgr").querySelector(".cur")||$("kgr").querySelector(".kn:not(:disabled)"))?.focus();
+}
+$("kdf").addEventListener("click",e=>{const b=e.target.closest(".kdf");if(b&&!b.disabled){KD=+b.dataset.d;kLv()}});
+$("kgr").addEventListener("click",e=>{const b=e.target.closest(".kn");if(b&&!b.disabled)kStart(+b.dataset.n)});
+function kStart(n){
+  const c=kCfg(n),fs=KFAM.slice(0,c.fc);let p=fs.flat();if(c.d===2)p=p.concat(["ن","ي"]);let t=shuf(p);while(t.length<c.rounds)t=t.concat(shuf(p));
+  K={n,c,t:t.slice(0,c.rounds).map(x=>({x,f:x==="ن"||x==="ي"?["d","m"][Math.random()*2|0]:c.forms[Math.random()*c.forms.length|0]})),i:0,stars:0,first:0,miss:false,busy:false};
+  $("pc").hidden=false;$("klv").hidden=true;$("kend").hidden=true;kRound();
+}
+function kRound(){
+  const {x,f}=K.t[K.i];K.miss=false;K.busy=false;$("kwd").hidden=true;$("kbig").className="";
+  $("kbig").innerHTML='<span id="kq" aria-hidden="true">?</span>'+kGl(x,f);
+  let fam=KFAM.find(q=>q.includes(x))||KFAM[0];
+  if(K.c.d===2&&fam[0]==="ب"&&f!=="f")fam=[x,...shuf(["ب","ت","ث","ن","ي"].filter(o=>o!==x)).slice(0,3)];
+  let op=[...fam];if(K.c.intrus&&op.length<4){const o=shuf(KFAM.slice(0,Math.max(2,K.c.fc)).flat().filter(o=>!fam.includes(o)))[0];if(o)op.push(o)}
+  $("kch").innerHTML=shuf(op).map(o=>`<button class="ko" data-c="${esc(o)}" aria-label="Lettre ${esc(NOMS_AR[kL(o).id-1])}">${kGl(o,f)}</button>`).join("");
+  $("kpr").innerHTML=K.t.map((_,k)=>`<i class="${k<K.i?"ok":k===K.i?"now":""}"></i>`).join("");
+  $("kst").innerHTML=STAR+K.stars;kSay();
+}
+function kSay(){const l=kL(K.t[K.i].x);play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("ksp"))}
+function kPick(b){
+  if(!K||K.busy||b.classList.contains("no"))return;const l=kL(K.t[K.i].x),o=kL(b.dataset.c);
+  if(o.id===l.id){
+    K.busy=true;K.stars++;trk("L"+l.id,!K.miss);if(!K.miss)K.first++;b.classList.add("yes");$("kbig").classList.add("ok");chime();confetti($("kbig"));flyStar(b,"kst");mark(l);
+    $("kwi").src=l.mot.image||"";$("kwi").hidden=!l.mot.image;$("kwt").textContent=l.mot.arabe;
+    setTimeout(()=>{if(!K||$("pc").hidden)return;$("kwd").hidden=false;play(l.audio.mot,l.mot.arabe)},700);
+    setTimeout(()=>{if(!K)return;$("kst").innerHTML=STAR+K.stars;bump($("kst"))},800);
+    setTimeout(()=>{if(!K||$("pc").hidden)return;K.i++;K.i<K.t.length?kRound():kEnd()},2800);
+  }else{
+    K.miss=true;trkE("L"+l.id,o.id);b.classList.add("shk");play(o.audio&&o.audio.lettre,NOMS_AR[o.id-1]);
+    setTimeout(()=>{b.classList.remove("shk");b.classList.add("no")},450);setTimeout(()=>{if(K&&!K.busy&&!$("pc").hidden)kSay()},1300);
+  }
+}
+function kEnd(){
+  const r=K.first/K.t.length,st=r>=.9?3:r>=.75?2:r>=.6?1:0,pg=kPg();if(st>(pg[K.n]||0)){pg[K.n]=st;store.set("points_prog",pg)}
+  $("kpr").innerHTML=K.t.map(()=>`<i class="ok"></i>`).join("");$("kend").hidden=false;
+  $("kh").textContent=st?"Bravo !":"Encore un essai !";$("kmsg").textContent=`Niveau ${K.n%10+1} · ${KDF[K.c.d][0]}`;
+  $("ksts").innerHTML=Array.from({length:st},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.15}s"`)).join("");
+  $("knx").hidden=!(K.n<29&&kUnl(K.n+1));if(st){chime();confetti($("kend"))}($("knx").hidden?$("kag"):$("knx")).focus();
+}
+$("kch").addEventListener("click",e=>{const b=e.target.closest(".ko");if(b)kPick(b)});
+$("ksp").onclick=()=>K&&!K.busy&&kSay();$("kpt").onclick=kOpen;$("kag").onclick=()=>kStart(K.n);$("knx").onclick=()=>{KD=(K.n+1)/10|0;kStart(K.n+1)};$("klb").onclick=()=>{KD=K.n/10|0;$("kend").hidden=true;K=null;kLv()};
+function kClose(){$("pc").hidden=true;refresh();K=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("kpt").focus()}
+$("kcl").onclick=kClose;$("khm").onclick=kClose;
 /* aide des jeux : icône « ? », fenêtre avec consigne lue et écrite ; ouverte seule au premier lancement */
 const HELP={
  gm:{t:"Écoute et touche",ic:"play",l:["Écoute bien la lettre.","Touche la carte de cette lettre.","Le haut-parleur jaune répète le son."],say:()=>gSay()},
@@ -1417,7 +1542,8 @@ const HELP={
  vm:{t:"Voyelle magique",ic:"play5",l:["Pose une voyelle de couleur sur la lettre.","Écoute : le son change à chaque voyelle !","Touche Défi pour trouver le son que dit la voix."],say:()=>vSay()},
  mm:{t:"La maison des lettres",ic:"mais",l:["Écoute bien la lettre.","Touche la maison qui a cette lettre sur sa porte.","Le bonhomme y va tout seul !"],say:()=>M&&mSay()},
  lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}},
- ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()}};
+ ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()},
+ pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}}};
 let H=null;
 function helpOpen(g,quiet){
   H=g;const h=HELP[g];$("hpi").innerHTML=document.querySelector(`#${h.ic} .pic`)?.innerHTML||"";
@@ -1430,7 +1556,7 @@ function helpFirst(g){const vu=store.get("aide_vue",[]);if(!vu.includes(g)){vu.p
 document.querySelectorAll(".hlp").forEach(b=>b.onclick=()=>helpOpen(b.dataset.h));
 $("hps").innerHTML=$("hsay").innerHTML;$("hps").onclick=helpSay;$("hpc").onclick=helpClose;
 $("hp").onclick=e=>{if(e.target.id==="hp")helpClose()};
-$("play").addEventListener("click",()=>helpFirst("gm"));$("play2").addEventListener("click",()=>helpFirst("bm"));$("play3").addEventListener("click",()=>helpFirst("cm"));$("play4").addEventListener("click",()=>helpFirst("am"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("mais").addEventListener("click",()=>helpFirst("mm"));$("loto").addEventListener("click",()=>helpFirst("lm"));$("memo").addEventListener("click",()=>helpFirst("ym"));
+$("play").addEventListener("click",()=>helpFirst("gm"));$("play2").addEventListener("click",()=>helpFirst("bm"));$("play3").addEventListener("click",()=>helpFirst("cm"));$("play4").addEventListener("click",()=>helpFirst("am"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("mais").addEventListener("click",()=>helpFirst("mm"));$("loto").addEventListener("click",()=>helpFirst("lm"));$("memo").addEventListener("click",()=>helpFirst("ym"));$("kpt").addEventListener("click",()=>helpFirst("pc"));
 /* installation (version publiée hors de Claude) */
 let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
@@ -1452,6 +1578,7 @@ document.addEventListener("keydown",e=>{
   if(!$("mm").hidden){if(e.key==="Escape")mClose();return}
   if(!$("lm").hidden){if(e.key==="Escape")lClose();return}
   if(!$("ym").hidden){if(e.key==="Escape")$("ysel").hidden?yOpen():yClose();return}
+  if(!$("pc").hidden){if(e.key==="Escape")kClose();return}
   if($("ov").hidden)return;
   if($("ov").hidden){if(!$("pth").hidden&&e.key==="Escape")goHome();return}
   if(e.key==="Escape")close();
@@ -1671,7 +1798,7 @@ Object.assign(HELP,{
 /* étapes */
 let ST=null,SQ=null;
 const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart(),lm:()=>lStart()};
-function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","st","win","jx","ov","pth","tr"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
+function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","st","win","jx","ov","pth","tr"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
 function stGo(x){if(!PID)return pfOpen(true);const s=actStep(x);ST={x,s,a:0,ok:0,tot:0,L:[],W:[],nv:1};revDone=revDone||x.t==="r";stRun()}
 function stRun(){
   const a=ST.s.a[ST.a];hideAll();
