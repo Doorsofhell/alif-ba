@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.40 — 15 décembre 2026
+- Pêche aux lettres : le poisson touché s'arrête, l'hameçon se plante dans sa bouche et la ligne le remonte avec lui, bien synchronisés.
+
 ## v0.39 — 15 décembre 2026
 - Nouveau jeu « Sons longs » : voyelles longues, tanwin, hamza et ة (3 difficultés × 10 niveaux). Sons en synthèse, à contrôler dans Parents > Vérifier les sons > À contrôler.
 
