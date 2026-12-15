@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## v0.47 — 16 décembre 2026
+- Parcours « jeu à niveaux » : boutons brillants numérotés, étoiles sous chaque étape, chemin blanc et doré.
+- Jeux bonus en branches : chaque étape réussie ouvre un jeu à côté du chemin, au choix.
+- Bouton guide (carte) : les 4 univers dans l'ordre avec tous les jeux numérotés.
 - Renard : emplacement réservé (bande en bas, ou à gauche en paysage), jamais de chevauchement ; toucher le renard = aide du jeu.
 
 ## v0.46 — 16 décembre 2026

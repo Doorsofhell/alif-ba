@@ -587,28 +587,41 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #gend3 .row{display:flex;gap:20px}#gend3 .rb{width:88px;height:88px}#gend3 .rb svg{width:48px;height:48px}#gend3 .again{background:var(--leaf);box-shadow:0 5px 0 #138a66;color:#fff}
 #vm.libre #vpr,#vm.libre #vst,#vm.libre #vsp{display:none}#vm:not(.libre) .varw,#vm:not(.libre) #vdef,#vm:not(.libre) #vsr{display:none}
 @media(orientation:landscape) and (max-height:600px){#vm:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}#vm .bar{grid-column:1/3}#vsp{position:absolute;left:16px;bottom:16px}#vtr{display:grid;grid-template-columns:repeat(2,auto);align-content:center}}
+/* v0.47 : guide des univers */
+#gdl{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-content:center;gap:8px;padding:4px max(8px,3vw) 10px}
+.gu{border-radius:22px;background:var(--card);border:3px solid var(--line);padding:6px 8px 8px;box-shadow:0 4px 0 var(--line)}.gu.now{border-color:var(--coral)}
+.gu h3{margin:0 0 6px;display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.3}.gu h3 b{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}.gu h3 span{flex:1}.gu h3 i{font-style:normal;font-size:13px;color:var(--soft)}
+.gg{display:flex;flex-wrap:wrap;gap:6px}.gg button{position:relative;width:48px;height:48px;border-radius:16px;background:var(--c);display:grid;place-items:center;padding:0;box-shadow:0 3px 0 rgba(0,0,0,.2)}.gg button .pic{width:34px;height:34px;display:block}.gg button svg{width:100%;height:100%}
+.gg button u{position:absolute;top:-7px;left:-5px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#2a1f3d;font-size:12px;font-weight:800;display:grid;place-items:center;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+#mpath path.br{stroke:#fff;stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round}
+.nd.sat{width:max(48px,calc(var(--nd)*.8));height:max(48px,calc(var(--nd)*.8));background:var(--c);border-width:3px;box-shadow:0 5px 0 rgba(0,0,0,.28),0 8px 10px rgba(40,20,80,.2);padding:0}
+.nd.sat .pic{width:62%;height:62%;display:block}.nd.sat .pic svg{width:100%;height:100%}.nd.sat.lk{background:radial-gradient(circle at 35% 28%,#c9c0dd 0,#8f86a6 75%)}.nd.sat.lk .pic{opacity:.45;filter:grayscale(1)}
+.nd.sat .lkb{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#fff;font-style:normal;font-size:12px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 /* v0.11 : parcours d'aventure */
 .pch{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px 0 6px;border-radius:28px;background:var(--card);box-shadow:0 4px 0 var(--line);font-weight:800;font-size:20px}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c,var(--sky));font-weight:800;font-size:22px;flex:none}
 #home{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:min(10px,1.4dvh);padding:0 max(12px,3vw) max(10px,1.6dvh)}
 #chap{display:flex;align-items:center;gap:10px}#chap h2{flex:1;margin:0;text-align:center;font-size:clamp(20px,5vw,28px);line-height:1.1}
 .cnv{width:52px;height:52px}.cnv svg{width:28px;height:28px}.cnv:disabled{opacity:.3}
-#map{position:relative;border-radius:28px;background:radial-gradient(circle at 20% 85%,color-mix(in srgb,var(--leaf) 22%,var(--bg)) 0 18%,transparent 19%),radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--sun) 28%,var(--bg)) 0 14%,transparent 15%),linear-gradient(color-mix(in srgb,var(--leaf) 8%,var(--bg)),color-mix(in srgb,var(--leaf) 20%,var(--bg)));overflow:hidden;--nd:clamp(54px,min(15vw,9.5dvh),96px)}
+#map{position:relative;border-radius:28px;background:radial-gradient(circle at 20% 85%,color-mix(in srgb,var(--leaf) 22%,var(--bg)) 0 18%,transparent 19%),radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--sun) 28%,var(--bg)) 0 14%,transparent 15%),linear-gradient(color-mix(in srgb,#7fd4ff 38%,var(--bg)),color-mix(in srgb,#c6f0c8 45%,var(--bg)) 55%,color-mix(in srgb,#6fd38f 45%,var(--bg)));overflow:hidden;--nd:clamp(54px,min(15vw,9.5dvh),96px)}
 #mpath{position:absolute;inset:0;width:100%;height:100%}
-#mpath path{fill:none;stroke:color-mix(in srgb,var(--sun) 70%,#fff);stroke-width:14;stroke-linecap:round;vector-effect:non-scaling-stroke}
-#mpath path+path{stroke:var(--card);stroke-width:3;stroke-dasharray:2 10}
-.nd{position:absolute;width:var(--nd);height:var(--nd);transform:translate(-50%,-50%);border-radius:50%;background:var(--card);color:var(--soft);border:3px dashed var(--line);display:grid;place-items:center;transition:transform .15s}
-.nd b{font-size:calc(var(--nd)*.42);line-height:1.8;font-weight:800;margin-top:-.1em}
-.nd.ok{background:var(--leaf);color:#fff;border:0;box-shadow:0 5px 0 #138a66}
-.nd.cs{background:var(--sun);color:#2a1f3d;border:0;box-shadow:0 5px 0 #d79b16}
-.nd.now{background:var(--coral);color:#fff;border:0;box-shadow:0 6px 0 #c94a3d,0 0 0 10px color-mix(in srgb,var(--coral) 25%,transparent);transform:translate(-50%,-50%) scale(1.22);z-index:2;animation:halo 1.8s ease-in-out infinite}
-@keyframes halo{50%{box-shadow:0 6px 0 #c94a3d,0 0 0 18px color-mix(in srgb,var(--coral) 12%,transparent)}}
-.nd i{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);display:flex;font-style:normal;background:var(--card);border-radius:10px;padding:1px 4px;box-shadow:0 2px 0 var(--line)}
-.nd i svg{width:14px;height:14px}
+#mpath path{fill:none;stroke:#fff;stroke-width:26;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#mpath path+path{stroke:#ffd27a;stroke-width:17;stroke-dasharray:none}
+.nd{position:absolute;width:var(--nd);height:var(--nd);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 28%,#b4a0f0 0,#8570d8 75%);color:#fff;border:4px solid #fff;box-sizing:border-box;display:grid;place-items:center;transition:transform .15s;box-shadow:0 6px 0 #5f4aa8,0 10px 12px rgba(40,20,80,.25)}
+.nd::after{content:"";position:absolute;left:18%;top:9%;width:38%;height:20%;border-radius:50%;background:rgba(255,255,255,.5);transform:rotate(-24deg);pointer-events:none}
+.nd b{font-size:calc(var(--nd)*.42);line-height:1.8;font-weight:800;margin-top:-.1em;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.nd .nn{position:absolute;top:-15px;left:50%;transform:translateX(-50%);min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:13px;background:#fff;color:#2a1f3d;font-size:15px;font-weight:800;font-style:normal;display:grid;place-items:center;line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.18);text-decoration:none}
+.nd.ok{background:radial-gradient(circle at 35% 28%,#3fe0aa 0,#0f8a66 75%);box-shadow:0 6px 0 #0a6247,0 10px 12px rgba(40,20,80,.25)}
+.nd.cs{background:radial-gradient(circle at 35% 28%,#ffe27a 0,#e89c00 75%);color:#2a1f3d;box-shadow:0 6px 0 #a87100,0 10px 12px rgba(40,20,80,.25)}
+.nd.cs b{text-shadow:none}
+.nd.now{background:radial-gradient(circle at 35% 28%,#ff8a7b 0,#e2402f 75%);box-shadow:0 7px 0 #b8281c,0 0 0 10px rgba(255,255,255,.55);transform:translate(-50%,-50%) scale(1.22);z-index:2;animation:halo 1.8s ease-in-out infinite}
+@keyframes halo{50%{box-shadow:0 7px 0 #b8281c,0 0 0 18px rgba(255,255,255,.25)}}
+.nd i{position:absolute;z-index:1;bottom:-14px;left:50%;transform:translateX(-50%);display:flex;font-style:normal;background:var(--card);border-radius:10px;padding:1px 4px;box-shadow:0 2px 0 var(--line)}
+.nd i svg{width:18px;height:18px}
 .nd .bd{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:16px;font-weight:800;box-shadow:0 2px 0 var(--line)}
-.flag{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--grape);color:#fff;font-weight:800;font-size:15px;padding:2px 10px;border-radius:12px}
+.flag{position:absolute;bottom:calc(100% + 18px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffc23a;color:#2a1f3d;box-shadow:0 3px 0 #d79b16;font-weight:800;font-size:15px;padding:2px 10px;border-radius:12px}
 .flag.dn{bottom:auto;top:calc(100% + 16px)}
-.nd.dest{border:0;background:var(--grape);color:#fff;box-shadow:0 5px 0 #6a3fd0}.nd.dest.lk{background:var(--card);color:var(--soft);box-shadow:0 5px 0 var(--line)}.nd.dest svg{width:60%;height:60%}
+.nd.dest{background:radial-gradient(circle at 35% 28%,#b79cff 0,#6a3fd0 75%);box-shadow:0 6px 0 #4b2a9c,0 10px 12px rgba(40,20,80,.25)}.nd.dest.lk{background:radial-gradient(circle at 35% 28%,#c9c0dd 0,#8f86a6 75%);box-shadow:0 6px 0 #61597a,0 10px 12px rgba(40,20,80,.2)}.nd.dest svg{width:60%;height:60%}
 .mfox{position:absolute;width:calc(var(--nd)*.8);transform:translate(-50%,-50%);pointer-events:none;z-index:3}
 .soon{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;font-weight:800;font-size:22px;padding:16px}.soon svg{width:min(120px,22dvh)}
 #hbot{display:grid;gap:min(10px,1.4dvh)}
@@ -815,7 +828,7 @@ body.mas-on #lv,body.mas-on #gm,body.mas-on #vm,body.mas-on #bm,body.mas-on #cm,
 <header>
   <h1><span class="ar" lang="ar">أَلِف بَاء</span></h1><span class="hv" id="vno3" dir="ltr"></span>
   <span class="sp"></span>
-<button class="rb hlp" data-h="home" aria-label="Aide"><b>?</b></button>
+<button class="rb" id="gdb" aria-label="Guide : les 4 univers dans l'ordre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg></button><button class="rb hlp" data-h="home" aria-label="Aide"><b>?</b></button>
   <button class="pch" id="prof" aria-label="Changer d'enfant"><span class="av" id="pav"></span><span id="pnm"></span></button>
 </header>
 <main id="home">
@@ -826,6 +839,7 @@ body.mas-on #lv,body.mas-on #gm,body.mas-on #vm,body.mas-on #bm,body.mas-on #cm,
     <nav id="nav"><button id="nvp" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c5 0 3-6 8-6s3-7 8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="4" cy="19" r="2.6" fill="currentColor"/><path d="M18 3v6l4-2z" fill="#ff6b5b"/></svg><span>Parcours</span></button><button id="nvj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#2f8cff"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#20b486"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#8a5cf6"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#ffc23a"/></svg><span>Jeux</span></button><button id="nvt"><span class="dot" id="nvtd" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.5 11h-11z" fill="#ffc23a"/><path d="M4 6h16v3H4z" fill="#ff6b5b"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0" fill="none" stroke="#ff6b5b" stroke-width="2"/><path d="M12 6v14" stroke="#fff" stroke-width="2"/></svg><span>Trésors</span></button><button id="par" aria-label="Coin des parents"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor"/><path d="M2 20c0-4 3-6.5 6-6.5s6 2.5 6 6.5zM13 20c0-3 1.5-5 3.5-5s4.5 2 4.5 5z" fill="currentColor"/></svg><span>Parents</span></button></nav>
   </div>
 </main>
+<section class="ov" id="gd" hidden aria-label="Guide des univers"><div class="bar" style="align-items:center"><button class="rb" id="gdh" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><h2 style="margin:0;font-size:clamp(20px,5vw,26px)">Les 4 univers</h2><button class="rb hlp" data-h="gd" aria-label="Aide"><b>?</b></button></div><div id="gdl"></div></section>
 <section class="ov" id="jx" hidden aria-label="Jeux">
   <div class="bar" style="align-items:center"><button class="rb" id="jxh" aria-label="Retour au parcours"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><h2 class="jt">Jeux</h2><button class="rb hlp" data-h="jx" aria-label="Aide"><b>?</b></button><button class="say" id="hsay" aria-label="Écouter la consigne"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div class="tiles">
@@ -1234,6 +1248,7 @@ body.mas-on #lv,body.mas-on #gm,body.mas-on #vm,body.mas-on #bm,body.mas-on #cm,
 <script>
 {
 const VERSIONS=[
+ {v:"0.48",d:"16 décembre 2026",n:["Le parcours devient un vrai jeu à niveaux : boutons brillants numérotés, étoiles sous chaque étape réussie, chemin blanc et doré.","Des jeux bonus en branches autour du chemin : quand une étape est réussie, le jeu à côté s'ouvre, au choix.","Nouveau bouton « guide » (carte en haut) : les 4 univers dans l'ordre, avec tous les jeux rangés et numérotés pour savoir quoi faire ensuite."]},
  {v:"0.47",d:"16 décembre 2026",n:["Le renard a sa propre place réservée (en bas, ou sur le côté en paysage) : il ne cache plus rien et rien ne le cache. Touche-le pour demander de l'aide : il t'explique le jeu."]},
  {v:"0.46",d:"16 décembre 2026",n:["Trace la lettre : la lettre est centrée et réduite si besoin, elle ne touche plus jamais les bords."]},
  {v:"0.45",d:"15 décembre 2026",n:["Mot mystère : quand le mot est complet, il s'écrit d'un seul trait, avec les lettres liées, comme dans un vrai livre."]},
@@ -2232,6 +2247,7 @@ $("slsp").onclick=slSay;$("slt").onclick=()=>lvOpen("sl");$("slcl").onclick=slCl
 LVG.sl={t:"Sons longs",ic:"slt",pg:d=>slMenuProg(d-1),play:(d,n)=>slStart(d-1,n)};
 /* aide des jeux : icône « ? », fenêtre avec consigne lue et écrite ; ouverte seule au premier lancement */
 const HELP={
+ gd:{t:"Guide des univers",ic:"play",l:["Il y a 4 univers, dans l'ordre : jardin, village, atelier, bibliothèque.","Les jeux sont rangés et numérotés dans chaque univers.","Touche un jeu pour jouer."]},
  gm:{t:"Écoute et touche",ic:"play",l:["Écoute bien la lettre.","Touche la carte de cette lettre.","Le haut-parleur jaune répète le son."],say:()=>gSay()},
  bm:{t:"Ballons de syllabes",ic:"play2",l:["Écoute bien le son.","Touche le ballon qui fait ce son.","Le haut-parleur jaune répète le son."],say:()=>bSay()},
  cm:{t:"Construis le mot",ic:"play3",l:["Regarde l'image et écoute le mot.","Fais glisser les lettres dans les cases.","Touche l'image pour réécouter le mot."],say:()=>cSay()},
@@ -2506,6 +2522,7 @@ function actStep(x){
   return{...s,n:s.n,cons:1,a:s.a.filter(a=>!DEMO.includes(a.k)).map(a=>({...a,n:Math.max(3,Math.ceil((a.n||4)*.6))}))};
 }
 /* carte */
+const BON=[[0,"mais","trace","play4","xpe","xch","play"],["play2","play5","loto","play6","vrai","kpt"],["play3","xtr","xmy","xlb","xcm"]];
 const PTS_P=[[22,88],[68,79],[33,66],[70,53],[30,40],[68,28],[30,15],[76,8]],PTS_L=[[7,74],[20,32],[33,72],[46,30],[59,70],[72,30],[84,70],[94,26]];
 function renderMap(){
   const x=prof();$("pav").outerHTML=x?avatar(x).replace('class="av"','class="av" id="pav"'):'<span class="av" id="pav">?</span>';$("pnm").textContent=x?x.nom:"Qui joue ?";
@@ -2519,18 +2536,31 @@ function renderMap(){
   const h=CH.s.map((s,i)=>{const p=pts[i],q=P&&P.s[KEY(ci,i)];let cl="",ex="";
     if(q&&q.c)cl="cs",ex=`<span class="bd" aria-hidden="true">↻</span>`;else if(q&&q.d)cl="ok",ex=`<i aria-hidden="true">${[1,2,3].map(k=>k<=q.st?STAR:STAR.replace("<svg",'<svg style="filter:grayscale(1);opacity:.35"')).join("")}</i>`;
     if(i===cur){cl+=" now";ex+=`<span class="flag${p[1]<22?" dn":""}">À toi !</span>`;fox=`<div class="mfox" style="left:${p[0]+(p[0]>50?-15:15)}%;top:${p[1]+(land?14:0)}%">${FOXS}</div>`}
-    return `<button class="nd ${cl}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="Étape ${i+1} : ${esc(s.n)}${q&&q.d?", réussie":""}${i===cur?", à toi":""}"><b class="ar" lang="ar" dir="rtl">${esc(s.ic)}</b>${ex}</button>`}).join("");
+    return `<button class="nd ${cl}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="Étape ${i+1} : ${esc(s.n)}${q&&q.d?", réussie":""}${i===cur?", à toi":""}"><b class="ar" lang="ar" dir="rtl">${esc(s.ic)}</b><u class="nn" aria-hidden="true">${i+1}</u>${ex}</button>`}).join("");
+  const cl2=(v,a,b)=>Math.max(a,Math.min(b,v));let sat="",br="";
+  CH.s.forEach((s,i)=>{const id=(BON[ci]||[])[i],T=id&&$(id);if(!T)return;const p=pts[i],q=P&&P.s[KEY(ci,i)],op=!!(q&&(q.d||q.c)),
+    sx=land?cl2(p[0]+9,6,94):cl2(p[0]+(p[0]<50?-17:17),9,91),sy=land?cl2(p[1]>50?p[1]+16:p[1]-16,12,88):cl2(p[1]-7,10,90);
+    br+=`<path class="br" d="M${p[0]} ${p[1]} L${sx} ${sy}"/>`;
+    sat+=`<button class="nd sat${op?"":" lk"}" data-t="${id}" data-o="${op?1:""}" style="left:${sx}%;top:${sy}%;--c:${T.style.getPropertyValue("--c")||"var(--sky)"}" aria-label="Jeu bonus : ${esc(T.getAttribute("aria-label")||"")}${op?"":" (ferme : termine d'abord l'étape "+(i+1)+")"}">${T.querySelector(".pic")?.outerHTML||""}${op?"":'<em class="lkb" aria-hidden="true">🔒</em>'}</button>`});
+  $("mpath").insertAdjacentHTML("beforeend",br);
   const lk=!cDone(ci),pd=pts[nn];
-  $("nodes").innerHTML=h+`<button class="nd dest${lk?" lk":""}" id="dest" style="left:${pd[0]}%;top:${pd[1]}%" aria-label="Mon petit livre${lk?" (fermé)":""}">${BOOK}</button>`+fox;
+  $("nodes").innerHTML=h+`<button class="nd dest${lk?" lk":""}" id="dest" style="left:${pd[0]}%;top:${pd[1]}%" aria-label="Mon petit livre${lk?" (fermé)":""}">${BOOK}</button>`+sat+fox;
 }
 new ResizeObserver(()=>renderMap()).observe($("map"));
 $("nodes").addEventListener("click",e=>{const b=e.target.closest(".nd");if(!b)return;
+  if(b.dataset.t){if(b.dataset.o)$(b.dataset.t).click();else{bump(b);sayFr("Ce jeu bonus s'ouvre quand tu réussis l'étape à côté !")}return}
   if(b.id==="dest"){if(b.classList.contains("lk")){bump(b);sayFr("Termine toutes les étapes pour ouvrir ton petit livre !")}else openBook();return}
   const i=+b.dataset.i,nx=nextAct(),q=P&&P.s[KEY(CHI,i)];
   if(q||(nx.c===CHI&&i===nx.i))stGo({t:q&&q.c?"c":"s",c:CHI,i});
   else{bump(b);sayFr("Cette étape viendra bientôt. Commence par celle qui brille !")}});
 $("chp").onclick=()=>{CHI=Math.max(0,CHI-1);renderMap()};$("chn").onclick=()=>{CHI=Math.min(CHAP.length-1,CHI+1);renderMap();if(CHAP[CHI].soon)sayFr("Ce chapitre arrive bientôt !")};
 $("cont").onclick=()=>{if(!PID)return pfOpen(true);stGo(nextAct())};
+const UNI=[["Le jardin des lettres",0,"var(--leaf)","lets play play4 mais trace xpe xch"],["Le village des voyelles",1,"var(--grape)","play5 play2 loto play6 vrai"],["L'atelier des mots",2,"#e0850a","play3 xtr xmy xlb xcm kpt"],["La bibliothèque des histoires",3,"var(--sky)","slt memo"]];
+function gdOpen(){const nc=nextAct().c;$("gdl").innerHTML=UNI.map(([t,c,col,ids],k)=>{const ch=CHAP[c],n=ch&&!ch.soon&&P?ch.s.filter((_,i)=>sDone(i,c)).length:0,st=!ch||ch.soon?"bientôt":n+"/"+ch.s.length+" étapes";
+  return `<div class="gu${nc===c?" now":""}" style="--c:${col}"><h3><b>${k+1}</b><span>${esc(t)}</span><i>${st}</i></h3><div class="gg">${ids.split(" ").map((id,j)=>{const T=$(id);return T?`<button data-t="${id}" style="--c:${T.style.getPropertyValue("--c")||"var(--sky)"}" aria-label="${esc(T.getAttribute("aria-label")||"")}">${T.querySelector(".pic")?.outerHTML||""}<u aria-hidden="true">${j+1}</u></button>`:""}).join("")}</div></div>`}).join("");
+  $("gd").hidden=false;sayC("Voici les jeux, dans l'ordre des univers.");$("gdh").focus()}
+$("gdb").onclick=gdOpen;$("gdh").onclick=()=>{$("gd").hidden=true;$("gdb").focus()};
+$("gdl").onclick=e=>{const b=e.target.closest("button");if(b)$(b.dataset.t).click()};
 $("nvj").onclick=()=>{$("jx").hidden=false;sayC(SAY_HOME);$("jxh").focus()};
 $("jxh").onclick=()=>{$("jx").hidden=true;renderMap();$("nvj").focus()};
 $("nvp").onclick=()=>{CHI=nextAct().c;renderMap();sayC("Voici ton aventure. Touche Continuer !")};
@@ -2742,9 +2772,10 @@ $("wmap").onclick=stQuit;
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)return;
   if(!$("tb").hidden)$("tb").hidden=true;else if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
+  else if(!$("gd").hidden&&SCR.every(i=>i==="gd"||$(i)===null||$(i).hidden))$("gdh").click();
   else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf sl fq zt lv".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
 /* v0.27 : touche Retour du téléphone = écran précédent (comme Échap) ; sur l'écran principal, elle quitte */
-const SCR="jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm hp nv cv pp lv".split(" ");
+const SCR="gd jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm hp nv cv pp lv".split(" ");
 const atRoot=()=>SCR.every(i=>!$(i)||$(i).hidden);
 const guard=()=>{if(!atRoot()&&!(history.state&&history.state.ab))history.pushState({ab:1},"")};
 ["click","keyup"].forEach(t=>document.addEventListener(t,()=>setTimeout(guard),true));
