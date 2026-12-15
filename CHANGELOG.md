@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.46 — 16 décembre 2026
+- Trace la lettre : lettre centrée et réduite si besoin, elle ne touche plus les bords.
+
 ## v0.45 — 15 décembre 2026
 - Mot mystère : le mot complet s'affiche avec les lettres liées.
 

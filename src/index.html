@@ -1232,6 +1232,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 <script>
 {
 const VERSIONS=[
+ {v:"0.46",d:"16 décembre 2026",n:["Trace la lettre : la lettre est centrée et réduite si besoin, elle ne touche plus jamais les bords."]},
  {v:"0.45",d:"15 décembre 2026",n:["Mot mystère : quand le mot est complet, il s'écrit d'un seul trait, avec les lettres liées, comme dans un vrai livre."]},
  {v:"0.44",d:"15 décembre 2026",n:["Le renard devient expressif : une petite tête dans le coin des jeux qui réfléchit au début, attend, saute de joie après une bonne réponse et fait une petite larme (avec courage !) après une erreur.","Coin des parents > Réglages : « Renard expressif » activable."]},
  {v:"0.43",d:"15 décembre 2026",n:["Nouveau jeu « Mot mystère » : un mot-image avec une lettre manquante, à retrouver parmi plusieurs lettres. Moyen : lettres sœurs. Difficile : deux lettres manquent, sans image. 3 difficultés de 10 niveaux."]},
@@ -1736,11 +1737,15 @@ function zStart(d,n){if(d==null){d=Z.d;n=Z.n}const q=zPar(d,n);let t=shuf(q.p);w
 function zSize(){const r=$("zcv").getBoundingClientRect(),w=Math.max(120,Math.round(r.width)),dp=Math.min(2,devicePixelRatio||1);return{w,px:Math.round(w*dp)}}
 const zTx=l=>l.lettre+(Z&&Z.v?Z.v.m:"");
 function zFont(px,l){return `800 ${Math.round(px*.78)}px "Baloo Bhaijaan 2","Noto Naskh Arabic","Geeza Pro",Arial,sans-serif`}
-function zDraw(l,a){const {px}=zSize(),c=$("zg"),x=c.getContext("2d");c.width=c.height=px;x.clearRect(0,0,px,px);x.font=zFont(px);x.textAlign="center";x.textBaseline="middle";x.direction="rtl";
-  x.globalAlpha=a;x.fillStyle=getComputedStyle($("zt")).getPropertyValue("--line")||"#ccc";x.fillStyle="#c9bfe0";x.fillText(zTx(l),px/2,px*.55);
-  x.globalAlpha=1;x.setLineDash([px*.02,px*.03]);x.lineWidth=px*.012;x.strokeStyle="#8a5cf6";if(a>0)x.strokeText(zTx(l),px/2,px*.55)}
-function zMask(l){const {px}=zSize(),S=128,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.font=zFont(S);x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText(zTx(l),S/2,S*.55);
-  const m=x.getImageData(0,0,S,S).data,d=document.createElement("canvas");d.width=d.height=S;const y=d.getContext("2d");y.font=zFont(S);y.textAlign="center";y.textBaseline="middle";y.direction="rtl";y.lineWidth=S*.15;y.lineJoin="round";y.fillText(zTx(l),S/2,S*.55);y.strokeText(zTx(l),S/2,S*.55);
+/* mise en page : la lettre (avec points et voyelle) est mesurée, réduite si besoin pour tenir dans 76 % de la zone et centrée dans la boîte */
+function zLay(x,t,S){x.font=zFont(S);x.textAlign="center";x.textBaseline="middle";x.direction="rtl";let m=x.measureText(t),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+  const k=Math.min(1,.76*S/Math.max(w,1),.76*S/Math.max(h,1));if(k<1){x.font=zFont(S*k);m=x.measureText(t)}
+  return[S/2-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,S/2-(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2]}
+function zDraw(l,a){const {px}=zSize(),c=$("zg"),x=c.getContext("2d");c.width=c.height=px;x.clearRect(0,0,px,px);const [lx,ly]=zLay(x,zTx(l),px);
+  x.globalAlpha=a;x.fillStyle=getComputedStyle($("zt")).getPropertyValue("--line")||"#ccc";x.fillStyle="#c9bfe0";x.fillText(zTx(l),lx,ly);
+  x.globalAlpha=1;x.setLineDash([px*.02,px*.03]);x.lineWidth=px*.012;x.strokeStyle="#8a5cf6";if(a>0)x.strokeText(zTx(l),lx,ly)}
+function zMask(l){const {px}=zSize(),S=128,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d"),[lx,ly]=zLay(x,zTx(l),S);x.fillText(zTx(l),lx,ly);
+  const m=x.getImageData(0,0,S,S).data,d=document.createElement("canvas");d.width=d.height=S;const y=d.getContext("2d");zLay(y,zTx(l),S);y.lineWidth=S*.15;y.lineJoin="round";y.fillText(zTx(l),lx,ly);y.strokeText(zTx(l),lx,ly);
   /* zone à couvrir : cœur de la lettre (érodé de 4 px) + parties fines (points, voyelles) ; pas besoin de tout remplir */
   const M=new Uint8Array(S*S);for(let i=0;i<S*S;i++)M[i]=m[i*4+3]>60?1:0;
   const flt=(A,r,v)=>{const B=new Uint8Array(S*S),C=new Uint8Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++){let ok=v;for(let k=-r;k<=r;k++){const q=x+k;const a=q>=0&&q<S?A[y*S+q]:0;if(v?!a:a){ok=!v;break}}B[y*S+x]=ok}
@@ -2694,7 +2699,7 @@ function stItem(intro){
   if(t&&CA())fr(t,()=>stSnd());else if(t!=="")stSnd();
 }
 $("stq").onclick=()=>{if(SQ)fr(HELP.st.l[0],()=>stSnd())};
-if(location.hostname==="localhost")window.ABT={get X(){return X},store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z,get SL(){return SL},slStart};/* recette automatique seulement */
+if(location.hostname==="localhost")window.ABT={get X(){return X},store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z,zm:zMask,ord:()=>order,VOY,get SL(){return SL},slStart};/* recette automatique seulement */
 function stSnd(){if(!SQ||$("st").hidden)return;const k=SQ.a.k,x=SQ.q[SQ.i];
   if(k==="dec"||k==="frm"){play(x.audio.lettre,NOMS_AR[x.id-1]);$("stl")&&bump($("stl"))}
   else if(k==="fat"){const a=SQ.a;play(x.audio.lettre,NOMS_AR[x.id-1]);setTimeout(()=>{if(SQ&&SQ.q[SQ.i]===x&&!$("st").hidden){play(x.audio.syllabes[a.v||"a"],x.lettre+VM_(SQ.a));bump($("sts"))}},1300)}
