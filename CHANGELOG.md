@@ -1,6 +1,15 @@
 # Nouveautés
 
-## v0.21 — 15 décembre 2026
+## v0.23 — 15 décembre 2026
+- Écoute et touche, Ballons de syllabes, Arrose la lettre, Voyelle magique (Défi) et La maison des lettres ont maintenant 3 difficultés de 10 niveaux : Facile, Moyen, Difficile.
+- À chaque niveau, de nouvelles lettres arrivent (dans l'ordre d'apprentissage) et les anciennes sont révisées.
+- Moyen : 4 choix au lieu de 3. Difficile : des lettres sœurs (ب ت ث…) parmi les choix, plus d'images ni de couleurs qui aident, fleurs plus rapides, ballons qui mélangent lettres et voyelles.
+- Un niveau réussi (6 bonnes réponses du premier coup sur 10) donne jusqu'à 3 étoiles et ouvre le suivant ; Rejouer lance directement le niveau suivant. La progression est gardée pour chaque enfant.
+
+## v0.22 — 15 décembre 2026
+- Nouveau jeu « Vrai ou faux » : une lettre s'affiche, la voix dit un son. C'est le même ? Touche le vert (vrai) ou le rouge (faux).
+- Les pièges utilisent les lettres sœurs (ب ت ث…) pour bien entendre la différence ; après une réponse, on réentend la lettre affichée.
+- 3 difficultés de 10 niveaux chacune : Facile (lettres bien différentes), Moyen (lettres sœurs), Difficile (syllabes avec les voyelles). 6 bonnes réponses sur 8 pour passer au niveau suivant ; chaque enfant a sa progression.
 - Nouveau jeu « Chasse aux points » : ب ت ث se ressemblent, seuls les points changent. La lettre est dite, touche celle qui a les bons points et ils se posent sur la grande lettre.
 - 3 difficultés de 10 niveaux : Facile (lettres seules), Moyen (une lettre intruse, début de mot), Difficile (début, milieu et fin de mot, avec ن et ي).
 - Chaque niveau réussi donne jusqu'à 3 étoiles et ouvre le suivant ; les lettres jumelles arrivent peu à peu : ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ.

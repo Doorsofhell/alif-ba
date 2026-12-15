@@ -169,10 +169,10 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 #mm{background:linear-gradient(light-dark(#bfe6ff,#1d2b52) 42%,light-dark(#a6dd8c,#2b4f39) 42%);overflow:hidden}
 #mm .bar{position:relative;z-index:3}
 #msc{flex:1;min-height:0;width:100%;display:block}
-#mpr{display:flex;gap:5px;align-items:center}
-#mpr i{width:18px;height:18px;background:var(--line);clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%)}
-#mpr i.ok{background:var(--sun)}#mpr i.now{background:var(--coral);transform:scale(1.25)}
-#mst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}#mst svg{width:34px;height:34px}
+#mpr,#vfpr{display:flex;gap:5px;align-items:center}
+#mpr i,#vfpr i{width:18px;height:18px;background:var(--line);clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%)}
+#mpr i.ok,#vfpr i.ok{background:var(--sun)}#mpr i.now,#vfpr i.now{background:var(--coral);transform:scale(1.25)}
+#mst,#vfst{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}#mst svg,#vfst svg{width:34px;height:34px}
 #msp{position:absolute;left:16px;bottom:16px;z-index:3;width:84px;height:84px;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}
 #msp svg{width:58%;height:58%}#msp.pop{animation:pulse .5s}
 .rd{stroke:light-dark(#f3d9a4,#8c7650)}
@@ -186,10 +186,10 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 @keyframes stp{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
 #mwd{position:absolute;right:16px;bottom:16px;z-index:3;background:var(--card);border-radius:28px;padding:8px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 0 var(--line);animation:win .4s}
 #mwd[hidden]{display:none}#mwd img{width:min(90px,14dvh);height:auto}#mwd b{font-size:min(52px,9dvh);line-height:1.3}
-#mend{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
-#mend[hidden]{display:none}#mend h2{margin:0;font-size:56px;line-height:1}
-#mend .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}#mend .stars svg{width:44px;height:44px;animation:win .5s backwards}
-#mend .row{display:flex;gap:20px}#mend .rb{width:88px;height:88px}#mend .rb svg{width:48px;height:48px}
+#mend,#vfe{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#mend[hidden],#vfe[hidden]{display:none}#mend h2,#vfe h2{margin:0;font-size:56px;line-height:1}
+#mend .stars,#vfe .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}#mend .stars svg,#vfe .stars svg{width:44px;height:44px;animation:win .5s backwards}
+#mend .row,#vfe .row{display:flex;gap:20px}#mend .rb,#vfe .rb{width:88px;height:88px}#mend .rb svg,#vfe .rb svg{width:48px;height:48px}
 @media(prefers-reduced-motion:reduce){#mm *{animation:none!important;transition:none!important}}
 /* v0.16 : Loto des sons */
 #lm{background:linear-gradient(var(--bg),color-mix(in srgb,var(--grape) 14%,var(--bg)))}
@@ -310,6 +310,31 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 #kch:has(.ko:nth-child(4)) .ko{width:min(15dvh,30vw);height:min(15dvh,30vw);aspect-ratio:1}
 @media(orientation:landscape){#kch:has(.ko:nth-child(4)) .ko{width:min(30dvh,16vw);height:min(30dvh,16vw)}}
 @media(prefers-reduced-motion:reduce){#pc *{animation:none!important;transition:none!important}}
+/* jeu Vrai ou faux (v0.14) */
+#vf{overflow:hidden}#vf .bar{position:relative;z-index:3}
+#vfz{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(18px,2.5dvh);padding:0 16px 14px}
+#vfr{display:flex;align-items:center;gap:16px;--s:min(60vw,46dvh)}
+#vfc{width:var(--s);height:var(--s);background:var(--card);border-radius:36px;box-shadow:0 8px 0 var(--line);display:grid;place-items:center;border:6px solid transparent;transition:border-color .3s}
+#vfc b{font-size:calc(var(--s)*.5);line-height:1.8}
+#vfc.yes{border-color:var(--leaf);animation:win .45s}#vfc.shk{animation:shake .45s}
+#vfsp{flex:none;width:84px;height:84px;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}
+#vfsp svg{width:58%;height:58%}#vfsp.pop{animation:pulse .5s}
+#vfb{display:flex;gap:min(48px,8vw)}
+#vfb button{width:min(150px,34vw);height:min(96px,15dvh);min-height:80px;border-radius:30px;display:grid;place-items:center;transition:transform .15s,opacity .3s}
+#vfb button svg{width:56px;height:56px}#vfb button:active{transform:translateY(4px)}
+#vfv{background:var(--leaf);box-shadow:0 7px 0 #138a66}#vff{background:var(--coral);box-shadow:0 7px 0 #d2473a}
+#vfb.done button:not(.hint){opacity:.35}#vfb .hint{animation:pulse .5s 2}
+#vfm{min-height:1.3em;font-size:22px;font-weight:800;text-align:center;margin:0}
+@media(orientation:landscape) and (max-height:500px){#vfz{flex-direction:row;gap:24px}#vfb{flex-direction:column;gap:14px}#vfm{position:absolute;bottom:6px;left:0;right:0}#vfr{--s:min(40vw,64dvh)}}
+#vfd{position:absolute;inset:0;top:76px;z-index:4;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:min(22px,3vw);padding:12px;flex-wrap:wrap}
+#vfd[hidden]{display:none}
+#vfd button{width:min(230px,42vw,60dvh);min-height:80px;padding:12px 10px;border-radius:28px;background:var(--card);box-shadow:0 7px 0 var(--line);border:5px solid var(--c);display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:20px;color:inherit}
+#vfd button.on{animation:pulse 1s 2}
+#vfd .ss{display:flex;gap:2px}#vfd .ss svg{width:30px;height:30px}
+#vfd .dt{display:flex;gap:3px}#vfd .dt i{width:12px;height:12px;border-radius:50%;background:var(--line)}#vfd .dt i.ok{background:var(--c)}
+@media(orientation:portrait){#vfd{flex-direction:column;flex-wrap:nowrap}#vfd button{width:min(300px,80vw);flex-direction:row;justify-content:space-between;padding:10px 18px}#vfd button>span:not(.ss){display:flex;flex-direction:column;align-items:flex-start;gap:4px}}
+#vfe p{margin:0;font-size:22px;font-weight:800}
+@media(prefers-reduced-motion:reduce){#vf *{animation:none!important;transition:none!important}}
 #bsp{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:3;width:96px;height:96px;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}
 #bsp svg{width:58%;height:58%}#bsp.pulse,#bsp.pop{animation:pulse .5s}
 #bsky{position:absolute;inset:0;z-index:1}
@@ -630,6 +655,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     <button class="tile" id="loto" style="--c:var(--grape)" aria-label="Loto des sons"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="6" fill="#fff" stroke="#2a1f3d" stroke-width="3"/><g fill="#d9ccff"><rect x="11" y="11" width="7" height="7" rx="2"/><rect x="20.5" y="11" width="7" height="7" rx="2"/><rect x="30" y="11" width="7" height="7" rx="2"/><rect x="11" y="20.5" width="7" height="7" rx="2"/><rect x="30" y="20.5" width="7" height="7" rx="2"/><rect x="20.5" y="30" width="7" height="7" rx="2"/><rect x="30" y="30" width="7" height="7" rx="2"/></g><circle cx="24" cy="24" r="5" fill="#ff6b5b" stroke="#2a1f3d" stroke-width="2"/><circle cx="14.5" cy="33.5" r="5" fill="#20b486" stroke="#2a1f3d" stroke-width="2"/></svg></span>Loto des sons</button>
     <button class="tile" id="memo" style="--c:#8a5cf6" aria-label="Memory des lettres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="18" height="26" rx="4" fill="#8a5cf6" transform="rotate(-8 13 21)"/><circle cx="13" cy="21" r="4" fill="#ffc23a" transform="rotate(-8 13 21)"/><rect x="24" y="12" width="20" height="28" rx="4" fill="#fff" stroke="#2a1f3d" stroke-width="2.5" transform="rotate(7 34 26)"/><text x="34" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#2a1f3d" transform="rotate(7 34 26)">ب</text></svg></span><span>Memory</span></button>
     <button class="tile" id="kpt" style="--c:#20b486" aria-label="Chasse aux points"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22q0 12 16 12t16-12" fill="none" stroke="#2a1f3d" stroke-width="5" stroke-linecap="round"/><circle cx="19" cy="12" r="4" fill="#ff6b5b"/><circle cx="29" cy="12" r="4" fill="#ff6b5b"/><circle cx="24" cy="42" r="4" fill="#ff6b5b" opacity=".35"/></svg></span><span>Chasse aux points</span></button>
+    <button class="tile" id="vrai" style="--c:#5b6ee1" aria-label="Vrai ou faux"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="24" r="11" fill="#20b486"/><path d="M9 24l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="24" r="11" fill="#ff6b5b"/><path d="M30 20l8 8M38 20l-8 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span><span>Vrai ou faux</span></button>
   </div>
 </section>
 
@@ -877,6 +903,9 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
       <button class="rb" id="lls" aria-label="Choisir un niveau"><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="8" r="2.6"/><circle cx="12" cy="8" r="2.6"/><circle cx="18" cy="8" r="2.6"/><circle cx="6" cy="16" r="2.6"/><circle cx="12" cy="16" r="2.6"/><circle cx="18" cy="16" r="2.6"/></g></svg></button>
       <button class="rb again" id="lag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="rb nx" id="lnx" aria-label="Niveau suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
 <section class="ov" id="pc" hidden aria-label="Chasse aux points">
   <div class="bar">
     <span class="bl2"><button class="rb" id="kcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="pc" aria-label="Comment on joue ?"><b>?</b></button></span>
@@ -922,9 +951,33 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
     </div>
   </div>
 </section>
+<section class="ov" id="vf" hidden aria-label="Vrai ou faux">
+  <div class="bar" style="align-items:center">
+    <span class="bl2"><button class="rb" id="vfcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="vf" aria-label="Comment on joue ?"><b>?</b></button></span>
+    <div id="vfpr" aria-hidden="true"></div>
+    <div id="vfst" aria-live="polite"></div>
+  </div>
+  <div id="vfz">
+    <div id="vfr"><div id="vfc"><b class="ar" lang="ar" dir="rtl" id="vft"></b></div><button id="vfsp" aria-label="Réécouter"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div id="vfb"><button id="vfv" aria-label="Vrai : c'est le même son"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 25l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="vff" aria-label="Faux : ce n'est pas le même son"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 13l22 22M35 13L13 35" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></button></div>
+    <p id="vfm" dir="ltr" aria-live="polite"></p>
+  </div>
+  <div id="vfd" aria-label="Choisis la difficulté"></div>
+  <div id="vfe" hidden>
+    <h2 id="vfeh">Bravo !</h2>
+    <p id="vfel" dir="ltr"></p>
+    <div class="stars" id="vfsts"></div>
+    <div class="row">
+      <button class="rb" id="vfhm" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
+      <button class="rb again" id="vfag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
 <script>
 {
 const VERSIONS=[
+ {v:"0.23",d:"15 décembre 2026",n:["Écoute et touche, Ballons de syllabes, Arrose la lettre, Voyelle magique (Défi) et La maison des lettres ont maintenant 3 difficultés de 10 niveaux : Facile, Moyen, Difficile.", "À chaque niveau, de nouvelles lettres arrivent (dans l'ordre d'apprentissage) et les anciennes sont révisées.", "Moyen : 4 choix au lieu de 3. Difficile : des lettres sœurs (ب ت ث…) parmi les choix, plus d'images ni de couleurs qui aident, fleurs plus rapides, ballons qui mélangent lettres et voyelles.", "Un niveau réussi (6 bonnes réponses du premier coup sur 10) donne jusqu'à 3 étoiles et ouvre le suivant ; Rejouer lance directement le niveau suivant. La progression est gardée pour chaque enfant."]},
+ {v:"0.22",d:"15 décembre 2026",n:["Nouveau jeu « Vrai ou faux » : une lettre s'affiche, la voix dit un son. C'est le même ? Touche le vert (vrai) ou le rouge (faux).","Les pièges utilisent les lettres sœurs (ب ت ث…) pour bien entendre la différence ; après une réponse, on réentend la lettre affichée.","3 difficultés de 10 niveaux chacune : Facile (lettres bien différentes), Moyen (lettres sœurs), Difficile (syllabes avec les voyelles). 6 bonnes réponses sur 8 pour passer au niveau suivant ; chaque enfant a sa progression.","Correction : l'écran du Loto était mal fermé, ce qui pouvait cacher les jeux suivants."]},
  {v:"0.21",d:"15 décembre 2026",n:["Nouveau jeu « Chasse aux points » : ب ت ث se ressemblent, seuls les points changent. La lettre est dite, touche celle qui a les bons points et ils se posent sur la grande lettre.","3 difficultés de 10 niveaux : Facile (lettres seules), Moyen (une lettre intruse, début de mot), Difficile (début, milieu et fin de mot, avec ن et ي).","Chaque niveau réussi donne jusqu'à 3 étoiles et ouvre le suivant ; les lettres jumelles arrivent peu à peu : ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ."]},
  {v:"0.20",d:"15 décembre 2026",n:["Nouveau jeu « Memory des lettres » : retourne les cartes et trouve chaque paire, une lettre et l'image du mot qui commence par elle.","Chaque carte parle quand on la retourne : le son de la lettre ou le mot.","3 difficultés de 10 niveaux : Facile (premières lettres), Moyen (toutes les lettres), Difficile (lettres sœurs comme ب ت ث et jusqu'à 8 paires). Un niveau réussi ouvre le suivant."]},
  {v:"0.19",d:"15 décembre 2026",n:["29 mots sur 84 ont maintenant une vraie voix arabe enregistrée (20 de plus, dont جَبَل et وَلَد du parcours), même hors connexion.","Un son ne peut plus se superposer à un autre quand on change vite d'écran ou de mot."]},
@@ -1601,6 +1654,71 @@ function lvEnd(g,first,box){const o=lvGet(g),c=lvCur(g),r=first/ROUNDS,st=r>=.9?
   else if(ok)msg="Tous les niveaux sont réussis, champion !";
   else{o.d=c.d;o.n=c.n;msg=`Encore un essai pour le niveau ${c.n} !`}
   store.set(lvKey(g),o);let p=box.querySelector(".lvm");if(!p){p=document.createElement("p");p.className="lvm";p.dir="ltr";box.querySelector(".stars").after(p)}p.textContent=msg;return ok}
+/* jeu Vrai ou faux (v0.14) : une lettre (ou syllabe) est montrée, la voix dit un son ; même son ? vrai / faux */
+let VF=null;
+const vfSrc=o=>o.v?o.l.audio.syllabes[o.v.k]:o.l.audio&&o.l.audio.lettre,vfTxt=o=>o.v?o.l.lettre+o.v.m:NOMS_AR[o.l.id-1],vfK=o=>o.v?"S"+o.l.id+o.v.k:"L"+o.l.id;
+/* 3 difficultés × 10 niveaux ; niveau réussi = 6 bonnes réponses du premier coup sur 8 ; progression par profil */
+const VFD=[{n:"Facile",c:"var(--leaf)"},{n:"Moyen",c:"#f29a1f"},{n:"Difficile",c:"var(--coral)"}];
+const vfNv=()=>store.get("vf_nv."+(PID||"-"),[1,1,1]),VFR=8;
+function vfLv(d,n){ /* pool de lettres, voyelles, part de pièges « lettres sœurs » */
+  if(d===0)return{p:order.slice(0,4+2*(n-1)),vs:null,sis:0};
+  if(d===1)return{p:order.slice(0,Math.min(28,10+2*n)),vs:null,sis:.8,all:1};
+  return{p:order.filter(l=>l.id!==1&&l.audio.syllabes).slice(0,6+2*n),vs:VOY.slice(0,n<=3?2:n<=6?3:4),sis:.4};
+}
+function vfMenu(){
+  VF=null;$("vf").hidden=false;$("vfe").hidden=true;$("vfd").hidden=false;$("vfpr").innerHTML="";$("vfst").innerHTML="";
+  const nv=vfNv(),cur=nv.findIndex(x=>x<=10);
+  $("vfd").innerHTML=VFD.map((x,d)=>`<button data-d="${d}" style="--c:${x.c}" class="${d===cur?"on":""}" aria-label="${x.n}, niveau ${Math.min(nv[d],10)} sur 10"><span class="ss">${STAR.repeat(d+1)}</span><span>${x.n} · ${Math.min(nv[d],10)}/10<span class="dt">${Array.from({length:10},(_,k)=>`<i class="${k<nv[d]-1?"ok":""}"></i>`).join("")}</span></span></button>`).join("");
+  sayFr("Choisis : facile, moyen ou difficile.");$("vfd").querySelector(".on,button").focus();
+}
+$("vfd").onclick=e=>{const b=e.target.closest("button");if(b)vfStart(+b.dataset.d)};
+function vfStart(dd){
+  if(!ST&&dd==null)return vfMenu();
+  const d=ST?null:dd,n=ST?0:Math.min(vfNv()[d],10),lv=ST?{p:ST.L,vs:ST.vs?VOY.filter(v=>ST.vs.includes(v.k)):null,sis:.6}:vfLv(d,n),R=ST?ROUNDS:VFR;
+  const KO=store.get("sons_ko",[]),sy=!!lv.vs,VS=lv.vs||[];
+  const p=lv.p,okv=l=>VS.filter(v=>!KO.includes(l.id+v.k));
+  let t=shuf(p);while(t.length<R)t=t.concat(shuf(p));
+  const tr=shuf(Array.from({length:R},(_,k)=>k%2===0));
+  VF={d,n,sy,i:0,stars:0,first:0,busy:false,t:t.slice(0,R).map((l,k)=>{
+    const vv=sy?okv(l):[],v=sy?vv[Math.random()*vv.length|0]||VS[0]:null,s={l,v};
+    if(tr[k])return{s,d:s,ok:true};
+    const ot=(lv.all?order:p).filter(o=>o.id!==l.id&&(!sy||o.id!==1&&o.audio.syllabes)),sis=(lv.sis?order:ot).filter(o=>o.id!==l.id&&fam(o.id)===fam(l.id)&&(!sy||o.audio.syllabes)),ov=vv.filter(x=>x!==v),far=ot.filter(o=>fam(o.id)!==fam(l.id));
+    let d;if(sy&&ov.length&&Math.random()<.6)d={l,v:ov[Math.random()*ov.length|0]};
+    else{const o=(sis.length&&Math.random()<lv.sis?sis:far.length?far:ot);const c=o[Math.random()*o.length|0];d=c?{l:c,v}:{l,v:ov[0]||v}}
+    return{s,d,ok:d.l===l&&d.v===v}})};
+  $("vf").hidden=false;$("vfe").hidden=true;$("vfd").hidden=true;vfRound();
+}
+function vfRound(){
+  const r=VF.t[VF.i];VF.busy=false;$("vft").textContent=r.s.l.lettre+(r.s.v?r.s.v.m:"");
+  $("vfc").className="";$("vfb").className="";$("vfv").className="";$("vff").className="";$("vfm").textContent="";
+  $("vfpr").innerHTML=VF.t.map((_,k)=>`<i class="${k<VF.i?"ok":k===VF.i?"now":""}"></i>`).join("");
+  $("vfst").innerHTML=STAR+VF.stars;setTimeout(()=>VF&&vfSay(),300);
+}
+function vfSay(){const d=VF.t[VF.i].d;play(vfSrc(d),vfTxt(d));bump($("vfsp"))}
+function vfPick(a){
+  if(!VF||VF.busy)return;VF.busy=true;const r=VF.t[VF.i],good=a===r.ok;
+  $("vfb").className="done";$(r.ok?"vfv":"vff").classList.add("hint");
+  if(good){VF.stars++;VF.first++;$("vfc").classList.add("yes");chime();confetti($("vfc"));flyStar($("vfc"),"vfst");mark(r.s.l);
+    setTimeout(()=>{if(!VF)return;$("vfst").innerHTML=STAR+VF.stars;bump($("vfst"))},800)}
+  else $("vfc").classList.add("shk");
+  if(r.ok)trk(vfK(r.s),good);else if(good)trk(vfK(r.d),true);else if(r.d.l!==r.s.l)trkE(vfK(r.d),r.s.l.id);else trkE(vfK(r.d));
+  $("vfm").textContent=(good?"Bravo ! ":"")+(r.ok?"C'était le même son.":"Ce n'était pas le même son.");
+  setTimeout(()=>{if(VF&&!$("vf").hidden)play(vfSrc(r.s),vfTxt(r.s))},good?700:450);
+  setTimeout(()=>{if(!VF||$("vf").hidden)return;VF.i++;VF.i<VF.t.length?vfRound():vfEnd()},good?2200:2800);
+}
+function vfEnd(){
+  if(ST)return stNext(VF);
+  $("vfpr").innerHTML=VF.t.map(()=>`<i class="ok"></i>`).join("");$("vfe").hidden=false;
+  $("vfsts").innerHTML=Array.from({length:VF.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
+  const ok=VF.first>=6,nv=vfNv();if(ok&&nv[VF.d]===VF.n){nv[VF.d]=VF.n+1;store.set("vf_nv."+(PID||"-"),nv)}
+  $("vfeh").textContent=ok?"Bravo !":"Encore un essai !";
+  $("vfel").textContent=VFD[VF.d].n+" · niveau "+VF.n+(ok?(VF.n<10?" réussi ! Le niveau "+(VF.n+1)+" t'attend.":" : tu as tout fini !"):" : il faut 6 bonnes réponses.");
+  sayFr($("vfeh").textContent+" "+$("vfel").textContent);
+  chime();confetti($("vfe"));$("vfag").focus();
+}
+function vfClose(){if(ST)setTimeout(stQuit);$("vf").hidden=true;refresh();VF=null;try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}$("vrai").focus()}
+$("vfv").onclick=()=>vfPick(true);$("vff").onclick=()=>vfPick(false);$("vfsp").onclick=()=>VF&&!VF.busy&&vfSay();$("vfc").onclick=$("vfsp").onclick;
+$("vrai").onclick=()=>vfStart();$("vfag").onclick=()=>VF&&VF.d!=null?vfStart(VF.d):vfMenu();$("vfcl").onclick=vfClose;$("vfhm").onclick=vfClose;
 /* aide des jeux : icône « ? », fenêtre avec consigne lue et écrite ; ouverte seule au premier lancement */
 const HELP={
  gm:{t:"Écoute et touche",ic:"play",l:["Écoute bien la lettre.","Touche la carte de cette lettre.","Le haut-parleur jaune répète le son."],say:()=>gSay()},
@@ -1612,6 +1730,7 @@ const HELP={
  lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}},
  ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()},
  pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}},
+ vf:{t:"Vrai ou faux",ic:"vrai",l:["Choisis facile, moyen ou difficile : 10 niveaux dans chacun.","Regarde la lettre et écoute le son. C'est le même ? Touche le vert : vrai.","Pas le même ? Touche le rouge : faux."],say:()=>VF&&!VF.busy&&$("vfe").hidden&&vfSay()},
  lv:{t:"Choisis ton niveau",ic:"play",l:["Choisis Facile, Moyen ou Difficile.","Touche un niveau : les niveaux gagnés ont des étoiles.","Touche Jouer ! Gagne un niveau pour ouvrir le suivant."],say:()=>{}}};
 let H=null;
 function helpOpen(g,quiet){
@@ -1625,7 +1744,7 @@ function helpFirst(g){const vu=store.get("aide_vue",[]);if(!vu.includes(g)){vu.p
 document.querySelectorAll(".hlp").forEach(b=>b.onclick=()=>helpOpen(b.dataset.h));
 $("hps").innerHTML=$("hsay").innerHTML;$("hps").onclick=helpSay;$("hpc").onclick=helpClose;
 $("hp").onclick=e=>{if(e.target.id==="hp")helpClose()};
-$("play3").addEventListener("click",()=>helpFirst("cm"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("loto").addEventListener("click",()=>helpFirst("lm"));$("memo").addEventListener("click",()=>helpFirst("ym"));$("kpt").addEventListener("click",()=>helpFirst("pc"));
+$("play3").addEventListener("click",()=>helpFirst("cm"));$("play5").addEventListener("click",()=>helpFirst("vm"));$("loto").addEventListener("click",()=>helpFirst("lm"));$("memo").addEventListener("click",()=>helpFirst("ym"));$("kpt").addEventListener("click",()=>helpFirst("pc"));$("vrai").addEventListener("click",()=>helpFirst("vf"));
 /* installation (version publiée hors de Claude) */
 let ask=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("inst").hidden=false});
@@ -1649,6 +1768,7 @@ document.addEventListener("keydown",e=>{
   if(!$("lm").hidden){if(e.key==="Escape")lClose();return}
   if(!$("ym").hidden){if(e.key==="Escape")$("ysel").hidden?yOpen():yClose();return}
   if(!$("pc").hidden){if(e.key==="Escape")kClose();return}
+  if(!$("vf").hidden){if(e.key==="Escape")vfClose();return}
   if($("ov").hidden)return;
   if($("ov").hidden){if(!$("pth").hidden&&e.key==="Escape")goHome();return}
   if(e.key==="Escape")close();
@@ -1867,8 +1987,8 @@ Object.assign(HELP,{
  tr:{t:"Mes trésors",ic:"nvt",l:["Le défi du jour : un petit jeu chaque jour, et un autocollant à gagner.","La flamme compte tes jours de suite. Touche une médaille pour l'écouter.","Les barres montrent tes étapes réussies.","Touche une page pour lire ton petit livre.","Lettres en jaune avec une étoile : tu les connais bien. En bleu : tu t'entraînes. En rouge : à revoir."],say:()=>{}}});
 /* étapes */
 let ST=null,SQ=null;
-const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart(),lm:()=>lStart()};
-function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","st","win","jx","ov","pth","tr"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
+const GAMES={vm:()=>{vOpen();vDefi()},gm:()=>gStart(),bm:()=>bStart(),am:()=>aStart(),mm:()=>mStart(),cm:()=>cStart(),lm:()=>lStart(),vf:()=>vfStart()};
+function hideAll(){["gm","bm","cm","am","vm","mm","lm","ym","pc","st","win","jx","vf","ov","pth","tr"].forEach(id=>$(id).hidden=true);try{snd&&snd.pause();hasTTS&&speechSynthesis.cancel()}catch(e){}}
 function stGo(x){if(!PID)return pfOpen(true);const s=actStep(x);ST={x,s,a:0,ok:0,tot:0,L:[],W:[],nv:1};revDone=revDone||x.t==="r";stRun()}
 function stRun(){
   const a=ST.s.a[ST.a];hideAll();
@@ -1944,7 +2064,7 @@ $("wmap").onclick=stQuit;
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
   if(!$("tb").hidden)$("tb").hidden=true;else if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
-  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
+  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
 CHI=nextAct().c;renderMap();rwBar();
 if(!PID)setTimeout(()=>pfOpen(false),300);
 }

@@ -14,6 +14,8 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 | v0.14 | Coin « Mes trésors », « ? » sur toutes les pages, option consignes vocales | voir PR |
 | v0.16 | Jeu « Loto des sons » : 3 difficultés × 10 niveaux (lettres, syllabes, jumelles + soukoun), tuile dans Jeux ; GAMES.lm prêt pour une étape du parcours | voir PR |
 | v0.20 | Jeu « Memory des lettres » : 3 difficultés × 10 niveaux (section #ym, tuile #memo, clé alifba.memory_prog) | voir PR |
+| v0.22 | Jeu « Vrai ou faux » (3 difficultés × 10 niveaux, progression par profil `alifba.vf_nv.<id>`) + section Loto refermée (cachait Chasse aux points) | livrée (PR #27) |
+| v0.23 | 3 difficultés × 10 niveaux pour Écoute et touche, Ballons, Arrose, Voyelle magique (Défi), Maison : écran commun #lv (lvOpen/lvCur/lvEnd, LVG), clé alifba.niv.<profil>.<jeu> | voir PR |
 
 ## Parcours (v0.11) — code dans src/index.html, bloc « v0.11 : parcours d'aventure »
 - CHAP : chapitre 2 = kasra, damma, défi Voyelle magique, د ر و, non-liantes, lecture وَلَد (6 étapes, clés "1.i"). Chapitre 3 « L'atelier des mots » = ك ز, soukoun, défi 4 signes, كَلْب مَوْز (5 étapes, clés "2.i", mots enregistrés). Chapitre 4 « La bibliothèque des histoires » = Bientôt.
@@ -56,3 +58,6 @@ En ligne : voir le dernier run Pages (vérifié par l'API ; github.io injoignabl
 
 ## Blocages
 - Aucun. Le site github.io n'est pas joignable depuis Claude : vérification par l'API des déploiements.
+
+- Fusions parallèles : vérifier après chaque rebase que `<section` et `</section>` sont en nombre égal dans src/index.html (les conflits avalent la fin des sections de jeu).
+- Connu (pas corrigé) : Échap sur l'écran de choix de Memory ne ramène pas à Jeux.
