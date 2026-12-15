@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.14.1 — 15 décembre 2026
+- Construis le mot : toujours des lettres en trop (2 au niveau 1, 3 ensuite), l'enfant cherche la bonne.
+- Erreur : la case tremble en rouge et la lettre retourne dans le plateau ; l'enfant cherche la bonne (la manche ne compte pas comme réussie du premier coup).
+
 ## v0.14 — 15 décembre 2026
 - Nouveau coin « Mes trésors » (onglet Trésors) : étoiles gagnées, étapes réussies par chapitre, pages du petit livre et toutes les lettres colorées selon ce que l'enfant sait déjà.
 - Un bouton « ? » sur toutes les pages : il lit l'aide à voix haute et l'affiche par écrit.
