@@ -1484,6 +1484,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.9",d:"16 décembre 2026",n:["Les histoires sont devenues une petite bibliothèque, 100 % en arabe vocalisé : une page par histoire, très courte, racontée avec « je ». On touche un mot pour l'entendre, on écoute toute l'histoire, puis on choisit quoi faire et l'histoire réagit. Plus de niveaux ni d'étoiles."]},
  {v:"1.8",d:"16 décembre 2026",n:["Phrases d'usage : tuiles rectangulaires avec une grande icône + un personnage, phrase à trouver dans un rectangle en haut (un toucher relance la voix) et texte arabe qui se remplit pendant la lecture."]},
  {v:"1.7",d:"16 décembre 2026",n:["Logo : « Alif Ba » un peu plus petit sous les tuiles."]},
  {v:"1.6",d:"16 décembre 2026",n:["Jeux de lettres : à chaque bonne réponse, le titre en haut devient un mot-image qui commence par la lettre (avec son), une lettre à la fois, sans répéter le même mot."]},
@@ -1500,7 +1501,7 @@ const VERSIONS=[
  {v:"0.97",d:"16 décembre 2026",n:["Nouveau logo : deux tuiles ا et ب, en haut de l'accueil et comme icône de l'application."]},
  {v:"0.96",d:"16 décembre 2026",n:["Maison des lettres, Écoute et touche, Memory et Chasse aux points : les mots-images varient (plusieurs mots par lettre, jamais le même deux fois de suite)."]},
  {v:"0.95",d:"16 décembre 2026",n:["Barre du renard : jamais plus de 4 icônes, Accueil toujours là et en premier à gauche, puis Répète, Rejouer et Parle-moi (micro) ; ces boutons disparaissent du haut des jeux."]},
- {v:"0.94",d:"16 décembre 2026",n:["Les histoires sont devenues une petite bibliothèque, 100 % en arabe vocalisé : une page par histoire, très courte, racontée avec « je ». On touche un mot pour l'entendre, on écoute toute l'histoire, puis on choisit quoi faire et l'histoire réagit. Plus de niveaux ni d'étoiles."]},
+  {v:"0.94",d:"16 décembre 2026",n:["Coin parents > Réglages : « Tout débloquer (mode test) » ouvre tous les niveaux, les boss et les jeux bonus de la carte, sans effacer la progression."]},
  {v:"0.93",d:"16 décembre 2026",n:["Les boss sont aussi dans Jeux, nouvelle catégorie « Boss » : un gardien par univers, rejouable quand son monde est débloqué."]},
  {v:"0.92",d:"16 décembre 2026",n:["Parcours : le monde suivant s'ouvre quand tous ses niveaux ont au moins 1 étoile et que tu as vaincu le boss.","Un jeu bonus (satellite) après chaque boss, jouable seulement quand tout ce qui précède a 3 étoiles.","Nouveau boss à la fin de chaque monde : « Le coffre du gardien », 5 énigmes douces, sans chrono ni vies, au décor du monde."]},
  {v:"0.91",d:"16 décembre 2026",n:["Nouvel onglet « Histoires » : 20 petites histoires drôles, avec ton prénom, sur l'école, la famille et les bonnes valeurs. On écoute, on choisit quoi faire, puis on répond aux questions. 3 difficultés × 10 niveaux, ajouté au parcours."]},
@@ -3075,7 +3076,7 @@ const THM=[["Les prairies","linear-gradient(#bfe7ff,#c6f0c8 55%,#8fdca9)",'<circ
 const LTH=[THM[0],["Le village",DC_BG2(),DC[2],"0 0 400 700"],["L'atelier",DC_BG3(),DC[3],"0 0 400 700"]];
 const AVG0=["gm","am","bm","mm","zt","lm","ym","vf","fq","pc","xp","xc","xt","vm","cm","xm","xl","xr","sl","xn","xq","xk","xj","xf"],NG=AVG0.length,AVG=[AVG0,AVG0,AVG0],AVNM=["Le pré fleuri","Le village au soir","La forêt de nuit"],AVDF=["Facile","Moyen","Difficile"];
 const AVW=Array.from({length:30},(_,p)=>{const d=Math.floor(p/10)+1,n=p%10+1;return{t:THM[n-1][0]+" · "+AVDF[d-1]+" "+n,d,n,th:n-1,g:AVG[d-1]}});
-const BONL="play3 kpt xmy xtr play5 loto play2 play6 xpe xcm xlb memo vrai play4 mais xch slt trace play xnb xbd xkb xjb xfb".split(" "),sat3=p=>{for(let q=0;q<=p;q++)if(!bossWon(q)||!AVW[q].g.every((_,i)=>avSt(q,i)>=3))return 0;return 1},BONS='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#ffc23a" stroke="#fff" stroke-width="3"/><ellipse cx="24" cy="24" rx="22" ry="6" fill="none" stroke="#8a5cf6" stroke-width="3" transform="rotate(-20 24 24)"/><path d="M24 15l2.6 6 6.4.5-4.9 4.2 1.5 6.3L24 28.6l-5.6 3.4 1.5-6.3L15 21.5l6.4-.5z" fill="#fff"/></svg>';
+const BONL="play3 kpt xmy xtr play5 loto play2 play6 xpe xcm xlb memo vrai play4 mais xch slt trace play xnb xbd xkb xjb xfb".split(" "),sat3=p=>{if(UNL())return 1;for(let q=0;q<=p;q++)if(!bossWon(q)||!AVW[q].g.every((_,i)=>avSt(q,i)>=3))return 0;return 1},BONS='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#ffc23a" stroke="#fff" stroke-width="3"/><ellipse cx="24" cy="24" rx="22" ry="6" fill="none" stroke="#8a5cf6" stroke-width="3" transform="rotate(-20 24 24)"/><path d="M24 15l2.6 6 6.4.5-4.9 4.2 1.5 6.3L24 28.6l-5.6 3.4 1.5-6.3L15 21.5l6.4-.5z" fill="#fff"/></svg>';
 const BON=[[0,"mais","trace","play4","xpe","xch","play"],["play2","play5","loto","play6","vrai","kpt"],["play3","xtr","xmy","xlb","xcm"]];
 const PTS_P=[[22,88],[68,79],[33,66],[70,53],[30,40],[68,28],[30,15],[76,8]],PTS_L=[[7,74],[20,32],[33,72],[46,30],[59,70],[72,30],[84,70],[94,26]];
 let MCACHE=null,MDOM="",MFL=null,MAPFIRST=1,MSEG=[],MYS=[],MT=null,GF=null;
@@ -3133,7 +3134,7 @@ function renderMap(){
   const nx=nextAct(),st=!P||!Object.keys(P.s).length,keep=m.scrollTop,nb=Math.round(Math.max(56,Math.min(66,innerWidth*.16))),STEP=Math.round(nb*1.42),GAP=Math.round(nb*4),cx=W/2,A=Math.min(W*.3,170),N=MSEQ.length;
   const segOf=j=>MSEG.findIndex(g=>j>=g.a&&j<=g.b),ys=[];let yy=0;MSEQ.forEach((_,j)=>{if(j&&MSEG.some(g=>g.a===j))yy+=GAP;else if(j)yy+=STEP;ys.push(yy)});
   const H=Math.max(Hv,yy+nb*2.6+GAP),PS=MSEQ.map((_,j)=>[cx+A*Math.sin(j*.78+.6),H-nb*1.3-ys[j]]);MYS=PS.map(p=>p[1]);
-  const cache={},SS=(g,d)=>cache[g+d]||(cache[g+d]=lvP(g,d).s),gst=(p,i)=>{const w=AVW[p];return SS(w.g[i],w.d)[w.n-1]||0},gop=(p,i)=>i?gst(p,i-1)>=1:!p||wDone(p-1);
+  const cache={},SS=(g,d)=>cache[g+d]||(cache[g+d]=lvP(g,d).s),gst=(p,i)=>{const w=AVW[p];return SS(w.g[i],w.d)[w.n-1]||0},gop=(p,i)=>UNL()||(i?gst(p,i-1)>=1:!p||wDone(p-1));
   const lessDone=[0,1,2].every(c=>cDone(c));GF=null;for(let p=0;p<AVW.length&&!GF;p++){for(let i=0;i<NG;i++)if(gst(p,i)<1){GF=[p,i];break}if(!GF&&!bossWon(p))GF=[p,-1]}
   const icon={},ic=g=>icon[g]||(icon[g]=document.querySelector("#"+LVG[g].ic+" .pic svg")?.outerHTML||"");
   const ST3=n=>`<span class="mst" aria-hidden="true">${[1,2,3].map(k=>k<=n?STAR:STAR.replace("<svg",'<svg class="off"')).join("")}</span>`,LK='<span class="mlk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#8f86a6"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="#8f86a6" stroke-width="2.6"/></svg></span>';
@@ -3149,7 +3150,7 @@ function renderMap(){
       cl+=j===tgt?" now":s3>=1?" ok":op?" op":" lk";body=`<b>${o.p*NG+o.i+1}</b>`;ex=(s3?ST3(s3):"")+(op?`<span class="mgi" aria-hidden="true">${ic(g)}</span>`:LK);
       at=`data-g="${o.p}.${o.i}"`;lab=`Niveau ${o.p*NG+o.i+1} : ${esc(LVG[g].t)}, ${AVW[o.p].t}${s3?", "+s3+" étoiles":op?", à jouer":", fermé"}`}
     else if(o.k==="s"){const un=sat3(o.p);cl+=" box sat"+(un?" now":" lk");body=BONS;ex=un?"":LK;at=`data-s="${o.p}"`;lab="Jeu bonus"+(un?", à jouer":" (fermé : 3 étoiles partout avant)")}
-    else{const rd=AVW[o.p].g.every((_,i)=>gst(o.p,i)>=1),dn=bossWon(o.p);cl+=" box"+(rd?"":" lk")+(rd&&!dn?" now":"");body=BOXS;ex=dn?ST3(3):rd?"":LK;at=`data-c="${o.p}"`;lab="Boss : le coffre du gardien"+(dn?", vaincu":rd?", à ouvrir":" (fermé)")}
+    else{const rd=UNL()||AVW[o.p].g.every((_,i)=>gst(o.p,i)>=1),dn=bossWon(o.p);cl+=" box"+(rd?"":" lk")+(rd&&!dn?" now":"");body=BOXS;ex=dn?ST3(3):rd?"":LK;at=`data-c="${o.p}"`;lab="Boss : le coffre du gardien"+(dn?", vaincu":rd?", à ouvrir":" (fermé)")}
     h+=`<button class="${cl}" ${at} style="${sty}" aria-label="${lab}">${body}${ex}</button>`});
   if(tgt>=0){const[tx,ty]=PS[tgt],nx2=(PS[tgt+1]||PS[tgt-1])[0],lf=nx2>tx?tx>90:tx>W-90;h+=`<div class="mpin" style="left:${(tx+(lf?-nb*1.25:nb*1.25)).toFixed(0)}px;top:${(ty+nb*.2).toFixed(0)}px"><span>${foxMk()}</span></div>`}
   /* univers : bandes, route, décor, portails */
@@ -3178,8 +3179,8 @@ const smooth=p=>{let d="M"+p[0][0]+" "+p[0][1];for(let i=0;i<p.length-1;i++){con
 /* v0.55 : l'aventure des jeux — 6 mondes, la difficulté monte le long du chemin ; l'avancée se lit dans les étoiles de chaque jeu (aucun stockage en plus) */
 const AV9P=[[14,90],[50,85],[86,76],[64,63],[26,57],[15,41],[44,31],[80,24],[60,8]],AV9L=[[7,72],[27,64],[47,76],[67,66],[90,46],[72,24],[50,32],[28,22],[7,30]];
 const avN=(p,i)=>({g:AVW[p].g[i],d:AVW[p].d,n:AVW[p].n}),avSt=(p,i)=>{const x=avN(p,i);return lvP(x.g,x.d).s[x.n-1]||0},
- avOpen=(p,i)=>i?avSt(p,i-1)>=1:!p||wDone(p-1);
-const wDone=p=>AVW[p].g.every((_,i)=>avSt(p,i)>=1)&&bossWon(p),bossWon=p=>!!store.get("boss."+(PID||"x")+"."+p);
+ avOpen=(p,i)=>UNL()||(i?avSt(p,i-1)>=1:!p||wDone(p-1));
+const UNL=()=>store.get("unl",false)===true,wDone=p=>UNL()||AVW[p].g.every((_,i)=>avSt(p,i)>=1)&&bossWon(p),bossWon=p=>!!store.get("boss."+(PID||"x")+"."+p);
 /* v0.88 : boss de fin de monde « Le coffre du gardien » : 5 serrures, énigmes douces (sans chrono ni vies), variété et difficulté selon le monde, décor du monde */
 let BS=null;const BCOL=["#2f8cff","#ff6b5b","#20b486","#8a5cf6","#ffc23a"],BGN=["Le gardien du pré","Le gardien des dunes","Le gardien du désert","Le gardien des bois","Le gardien des neiges","Le gardien du volcan","Le gardien des mers","Le gardien des nuages","Le gardien des étoiles","Le gardien des bonbons"],BHU=[130,45,35,150,200,12,190,215,265,330],BTY=["l","f","w","c","s","k"];
 function bsScene(k,win){const th=AVW[BS.p].th,hue=BHU[th],g=`hsl(${hue} 70% 62%)`,d=`hsl(${hue} 60% 42%)`,dc=UNP[th],
@@ -3238,7 +3239,7 @@ $("jx").addEventListener("click",()=>uniSet(null),true);$("gd").addEventListener
 $("nvj").onclick=()=>{bsTiles();$("jx").hidden=false;sayC(SAY_HOME);$("jxh").focus()};
 $("jxh").onclick=()=>{$("jx").hidden=true;renderMap();$("nvj").focus()};
 /* v0.93 : les boss dans Jeux, catégorie « Boss » : un gardien par univers, rejouable une fois son monde débloqué (le plus difficile ouvert) */
-const bsWorld=th=>{let w=-1;for(let d=0;d<3;d++){const p=th+10*d;if(AVW[p].g.every((_,i)=>avSt(p,i)>=1))w=p}return w};
+const bsWorld=th=>{if(UNL())return th+20;let w=-1;for(let d=0;d<3;d++){const p=th+10*d;if(AVW[p].g.every((_,i)=>avSt(p,i)>=1))w=p}return w};
 (()=>{const box=document.querySelector("#jx .tiles");if(!box)return;BGN.forEach((n,k)=>{const b=document.createElement("button");b.className="tile";b.id="bsb"+k;b.style.setProperty("--c",`hsl(${BHU[k]} 60% 40%)`);b.setAttribute("aria-label",n);b.innerHTML=`<span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="22" rx="16" ry="15" fill="hsl(${BHU[k]} 70% 62%)" stroke="#fff" stroke-width="2"/><path d="M12 10l4 6M36 10l-4 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M17 21q3 3 6 0M25 21q3 3 6 0" stroke="#2a1f3d" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="8" y="32" width="32" height="12" rx="3" fill="#e39a3b" stroke="#fff" stroke-width="2"/></svg></span><span>Boss ${n.replace(/^Le gardien (des |du )/,"")}</span>`;b.onclick=()=>{const w=bsWorld(k);if(w<0){bump(b);sayFr("Gagne au moins 1 étoile à chaque niveau de ce monde pour réveiller le gardien !");return}uniSet(THM[AVW[w].th]);bsStart(w)};box.appendChild(b)})})();
 const bsTiles=()=>BGN.forEach((_,k)=>{const b=$("bsb"+k);if(b)b.style.opacity=bsWorld(k)<0?".5":""});
 /* v0.71 jeux en onglets thématiques à faire glisser */
@@ -3278,7 +3279,7 @@ function ppFill(){const x=prof();if(!x||!P){$("pst").innerHTML=`<p>Aucun enfant 
 <div class="plg"><div><span>Acquises</span>${by.acquis.join(" ")||"–"}</div><div><span>À revoir</span>${by.revoir.join(" ")||"–"}</div><div><span>En entraînement</span>${by.entrainement.join(" ")||"–"}</div><div><span>Découvertes</span>${vu.join(" ")||"–"}</div></div>
 <details><summary>Règles du suivi</summary><p style="font-size:13px;color:var(--soft)">Règle actuelle (simple et réglable, non validée scientifiquement) : une lettre est « acquise » après 3 réussites sans aide, sur au moins 2 jours. Une erreur sur une lettre acquise la remet « à revoir ». Les étoiles sont une récompense de jeu, pas une mesure de maîtrise.</p></details>
 <div class="r"><button id="ptb">Ouvrir le tableau de bord</button></div>`;
-  $("pre").innerHTML=`<div class="pcam"><span class="cam" aria-hidden="true">${CAMS}</span><p>Le chameau guide et encourage l'enfant dans les jeux. Le renard reste son compagnon d'aventure.</p></div><div class="r"><button id="pcm" aria-pressed="${CAMON()}">Chameau guide : ${CAMON()?"oui":"non"}</button></div><div class="r"><button id="pmx" aria-pressed="${MASON()}">Renard expressif : ${MASON()?"oui":"non"}</button></div><div class="r"><button id="pmc" aria-pressed="${store.get("mic",true)!==false}">Micro du renard : ${store.get("mic",true)!==false?"oui":"non"}</button></div><p>Le micro n'écoute que quand l'enfant touche « Parle-moi » ; rien n'est enregistré par l'application.</p>
+  $("pre").innerHTML=`<div class="pcam"><span class="cam" aria-hidden="true">${CAMS}</span><p>Le chameau guide et encourage l'enfant dans les jeux. Le renard reste son compagnon d'aventure.</p></div><div class="r"><button id="pcm" aria-pressed="${CAMON()}">Chameau guide : ${CAMON()?"oui":"non"}</button></div><div class="r"><button id="pul" aria-pressed="${UNL()}">Tout débloquer (mode test) : ${UNL()?"oui":"non"}</button></div><div class="r"><button id="pmx" aria-pressed="${MASON()}">Renard expressif : ${MASON()?"oui":"non"}</button></div><div class="r"><button id="pmc" aria-pressed="${store.get("mic",true)!==false}">Micro du renard : ${store.get("mic",true)!==false?"oui":"non"}</button></div><p>Le micro n'écoute que quand l'enfant touche « Parle-moi » ; rien n'est enregistré par l'application.</p>
 <h3>Chiffres</h3><div class="rg" id="pcf"><button data-v="occ" aria-pressed="${!ORI()}">Chiffres arabes : 1 2 3</button><button data-v="ori" aria-pressed="${ORI()}">Chiffres arabes orientaux : <bdi class="ar" lang="ar">١ ٢ ٣</bdi></button></div>
 <h3>Volume</h3><div class="rg" id="pvo">${VOLS.map(([n,v])=>`<button data-v="${v}" aria-pressed="${VOL()===v}">${n}</button>`).join("")}</div>
 <h3>Vitesse de la voix</h3><div class="rg" id="pvi">${VITS.map(([n,v])=>`<button data-v="${v}" aria-pressed="${VIT()===v}">${n}</button>`).join("")}</div><div class="r"><button id="pte">Tester le son</button></div>
@@ -3290,6 +3291,7 @@ function ppFill(){const x=prof();if(!x||!P){$("pst").innerHTML=`<p>Aucun enfant 
   $("pch").onclick=()=>pfOpen(false);$("ptb").onclick=tbOpen;$("psn").onclick=snOpen;
   $("pcm").onclick=()=>{store.set("cam",!CAMON());ppFill();ppTab("pre")};
   $("pmc").onclick=()=>{store.set("mic",store.get("mic",true)===false);ppFill();ppTab("pre")};
+  $("pul").onclick=()=>{store.set("unl",!UNL());ppFill();ppTab("pre");renderMap();bsTiles()};
   $("pmx").onclick=()=>{store.set("mas",!MASON());MAS.sync();ppFill();ppTab("pre")};
   $("pcf").onclick=e=>{const b=e.target.closest("button");if(b){store.set("chf",b.dataset.v);ppFill();ppTab("pre")}};
   $("pvo").onclick=e=>{const b=e.target.closest("button");if(b){store.set("vol",+b.dataset.v);ppFill();ppTab("pre");voix("Voilà le volume !")}};
