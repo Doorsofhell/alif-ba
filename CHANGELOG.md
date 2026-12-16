@@ -1,9 +1,10 @@
 # Nouveautés
 
-## v0.62 — 16 décembre 2026
+## v0.63 — 16 décembre 2026
 - Consignes vocales jamais automatiques : uniquement sur demande (renard ou Réécouter) ; l'option parents est retirée.
 - Questions des jeux (Pêche, Train, Chanson, Course, Labyrinthe, Mot mystère) dites par le renard dans sa bulle ; Répète la réaffiche.
 
+## v0.62 — 16 décembre 2026
 - Carte : défilement au doigt réparé (une règle CSS l'annulait), ouverture sur le niveau en cours, 10 univers différents (prairies, plage, désert, forêt, neige, volcan, océan, ciel, espace, bonbons) avec couleurs selon la difficulté.
 
 ## v0.61 — 16 décembre 2026
