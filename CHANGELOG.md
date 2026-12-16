@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.96 — 16 décembre 2026
+- Maison des lettres : mot d'exemple varié (jamais deux fois le même d'affilée).
+
 ## v0.89 — 16 décembre 2026
 - Barre du renard dans les jeux et pages : masquée au départ, se déploie au toucher du renard (animation), se referme après un choix.
 
