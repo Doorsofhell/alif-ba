@@ -1482,6 +1482,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.5",d:"16 décembre 2026",n:["Bibliothèque de mots-images : au moins 10 mots par lettre (arabe vocalisé, image, son), tous commençant par la lettre. La fiche lettre les montre tous ; les jeux de lettres en tirent un au hasard, sans répéter avant d'avoir tout vu."]},
  {v:"1.4",d:"16 décembre 2026",n:["Démarrage : seul le renard s'affiche, plus rien d'autre avant lui.","Changements d'écran environ 5 fois plus rapides (décor du parcours gardé en mémoire)."]},
  {v:"1.3",d:"16 décembre 2026",n:["Logo : « Alif Ba » est dessiné sous les deux tuiles, dans la même image."]},
  {v:"1.2",d:"16 décembre 2026",n:["Nouveau jeu « Phrases d'usage » (onglet Histoires) : 55 phrases du quotidien en arabe (bonjour, bonsoir, merci, de rien, s'il te plaît…), chacune avec une image-scène ; 3 difficultés × 10 niveaux, une dizaine de phrases par niveau."]},
@@ -2185,7 +2186,7 @@ function mDraw(){
    `<g id="kd" transform="translate(${sx} ${sy})">${KID}</g>`;
 }
 /* mot d'exemple : tourne entre les mots de la lettre, jamais deux fois le même d'affilée */
-const LASTW={};function mWord(l){const c=[l.mot,...(l.mots_plus||[])].filter(m=>m&&m.image),k=c.filter(m=>m.arabe!==LASTW[l.id]),m=(k.length?k:c)[Math.random()*(k.length||c.length)|0]||l.mot;LASTW[l.id]=m.arabe;return{m,au:m.audio||(m===l.mot?l.audio.mot:null)}}
+const LASTW={},WBAG={};function mWord(l){const c=[l.mot,...(l.mots_plus||[])].filter(m=>m&&m.image);let g=WBAG[l.id];if(!g||!g.length){g=shuf(c);if(g.length>1&&g[g.length-1].arabe===LASTW[l.id])g.unshift(g.pop());WBAG[l.id]=g}const m=g.pop()||l.mot;LASTW[l.id]=m.arabe;return{m,au:m.audio||(m===l.mot?l.audio.mot:null)}}
 function mSay(){const l=M.t[M.i];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("msp"))}
 function mWalk(k,back){return new Promise(res=>{const p=$("mr"+k),len=p.getTotalLength(),d=calm()?1:1000,t0=performance.now();$("mm").classList.add("walk");
   const f=t=>{if(!M)return res();let q=Math.min(1,(t-t0)/d);const e=back?1-q:q,pt=p.getPointAtLength(len*e*.9);$("kd")?.setAttribute("transform",`translate(${pt.x} ${pt.y}) scale(${1-.25*e})`);

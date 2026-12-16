@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.5 — 16 décembre 2026
+- Bibliothèque de mots-images : au moins 10 mots par lettre (arabe vocalisé, image maison, son), tirés au hasard sans répétition dans les jeux de lettres.
+
 ## v1.4 — 16 décembre 2026
 - Démarrage : seul le renard s'affiche.
 - Changements d'écran plus rapides (décor du parcours mis en cache).

@@ -48,6 +48,55 @@
           "francais": "nez",
           "image": "img/01_3.svg",
           "audio": "audio/mot_01_3.mp3"
+        },
+        {
+          "arabe": "أُذُن",
+          "translitteration": "",
+          "francais": "l'oreille",
+          "image": "img/01_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "أَنَانَاس",
+          "translitteration": "",
+          "francais": "l'ananas",
+          "image": "img/01_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "إِبْرَة",
+          "translitteration": "",
+          "francais": "l'aiguille",
+          "image": "img/01_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "إِصْبَع",
+          "translitteration": "",
+          "francais": "le doigt",
+          "image": "img/01_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "أَخْطَبُوط",
+          "translitteration": "",
+          "francais": "la pieuvre",
+          "image": "img/01_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "إِوَزَّة",
+          "translitteration": "",
+          "francais": "l'oie",
+          "image": "img/01_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "أَرِيكَة",
+          "translitteration": "",
+          "francais": "le canapé",
+          "image": "img/01_10.svg",
+          "audio": null
         }
       ]
     },
@@ -95,6 +144,55 @@
           "francais": "porte",
           "image": "img/02_3.svg",
           "audio": "audio/mot_02_3.mp3"
+        },
+        {
+          "arabe": "بَقَرَة",
+          "translitteration": "",
+          "francais": "la vache",
+          "image": "img/02_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "بَالُون",
+          "translitteration": "",
+          "francais": "le ballon",
+          "image": "img/02_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "بُرْتُقَالَة",
+          "translitteration": "",
+          "francais": "l'orange",
+          "image": "img/02_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "بَطِّيخَة",
+          "translitteration": "",
+          "francais": "la pastèque",
+          "image": "img/02_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "بَيْضَة",
+          "translitteration": "",
+          "francais": "l'œuf",
+          "image": "img/02_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "بُومَة",
+          "translitteration": "",
+          "francais": "la chouette",
+          "image": "img/02_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "بَطْرِيق",
+          "translitteration": "",
+          "francais": "le pingouin",
+          "image": "img/02_10.svg",
+          "audio": null
         }
       ]
     },
@@ -140,6 +238,55 @@
           "translitteration": "tāj",
           "francais": "couronne",
           "image": "img/03_3.svg"
+        },
+        {
+          "arabe": "تِلْفَاز",
+          "translitteration": "",
+          "francais": "la télévision",
+          "image": "img/03_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "تَمْر",
+          "translitteration": "",
+          "francais": "les dattes",
+          "image": "img/03_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "تِين",
+          "translitteration": "",
+          "francais": "la figue",
+          "image": "img/03_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "تُوت",
+          "translitteration": "",
+          "francais": "la mûre",
+          "image": "img/03_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "تَيْس",
+          "translitteration": "",
+          "francais": "le bouc",
+          "image": "img/03_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "تِلِسْكُوب",
+          "translitteration": "",
+          "francais": "le télescope",
+          "image": "img/03_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "تَذْكِرَة",
+          "translitteration": "",
+          "francais": "le ticket",
+          "image": "img/03_10.svg",
+          "audio": null
         }
       ]
     },
@@ -182,6 +329,55 @@
           "francais": "ail",
           "image": "img/04_3.svg",
           "audio": "audio/mot_04_3.mp3"
+        },
+        {
+          "arabe": "ثَوْر",
+          "translitteration": "",
+          "francais": "le taureau",
+          "image": "img/04_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ثُعْبَان",
+          "translitteration": "",
+          "francais": "le serpent",
+          "image": "img/04_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ثَوْب",
+          "translitteration": "",
+          "francais": "la robe",
+          "image": "img/04_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ثَلَّاجَة",
+          "translitteration": "",
+          "francais": "le frigo",
+          "image": "img/04_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ثُرَيَّا",
+          "translitteration": "",
+          "francais": "le lustre",
+          "image": "img/04_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ثَمَرَة",
+          "translitteration": "",
+          "francais": "le fruit",
+          "image": "img/04_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ثَمَانِيَة",
+          "translitteration": "",
+          "francais": "huit",
+          "image": "img/04_10.svg",
+          "audio": null
         }
       ]
     },
@@ -229,6 +425,55 @@
           "francais": "montagne",
           "image": "img/05_3.svg",
           "audio": "audio/mot_05_3.mp3"
+        },
+        {
+          "arabe": "جَرَس",
+          "translitteration": "",
+          "francais": "la cloche",
+          "image": "img/05_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "جِسْر",
+          "translitteration": "",
+          "francais": "le pont",
+          "image": "img/05_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "جَوْرَب",
+          "translitteration": "",
+          "francais": "la chaussette",
+          "image": "img/05_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "جَزِيرَة",
+          "translitteration": "",
+          "francais": "l'île",
+          "image": "img/05_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "جَرِيدَة",
+          "translitteration": "",
+          "francais": "le journal",
+          "image": "img/05_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "جِيتَار",
+          "translitteration": "",
+          "francais": "la guitare",
+          "image": "img/05_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "جَنَاح",
+          "translitteration": "",
+          "francais": "l'aile",
+          "image": "img/05_10.svg",
+          "audio": null
         }
       ]
     },
@@ -275,6 +520,55 @@
           "translitteration": "ḥalīb",
           "francais": "lait",
           "image": "img/06_3.svg"
+        },
+        {
+          "arabe": "حَقِيبَة",
+          "translitteration": "",
+          "francais": "le cartable",
+          "image": "img/06_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "حِذَاء",
+          "translitteration": "",
+          "francais": "la chaussure",
+          "image": "img/06_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "حَلَزُون",
+          "translitteration": "",
+          "francais": "l'escargot",
+          "image": "img/06_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "حَمَامَة",
+          "translitteration": "",
+          "francais": "la colombe",
+          "image": "img/06_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "حَلْوَى",
+          "translitteration": "",
+          "francais": "le bonbon",
+          "image": "img/06_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "حَاسُوب",
+          "translitteration": "",
+          "francais": "l'ordinateur",
+          "image": "img/06_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "حَدِيقَة",
+          "translitteration": "",
+          "francais": "le jardin",
+          "image": "img/06_10.svg",
+          "audio": null
         }
       ]
     },
@@ -321,6 +615,55 @@
           "translitteration": "khayma",
           "francais": "tente",
           "image": "img/07_3.svg"
+        },
+        {
+          "arabe": "خَيَار",
+          "translitteration": "",
+          "francais": "le concombre",
+          "image": "img/07_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "خَوْخ",
+          "translitteration": "",
+          "francais": "la pêche",
+          "image": "img/07_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "خَاتَم",
+          "translitteration": "",
+          "francais": "la bague",
+          "image": "img/07_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "خَرِيطَة",
+          "translitteration": "",
+          "francais": "la carte",
+          "image": "img/07_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "خَزَانَة",
+          "translitteration": "",
+          "francais": "l'armoire",
+          "image": "img/07_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "خَيْط",
+          "translitteration": "",
+          "francais": "le fil",
+          "image": "img/07_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "خُوذَة",
+          "translitteration": "",
+          "francais": "le casque",
+          "image": "img/07_10.svg",
+          "audio": null
         }
       ]
     },
@@ -366,6 +709,55 @@
           "translitteration": "darrāja",
           "francais": "vélo",
           "image": "img/08_3.svg"
+        },
+        {
+          "arabe": "دَلْو",
+          "translitteration": "",
+          "francais": "le seau",
+          "image": "img/08_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "دَفْتَر",
+          "translitteration": "",
+          "francais": "le cahier",
+          "image": "img/08_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "دَائِرَة",
+          "translitteration": "",
+          "francais": "le cercle",
+          "image": "img/08_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "دُودَة",
+          "translitteration": "",
+          "francais": "le ver",
+          "image": "img/08_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "دُلْفِين",
+          "translitteration": "",
+          "francais": "le dauphin",
+          "image": "img/08_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "دَرَج",
+          "translitteration": "",
+          "francais": "l'escalier",
+          "image": "img/08_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "دِيك",
+          "translitteration": "",
+          "francais": "le coq",
+          "image": "img/08_10.svg",
+          "audio": null
         }
       ]
     },
@@ -411,6 +803,55 @@
           "translitteration": "dhubāba",
           "francais": "mouche",
           "image": "img/09_3.svg"
+        },
+        {
+          "arabe": "ذَهَب",
+          "translitteration": "",
+          "francais": "l'or",
+          "image": "img/09_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ذَقَن",
+          "translitteration": "",
+          "francais": "le menton",
+          "image": "img/09_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ذَيْل",
+          "translitteration": "",
+          "francais": "la queue",
+          "image": "img/09_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ذِرَاع",
+          "translitteration": "",
+          "francais": "le bras",
+          "image": "img/09_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ذِئْبَة",
+          "translitteration": "",
+          "francais": "la louve",
+          "image": "img/09_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ذُبَالَة",
+          "translitteration": "",
+          "francais": "la mèche",
+          "image": "img/09_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ذَاكِرَة",
+          "translitteration": "",
+          "francais": "le cerveau",
+          "image": "img/09_10.svg",
+          "audio": null
         }
       ]
     },
@@ -457,6 +898,55 @@
           "francais": "pied",
           "image": "img/10_3.svg",
           "audio": "audio/mot_10_3.mp3"
+        },
+        {
+          "arabe": "رَادِيُو",
+          "translitteration": "",
+          "francais": "la radio",
+          "image": "img/10_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "رِسَالَة",
+          "translitteration": "",
+          "francais": "la lettre",
+          "image": "img/10_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "رَمْل",
+          "translitteration": "",
+          "francais": "le sable",
+          "image": "img/10_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "رَجُل",
+          "translitteration": "",
+          "francais": "l'homme",
+          "image": "img/10_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "رَافِعَة",
+          "translitteration": "",
+          "francais": "la grue",
+          "image": "img/10_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "رَأْس",
+          "translitteration": "",
+          "francais": "la tête",
+          "image": "img/10_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "رَفّ",
+          "translitteration": "",
+          "francais": "l'étagère",
+          "image": "img/10_10.svg",
+          "audio": null
         }
       ]
     },
@@ -502,6 +992,55 @@
           "translitteration": "zaytūn",
           "francais": "olives",
           "image": "img/11_3.svg"
+        },
+        {
+          "arabe": "زُجَاجَة",
+          "translitteration": "",
+          "francais": "la bouteille",
+          "image": "img/11_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "زِرّ",
+          "translitteration": "",
+          "francais": "le bouton",
+          "image": "img/11_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "زَبْدَة",
+          "translitteration": "",
+          "francais": "le beurre",
+          "image": "img/11_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "زَوْرَق",
+          "translitteration": "",
+          "francais": "la barque",
+          "image": "img/11_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "زَلَّاجَة",
+          "translitteration": "",
+          "francais": "le traîneau",
+          "image": "img/11_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "زَنْبَق",
+          "translitteration": "",
+          "francais": "le lys",
+          "image": "img/11_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "زَبِيب",
+          "translitteration": "",
+          "francais": "les raisins secs",
+          "image": "img/11_10.svg",
+          "audio": null
         }
       ]
     },
@@ -547,6 +1086,55 @@
           "translitteration": "sulaḥfāt",
           "francais": "tortue",
           "image": "img/12_3.svg"
+        },
+        {
+          "arabe": "سَاعَة",
+          "translitteration": "",
+          "francais": "l'horloge",
+          "image": "img/12_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "سَرِير",
+          "translitteration": "",
+          "francais": "le lit",
+          "image": "img/12_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "سُلَّم",
+          "translitteration": "",
+          "francais": "l'échelle",
+          "image": "img/12_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "سَفِينَة",
+          "translitteration": "",
+          "francais": "le bateau",
+          "image": "img/12_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "سَلَّة",
+          "translitteration": "",
+          "francais": "le panier",
+          "image": "img/12_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "سِنْجَاب",
+          "translitteration": "",
+          "francais": "l'écureuil",
+          "image": "img/12_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "سِكِّين",
+          "translitteration": "",
+          "francais": "le couteau",
+          "image": "img/12_10.svg",
+          "audio": null
         }
       ]
     },
@@ -592,6 +1180,55 @@
           "translitteration": "shamʿa",
           "francais": "bougie",
           "image": "img/13_3.svg"
+        },
+        {
+          "arabe": "شُبَّاك",
+          "translitteration": "",
+          "francais": "la fenêtre",
+          "image": "img/13_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "شَوْكَة",
+          "translitteration": "",
+          "francais": "la fourchette",
+          "image": "img/13_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "شَاحِنَة",
+          "translitteration": "",
+          "francais": "le camion",
+          "image": "img/13_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "شَاي",
+          "translitteration": "",
+          "francais": "le thé",
+          "image": "img/13_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "شَطِيرَة",
+          "translitteration": "",
+          "francais": "le sandwich",
+          "image": "img/13_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "شَاطِئ",
+          "translitteration": "",
+          "francais": "la plage",
+          "image": "img/13_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "شَوْكُولَاتَة",
+          "translitteration": "",
+          "francais": "le chocolat",
+          "image": "img/13_10.svg",
+          "audio": null
         }
       ]
     },
@@ -637,6 +1274,55 @@
           "translitteration": "ṣaḥn",
           "francais": "assiette",
           "image": "img/14_3.svg"
+        },
+        {
+          "arabe": "صُورَة",
+          "translitteration": "",
+          "francais": "la photo",
+          "image": "img/14_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "صَابُون",
+          "translitteration": "",
+          "francais": "le savon",
+          "image": "img/14_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "صُنْدُوق",
+          "translitteration": "",
+          "francais": "le coffre",
+          "image": "img/14_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "صَبَّار",
+          "translitteration": "",
+          "francais": "le cactus",
+          "image": "img/14_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "صَدَفَة",
+          "translitteration": "",
+          "francais": "le coquillage",
+          "image": "img/14_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "صَنْدَل",
+          "translitteration": "",
+          "francais": "la sandale",
+          "image": "img/14_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "صَفَّارَة",
+          "translitteration": "",
+          "francais": "le sifflet",
+          "image": "img/14_10.svg",
+          "audio": null
         }
       ]
     },
@@ -682,6 +1368,55 @@
           "translitteration": "ḍirs",
           "francais": "molaire",
           "image": "img/15_3.svg"
+        },
+        {
+          "arabe": "ضَوْء",
+          "translitteration": "",
+          "francais": "la lumière",
+          "image": "img/15_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ضَبّ",
+          "translitteration": "",
+          "francais": "le lézard",
+          "image": "img/15_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ضَفِيرَة",
+          "translitteration": "",
+          "francais": "la tresse",
+          "image": "img/15_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ضَبَاب",
+          "translitteration": "",
+          "francais": "le brouillard",
+          "image": "img/15_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ضِلْع",
+          "translitteration": "",
+          "francais": "la côte",
+          "image": "img/15_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ضَحْكَة",
+          "translitteration": "",
+          "francais": "le rire",
+          "image": "img/15_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ضَيْف",
+          "translitteration": "",
+          "francais": "l'invité",
+          "image": "img/15_10.svg",
+          "audio": null
         }
       ]
     },
@@ -727,6 +1462,55 @@
           "translitteration": "ṭabl",
           "francais": "tambour",
           "image": "img/16_3.svg"
+        },
+        {
+          "arabe": "طَاوِلَة",
+          "translitteration": "",
+          "francais": "la table",
+          "image": "img/16_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "طَمَاطِم",
+          "translitteration": "",
+          "francais": "les tomates",
+          "image": "img/16_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "طَائِر",
+          "translitteration": "",
+          "francais": "l'oiseau",
+          "image": "img/16_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "طِفْل",
+          "translitteration": "",
+          "francais": "l'enfant",
+          "image": "img/16_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "طَبِيب",
+          "translitteration": "",
+          "francais": "le médecin",
+          "image": "img/16_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "طَرِيق",
+          "translitteration": "",
+          "francais": "la route",
+          "image": "img/16_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "طَابِع",
+          "translitteration": "",
+          "francais": "le timbre",
+          "image": "img/16_10.svg",
+          "audio": null
         }
       ]
     },
@@ -772,6 +1556,55 @@
           "translitteration": "ẓufr",
           "francais": "ongle",
           "image": "img/17_3.svg"
+        },
+        {
+          "arabe": "ظَبْي",
+          "translitteration": "",
+          "francais": "la gazelle",
+          "image": "img/17_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ظَهْر",
+          "translitteration": "",
+          "francais": "le dos",
+          "image": "img/17_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ظُهْر",
+          "translitteration": "",
+          "francais": "midi",
+          "image": "img/17_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ظَلَام",
+          "translitteration": "",
+          "francais": "l'obscurité",
+          "image": "img/17_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ظَلِيم",
+          "translitteration": "",
+          "francais": "l'autruche",
+          "image": "img/17_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ظَرِبَان",
+          "translitteration": "",
+          "francais": "la mouffette",
+          "image": "img/17_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "ظَبْيَة",
+          "translitteration": "",
+          "francais": "la biche",
+          "image": "img/17_10.svg",
+          "audio": null
         }
       ]
     },
@@ -819,6 +1652,55 @@
           "francais": "moineau",
           "image": "img/18_3.svg",
           "audio": "audio/mot_18_3.mp3"
+        },
+        {
+          "arabe": "عَلَم",
+          "translitteration": "",
+          "francais": "le drapeau",
+          "image": "img/18_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "عَسَل",
+          "translitteration": "",
+          "francais": "le miel",
+          "image": "img/18_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "عَقْرَب",
+          "translitteration": "",
+          "francais": "le scorpion",
+          "image": "img/18_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "عَنْكَبُوت",
+          "translitteration": "",
+          "francais": "l'araignée",
+          "image": "img/18_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "عَصَا",
+          "translitteration": "",
+          "francais": "le bâton",
+          "image": "img/18_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "عَجَلَة",
+          "translitteration": "",
+          "francais": "la roue",
+          "image": "img/18_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "عُشّ",
+          "translitteration": "",
+          "francais": "le nid",
+          "image": "img/18_10.svg",
+          "audio": null
         }
       ]
     },
@@ -865,6 +1747,55 @@
           "francais": "nuage",
           "image": "img/19_3.svg",
           "audio": "audio/mot_19_3.mp3"
+        },
+        {
+          "arabe": "غَابَة",
+          "translitteration": "",
+          "francais": "la forêt",
+          "image": "img/19_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "غَوَّاصَة",
+          "translitteration": "",
+          "francais": "le sous-marin",
+          "image": "img/19_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "غَسَّالَة",
+          "translitteration": "",
+          "francais": "la machine à laver",
+          "image": "img/19_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "غُصْن",
+          "translitteration": "",
+          "francais": "la branche",
+          "image": "img/19_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "غِطَاء",
+          "translitteration": "",
+          "francais": "le couvercle",
+          "image": "img/19_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "غُرْفَة",
+          "translitteration": "",
+          "francais": "la chambre",
+          "image": "img/19_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "غَنَم",
+          "translitteration": "",
+          "francais": "les moutons",
+          "image": "img/19_10.svg",
+          "audio": null
         }
       ]
     },
@@ -911,6 +1842,55 @@
           "francais": "souris",
           "image": "img/20_3.svg",
           "audio": "audio/mot_20_3.mp3"
+        },
+        {
+          "arabe": "فَرَاوْلَة",
+          "translitteration": "",
+          "francais": "la fraise",
+          "image": "img/20_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "فُرْشَاة",
+          "translitteration": "",
+          "francais": "la brosse à dents",
+          "image": "img/20_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "فِطْر",
+          "translitteration": "",
+          "francais": "le champignon",
+          "image": "img/20_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "فَانُوس",
+          "translitteration": "",
+          "francais": "la lanterne",
+          "image": "img/20_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "فُسْتَان",
+          "translitteration": "",
+          "francais": "la robe",
+          "image": "img/20_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "فَنْجَان",
+          "translitteration": "",
+          "francais": "la tasse",
+          "image": "img/20_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "فَرَس",
+          "translitteration": "",
+          "francais": "le cheval",
+          "image": "img/20_10.svg",
+          "audio": null
         }
       ]
     },
@@ -957,6 +1937,55 @@
           "francais": "crayon",
           "image": "img/21_3.svg",
           "audio": "audio/mot_21_3.mp3"
+        },
+        {
+          "arabe": "قَمَر",
+          "translitteration": "",
+          "francais": "la lune",
+          "image": "img/21_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "قَلْب",
+          "translitteration": "",
+          "francais": "le cœur",
+          "image": "img/21_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "قَارِب",
+          "translitteration": "",
+          "francais": "le canot",
+          "image": "img/21_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "قَصْر",
+          "translitteration": "",
+          "francais": "le palais",
+          "image": "img/21_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "قُبَّعَة",
+          "translitteration": "",
+          "francais": "le chapeau",
+          "image": "img/21_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "قِطَار",
+          "translitteration": "",
+          "francais": "le train",
+          "image": "img/21_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "قِرْش",
+          "translitteration": "",
+          "francais": "le requin",
+          "image": "img/21_10.svg",
+          "audio": null
         }
       ]
     },
@@ -1004,6 +2033,55 @@
           "francais": "livre",
           "image": "img/22_3.svg",
           "audio": "audio/mot_22_3.mp3"
+        },
+        {
+          "arabe": "كُرْسِيّ",
+          "translitteration": "",
+          "francais": "la chaise",
+          "image": "img/22_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "كَعْكَة",
+          "translitteration": "",
+          "francais": "le gâteau",
+          "image": "img/22_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "كُمَّثْرَى",
+          "translitteration": "",
+          "francais": "la poire",
+          "image": "img/22_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "كُوب",
+          "translitteration": "",
+          "francais": "le verre",
+          "image": "img/22_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "كَنْغَر",
+          "translitteration": "",
+          "francais": "le kangourou",
+          "image": "img/22_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "كَرَز",
+          "translitteration": "",
+          "francais": "les cerises",
+          "image": "img/22_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "كَنْز",
+          "translitteration": "",
+          "francais": "le trésor",
+          "image": "img/22_10.svg",
+          "audio": null
         }
       ]
     },
@@ -1050,6 +2128,55 @@
           "translitteration": "lawz",
           "francais": "amandes",
           "image": "img/23_3.svg"
+        },
+        {
+          "arabe": "لُعْبَة",
+          "translitteration": "",
+          "francais": "le jouet",
+          "image": "img/23_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "لَوْحَة",
+          "translitteration": "",
+          "francais": "le tableau",
+          "image": "img/23_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "لَحْم",
+          "translitteration": "",
+          "francais": "la viande",
+          "image": "img/23_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "لُؤْلُؤَة",
+          "translitteration": "",
+          "francais": "la perle",
+          "image": "img/23_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "لَيْل",
+          "translitteration": "",
+          "francais": "la nuit",
+          "image": "img/23_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "لَقْلَق",
+          "translitteration": "",
+          "francais": "la cigogne",
+          "image": "img/23_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "لَهَب",
+          "translitteration": "",
+          "francais": "la flamme",
+          "image": "img/23_10.svg",
+          "audio": null
         }
       ]
     },
@@ -1095,6 +2222,55 @@
           "translitteration": "miẓalla",
           "francais": "parapluie",
           "image": "img/24_3.svg"
+        },
+        {
+          "arabe": "مَاء",
+          "translitteration": "",
+          "francais": "l'eau",
+          "image": "img/24_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "مِلْعَقَة",
+          "translitteration": "",
+          "francais": "la cuillère",
+          "image": "img/24_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "مِقَصّ",
+          "translitteration": "",
+          "francais": "les ciseaux",
+          "image": "img/24_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "مَسْجِد",
+          "translitteration": "",
+          "francais": "la mosquée",
+          "image": "img/24_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "مِصْبَاح",
+          "translitteration": "",
+          "francais": "la lampe",
+          "image": "img/24_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "مَطَر",
+          "translitteration": "",
+          "francais": "la pluie",
+          "image": "img/24_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "مِرْآة",
+          "translitteration": "",
+          "francais": "le miroir",
+          "image": "img/24_10.svg",
+          "audio": null
         }
       ]
     },
@@ -1140,6 +2316,55 @@
           "translitteration": "najma",
           "francais": "étoile",
           "image": "img/25_3.svg"
+        },
+        {
+          "arabe": "نَار",
+          "translitteration": "",
+          "francais": "le feu",
+          "image": "img/25_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "نَخْلَة",
+          "translitteration": "",
+          "francais": "le palmier",
+          "image": "img/25_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "نَهْر",
+          "translitteration": "",
+          "francais": "le fleuve",
+          "image": "img/25_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "نَظَّارَة",
+          "translitteration": "",
+          "francais": "les lunettes",
+          "image": "img/25_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "نَعَامَة",
+          "translitteration": "",
+          "francais": "l'autruche",
+          "image": "img/25_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "نَمْلَة",
+          "translitteration": "",
+          "francais": "la fourmi",
+          "image": "img/25_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "نَسْر",
+          "translitteration": "",
+          "francais": "l'aigle",
+          "image": "img/25_10.svg",
+          "audio": null
         }
       ]
     },
@@ -1185,6 +2410,55 @@
           "translitteration": "hātif",
           "francais": "téléphone",
           "image": "img/26_3.svg"
+        },
+        {
+          "arabe": "هَرَم",
+          "translitteration": "",
+          "francais": "la pyramide",
+          "image": "img/26_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "هُدْهُد",
+          "translitteration": "",
+          "francais": "la huppe",
+          "image": "img/26_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "هِرَّة",
+          "translitteration": "",
+          "francais": "la chatte",
+          "image": "img/26_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "هَلِيكُوبْتَر",
+          "translitteration": "",
+          "francais": "l'hélicoptère",
+          "image": "img/26_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "هَيْكَل",
+          "translitteration": "",
+          "francais": "le squelette",
+          "image": "img/26_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "هَوَاء",
+          "translitteration": "",
+          "francais": "le vent",
+          "image": "img/26_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "هَامِسْتَر",
+          "translitteration": "",
+          "francais": "le hamster",
+          "image": "img/26_10.svg",
+          "audio": null
         }
       ]
     },
@@ -1231,6 +2505,55 @@
           "translitteration": "wisāda",
           "francais": "coussin",
           "image": "img/27_3.svg"
+        },
+        {
+          "arabe": "وَرَقَة",
+          "translitteration": "",
+          "francais": "la feuille",
+          "image": "img/27_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "وَجْه",
+          "translitteration": "",
+          "francais": "le visage",
+          "image": "img/27_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "وَزَّة",
+          "translitteration": "",
+          "francais": "le canard blanc",
+          "image": "img/27_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "وِشَاح",
+          "translitteration": "",
+          "francais": "l'écharpe",
+          "image": "img/27_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "وَعْل",
+          "translitteration": "",
+          "francais": "le bouquetin",
+          "image": "img/27_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "وَاحَة",
+          "translitteration": "",
+          "francais": "l'oasis",
+          "image": "img/27_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "وِعَاء",
+          "translitteration": "",
+          "francais": "le bol",
+          "image": "img/27_10.svg",
+          "audio": null
         }
       ]
     },
@@ -1276,6 +2599,55 @@
           "translitteration": "yaqṭīn",
           "francais": "citrouille",
           "image": "img/28_3.svg"
+        },
+        {
+          "arabe": "يَخْت",
+          "translitteration": "",
+          "francais": "le yacht",
+          "image": "img/28_4.svg",
+          "audio": null
+        },
+        {
+          "arabe": "يَاقُوت",
+          "translitteration": "",
+          "francais": "le rubis",
+          "image": "img/28_5.svg",
+          "audio": null
+        },
+        {
+          "arabe": "يَرَقَة",
+          "translitteration": "",
+          "francais": "la chenille",
+          "image": "img/28_6.svg",
+          "audio": null
+        },
+        {
+          "arabe": "يَنْبُوع",
+          "translitteration": "",
+          "francais": "la source",
+          "image": "img/28_7.svg",
+          "audio": null
+        },
+        {
+          "arabe": "يَاسَمِين",
+          "translitteration": "",
+          "francais": "le jasmin",
+          "image": "img/28_8.svg",
+          "audio": null
+        },
+        {
+          "arabe": "يَعْسُوب",
+          "translitteration": "",
+          "francais": "la libellule",
+          "image": "img/28_9.svg",
+          "audio": null
+        },
+        {
+          "arabe": "يَوْم",
+          "translitteration": "",
+          "francais": "le jour",
+          "image": "img/28_10.svg",
+          "audio": null
         }
       ]
     }
