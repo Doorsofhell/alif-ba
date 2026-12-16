@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.34 — 16 décembre 2026
+- Dernières images redessinées (47 mots-images, tools/objets2.py).
+
 ## v1.33 — 16 décembre 2026
 - Nature, ciel, corps et vêtements redessinés : 77 mots-images (tools/nature.py).
 
