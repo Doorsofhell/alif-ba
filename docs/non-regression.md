@@ -373,3 +373,11 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.78 — Anti-répétition (16/12/2026)
 - [ ] Dans chaque jeu, jamais deux manches de suite sur la même lettre/mot/question ; une nouvelle partie ne commence pas par la même lettre que la précédente (Labyrinthe : chemin ordonné, inchangé).
+
+## v0.79 — Les couleurs (xk), Les jours (xj), La famille (xf) (16/12/2026)
+- [ ] Jeux > Monde : 5 tuiles ; chaque jeu ouvre l'écran de niveaux 3 × 10, aide « ? » au 1er lancement, fin de partie, Niveau suivant.
+- [ ] Facile : écoute → touche (pastille / jour / image) ; Moyen : visuel → mot arabe (jours : avant/après) ; Difficile : lecture sans audio auto, 2 éléments à la suite dès le niveau 6 (jours : jour qui manque).
+- [ ] Carte : 24 jeux par monde (xk, xj, xf en fin de monde).
+- [ ] Parents > Vérifier les sons : entrées K*, J*, F* (synthèse arabe).
+- [ ] 360×640, 390×700, 844×390 : rien de coupé, pas de défilement, cibles ≥ 48 px (testé Playwright, parties complètes 390 px).
+
