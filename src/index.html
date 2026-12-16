@@ -2964,8 +2964,8 @@ function renderMap(){
   const nx=nextAct(),st=!P||!Object.keys(P.s).length,keep=m.scrollTop,nb=Math.round(Math.max(56,Math.min(66,innerWidth*.16))),STEP=Math.round(nb*1.42),GAP=Math.round(nb*4),cx=W/2,A=Math.min(W*.3,170),N=MSEQ.length;
   const segOf=j=>MSEG.findIndex(g=>j>=g.a&&j<=g.b),ys=[];let yy=0;MSEQ.forEach((_,j)=>{if(j&&MSEG.some(g=>g.a===j))yy+=GAP;else if(j)yy+=STEP;ys.push(yy)});
   const H=Math.max(Hv,yy+nb*2.6+GAP),PS=MSEQ.map((_,j)=>[cx+A*Math.sin(j*.78+.6),H-nb*1.3-ys[j]]);MYS=PS.map(p=>p[1]);
-  const cache={},SS=(g,d)=>cache[g+d]||(cache[g+d]=lvP(g,d).s),gst=(p,i)=>{const w=AVW[p];return SS(w.g[i],w.d)[w.n-1]||0},gop=(p,i)=>i?gst(p,i-1)>=3:!p||gst(p-1,NG-1)>=3;
-  const lessDone=[0,1,2].every(c=>cDone(c));GF=null;for(let p=0;p<AVW.length&&!GF;p++)for(let i=0;i<NG;i++)if(gst(p,i)<3){GF=[p,i];break}
+  const cache={},SS=(g,d)=>cache[g+d]||(cache[g+d]=lvP(g,d).s),gst=(p,i)=>{const w=AVW[p];return SS(w.g[i],w.d)[w.n-1]||0},gop=(p,i)=>i?gst(p,i-1)>=1:!p||wDone(p-1);
+  const lessDone=[0,1,2].every(c=>cDone(c));GF=null;for(let p=0;p<AVW.length&&!GF;p++)for(let i=0;i<NG;i++)if(gst(p,i)<1){GF=[p,i];break}
   const icon={},ic=g=>icon[g]||(icon[g]=document.querySelector("#"+LVG[g].ic+" .pic svg")?.outerHTML||"");
   const ST3=n=>`<span class="mst" aria-hidden="true">${[1,2,3].map(k=>k<=n?STAR:STAR.replace("<svg",'<svg class="off"')).join("")}</span>`,LK='<span class="mlk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#8f86a6"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="#8f86a6" stroke-width="2.6"/></svg></span>';
   let h="",tgt=-1,tot=0;const fl=MSEQ.findIndex(o=>o.k==="l"&&!(P&&P.s[KEY(o.ci,o.i)]&&P.s[KEY(o.ci,o.i)].d));MFL=fl<0?null:MSEQ[fl];
@@ -2977,9 +2977,9 @@ function renderMap(){
       at=`data-l="${o.ci}.${o.i}"`;lab=`Leçon ${o.i+1} : ${esc(s.n)}${q&&q.d?", réussie":""}`}
     else if(o.k==="b"){const lk=!cDone(o.ci);cl+=" box"+(lk?" lk":"");body=BOOK;ex=lk?LK:"";at=`data-b="${o.ci}"`;lab="Mon petit livre"+(lk?" (fermé)":"")}
     else if(o.k==="g"){const w=AVW[o.p],g=w.g[o.i],s3=gst(o.p,o.i),op=gop(o.p,o.i),fr=GF&&GF[0]===o.p&&GF[1]===o.i;tot+=s3;
-      cl+=j===tgt?" now":s3>=3?" ok":op?" op":" lk";body=`<b>${o.p*NG+o.i+1}</b>`;ex=(s3?ST3(s3):"")+(op?`<span class="mgi" aria-hidden="true">${ic(g)}</span>`:LK);
+      cl+=j===tgt?" now":s3>=1?" ok":op?" op":" lk";body=`<b>${o.p*NG+o.i+1}</b>`;ex=(s3?ST3(s3):"")+(op?`<span class="mgi" aria-hidden="true">${ic(g)}</span>`:LK);
       at=`data-g="${o.p}.${o.i}"`;lab=`Niveau ${o.p*NG+o.i+1} : ${esc(LVG[g].t)}, ${AVW[o.p].t}${s3?", "+s3+" étoiles":op?", à jouer":", fermé"}`}
-    else{const dn=gst(o.p,NG-1)>=3;cl+=" box"+(dn?"":" lk");body=BOXS;ex=dn?"":LK;at=`data-c="${o.p}"`;lab="Coffre du monde"+(dn?"":" (fermé)")}
+    else{const dn=wDone(o.p);cl+=" box"+(dn?"":" lk");body=BOXS;ex=dn?"":LK;at=`data-c="${o.p}"`;lab="Coffre du monde"+(dn?"":" (fermé)")}
     h+=`<button class="${cl}" ${at} style="${sty}" aria-label="${lab}">${body}${ex}</button>`});
   if(tgt>=0){const[tx,ty]=PS[tgt],nx2=(PS[tgt+1]||PS[tgt-1])[0],lf=nx2>tx?tx>90:tx>W-90;h+=`<div class="mpin" style="left:${(tx+(lf?-nb*1.25:nb*1.25)).toFixed(0)}px;top:${(ty+nb*.2).toFixed(0)}px"><span>${foxMk()}</span></div>`}
   /* univers : bandes, route, décor, portails */
@@ -3005,15 +3005,16 @@ const smooth=p=>{let d="M"+p[0][0]+" "+p[0][1];for(let i=0;i<p.length-1;i++){con
 /* v0.55 : l'aventure des jeux — 6 mondes, la difficulté monte le long du chemin ; l'avancée se lit dans les étoiles de chaque jeu (aucun stockage en plus) */
 const AV9P=[[14,90],[50,85],[86,76],[64,63],[26,57],[15,41],[44,31],[80,24],[60,8]],AV9L=[[7,72],[27,64],[47,76],[67,66],[90,46],[72,24],[50,32],[28,22],[7,30]];
 const avN=(p,i)=>({g:AVW[p].g[i],d:AVW[p].d,n:AVW[p].n}),avSt=(p,i)=>{const x=avN(p,i);return lvP(x.g,x.d).s[x.n-1]||0},
- avOpen=(p,i)=>i?avSt(p,i-1)>=3:!p||avSt(p-1,NG-1)>=3;
-function avNext(){for(let p=0;p<AVW.length;p++)for(let i=0;i<NG;i++)if(avSt(p,i)<3)return[p,i];return null}
+ avOpen=(p,i)=>i?avSt(p,i-1)>=1:!p||wDone(p-1);
+const wDone=p=>AVW[p].g.every((_,i)=>avSt(p,i)>=1)&&bossWon(p),bossWon=p=>!!store.get("boss."+(PID||"x")+"."+p);
+function avNext(){for(let p=0;p<AVW.length;p++)for(let i=0;i<NG;i++)if(avSt(p,i)<1)return[p,i];return null}
 function uniSet(T){if(!T){delete document.body.dataset.uni;return}const b=document.body.style;b.setProperty("--unibg",T[1]);b.setProperty("--unideco",`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${T[3]||"0 0 400 300"}">${T[2]}</svg>`)}")`);document.body.dataset.uni=1}
 function avGo(g,d,n){if(LVG[g].pg)LVG[g].play(d,n);else{const o=lvGet(g);o.d=d;o.n=n;store.set(lvKey(g),o);LVG[g].go()}helpFirst(g)}
 new ResizeObserver(()=>renderMap()).observe($("map"));
 $("nodes").addEventListener("click",e=>{const b=e.target.closest(".mb");if(!b)return;const d=b.dataset;
-  if(d.g!==undefined){const[p,i]=d.g.split(".").map(Number),w=AVW[p],gs=lvP(w.g[i],w.d).s,op=i?(lvP(w.g[i-1],w.d).s[w.n-1]||0)>=3:!p||(lvP(AVW[p-1].g[NG-1],AVW[p-1].d).s[AVW[p-1].n-1]||0)>=3;
-    if(op){uniSet(THM[w.th]);avGo(w.g[i],w.d,w.n)}else{bump(b);sayFr("Obtiens les 3 étoiles du niveau d'avant pour ouvrir celui-ci !")}return}
-  if(d.c!==undefined){const p=+d.c,w=AVW[p];if(b.classList.contains("lk")){bump(b);sayFr("Obtiens les 3 étoiles aux jeux de ce monde pour ouvrir le coffre !")}else sayFr(p<AVW.length-1?"Bravo ! Le monde suivant est ouvert.":"Bravo, tu as fini toute l'aventure !");return}
+  if(d.g!==undefined){const[p,i]=d.g.split(".").map(Number),w=AVW[p],gs=lvP(w.g[i],w.d).s,op=avOpen(p,i);
+    if(op){uniSet(THM[w.th]);avGo(w.g[i],w.d,w.n)}else{bump(b);sayFr("Gagne au moins 1 étoile au niveau d'avant pour ouvrir celui-ci !")}return}
+  if(d.c!==undefined){const p=+d.c,w=AVW[p];if(b.classList.contains("lk")){bump(b);sayFr("Gagne au moins 1 étoile à chaque niveau de ce monde pour ouvrir le boss !")}else sayFr(p<AVW.length-1?"Bravo ! Le monde suivant est ouvert.":"Bravo, tu as fini toute l'aventure !");return}
   if(d.b!==undefined){if(b.classList.contains("lk")){bump(b);sayFr("Termine toutes les étapes pour ouvrir ton petit livre !")}else{CHI=+d.b;openBook()}return}
   if(d.l!==undefined){const[ci,i]=d.l.split(".").map(Number),nx=nextAct(),q=P&&P.s[KEY(ci,i)];
     if(q||(nx.c===ci&&i===nx.i)||(MFL&&MFL.ci===ci&&MFL.i===i)){CHI=ci;uniSet(LTH[ci]);stGo({t:q&&q.c?"c":"s",c:ci,i})}else{bump(b);sayFr("Cette étape viendra bientôt. Commence par celle qui brille !")}}});
