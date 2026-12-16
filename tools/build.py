@@ -14,6 +14,7 @@ keep["lex"] = {t["id"]: {"ar": t["ar"], "fr": t["fr"], "a": t["audio"]} for t in
 src = (root / "src/index.html").read_text(encoding="utf-8")
 assert "/*DATA*/null" in src
 version = re.search(r'VERSIONS=\[\s*\{v:"([^"]+)"', src)[1]
+src = src.replace("/*REFONTE*/", (root / "src/ui/refonte.css").read_text(encoding="utf-8"))
 html = src.replace("/*DATA*/null", json.dumps(keep, ensure_ascii=False).replace("</", "<\\/"))
 
 if dist.exists():
