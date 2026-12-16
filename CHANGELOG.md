@@ -1,5 +1,11 @@
 # Nouveautés
 
+## v0.65 — 16 décembre 2026
+- Carte façon jeu à carte (maquette validée) : route pavée, gros niveaux brillants numérotés, étoiles, renard, portails et bannières, décor propre aux 13 univers avec animations, compteur d'étoiles.
+- 30 mondes × 19 jeux = 570 niveaux ; un niveau s'ouvre avec 3 étoiles au précédent, donc un monde s'ouvre quand tous les jeux du précédent ont 3 étoiles.
+- 3 étoiles = 100 % de bonnes réponses du premier coup (2 étoiles dès 80 %, 1 dès 60 %), dans tous les jeux.
+- Un jeu lancé depuis la carte prend le décor de l'univers de son niveau.
+
 ## v0.64 — 16 décembre 2026
 - Renard dynamique : menu contextuel qui centralise les actions de chaque écran, taille adaptée à l'écran, plus grand quand il réagit.
 
