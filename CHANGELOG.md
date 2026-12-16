@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.68 — 16 décembre 2026
+- Menu du renard : uniquement les options adaptées à l'écran (Répète/Parle-moi seulement en jeu).
+
 ## v0.67 — 16 décembre 2026
 - Renard : place et taille fixes (centre bas, au milieu de la barre du menu à l'accueil), Continuer dans son menu.
 

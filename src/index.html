@@ -1368,6 +1368,7 @@ body.mas-hm #mas::after{content:"▶";position:absolute;right:-4px;top:-2px;widt
 <script>
 {
 const VERSIONS=[
+ {v:"0.68",d:"16 décembre 2026",n:["Le menu du renard ne propose que ce qui a un sens sur l'écran : Répète et Parle-moi seulement dans les jeux ; sur la page des jeux, seulement Consignes et le retour au parcours."]},
  {v:"0.67",d:"16 décembre 2026",n:["Le renard a toujours la même place et la même taille : au centre en bas, au milieu de la barre du menu à l'accueil. Le bouton Continuer est maintenant dans son menu (un ▶ vert l'indique). Ses options changent selon l'écran."]},
  {v:"0.66",d:"16 décembre 2026",n:["Dans les jeux, le bouton Accueil disparaît de l'écran : il est dans le menu du renard (qui commence par Répète et Consignes). Les boutons restent si le renard est désactivé dans le Coin des parents. Le coup de pouce du renard n'arrive qu'après 6 erreurs de suite. Dans Lettres qui tombent, le panier se place au-dessus de la zone du renard."]},
  {v:"0.65",d:"16 décembre 2026",n:["Nouvelle carte d'aventure, comme la maquette validée : route pavée qui serpente, gros niveaux brillants numérotés avec leurs étoiles, renard sur ton niveau, portail et bannière à l'entrée de chaque monde, décor propre à chaque univers (arbres, palmiers, cactus, bonhommes de neige, volcans, coraux, nuages, planètes, sucettes…) avec oiseaux, lucioles, flocons, bulles qui bougent. Compteur d'étoiles en haut.","Chaque jeu lancé depuis la carte prend le décor et les couleurs de l'univers de son niveau.","3 étoiles = 100 % de bonnes réponses. Chaque monde contient tous les jeux (19) : 30 mondes, 570 niveaux. Le monde suivant s'ouvre quand tous les jeux du monde ont 3 étoiles."]},
@@ -3102,8 +3103,10 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
  const vis=e=>e&&(e.offsetParent!==null||e.classList.contains("mas-dup"))&&!e.disabled&&!e.classList.contains("hlp")&&!mn.contains(e)&&e!==d;
  function build(){const g=gk(),s=top(),h=g&&HELP[g],core=[],A=[],seen=new Set(["parle-moi","répète","consignes"]);
   const add=(l,fn)=>{l=(l||"").replace(/\s+/g," ").trim();if(!l||l.length>28)return;const k=l.toLowerCase();if(seen.has(k)||A.length>=9)return;seen.add(k);A.push([ico(l),l,fn])};
-  if(h){core.push(["🔊","Répète",()=>sayNow(g)]);core.push(["📖","Consignes",()=>helpOpen(g)])}
-  if(micOK())core.push(["🎤","Parle-moi",()=>listen(g)]);
+  const gm=!!s&&GM.includes(s.id);
+  if(h&&gm)core.push(["🔊","Répète",()=>sayNow(g)]);
+  if(h)core.push(["📖","Consignes",()=>helpOpen(g)]);
+  if(gm&&micOK())core.push(["🎤","Parle-moi",()=>listen(g)]);
   if(s){[...s.querySelectorAll(".rb[aria-label],.row button")].filter(vis).forEach(e=>{let l=e.getAttribute("aria-label")||e.textContent;if(/[ée]couter|aide|son/i.test(l)&&!/rejou/i.test(l))return;if(/accueil|maison|retour/i.test(l)&&!/niveau|parcours/i.test(l))l="Accueil";add(l,()=>e.click())});return core.concat(A)}
   const c=$("cont");if(vis(c))add("Continuer",()=>c.click());const gd=$("gdb");if(vis(gd))add("Guide des univers",()=>gd.click());const pr=$("prof");if(vis(pr))add("Changer d'enfant",()=>pr.click());
   return A.concat(core)}
