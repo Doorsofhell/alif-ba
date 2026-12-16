@@ -397,3 +397,7 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Plus de niveaux, d'étoiles ni de carte pour les histoires ; xh retiré de AVG0 (24 jeux par monde).
 - [ ] 360×640, 390×700, 844×390 : aucun défilement ; Retour/Échap : choix → histoire → bibliothèque → Jeux.
 
+
+## v1.5 — bibliothèque de mots
+- [ ] Chaque fiche lettre montre ≥ 10 mots-images ; chaque image représente le mot ; le son se lit (synthèse).
+- [ ] Dans Écoute et touche, Memory, Loto, Maison : le mot-image change à chaque manche, sans répétition avant d'avoir tout vu.
