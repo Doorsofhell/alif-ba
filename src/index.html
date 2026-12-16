@@ -962,6 +962,21 @@ h2{letter-spacing:.01em}
 .mb.ok .mst svg,.mst svg{filter:drop-shadow(0 2px 0 rgba(120,70,0,.45))}
 .mban{box-shadow:0 5px 0 #2c5fa8,0 10px 16px -4px rgba(0,0,0,.35);background-image:linear-gradient(180deg,#7cb6ff,#3b78c8)}
 @media(orientation:landscape) and (max-height:600px){#jx .tile{flex-direction:column;gap:3px;padding:4px;text-align:center}#jx .tile .pic{height:min(50cqh,70cqw)}}
+/* v0.71 jeux en onglets */
+#jtabs{display:flex;gap:8px;padding:2px max(12px,3vw) 10px;justify-content:center}
+#jtabs button{flex:1;max-width:170px;min-height:52px;border-radius:18px;background:light-dark(#fff,#3b3466);color:inherit;font:800 clamp(13px,3.6vw,17px)/1.1 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.14);border:3px solid transparent;padding:4px}
+#jtabs button i{font-style:normal;font-size:22px;line-height:1}
+#jtabs button.on{background:var(--tc);color:#fff;border-color:#fff;transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.2),0 0 0 3px var(--tc)}
+#jpg{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#jpg::-webkit-scrollbar{display:none}
+#jpg>.tiles{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;grid-template-rows:repeat(3,minmax(0,1fr));padding-top:6px}
+#jpg .tile{flex-direction:column;justify-content:center;gap:6px;padding:8px;text-align:center;font-size:clamp(15px,4.2vw,22px);line-height:1.1;border-radius:30px}
+#jpg .tile .pic{height:min(68cqh,74cqw);width:auto;aspect-ratio:1;border-radius:34%;background:radial-gradient(circle at 32% 26%,#fff 0,#fff 45%,color-mix(in srgb,var(--c) 22%,#fff) 100%);box-shadow:inset 0 -7px 0 rgba(0,0,0,.07),0 6px 14px rgba(0,0,0,.22),0 0 0 4px rgba(255,255,255,.55)}
+#jpg .tile .pic svg{width:80%;height:80%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.14))}
+#jpg .tiles>.tile:last-child:nth-child(odd){grid-column:1/-1}
+#jpg :is(#xch,#xmy,#xcm,#xlb) .pic{background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 60%,#fff) 0,var(--c) 100%)}
+@media(orientation:landscape){#jpg>.tiles{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}#jpg .tiles>.tile:last-child:nth-child(odd){grid-column:auto}}
+@media(orientation:landscape) and (max-height:600px){#jtabs{padding-bottom:4px}#jtabs button{min-height:48px;flex-direction:row;gap:6px}#jpg .tile{flex-direction:row;justify-content:flex-start;gap:10px;padding:4px 12px;text-align:start;font-size:min(18px,2.6vw)}#jpg .tile .pic{height:min(78cqh,36cqw)}}
 </style>
 </head>
 <body>
@@ -1388,6 +1403,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.71",d:"16 décembre 2026",n:["Les jeux sont rangés en 4 onglets : Lettres, Sons, Action, Malin. On glisse du doigt pour passer de l'un à l'autre.","Icônes beaucoup plus grandes, avec un fond en relief plus soigné."]},
  {v:"0.70",d:"16 décembre 2026",n:["Le bouton maison (ou retour) en haut à gauche disparaît : le retour est dans le menu du renard, ce qui libère de la place."]},
  {v:"0.69",d:"16 décembre 2026",n:["Look plus soigné partout : boutons et tuiles brillants en relief avec ombres douces, fenêtres flottantes, fond lumineux.","Liste des jeux plus lisible : grande icône à côté du nom.","Carte : cadre arrondi aux bords fondus, niveau en cours qui brille, bannières en relief."]},
  {v:"0.68",d:"16 décembre 2026",n:["Le menu du renard ne propose que ce qui a un sens sur l'écran : Répète et Parle-moi seulement dans les jeux ; sur la page des jeux, seulement Consignes et le retour au parcours."]},
@@ -2825,6 +2841,15 @@ $("gdl").onclick=e=>{const b=e.target.closest("button");if(b)$(b.dataset.t).clic
 $("jx").addEventListener("click",()=>uniSet(null),true);$("gd").addEventListener("click",()=>uniSet(null),true);
 $("nvj").onclick=()=>{$("jx").hidden=false;sayC(SAY_HOME);$("jxh").focus()};
 $("jxh").onclick=()=>{$("jx").hidden=true;renderMap();$("nvj").focus()};
+/* v0.71 jeux en onglets thématiques à faire glisser */
+(()=>{const T=[["Lettres","🔤","#20b486","lets play3 trace kpt mais"],["Sons","🔊","#2f8cff","play loto play2 slt xch"],["Action","🚀","#ff6b5b","play6 xpe xcm xlb play4"],["Malin","🧠","#8a5cf6","memo xmy vrai xtr play5"]],pg=document.createElement("div"),tb=document.createElement("div"),box=document.querySelector("#jx .tiles");
+if(!box)return;pg.id="jpg";tb.id="jtabs";tb.setAttribute("role","tablist");
+T.forEach(([n,e,c,ids],k)=>{const d=document.createElement("div");d.className="tiles";ids.split(" ").forEach(i=>{const t=$(i);if(t)d.appendChild(t)});pg.appendChild(d);
+const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.style.setProperty("--tc",c);b.innerHTML=`<i>${e}</i><span>${n}</span>`;b.onclick=()=>pg.scrollTo({left:k*pg.clientWidth,behavior:"smooth"});tb.appendChild(b)});
+box.replaceWith(pg);pg.before(tb);
+const on=()=>{const k=Math.round(pg.scrollLeft/Math.max(1,pg.clientWidth));[...tb.children].forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-selected",j===k)})};
+pg.addEventListener("scroll",on,{passive:true});on()})();
+
 $("nvp").onclick=()=>{CHI=nextAct().c;renderMap();sayC("Voici ton aventure. Touche Continuer !")};
 /* profils */
 function pfOpen(go){$("pfl").innerHTML=PRO.map(x=>`<button data-id="${esc(x.id)}">${avatar(x)}<span>${esc(x.nom)}</span></button>`).join("");$("pf").hidden=false;$("pf").dataset.go=go?1:"";sayC("Qui joue ?");$("pfl").firstChild?.focus()}
