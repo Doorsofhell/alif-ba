@@ -401,3 +401,9 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 ## v1.5 — bibliothèque de mots
 - [ ] Chaque fiche lettre montre ≥ 10 mots-images ; chaque image représente le mot ; le son se lit (synthèse).
 - [ ] Dans Écoute et touche, Memory, Loto, Maison : le mot-image change à chaque manche, sans répétition avant d'avoir tout vu.
+
+## v1.12 — Mots croisés
+- [ ] Tuile « Mots croisés » (Jeux > Malin) → #lv, 3×10 niveaux, étoiles, déblocage ; « ? », Maison, Réécouter (dit le mot sélectionné).
+- [ ] Grille : case vide + lettre du bas = rempli ; mauvaise lettre = tremble, « Essaie encore » ; image = dit le mot et surligne ; 3 grilles puis Bravo.
+- [ ] Parcours : le jeu est le 25e niveau de chacun des 30 mondes ; progression existante inchangée.
+- [ ] Aucun défilement (360×640, 390×800, 844×390, 1200×800) ; lettres du bas ≥ 48 px.

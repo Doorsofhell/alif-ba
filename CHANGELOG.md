@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.12 — 16 décembre 2026
+- Mots croisés : grille pré-remplie à compléter (3 grilles par niveau, 3 difficultés × 10 niveaux), intégré à tous les mondes du parcours.
+
 ## v1.8 — 16 décembre 2026
 - Phrases d'usage refaites : tuiles rectangulaires (grande icône + personnage), phrase en rectangle en haut qui se remplit pendant la voix, toucher pour réécouter.
 
