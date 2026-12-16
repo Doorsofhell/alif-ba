@@ -1475,6 +1475,7 @@ h2{letter-spacing:.01em}
 {
 const VERSIONS=[
  {v:"0.97",d:"16 décembre 2026",n:["Nouveau logo : deux tuiles ا et ب, en haut de l'accueil et comme icône de l'application."]},
+ {v:"0.96",d:"16 décembre 2026",n:["Maison des lettres, Écoute et touche, Memory et Chasse aux points : les mots-images varient (plusieurs mots par lettre, jamais le même deux fois de suite)."]},
  {v:"0.95",d:"16 décembre 2026",n:["Barre du renard : jamais plus de 4 icônes, Accueil toujours là et en premier à gauche, puis Répète, Rejouer et Parle-moi (micro) ; ces boutons disparaissent du haut des jeux."]},
  {v:"0.94",d:"16 décembre 2026",n:["Les histoires sont devenues une petite bibliothèque, 100 % en arabe vocalisé : une page par histoire, très courte, racontée avec « je ». On touche un mot pour l'entendre, on écoute toute l'histoire, puis on choisit quoi faire et l'histoire réagit. Plus de niveaux ni d'étoiles."]},
  {v:"0.93",d:"16 décembre 2026",n:["Les boss sont aussi dans Jeux, nouvelle catégorie « Boss » : un gardien par univers, rejouable quand son monde est débloqué."]},
@@ -1746,7 +1747,7 @@ function gRound(){
   const others=shuf((ST?ST.L:order).filter(o=>fam(o.id)!==fam(l.id)&&o.id!==l.id&&(l.niveau===2||o.niveau===1)));
   let d=[];if(G.cf)d=lvDis(l,G.pool,G.cf.d>1?3:2,G.cf.d===3);else for(const o of others){if(d.length===2)break;if(!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}
   const c=shuf([l,...d]),cols=shuf(COLS),img=!G.cf||G.cf.d<3;$("gch").classList.toggle("n4",c.length>3);
-  $("gch").innerHTML=c.map((o,k)=>`<button class="gc" data-id="${o.id}" style="--c:${cols[k]}" aria-label="Lettre ${k+1}">${img&&o.mot&&o.mot.image?`<img src="${esc(o.mot.image)}" alt="" draggable="false">`:""}<b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("");
+  $("gch").innerHTML=c.map((o,k)=>`<button class="gc" data-id="${o.id}" style="--c:${cols[k]}" aria-label="Lettre ${k+1}">${img&&o.mot&&o.mot.image?`<img src="${esc(mWord(o).m.image)}" alt="" draggable="false">`:""}<b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("");
   $("gpr").innerHTML=G.t.map((_,k)=>`<i class="${k<G.i?"ok":k===G.i?"now":""}"></i>`).join("");
   $("gst").innerHTML=STAR+G.stars;
   gSay();
@@ -2157,6 +2158,8 @@ function mDraw(){
    M.c.map((o,k)=>{const[x,y]=hs[k];return `<g class="hs${M.no.has(k)?" no":""}" role="button" tabindex="0" data-k="${k}" aria-label="Maison ${k+1}" transform="translate(${x-80} ${y-150})"><g class="hb"><rect x="10" y="70" width="140" height="110" rx="10" fill="${HCOL[k]}"/><path d="M0 78L80 6l80 72z" fill="#7a4a2c"/><rect class="wn" x="22" y="90" width="30" height="28" rx="5" fill="#2a1f3d"/><rect class="wn" x="108" y="90" width="30" height="28" rx="5" fill="#2a1f3d"/><rect x="50" y="100" width="60" height="80" rx="28" fill="#3d2a1c"/><g class="dr"><rect x="50" y="100" width="60" height="80" rx="28" fill="#fff4dc"/><text x="80" y="164" text-anchor="middle" font-size="54" font-weight="800" class="ar" lang="ar" fill="#2a1f3d">${esc(o.lettre)}</text></g></g></g>`}).join("")+
    `<g id="kd" transform="translate(${sx} ${sy})">${KID}</g>`;
 }
+/* mot d'exemple : tourne entre les mots de la lettre, jamais deux fois le même d'affilée */
+const LASTW={};function mWord(l){const c=[l.mot,...(l.mots_plus||[])].filter(m=>m&&m.image),k=c.filter(m=>m.arabe!==LASTW[l.id]),m=(k.length?k:c)[Math.random()*(k.length||c.length)|0]||l.mot;LASTW[l.id]=m.arabe;return{m,au:m.audio||(m===l.mot?l.audio.mot:null)}}
 function mSay(){const l=M.t[M.i];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("msp"))}
 function mWalk(k,back){return new Promise(res=>{const p=$("mr"+k),len=p.getTotalLength(),d=calm()?1:1000,t0=performance.now();$("mm").classList.add("walk");
   const f=t=>{if(!M)return res();let q=Math.min(1,(t-t0)/d);const e=back?1-q:q,pt=p.getPointAtLength(len*e*.9);$("kd")?.setAttribute("transform",`translate(${pt.x} ${pt.y}) scale(${1-.25*e})`);
@@ -2167,8 +2170,8 @@ async function mPick(k){
   if(o.id===l.id){
     M.stars++;trk("L"+l.id,!M.miss);if(!M.miss)M.first++;g.classList.add("yes");chime();confetti(g);flyStar(g,"mst");mark(l);
     setTimeout(()=>{const kd=$("kd");if(kd)kd.style.opacity=0},450);
-    $("mwi").src=l.mot.image||"";$("mwi").hidden=!l.mot.image;$("mwt").textContent=l.mot.arabe;$("mwd").hidden=false;
-    setTimeout(()=>{if(M)play(l.audio.mot,l.mot.arabe)},500);
+    const w=mWord(l);$("mwi").src=w.m.image||"";$("mwi").hidden=!w.m.image;$("mwt").textContent=w.m.arabe;$("mwd").hidden=false;
+    setTimeout(()=>{if(M)play(w.au,w.m.arabe)},500);
     setTimeout(()=>{if(!M)return;$("mst").innerHTML=STAR+M.stars;bump($("mst"))},800);
     setTimeout(()=>{if(!M||$("mm").hidden)return;M.i++;M.i<ROUNDS?mRound():mEnd()},2600);
   }else{
@@ -2255,16 +2258,16 @@ function yStart(d,lv){
   if(d===3){const fs=shuf(FAM.map(f=>all.filter(l=>f.includes(l.id))).filter(f=>f.length>1));for(const f of fs.slice(0,np>=6?2:1))pick.push(...shuf(f).slice(0,np>=8?3:2))}
   for(const l of shuf(all)){if(pick.length>=np)break;if(!pick.some(x=>fam(x.id)===fam(l.id)))pick.push(l)}
   pick.length=Math.min(pick.length,np);
-  const c=shuf(pick.flatMap(l=>[{l,t:"L"},{l,t:"I"}]));
+  const c=shuf(pick.flatMap(l=>{const w=mWord(l);return[{l,t:"L",w},{l,t:"I",w}]}));
   Y={d,lv,np:pick.length,c,up:[],ok:0,miss:0,lst:null,busy:false};
   $("ym").hidden=false;$("yend").hidden=true;$("ysel").hidden=true;$("ylv").innerHTML=`<i style="--c:${["","#20b486","#2f8cff","#8a5cf6"][d]}">${"<s></s>".repeat(d)}</i>${lv}/10`;$("ylv").setAttribute("aria-label",`${YN[d]}, niveau ${lv} sur 10`);
-  $("ygr").innerHTML=c.map((o,k)=>`<button class="yc" data-k="${k}" aria-label="Carte ${k+1}"><i><b></b><u>${o.t==="L"?`<span class="ar" lang="ar" dir="rtl">${esc(o.l.lettre)}</span>`:`<img alt="" src="${o.l.mot.image}">`}</u></i></button>`).join("");
+  $("ygr").innerHTML=c.map((o,k)=>`<button class="yc" data-k="${k}" aria-label="Carte ${k+1}"><i><b></b><u>${o.t==="L"?`<span class="ar" lang="ar" dir="rtl">${esc(o.l.lettre)}</span>`:`<img alt="" src="${o.w.m.image}">`}</u></i></button>`).join("");
   yFit();$("yst").innerHTML=STAR+0;
 }
 function yFit(){if(!Y)return;const g=$("ygr"),r=g.getBoundingClientRect(),n=Y.c.length;let best=0,bc=2;
   for(let c=2;c<=n;c++){if(n%c)continue;const w=r.width/c,h=r.height/(n/c),m=Math.min(w,h*.95);if(m>best){best=m;bc=c}}
   g.style.gridTemplateColumns=`repeat(${bc},minmax(0,1fr))`;g.style.gridTemplateRows=`repeat(${n/bc},minmax(0,1fr))`}
-function ySnd(o){if(o.t==="L")play(o.l.audio&&o.l.audio.lettre,NOMS_AR[o.l.id-1]);else play(o.l.audio&&o.l.audio.mot,o.l.mot.arabe)}
+function ySnd(o){if(o.t==="L")play(o.l.audio&&o.l.audio.lettre,NOMS_AR[o.l.id-1]);else play(o.w.au,o.w.m.arabe)}
 function ySay(){if(!Y)return;bump($("ysp"));if(Y.lst)ySnd(Y.lst);else sayFr("Retourne deux cartes : une lettre et son image.")}
 function yPick(k){
   if(!Y||Y.busy)return;const b=$("ygr").children[k],o=Y.c[k];if(!b||b.classList.contains("up")||b.classList.contains("ok"))return;
@@ -2274,7 +2277,7 @@ function yPick(k){
   if(a.l.id===c.l.id){
     setTimeout(()=>{if(!Y)return;bs.forEach(x=>{x.classList.remove("up");x.classList.add("ok")});chime();confetti(bs[1]);flyStar(bs[1],"yst");
       Y.ok++;setTimeout(()=>{if(!Y)return;$("yst").innerHTML=STAR+Y.ok;bump($("yst"))},700);
-      setTimeout(()=>{if(!Y)return;play(a.l.audio&&a.l.audio.mot,a.l.mot.arabe);Y.busy=false;if(Y.ok===Y.np)setTimeout(yEnd,1600)},700)},500);
+      setTimeout(()=>{if(!Y)return;play(a.w.au,a.w.m.arabe);Y.busy=false;if(Y.ok===Y.np)setTimeout(yEnd,1600)},700)},500);
   }else{
     Y.miss++;setTimeout(()=>{if(!Y)return;bs.forEach(x=>x.classList.add("no"));
       setTimeout(()=>{if(!Y)return;bs.forEach(x=>x.classList.remove("up","no"));Y.busy=false},700)},900);
@@ -2337,8 +2340,8 @@ function kPick(b){
   if(!K||K.busy||b.classList.contains("no"))return;const l=kL(K.t[K.i].x),o=kL(b.dataset.c);
   if(o.id===l.id){
     K.busy=true;K.stars++;trk("L"+l.id,!K.miss);if(!K.miss)K.first++;b.classList.add("yes");$("kbig").classList.add("ok");chime();confetti($("kbig"));flyStar(b,"kst");mark(l);
-    $("kwi").src=l.mot.image||"";$("kwi").hidden=!l.mot.image;$("kwt").textContent=l.mot.arabe;
-    setTimeout(()=>{if(!K||$("pc").hidden)return;$("kwd").hidden=false;play(l.audio.mot,l.mot.arabe)},700);
+    const kw=mWord(l);$("kwi").src=kw.m.image||"";$("kwi").hidden=!kw.m.image;$("kwt").textContent=kw.m.arabe;
+    setTimeout(()=>{if(!K||$("pc").hidden)return;$("kwd").hidden=false;play(kw.au,kw.m.arabe)},700);
     setTimeout(()=>{if(!K)return;$("kst").innerHTML=STAR+K.stars;bump($("kst"))},800);
     setTimeout(()=>{if(!K||$("pc").hidden)return;K.i++;K.i<K.t.length?kRound():kEnd()},2800);
   }else{
