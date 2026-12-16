@@ -1133,7 +1133,7 @@ body.mas-ov #hsay{display:none}
 </section>
 
 <section class="ov" id="bs" hidden aria-label="Le coffre du gardien">
-  <div id="bsc"></div><div id="bsq"></div><div id="bsm" aria-live="polite"></div>
+  <button class="hlp" data-h="bs" hidden aria-hidden="true"></button><div id="bsc"></div><div id="bsq"></div><div id="bsm" aria-live="polite"></div>
 </section>
 <section class="ov" id="gm" hidden aria-label="Écoute et touche">
   <div class="bar" style="align-items:center">
@@ -1495,6 +1495,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.14",d:"16 décembre 2026",n:["Dans tous les jeux, toucher la zone de jeu (hors boutons) rejoue la consigne ou le son, comme le gardien du boss. « Répète » du renard fonctionne aussi dans le boss."]},
  {v:"1.13",d:"16 décembre 2026",n:["Boss : toucher le gardien ou « Répète » rejoue la consigne vocale puis le son ; plus aucune voix automatique dans le boss (seulement si les consignes vocales sont activées)."]},
  {v:"1.12",d:"16 décembre 2026",n:["Nouveau jeu « Mots croisés » : une petite grille presque remplie, à compléter avec les lettres qui manquent. Les images donnent les indices. 3 difficultés de 10 niveaux ; Difficile : lettres en trop et parfois pas d'image.","Le jeu est dans chacun des 30 mondes de l'aventure, en dernier niveau de chaque monde (les mondes sont donc un peu plus longs)."]},
  {v:"1.10",d:"16 décembre 2026",n:["Boss : 10 prédateurs différents, un par univers (loup, crocodile, lion, tigre, ours, dragon, poulpe géant, aigle, requin, panthère), endormis sur leur coffre puis souriants quand tu les vaincs."]},
@@ -3344,6 +3345,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pan.hidden){pan.hi
 const on=()=>{const k=Math.round(pg.scrollLeft/Math.max(1,pg.clientWidth));[...tb.children].forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-selected",j===k)});const t=T[k]||T[0];pill.innerHTML=`<i>${t[1]}</i><span>${t[0]}</span><b aria-hidden="true">▾</b>`;pill.style.setProperty("--tc",t[2])};
 pg.addEventListener("scroll",on,{passive:true});on()})();
 
+/* v1.14 : dans tous les jeux, toucher la zone de jeu (hors boutons) rejoue la consigne, comme le gardien du boss */
+document.addEventListener("click",e=>{if(e.target.closest("button,a,input,select,textarea,canvas,label,.dlg,#mas,#hp,#bsc"))return;const sc=[...document.querySelectorAll(".ov")].filter(x=>!x.hidden&&x.id!=="hp").pop();if(!sc||!sc.contains(e.target))return;const h=sc.querySelector(".hlp");if(!h||!HELP[h.dataset.h]||HELP[h.dataset.h].say==null)return;const sp=sc.querySelector('button[aria-label*="coute"]');if(sp&&!sp.disabled)sp.click();else HELP[h.dataset.h].say()});
 $("nvp").onclick=()=>{CHI=nextAct().c;renderMap();sayC("Voici ton aventure. Touche Continuer !")};
 /* profils */
 function pfOpen(go){$("pfl").innerHTML=PRO.map(x=>`<button data-id="${esc(x.id)}">${avatar(x)}<span>${esc(x.nom)}</span></button>`).join("");$("pf").hidden=false;$("pf").dataset.go=go?1:"";sayC("Qui joue ?");$("pfl").firstChild?.focus()}
