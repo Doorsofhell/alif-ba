@@ -42,6 +42,7 @@ header .hv{font-size:12px;font-weight:700;opacity:.55;align-self:flex-end;margin
 .rb svg{width:34px;height:34px}
 .rb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .rb[disabled]{opacity:.3}
+.rb.nxl{background:var(--sky);box-shadow:0 5px 0 #1f64bd;color:#fff}.rb.nxl[hidden]{display:none}
 #big{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 16px 24px}
 #bl{width:min(72vw,340px);aspect-ratio:1;border-radius:44px;background:var(--c);color:#fff;box-shadow:0 10px 0 color-mix(in srgb,var(--c) 70%,#000);display:grid;place-items:center;position:relative}
 #bl b{font-size:min(46vw,220px);line-height:1;margin-top:-.15em;font-weight:800}
@@ -1392,7 +1393,7 @@ h2{letter-spacing:.01em}
     <div class="stars" id="vfsts"></div>
     <div class="row">
       <button class="rb" id="vfhm" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
-      <button class="rb again" id="vfag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="rb again" id="vfag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rb nxl" id="vfnx" aria-label="Niveau suivant" hidden><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </section>
@@ -1413,13 +1414,14 @@ h2{letter-spacing:.01em}
     <div class="stars" id="slsts"></div>
     <div class="row">
       <button class="rb" id="slhm" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button>
-      <button class="rb again" id="slag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="rb again" id="slag" aria-label="Rejouer"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rb nxl" id="slnx" aria-label="Niveau suivant" hidden><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </section>
 <script>
 {
 const VERSIONS=[
+ {v:"0.75",d:"16 décembre 2026",n:["À la fin d'une partie, un bouton « Niveau suivant » (flèche bleue) apparaît dans tous les jeux quand le niveau est réussi. Rejouer refait le même niveau."]},
  {v:"0.74",d:"16 décembre 2026",n:["Le jeu « Les chiffres » écrit maintenant 1 2 3 (chiffres arabes) par défaut. Les parents peuvent choisir les chiffres arabes orientaux ١ ٢ ٣ dans le Coin des parents, onglet Réglages, rubrique Chiffres."]},
  {v:"0.73",d:"16 décembre 2026",n:["Deux nouveaux jeux, dans l'onglet Monde : « Les chiffres » (٠ à ١٠٠, écouter, compter, associer chiffre et quantité) et « Le chameau dit » (les parties du corps, image, mot arabe, puis toucher la partie sur le bonhomme). 3 difficultés × 10 niveaux chacun, et ils sont aussi sur la carte de l'aventure.","Voix en synthèse arabe pour ces mots : à contrôler dans Parents > Vérifier les sons."]},
  {v:"0.72",d:"16 décembre 2026",n:["Correction : la touche retour du téléphone ne fait plus quitter l'appli, elle revient à l'écran précédent."]},
@@ -2298,7 +2300,7 @@ function lvTour(src,n){const cut=k=>Math.max(3,Math.round(src.length*LVK[k]/28))
 function lvDis(l,pool,k,sis){const d=[],all=shuf(pool).concat(shuf(order));
   if(sis)for(const o of all){if(d.length>=Math.min(2,k))break;if(o.id!==l.id&&fam(o.id)===fam(l.id)&&!d.includes(o))d.push(o)}
   for(const o of all){if(d.length>=k)break;if(o.id!==l.id&&fam(o.id)!==fam(l.id)&&!d.includes(o)&&!d.some(x=>fam(x.id)===fam(o.id)))d.push(o)}return d}
-let LVg=null,LVs=null;
+let LVg=null,LVs=null,LVg_end=null;
 /* progression d'un jeu pour une difficulté d (1-3) : o = niveaux ouverts, s = étoiles ; les jeux v0.16+ gardent leur propre stockage (adaptateurs pg/play) */
 function lvP(g,d){if(LVG[g].pg)return LVG[g].pg(d);const o=lvGet(g),u=lvOpenTo(o,d);return{o:Array.from({length:10},(_,k)=>k<u),s:o.s[d]}}
 const lvNext=(g,d)=>{const p=lvP(g,d);let n=0;for(let k=0;k<10;k++)if(p.o[k]){n=k+1;if(!p.s[k])break}return n};
@@ -2319,13 +2321,19 @@ $("lvp").onclick=()=>{const g=LVg,{d,n}=LVs;$("lv").hidden=true;LVg=null;LVG[g].
 $("lvf").onclick=()=>{const g=LVg;$("lv").hidden=true;LVg=null;LVG[g].free();helpFirst(g)};
 $("lvx").onclick=lvClose;$("lv").onclick=e=>{if(e.target.id==="lv")lvClose()};
 /* fin de partie : étoiles 3/2/1 à 90/70/60 % du premier coup, niveau réussi dès 60 %, le bouton Rejouer passe au niveau suivant */
-function lvEnd(g,first,box){const o=lvGet(g),c=lvCur(g),r=first/ROUNDS,st=r>=1?3:r>=.8?2:r>=.6?1:0,ok=st>0;
+/* bouton « Niveau suivant » (v0.75) : visible si réussi ; Rejouer rejoue alors le niveau qui vient d'être fini */
+function lvNxBtn(box,c,show,o){const row=box.querySelector(".row"),ag=row&&row.querySelector(".again");if(!ag)return;
+  let b=row.querySelector(".lvnx");if(!b){b=document.createElement("button");b.className="rb nxl lvnx";b.setAttribute("aria-label","Niveau suivant");b.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';ag.after(b);
+    b.onclick=()=>{box._rp=null;ag.click()};
+    box.addEventListener("click",e=>{if(box._rp&&e.target.closest(".again")&&!e.target.closest(".lvnx")){const r=box._rp,q=lvGet(r.g);q.d=r.d;q.n=r.n;store.set(lvKey(r.g),q)}},true)}
+  b.hidden=!show;box._rp=show?{g:LVg_end,d:c.d,n:c.n}:null;if(show)setTimeout(()=>b.focus(),50)}
+function lvEnd(g,first,box){LVg_end=g;const o=lvGet(g),c=lvCur(g),r=first/ROUNDS,st=r>=1?3:r>=.8?2:r>=.6?1:0,ok=st>0;
   o.s[c.d][c.n-1]=Math.max(o.s[c.d][c.n-1],st);let msg;
   if(ok&&c.n<10){o.d=c.d;o.n=c.n+1;msg=`Niveau ${c.n} réussi ! Le niveau ${c.n+1} t'attend.`}
   else if(ok&&c.d<3){o.d=c.d+1;o.n=lvOpenTo(o,o.d);msg=`Niveau 10 réussi ! À toi le niveau ${LVD[c.d].t} !`}
   else if(ok)msg="Tous les niveaux sont réussis, champion !";
   else{o.d=c.d;o.n=c.n;msg=`Encore un essai pour le niveau ${c.n} !`}
-  store.set(lvKey(g),o);let p=box.querySelector(".lvm");if(!p){p=document.createElement("p");p.className="lvm";p.dir="ltr";box.querySelector(".stars").after(p)}p.innerHTML=(CAMON()?`<span class="cam" role="img" aria-label="Le chameau">${CAMS}</span>`:"")+`<span>${esc(msg)}</span>`;p.classList.toggle("cm",CAMON());camSay(msg);return ok}
+  store.set(lvKey(g),o);lvNxBtn(box,c,ok&&(c.n<10||c.d<3),o);let p=box.querySelector(".lvm");if(!p){p=document.createElement("p");p.className="lvm";p.dir="ltr";box.querySelector(".stars").after(p)}p.innerHTML=(CAMON()?`<span class="cam" role="img" aria-label="Le chameau">${CAMS}</span>`:"")+`<span>${esc(msg)}</span>`;p.classList.toggle("cm",CAMON());camSay(msg);return ok}
 /* jeu Vrai ou faux (v0.14) : une lettre (ou syllabe) est montrée, la voix dit un son ; même son ? vrai / faux */
 let VF=null;
 const vfSrc=o=>o.v?o.l.audio.syllabes[o.v.k]:o.l.audio&&o.l.audio.lettre,vfTxt=o=>o.v?o.l.lettre+o.v.m:NOMS_AR[o.l.id-1],vfK=o=>o.v?"S"+o.l.id+o.v.k:"L"+o.l.id;
@@ -2384,14 +2392,14 @@ function vfEnd(){
   $("vfsts").innerHTML=Array.from({length:VF.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
   const vb=store.get("vf_best."+(PID||"-"),{}),vk=(VF.d+1)+"-"+VF.n,vr=VF.first/VF.t.length;vb[vk]=Math.max(vb[vk]||0,vr>=1?3:vr>=.8?2:vr>=.6?1:0);store.set("vf_best."+(PID||"-"),vb);
   const ok=VF.first>=6,nv=vfNv();if(ok&&nv[VF.d]===VF.n){nv[VF.d]=VF.n+1;store.set("vf_nv."+(PID||"-"),nv)}
-  $("vfeh").textContent=ok?"Bravo !":"Encore un essai !";
+  $("vfeh").textContent=ok?"Bravo !":"Encore un essai !";VF.nx=ok&&(VF.n<10||VF.d<2)?(VF.n<10?[VF.d,VF.n+1]:[VF.d+1,nv[VF.d+1]]):null;$("vfnx").hidden=!VF.nx;
   $("vfel").textContent=VFD[VF.d].n+" · niveau "+VF.n+(ok?(VF.n<10?" réussi ! Le niveau "+(VF.n+1)+" t'attend.":" : tu as tout fini !"):" : il faut 6 bonnes réponses.");
   sayC($("vfeh").textContent+" "+$("vfel").textContent);
-  chime();confetti($("vfe"));$("vfag").focus();
+  chime();confetti($("vfe"));($("vfnx").hidden?$("vfag"):$("vfnx")).focus();
 }
 function vfClose(){if(ST)setTimeout(stQuit);$("vf").hidden=true;refresh();VF=null;vxStop();$("vrai").focus()}
 $("vfv").onclick=()=>vfPick(true);$("vff").onclick=()=>vfPick(false);$("vfsp").onclick=()=>VF&&!VF.busy&&vfSay();$("vfc").onclick=$("vfsp").onclick;
-$("vrai").onclick=()=>lvOpen("vf");$("vfag").onclick=()=>VF&&VF.d!=null?vfStart(VF.d):lvOpen("vf");$("vfcl").onclick=vfClose;$("vfhm").onclick=vfClose;
+$("vrai").onclick=()=>lvOpen("vf");$("vfag").onclick=()=>VF&&VF.d!=null?vfStart(VF.d,VF.n):lvOpen("vf");$("vfnx").onclick=()=>VF&&VF.nx&&vfStart(VF.nx[0],VF.nx[1]);$("vfcl").onclick=vfClose;$("vfhm").onclick=vfClose;
 /* jeu Sons longs (v0.39) : voyelles longues, tanwin, hamza, ة ; sons en SYNTHÈSE (à contrôler : Parents > Vérifier les sons > À contrôler) ; 3 difficultés × 10 niveaux */
 const SLD=[{n:"Facile",c:"#20b486"},{n:"Moyen",c:"#2f8cff"},{n:"Difficile",c:"#8a5cf6"}],SLR=8,SLP="بملنتكدرسفقحجع";
 const SLL={a:["َ","ا","le a est long : on le tient plus longtemps."],i:["ِ","ي","le i est long : on le tient plus longtemps."],u:["ُ","و","le ou est long : on le tient plus longtemps."]};
@@ -2437,11 +2445,11 @@ function slEnd(){
   $("slsts").innerHTML=Array.from({length:SL.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
   const bk=slBk(),b=store.get(bk,{}),k=(SL.d+1)+"-"+SL.n,r=SL.first/SL.t.length;b[k]=Math.max(b[k]||0,r>=1?3:r>=.8?2:r>=.6?1:0);store.set(bk,b);
   const ok=SL.first>=6,nv=slNv();if(ok&&nv[SL.d]===SL.n){nv[SL.d]=SL.n+1;store.set("sl_nv."+(PID||"-"),nv)}
-  $("sleh").textContent=ok?"Bravo !":"Encore un essai !";
+  $("sleh").textContent=ok?"Bravo !":"Encore un essai !";SL.nx=ok&&(SL.n<10||SL.d<2)?(SL.n<10?[SL.d,SL.n+1]:[SL.d+1,nv[SL.d+1]]):null;$("slnx").hidden=!SL.nx;
   $("slel").textContent=SLD[SL.d].n+" · niveau "+SL.n+(ok?(SL.n<10?" réussi ! Le niveau "+(SL.n+1)+" t'attend.":" : tu as tout fini !"):" : il faut 6 bonnes réponses du premier coup.");
-  sayC($("sleh").textContent+" "+$("slel").textContent);chime();confetti($("sle"));$("slag").focus()}
+  sayC($("sleh").textContent+" "+$("slel").textContent);chime();confetti($("sle"));($("slnx").hidden?$("slag"):$("slnx")).focus()}
 function slClose(){$("sl").hidden=true;refresh();SL=null;vxStop();$("slt").focus()}
-$("slsp").onclick=slSay;$("slt").onclick=()=>lvOpen("sl");$("slcl").onclick=slClose;$("slhm").onclick=slClose;$("slag").onclick=()=>SL?lvOpen("sl",SL.d+1):lvOpen("sl");
+$("slsp").onclick=slSay;$("slt").onclick=()=>lvOpen("sl");$("slcl").onclick=slClose;$("slhm").onclick=slClose;$("slag").onclick=()=>SL?slStart(SL.d,SL.n):lvOpen("sl");$("slnx").onclick=()=>SL&&SL.nx&&slStart(SL.nx[0],SL.nx[1]);
 LVG.sl={t:"Sons longs",ic:"slt",pg:d=>slMenuProg(d-1),play:(d,n)=>slStart(d-1,n)};
 /* aide des jeux : icône « ? », fenêtre avec consigne lue et écrite ; ouverte seule au premier lancement */
 const HELP={
