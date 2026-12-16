@@ -1421,6 +1421,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.78",d:"16 décembre 2026",n:["Moins de répétitions dans tous les jeux : on ne retrouve plus deux fois de suite la même lettre, le même mot ou la même question, les répétitions sont réparties, et une nouvelle partie ne commence plus par le même élément que la précédente."]},
  {v:"0.77",d:"16 décembre 2026",n:["Correction : la touche retour du téléphone ne quitte plus jamais l'appli, même après beaucoup d'appuis."]},
  {v:"0.76",d:"16 décembre 2026",n:["Le jeu « Le chameau dit » s'appelle maintenant « Le renard dit »."]},
  {v:"0.75",d:"16 décembre 2026",n:["À la fin d'une partie, un bouton « Niveau suivant » (flèche bleue) apparaît dans tous les jeux quand le niveau est réussi. Rejouer refait le même niveau."]},
@@ -1639,6 +1640,17 @@ $("nv").onclick=e=>{if(e.target.id==="nv")$("nvc").click()};
 const FAM=[[2,3,4,25,28],[5,6,7],[8,9],[10,11],[12,13],[14,15],[16,17],[18,19],[20,21]];
 const fam=id=>{const f=FAM.findIndex(f=>f.includes(id));return f<0?"x"+id:f};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* v0.78 anti-répétition : jamais deux fois de suite le même élément, répétitions réparties, début différent du jeu précédent */
+const kk=o=>o==null||typeof o!=="object"?o:o.id!=null?o.id:o.l?kk(o.l):o.m?o.m.arabe:o.v!=null?o.v:o.k!=null?o.k:o.t!=null?o.t:o.odd!=null?o.odd:o.seq?o.seq.join():o.c?o.c.join():JSON.stringify(o),LASTF={};
+function dedup(t,mem){t=t.slice();const n=t.length;
+ for(let i=1;i<n;i++)if(kk(t[i])===kk(t[i-1])){let j=i+1;while(j<n&&kk(t[j])===kk(t[i-1]))j++;
+  if(j<n)[t[i],t[j]]=[t[j],t[i]];else for(let m=0;m<i-1;m++)if(kk(t[m])!==kk(t[i])&&(!m||kk(t[m-1])!==kk(t[i]))&&kk(t[m+1])!==kk(t[i])){[t[i],t[m]]=[t[m],t[i]];break}}
+ if(n>1){const k0=kk(t[0]);if(mem&&LASTF[mem]!==undefined&&k0===LASTF[mem]){const j=t.findIndex(x=>kk(x)!==k0);if(j>0){const u=t.slice();[u[0],u[j]]=[u[j],u[0]];if(!u.some((x,i)=>i&&kk(x)===kk(u[i-1])))t=u}}if(mem)LASTF[mem]=kk(t[0])}
+ return t}
+function rep(p,n,mem){let t=shuf(p);while(t.length<n){const q=shuf(p);if(p.length>1&&kk(q[0])===kk(t[t.length-1]))q.push(q.shift());t=t.concat(q)}return dedup(t.slice(0,n),mem||"g")}
+function mixT(pool,nw){const t=shuf(nw.length?nw:pool).slice(0,ROUNDS/2);for(const x of shuf(pool.filter(x=>!t.includes(x)))){if(t.length>=ROUNDS)break;t.push(x)}
+ while(t.length<ROUNDS){const q=shuf(pool);if(pool.length>1&&kk(q[0])===kk(t[t.length-1]))q.push(q.shift());t.push(...q)}return dedup(t.slice(0,ROUNDS),"lv")}
+
 let ROUNDS=10;
 let G=null,actx=null;
 function chime(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[523,659,784,1047].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.08);g.gain.linearRampToValueAtTime(.18,t+i*.08+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.08+.35);o.connect(g).connect(actx.destination);o.start(t+i*.08);o.stop(t+i*.08+.4)})}catch(e){}}
@@ -1658,7 +1670,7 @@ function flyStar(el,tgt="gst"){
 }
 function pool(){if(ST)return ST.L;const n2=store.get("jeu_niveau",1)>=2;return order.filter(l=>l.niveau===1||n2)}
 function gStart(){
-  const cf=ST?null:lvCur("gm"),tr=cf&&lvTour(order,cf.n),p=pool();let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
+  const cf=ST?null:lvCur("gm"),tr=cf&&lvTour(order,cf.n),p=pool();let t=rep(p,ROUNDS);
   G={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:tr&&tr.pool,i:0,stars:0,first:0,miss:false,busy:false};
   $("gm").hidden=false;$("gend").hidden=true;$("gbody").hidden=false;$("gbody2").style.display="none";gRound();
 }
@@ -1699,7 +1711,7 @@ const VOY=[{k:"a",m:"\u064E",c:"#ff5b4d"},{k:"i",m:"\u0650",c:"#2f8cff"},{k:"ou"
 let B=null;
 function bStart(){
   const cf=ST?null:lvCur("bm"),tr=cf&&lvTour(order.filter(l=>l.id!==1&&l.audio.syllabes),cf.n),p=ST?ST.L:tr.pool;
-  const nv=cf&&cf.d>1?4:3;let t=tr?tr.t:shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
+  const nv=cf&&cf.d>1?4:3;let t=tr?tr.t:rep(p,ROUNDS);
   const VS=ST&&ST.vs?VOY.filter(v=>ST.vs.includes(v.k)):null;
   B={ml:!!ST&&!VS,VS,t:t.slice(0,ROUNDS).map(l=>({l,v:VS?VS[Math.random()*VS.length|0]:ST?VOY[0]:VOY[Math.random()*nv|0]})),nv,mx:!!cf&&cf.d===3,pool:p,i:0,stars:0,first:0,miss:false,busy:false};
   $("bm").hidden=false;$("gend2").hidden=true;bRound();
@@ -1757,7 +1769,7 @@ function cCfg(d,n){
 let C=null;
 function cStart(){
   const L=ST?null:lvCur("cm"),k=ST?cOld(ST.nv):cCfg(L.d,L.n);
-  const pool=ST?ST.W:k.p;let t=shuf(pool);while(t.length<ROUNDS)t=t.concat(shuf(pool));
+  const pool=ST?ST.W:k.p;let t=rep(pool,ROUNDS);
   C={k,L,t:t.slice(0,ROUNDS),i:0,stars:0,first:0,miss:false,busy:false,need:0,ph:0};
   $("cm").hidden=false;$("cend").hidden=true;$("cbd").hidden=false;$("cbd").style.display="";cRound();
 }
@@ -1832,7 +1844,7 @@ let A=null;
 const flower=(o,k)=>`<button class="fl" data-id="${o.id}" style="--c:${PET[k%4]};--d:${(5.5+k*.7)/(A.nv>3?1.6:1)/(A.cf&&A.cf.d===3?1.3:1)}s;--dl:-${k*1.9}s" aria-label="Fleur ${k+1}"><svg viewBox="0 0 200 330"><path d="M100 320V150" stroke="#20b486" stroke-width="10"/><path d="M100 250q-40-10-50-40q40 0 50 30M100 270q40-10 50-40q-40 0-50 30" fill="#20b486"/><g class="hd">${[0,60,120,180,240,300].map(a=>`<ellipse class="pt" cx="100" cy="40" rx="34" ry="46" transform="rotate(${a} 100 100)"/>`).join("")}<circle cx="100" cy="100" r="68" fill="#fff6d6"/><text x="100" y="92" lang="ar">${esc(o.lettre)}</text><g class="fc"><circle cx="78" cy="132" r="5" fill="#2a1f3d"/><circle cx="122" cy="132" r="5" fill="#2a1f3d"/><path d="M86 144q14 12 28 0" stroke="#2a1f3d" stroke-width="4" fill="none" stroke-linecap="round"/></g></g><path d="M58 300h84l-10 30H68z" fill="#d9714a"/></svg></button>`;
 function aStart(){
   const cf=ST?null:lvCur("am"),tr=cf&&lvTour(order,cf.n),p=ST?ST.L:tr.pool;
-  let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
+  let t=rep(p,ROUNDS);
   A={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:p,nv:ST?Math.min(3,ST.L.length):cf.d>1?4:3,i:0,stars:0,first:0,run:0,miss:false,busy:false};
   $("am").hidden=false;$("gend4").hidden=true;aRound();
 }
@@ -1902,7 +1914,7 @@ $("tdf").onclick=e=>{const b=e.target.closest(".tdf");if(!b)return;const d=+b.da
 $("tln").onclick=e=>{const b=e.target.closest(".tln");if(b)tStart(+$("tlv").dataset.d,+b.dataset.n)};
 function tStart(d,n){
   if(d==null){d=T.d;n=T.n}const q=tPar(d,n);
-  let t=shuf(q.p);while(t.length<ROUNDS)t=t.concat(shuf(q.p));
+  let t=rep(q.p,ROUNDS);
   T={t:t.slice(0,ROUNDS),d,n,nv:q.nv,sp:q.sp,sis:q.sis,p:q.p,i:0,stars:0,first:0,miss:false,busy:false};
   $("tbas").querySelector(".fox").innerHTML=FOXS;
   $("fq").hidden=false;$("tbend").hidden=true;$("tlv").hidden=true;tRound();
@@ -1952,7 +1964,7 @@ let Z=null,ZCOL=store.get("trace_col","#ff7a3d");const ZPC=["#ff7a3d","#2f8cff",
 const ZW=4,ZPAR=[{cov:.92,out:.2},{cov:.92,out:.2},{cov:.9,out:.22}];
 const zProg=()=>store.get("trace_prog",[1,0,0]),zBest=()=>store.get("trace_best",{});
 function zPar(d,n){const p=d===0?order.slice(0,4+2*n):d===1?order.slice(0,Math.min(28,10+2*n)):order;return{p,hide:d===2?(n>=5?0:.2):d===1?.35:1,br:[.1,.095,.09][d]}}
-function zStart(d,n){if(d==null){d=Z.d;n=Z.n}const q=zPar(d,n);let t=shuf(q.p);while(t.length<ZW)t=t.concat(shuf(q.p));
+function zStart(d,n){if(d==null){d=Z.d;n=Z.n}const q=zPar(d,n);let t=rep(q.p,ZW);
   const vp=d===0?(n<=3?VOY.slice(0,1):VOY.slice(0,3)):VOY;Z={vs:Array.from({length:ZW},()=>vp[Math.random()*vp.length|0]),t:t.slice(0,ZW),d,n,q,i:0,first:0,miss:false,busy:false,st:0};$("zend").hidden=true;$("zt").hidden=false;zRound()}
 function zSize(){const r=$("zcv").getBoundingClientRect(),w=Math.max(120,Math.round(r.width)),dp=Math.min(2,devicePixelRatio||1);return{w,px:Math.round(w*dp)}}
 const zTx=l=>l.lettre+(Z&&Z.v?Z.v.m:"");
@@ -2021,7 +2033,7 @@ function vTray(n,plain){$("vtr").innerHTML=VOY.slice(0,n).map(v=>`<button class=
 function vOpen(){VM={libre:true,i:0,p:vPool(),l:null,v:null,tried:new Set};$("vm").hidden=false;$("gend3").hidden=true;vLibre()}
 function vLibre(){VM.libre=true;$("vm").classList.add("libre");vTray(4);vLet(0)}
 function vLet(d){VM.i=(VM.i+d+VM.p.length)%VM.p.length;VM.l=VM.p[VM.i];VM.tried=new Set;vDraw(null);vHop();play(VM.l.audio.lettre,NOMS_AR[VM.l.id-1])}
-function vDefi(){const cf=ST?null:lvCur("vm"),nv=ST?ST.nv:cf.d>1?4:3,tr=cf&&lvTour(VM.p,cf.n);let t=tr?tr.t:shuf(VM.p);while(t.length<ROUNDS)t=t.concat(shuf(VM.p));
+function vDefi(){const cf=ST?null:lvCur("vm"),nv=ST?ST.nv:cf.d>1?4:3,tr=cf&&lvTour(VM.p,cf.n);let t=tr?tr.t:rep(VM.p,ROUNDS);
   Object.assign(VM,{libre:false,cf,t:t.slice(0,ROUNDS).map(l=>({l,v:VOY[Math.random()*nv|0]})),nv,r:0,stars:0,first:0,streak:0,miss:false,busy:false});
   $("vm").classList.remove("libre");$("gend3").hidden=true;vTray(nv,cf&&cf.d===3);vRound()}
 function vRound(){const q=VM.t[VM.r];VM.l=q.l;VM.miss=false;VM.busy=false;vDraw(null);
@@ -2057,7 +2069,7 @@ const MPOS={l:{W:1000,H:620,s:[500,580],3:[[170,260],[500,200],[830,260]],4:[[13
 const HCOL=["#ff6b5b","#2f8cff","#8a5cf6","#ff4f9a"];
 const KID='<g class="k1"><rect x="-9" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g><g class="k2"><rect x="2" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g><rect x="-15" y="-56" width="30" height="38" rx="12" fill="#ffc23a"/><circle cy="-74" r="18" fill="#f2c29b"/><path d="M-18 -78a18 18 0 0136 0z" fill="#20b486"/><circle cx="-6" cy="-72" r="2.6" fill="#2a1f3d"/><circle cx="6" cy="-72" r="2.6" fill="#2a1f3d"/><path d="M-6 -64q6 5 12 0" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/>';
 function mStart(){
-  const cf=ST?null:lvCur("mm"),tr=cf&&lvTour(order,cf.n),p=ST?ST.L:tr.pool;let t=shuf(p);while(t.length<ROUNDS)t=t.concat(shuf(p));
+  const cf=ST?null:lvCur("mm"),tr=cf&&lvTour(order,cf.n),p=ST?ST.L:tr.pool;let t=rep(p,ROUNDS);
   M={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:p,n:ST?Math.min(4,ST.L.length):cf.d>1?4:3,n2:store.get("maisons_niveau",1)>=2,i:0,stars:0,first:0,miss:false,busy:false,c:[],no:new Set()};
   $("mm").hidden=false;$("mend").hidden=true;mRound();
 }
@@ -2239,7 +2251,7 @@ function kLv(){const pg=kPg();$("klv").hidden=false;$("kpr").innerHTML="";$("kst
 $("kdf").addEventListener("click",e=>{const b=e.target.closest(".kdf");if(b&&!b.disabled){KD=+b.dataset.d;kLv()}});
 $("kgr").addEventListener("click",e=>{const b=e.target.closest(".kn");if(b&&!b.disabled)kStart(+b.dataset.n)});
 function kStart(n){
-  const c=kCfg(n),fs=KFAM.slice(0,c.fc);let p=fs.flat();if(c.d===2)p=p.concat(["ن","ي"]);let t=shuf(p);while(t.length<c.rounds)t=t.concat(shuf(p));
+  const c=kCfg(n),fs=KFAM.slice(0,c.fc);let p=fs.flat();if(c.d===2)p=p.concat(["ن","ي"]);let t=rep(p,c.rounds);
   K={n,c,t:t.slice(0,c.rounds).map(x=>({x,f:x==="ن"||x==="ي"?["d","m"][Math.random()*2|0]:c.forms[Math.random()*c.forms.length|0]})),i:0,stars:0,first:0,miss:false,busy:false};
   $("pc").hidden=false;$("klv").hidden=true;$("kend").hidden=true;kRound();
 }
@@ -2295,9 +2307,7 @@ function lvGet(g){const o=store.get(lvKey(g),null)||{};o.d=o.d||1;o.n=o.n||1;o.s
 const lvOpenTo=(o,d)=>{const i=o.s[d].indexOf(0);return i<0?10:i+1};
 function lvCur(g){const o=lvGet(g);return{d:o.d,n:Math.min(o.n,lvOpenTo(o,o.d))}}
 /* tirage : la moitié des manches sur les lettres nouvelles du niveau, le reste en révision */
-function lvTour(src,n){const cut=k=>Math.max(3,Math.round(src.length*LVK[k]/28)),pool=src.slice(0,cut(n-1)),nw=n>1?src.slice(cut(n-2),cut(n-1)):pool;
-  let a=shuf(nw),b=shuf(pool);while(a.length<ROUNDS/2)a=a.concat(shuf(nw));while(b.length<ROUNDS)b=b.concat(shuf(pool));
-  const t=a.slice(0,ROUNDS/2);for(const x of b){if(t.length>=ROUNDS)break;t.push(x)}return{t:shuf(t),pool}}
+function lvTour(src,n){const cut=k=>Math.max(3,Math.round(src.length*LVK[k]/28)),pool=src.slice(0,cut(n-1)),nw=n>1?src.slice(cut(n-2),cut(n-1)):pool;return{t:mixT(pool,nw),pool}}
 /* intrus : formes différentes (facile, moyen) ; au niveau difficile, d'abord une lettre sœur (ب ت ث…) */
 function lvDis(l,pool,k,sis){const d=[],all=shuf(pool).concat(shuf(order));
   if(sis)for(const o of all){if(d.length>=Math.min(2,k))break;if(o.id!==l.id&&fam(o.id)===fam(l.id)&&!d.includes(o))d.push(o)}
@@ -2359,7 +2369,7 @@ function vfStart(dd,nn){
   const d=ST?null:dd,n=ST?0:Math.min(nn||vfNv()[d],10),lv=ST?{p:ST.L,vs:ST.vs?VOY.filter(v=>ST.vs.includes(v.k)):null,sis:.6}:vfLv(d,n),R=ST?ROUNDS:VFR;
   const KO=store.get("sons_ko",[]),sy=!!lv.vs,VS=lv.vs||[];
   const p=lv.p,okv=l=>VS.filter(v=>!KO.includes(l.id+v.k));
-  let t=shuf(p);while(t.length<R)t=t.concat(shuf(p));
+  let t=rep(p,R);
   const tr=shuf(Array.from({length:R},(_,k)=>k%2===0));
   VF={d,n,sy,i:0,stars:0,first:0,busy:false,t:t.slice(0,R).map((l,k)=>{
     const vv=sy?okv(l):[],v=sy?vv[Math.random()*vv.length|0]||VS[0]:null,s={l,v};
@@ -2488,7 +2498,7 @@ for(const g in XS){const s=document.createElement("section");s.className="ov xg"
 const xLet=id=>byId[id],xHear=(o,b)=>{play(o.audio&&o.audio.lettre,NOMS_AR[o.id-1]);b&&bump(b)};
 function xStart(g){const cf=lvCur(g),{d,n}=cf,tr=lvTour(order,n);
  X={g,d,n,i:0,stars:0,first:0,miss:false,busy:false,tok:0,t:g==="xp"?tr.t.map(l=>({l,c:shuf([l,...lvDis(l,tr.pool,[3,4,5][d-1]-1,d===3)])})):g==="xt"?xtBuild(d,n):g==="xc"?xcBuild(d,n):g==="xr"?xrBuild(d,n):g==="xl"?xlBuild(d,n):g==="xn"?xnBuild(d,n):g==="xq"?xqBuild(d,n):xmBuild(d,n)};
- const s=xS();s.hidden=false;s.querySelector(".xe").hidden=true;s.querySelector(".xz").hidden=false;xRound()}
+ if(g!=="xl")X.t=dedup(X.t,"x"+g); const s=xS();s.hidden=false;s.querySelector(".xe").hidden=true;s.querySelector(".xz").hidden=false;xRound()}
 function xRound(){const s=xS(),r=X.t[X.i];X.miss=false;X.busy=false;X.tok++;s.querySelector(".xm").textContent="";
  s.querySelector(".xpr").innerHTML=X.t.map((_,k)=>`<i class="${k<X.i?"ok":k===X.i?"now":""}"></i>`).join("");
  s.querySelector(".xst").innerHTML=STAR+X.stars;XR[X.g].draw(r,s);const i=X.i;setTimeout(()=>X&&X.i===i&&!s.hidden&&XR[X.g].say(r,1),300)}
@@ -2505,7 +2515,7 @@ function xClose(){if(!X)return;const g=X.g;X=null;$(g).hidden=true;vxStop();refr
 const XP=["début","milieu","fin"];
 function xtWords(n){const w=MOTS.filter(m=>m.b.length>=3&&m.b.length<=5).map(m=>({m,k:Math.max(...[...m.b].map(c=>order.indexOf(byCh[c])))}));w.sort((a,b)=>a.k-b.k||a.m.b.length-b.m.b.length);return w.slice(0,Math.max(6,Math.round(w.length*n/10))).map(x=>x.m)}
 function xtBuild(d,n){
- if(d>1){const ws=xtWords(n),out=[];let t=shuf(ws);while(t.length<ROUNDS)t=t.concat(shuf(ws));
+ if(d>1){const ws=xtWords(n),out=[];let t=rep(ws,ROUNDS);
   for(const m of t.slice(0,ROUNDS)){const L=[...m.b].map(c=>byCh[c]),la=L.length-1;let ix,p;
    if(d===2){p=Math.random()*3|0;if(p===1&&L.length!==3)p=Math.random()<.5?0:2;ix=p===0?0:p===1?1:la}
    else{ix=Math.random()*L.length|0;p=ix===0?0:ix===la?2:1}
@@ -2598,7 +2608,7 @@ XR.xl={draw(r,s){const m=r.m,cl=byId[m.s+r.k];s.querySelector(".xqc").innerHTML=
   say(r){xHear(byId[r.m.s+r.k],xS().querySelector(".xsp"))},
   pick(b,r){const m=r.m,c=+b.dataset.c,ok=c===m.path[r.k+1],o=byId[m.lt[c]];xHear(o);xAns(b,ok,m.s+r.k+1,o.id,"");if(ok)xlRender(r,r.k+1)}};
 /* v0.43 : Mot mystère (xm) — lettres manquantes à choisir ; Difficile = 2 lettres, sans image */
-function xmBuild(d,n){const ws=xtWords(n),out=[];let t=shuf(ws);while(t.length<ROUNDS)t=t.concat(shuf(ws));
+function xmBuild(d,n){const ws=xtWords(n),out=[];let t=rep(ws,ROUNDS);
  for(const m of t.slice(0,ROUNDS)){const L=[...m.b].map(c=>byCh[c]),nh=d===3&&L.length>=4?2:1,h=shuf(L.map((_,i)=>i)).slice(0,nh).sort((a,b)=>a-b);out.push({m,L,h,s:0})}return out}
 function xmCur(r){return r.L[r.h[r.s]]}
 function xmCh(r){const l=xmCur(r),pool=order.filter(o=>!r.L.some((x,i)=>x.id===o.id&&!r.h.includes(i)||false)||o.id===l.id);return shuf([l,...lvDis(l,pool,[2,3,4][X.d-1],X.d>1)])}
@@ -2625,7 +2635,7 @@ const TB=[["رَأْس","la tête",'<circle cx="24" cy="25" r="16" fill="#ffd9b5
 ["سِنّ","la dent",'<path d="M12 10c4-4 10-2 12-1 2-1 8-3 12 1 4 5 0 14-2 22-1 6-3 10-6 10s-3-8-4-11c-1 3-1 11-4 11s-5-4-6-10c-2-8-6-17-2-22z" fill="#fff"/>']];
 const tbS=k=>`<svg viewBox="0 0 48 48" stroke="#2a1f3d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${TB[k][2]}</svg>`;
 const tbSay=k=>play(null,TB[k][0]);
-function thTour(pool,pv){let nw=pool.filter(v=>!pv.includes(v));if(!nw.length)nw=pool;let a=shuf(nw);while(a.length<ROUNDS/2)a=a.concat(shuf(nw));let b=shuf(pool);while(b.length<ROUNDS)b=b.concat(shuf(pool));const t=a.slice(0,ROUNDS/2);for(const v of b){if(t.length>=ROUNDS)break;t.push(v)}return shuf(t)}
+function thTour(pool,pv){return mixT(pool,pool.filter(v=>!pv.includes(v)))}
 function xnBuild(d,n){const pool=NPL(n),k=n<4?3:4;return thTour(pool,n>1?NPL(n-1):[]).map(v=>{let o;
  if(d===3){const c=shuf([v-1,v+1,v-2,v+2,v-10,v+10,v*2,v+5].filter((x,i,a)=>x>=0&&x<=100&&x!==v&&a.indexOf(x)===i));o=c.slice(0,k-1)}
  else{const c=shuf(pool.filter(x=>x!==v));o=(d===2?c.sort((a,b)=>Math.abs(a-v)-Math.abs(b-v)).slice(0,6):c);o=shuf(o).slice(0,k-1)}
