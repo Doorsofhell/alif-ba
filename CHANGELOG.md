@@ -1,6 +1,9 @@
 # Nouveautés
 
 ## v0.88 — 16 décembre 2026
+- Barre du renard dans les jeux et pages : masquée au départ, se déploie au toucher du renard (animation), se referme après un choix.
+
+## v0.88 — 16 décembre 2026
 - Jeux libres : finir un niveau ouvre toujours le suivant ; étoiles 1/2/3 selon le premier coup.
 
 ## v0.87 — 16 décembre 2026
