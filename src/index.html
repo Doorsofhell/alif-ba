@@ -1033,11 +1033,11 @@ body.mas-ov #hsay{display:none}
 .hc{position:relative;border-radius:22px;background:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:4px}
 .hc .hci{font-size:clamp(28px,6.2dvh,46px);line-height:1.2}.hc b{font-size:clamp(16px,4.6vw,22px);line-height:1.7;background:#fff;color:#2a1f3d;border-radius:14px;padding:0 10px}
 .hck{position:absolute;top:4px;left:8px;font-style:normal;background:#fff;color:#20b486;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:900}
-.hln{display:flex;justify-content:center;align-items:center;gap:16px;padding:6px 0}.hln button{min-width:64px;min-height:56px;font-size:30px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}.hln button:disabled{opacity:.35}
+.hln{display:flex;justify-content:center;align-items:center;gap:16px;padding:6px 0}.hln button{color:#2a1f3d;min-width:64px;min-height:56px;font-size:30px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}.hln button:disabled{opacity:.35}
 #hr .hrb{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 12px;width:100%;max-width:760px;margin:0 auto}
-.hrw{display:flex;align-items:center;gap:10px;direction:rtl;border-radius:18px;padding:2px 6px}.hrw.now{background:#fff3c4}
+.hrw{display:flex;align-items:center;gap:10px;direction:rtl;border-radius:18px;padding:2px 6px}.hrw.now{background:light-dark(#fff3c4,#5a4a1a);color:var(--ink)}
 .hem{flex:0 0 auto;width:56px;height:56px;font-size:32px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-.hs{margin:0;font-size:clamp(20px,5.4vw,28px);line-height:1.8;font-weight:700}.hw{border-radius:8px;padding:0 2px;cursor:pointer}.hw.on{background:#ffe9a8}
+.hs{margin:0;font-size:clamp(20px,5.4vw,28px);line-height:1.8;font-weight:700}.hw{border-radius:8px;padding:0 2px;cursor:pointer}.hw.on{background:light-dark(#ffe9a8,#6b5620);color:var(--ink)}
 #hr .hra{display:flex;gap:12px;align-items:center;justify-content:center;padding:6px 12px}
 .hch{position:absolute;inset:0;background:var(--bg,#fff6e4);display:flex;flex-direction:column;align-items:center;gap:10px;padding:64px 12px 110px;z-index:3;overflow:hidden}
 .hch[hidden]{display:none}.hcx{position:absolute;top:10px;left:10px}.hco{display:flex;flex-direction:column;gap:10px;align-items:center}.hre{margin:0;min-height:2.4em;font-size:clamp(20px,5.4vw,26px);line-height:1.8;font-weight:700;text-align:center}
@@ -1478,6 +1478,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"0.101",d:"16 décembre 2026",n:["Histoires : la phrase en cours de lecture reste lisible en mode sombre (le surlignage ne cache plus les lettres), flèches de la bibliothèque visibles."]},
  {v:"0.100",d:"16 décembre 2026",n:["Barre du renard : plus aucune icône en double (une seule maison, jamais deux fois la même icône ni le même nom), vérifié sur tous les jeux et pages."]},
  {v:"0.99",d:"16 décembre 2026",n:["Logo et icônes transparents : ils s'adaptent au mode clair et au mode sombre. « Alif Ba » est collé aux tuiles."]},
  {v:"0.98",d:"16 décembre 2026",n:["Page Jeux allégée : une seule pastille avec la catégorie (Lettres ▾) ; au toucher, un panneau de grandes cartes pour changer de catégorie ; on peut toujours glisser. Titre et bouton son du haut retirés."]},
