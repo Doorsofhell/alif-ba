@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.35 — 16 décembre 2026
+- Page Jeux : glisser en boucle entre les catégories (Histoires → Lettres et Lettres → Histoires).
+
 ## v1.34 — 16 décembre 2026
 - Dernières images redessinées (47 mots-images, tools/objets2.py).
 
