@@ -1,6 +1,6 @@
 # État de reprise
 
-v1.1 (16/12) : jeu xu Phrases d'usage (tuile xub, onglet Histoires ; PU 55 phrases, PUN pools par niveau, scènes SVG puS = personnages FM + bulle emoji ; 3 × 10 niveaux via #lv, hors carte AVG0). Testé Playwright 3 tailles + partie complète 390 px ; voix = synthèse, arabe à relire par Youssef ; emojis selon la police du système.
+v1.2 (16/12) : jeu xu Phrases d'usage (tuile xub, onglet Histoires ; PU 55 phrases, PUN pools par niveau, scènes SVG puS = personnages FM + bulle emoji ; 3 × 10 niveaux via #lv, hors carte AVG0). Testé Playwright 3 tailles + partie complète 390 px ; voix = synthèse, arabe à relire par Youssef ; emojis selon la police du système.
 
 v0.92 (16/12, PR parcours boss) : monde suivant = tous niveaux ≥1 étoile + boss « Le coffre du gardien » vaincu (bsStart/bsMake, #bs, clé alifba.boss.<profil>.<monde>, 5 serrures, énigmes l/f/w/c/s/k variées, choix 3→4→5 selon difficulté, décor du monde) ; satellite bonus (noeud k:"s" après le coffre, BONL, ouvert si tout ≤ monde a 3 étoiles + boss). Testé Playwright 390/844x390/1000 (boss complet), carte vérifiée ; pas d'appareil réel. Reste : satellites = jeux déjà existants (aucun jeu hors niveaux), à valider ; « Niveau suivant » libre = PR 101.
 v0.91 (16/12) : jeu xh Histoires (20 histoires HIST, {n} = prénom du profil, texte sans accord de genre) ; onglet Histoires, AVG0 = 25 jeux. Pages lues par voix() automatiquement (exception aux consignes : c'est le contenu). Testé Playwright 3 tailles, parties complètes 390 px ; texte à relire par Youssef.
