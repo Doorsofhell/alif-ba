@@ -367,3 +367,6 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.74 — Option chiffres (16/12/2026)
 - [ ] Coin des parents > Réglages > Chiffres : « Chiffres arabes : 1 2 3 » (défaut) ou « Chiffres arabes orientaux : ١ ٢ ٣ » ; le choix change l'affichage dans Les chiffres (cartes, grand chiffre, message) sans défilement.
+
+## v0.76 — Renommage (16/12/2026)
+- [ ] Le jeu du corps s'appelle « Le renard dit » (tuile, niveaux, aide, question) ; plus aucune mention « chameau dit ».
