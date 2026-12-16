@@ -390,3 +390,10 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Fin : étoiles sur les questions seulement ; carte : 25 jeux par monde.
 - [ ] 360×640, 390×700, 844×390 : aucun défilement, bulle du renard ne cache pas les réponses.
 
+## v0.93 — Histoires en arabe (bibliothèque, remplace le jeu v0.91) (16/12/2026)
+- [ ] Jeux > onglet Histoires > tuile : bibliothèque de 20 histoires (8 par page, ‹ ›), ✓ sur les histoires terminées.
+- [ ] Histoire : une page, 4 phrases en arabe vocalisé ; mot touché = entendu ; image = phrase entendue ; haut-parleur = toute l'histoire (phrase surlignée) ; jamais de lecture automatique.
+- [ ] « مَاذَا أَفْعَلُ؟ » : choix, mauvaise réponse = réaction drôle et réessai, bonne = confettis + « تَمَّتِ القِصَّة ✓ » → retour bibliothèque.
+- [ ] Plus de niveaux, d'étoiles ni de carte pour les histoires ; xh retiré de AVG0 (24 jeux par monde).
+- [ ] 360×640, 390×700, 844×390 : aucun défilement ; Retour/Échap : choix → histoire → bibliothèque → Jeux.
+
