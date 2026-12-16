@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.32 — 16 décembre 2026
+- Les couleurs : palette d'artiste et tubes de peinture (le tube se presse, la peinture jaillit sur la palette ; animations de réussite et d'échec).
+
 ## v1.30 — 16 décembre 2026
 - Animaux (suite) redessinés : 57 mots-images (tools/animaux2.py).
 

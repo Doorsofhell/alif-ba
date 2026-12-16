@@ -1034,6 +1034,22 @@ body.mas-ov #hsay{display:none}
 .bod{height:100%;max-height:min(46dvh,420px);width:auto;aspect-ratio:200/276;touch-action:manipulation}.z{cursor:pointer;-webkit-tap-highlight-color:transparent}.z.zy{fill:var(--leaf);fill-opacity:.55}.z.zn{fill:var(--coral);fill-opacity:.5}.z.yes{fill:var(--leaf);fill-opacity:.55}.z.no{fill:var(--coral);fill-opacity:.5}
 #xq .xa:has(.bod),#xn .xa{flex:1 1 auto}
 @media(orientation:landscape) and (max-height:500px){:is(#xn,#xq,#xk,#xj,#xf,#xu) .xz{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 24px}:is(#xn,#xq,#xk,#xj,#xf,#xu) .xq{flex-direction:column}:is(#xn,#xq,#xk,#xj,#xf,#xu) .xa{flex:0 1 auto;width:auto;max-width:56vw}:is(#xn,#xq,#xk,#xj,#xf,#xu) .xm{position:absolute;bottom:2px;left:0;right:0}.bod{max-height:68dvh}.tq svg{width:22dvh;height:22dvh}.nbg{font-size:40px}.xb.nb,.xb.pc,.xb.ck{width:min(110px,17vw);height:min(90px,24dvh)}}
+/* v1.29 palette d'artiste + tubes de peinture */
+.pal{display:block;width:min(86vw,420px);max-height:34dvh;height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.22))}
+.pal .dab{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0)}.pal .dab.on{opacity:1;transform:scale(1);animation:dabin .5s cubic-bezier(.3,1.6,.5,1)}.pal .dab.big{transform:scale(1);opacity:1}
+.pal .dab.bad{animation:dabbad .8s forwards}
+@keyframes dabin{0%{transform:scale(0) translateY(40px)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes dabbad{0%{transform:scale(0)}30%{transform:scale(1.1) rotate(-6deg)}50%{transform:rotate(6deg)}100%{opacity:0;transform:scale(.6) translateY(14px)}}
+.xb.ck.tube{width:min(64px,15vw);height:min(150px,21dvh);min-height:0;background:none;box-shadow:none;padding:0;border-radius:0;display:block;transition:transform .15s}.xb.ck.tube svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 0 rgba(0,0,0,.25))}.xb.ck.tube b{display:none}
+.xb.ck.tube .drp{opacity:0}.xb.ck.tube.sq svg{animation:tsq .5s}.xb.ck.tube.sq .drp{animation:tdr .55s ease-out}
+.xb.ck.tube.yes{outline:none;animation:none}.xb.ck.tube.yes svg{filter:drop-shadow(0 0 10px #ffc23a) drop-shadow(0 5px 0 rgba(0,0,0,.25));animation:tyes .6s}
+.xb.ck.tube.no{opacity:.45;animation:shake .45s}
+@keyframes tsq{0%{transform:scale(1)}25%{transform:scale(1.18,.78)}60%{transform:scale(.94,1.1)}100%{transform:scale(1)}}
+@keyframes tdr{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-70px) scale(1.2)}}
+@keyframes tyes{0%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(-5deg)}100%{transform:translateY(0)}}
+.xa:has(.tube){gap:min(26px,6vw);align-items:flex-end;flex:0 0 auto}#xk .xz{justify-content:center;gap:min(16px,2.2dvh)}
+@media(orientation:landscape) and (max-height:500px){.pal{max-height:30dvh}.xb.ck.tube{height:min(120px,26dvh)}}
+@media(prefers-reduced-motion:reduce){.pal .dab.on,.xb.ck.tube.sq svg,.xb.ck.tube.yes svg{animation:none}}
 /* v0.79 Les couleurs */
 .xb.ck b{background:var(--k);border-radius:50%;box-shadow:inset 0 0 0 4px rgba(42,31,61,.35),0 3px 0 rgba(0,0,0,.18);height:78%;aspect-ratio:1}
 .cbig{display:block;width:min(24dvh,42vw);aspect-ratio:1;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 5px rgba(42,31,61,.35),0 6px 0 rgba(0,0,0,.18)}
@@ -1518,6 +1534,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.32",d:"16 décembre 2026",n:["Les couleurs : une vraie palette d'artiste et des tubes de peinture. Touche le tube de la bonne couleur : il se presse, la peinture jaillit sur la palette. Petite bulle de peinture qui disparaît si ce n'est pas la bonne, tube qui saute de joie si c'est juste."]},
  {v:"1.31",d:"16 décembre 2026",n:["Boss : tentacules du poulpe redessinés (effilés, courbes, avec ventouses)."]},
  {v:"1.30",d:"16 décembre 2026",n:["Animaux (suite) redessinés : lion, pingouin, chouette, baleine, requin, dauphin, papillon, singe, kangourou, oiseaux, insectes… (57 images)."]},
  {v:"1.29",d:"16 décembre 2026",n:["Objets, maison et transports redessinés (48 images : avion, voiture, maison, porte, lit, horloge, tasse, crayon…) avec vraies formes, volumes et ombres."]},
@@ -2836,16 +2853,20 @@ $("xq").querySelector(".xa").addEventListener("click",e=>{const z=e.target.close
 /* v0.79 Les couleurs (xk) : 10 couleurs, voix = synthèse arabe (Parents > Vérifier les sons) */
 const CK=[["أَحْمَر","rouge","#e53935"],["أَزْرَق","bleu","#1e6fe0"],["أَخْضَر","vert","#2eaa4f"],["أَصْفَر","jaune","#ffd21f"],["أَبْيَض","blanc","#ffffff"],["أَسْوَد","noir","#1f1a24"],["بُرْتُقَالِيّ","orange","#ff8a1f"],["بَنَفْسَجِيّ","violet","#8a4fd8"],["وَرْدِيّ","rose","#ff8fb8"],["بُنِّيّ","marron","#8a5a35"]],CKN=[3,4,5,6,7,8,9,10,10,10];
 const ckSay=k=>play(null,CK[k][0]);
+function ckSq(b,k,ok){if(!b.classList.contains("tube"))return;b.classList.remove("sq");void b.offsetWidth;b.classList.add("sq");setTimeout(()=>b.classList.remove("sq"),600);const i=[...b.parentNode.children].indexOf(b),g=xS().querySelector('.pal .dab[data-i="'+i+'"]');if(!g)return;g.style.setProperty("--d",CK[k][2]);g.classList.remove("on","bad");void g.getBoundingClientRect();g.classList.add("on");if(!ok){g.classList.add("bad");setTimeout(()=>g.classList.remove("on","bad"),900)}try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime,o=actx.createOscillator(),v=actx.createGain();o.type="sine";o.frequency.setValueAtTime(ok?220:300,t);o.frequency.exponentialRampToValueAtTime(ok?520:120,t+.18);v.gain.setValueAtTime(.12,t);v.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(v);v.connect(actx.destination);o.start(t);o.stop(t+.24)}catch(e){}}
 function xkBuild(d,n){const pl=NR(0,CKN[n-1]-1),pv=n>1?NR(0,CKN[n-2]-1):[],tg=Math.min(pl.length,n<4?3:4);
  return thTour(pl,pv).map(k=>{const k2=shuf(pl.filter(x=>x!==k))[0],seq=d===3&&n>=6?[k,k2]:[k],c=[...seq];for(const x of shuf(pl)){if(c.length>=tg)break;if(!c.includes(x))c.push(x)}return{k,seq,s:0,c:shuf(c)}})}
-const ckB=(k,i)=>`<button class="xb ck" data-k="${k}" style="--c:${COLS[i%6]};--k:${CK[k][2]}" aria-label="Couleur ${i+1}"><b></b></button>`;
+const TUBE=`<svg viewBox="0 0 60 140" aria-hidden="true"><path d="M20 4h20l3 14H17z" style="fill:#d9dde3;stroke:#6b7280;stroke-width:2"/><rect x="22" y="1" width="16" height="6" rx="2" style="fill:#f4f5f7;stroke:#6b7280;stroke-width:2"/><path d="M12 18h36l4 104H8z" style="fill:var(--k);stroke:rgba(42,31,61,.6);stroke-width:2.5"/><path d="M14 20h8l-2 100h-8z" style="fill:#fff;opacity:.38"/><path d="M42 20h5l4 100h-7z" style="fill:#000;opacity:.2"/><rect x="12" y="52" width="38" height="36" rx="3" style="fill:#fff6e4;opacity:.92"/><circle cx="31" cy="70" r="10" style="fill:var(--k);stroke:rgba(42,31,61,.5);stroke-width:2"/><path d="M8 122h44l-2 14H10z" style="fill:#b8bec8;stroke:#6b7280;stroke-width:2"/><path d="M12 126h36M12 130h36M12 134h36" style="stroke:#6b7280;stroke-width:1.4;opacity:.6"/><ellipse class="drp" cx="30" cy="2" rx="5" ry="7" style="fill:var(--k);stroke:rgba(42,31,61,.5);stroke-width:1.5"/></svg>`;
+const ckB=(k,i)=>`<button class="xb ck tube" data-k="${k}" style="--k:${CK[k][2]}" aria-label="Tube de couleur ${i+1}">${TUBE}</button>`;
+const DAB="M0-17c9-4 22 0 24 9 3 8-3 17-12 19-6 5-18 4-23-3-8-4-9-15-3-21 4-4 9-5 14-4z";
+const ckPal=(n,t)=>{const xs=n===3?[70,150,230]:[52,112,172,232];return`<svg class="pal" viewBox="0 0 300 150" aria-hidden="true"><defs><linearGradient id="pwd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d29b"/><stop offset="1" stop-color="#d4a15f"/></linearGradient></defs><path d="M150 8C228 4 292 34 292 80c0 40-44 64-92 62-28-1-30-18-52-18-26 0-34 20-70 14C24 134 6 112 8 78 12 34 78 10 150 8z" style="fill:url(#pwd);stroke:#8a5a2b;stroke-width:5"/><path d="M40 52C70 24 130 16 170 18" style="fill:none;stroke:#fff;stroke-width:5;opacity:.4;stroke-linecap:round"/><ellipse cx="62" cy="108" rx="15" ry="11" style="fill:#2a1f3d;opacity:.85;stroke:#8a5a2b;stroke-width:3"/>${xs.map((x,i)=>`<ellipse cx="${x}" cy="66" rx="25" ry="19" style="fill:#000;opacity:.12"/><g transform="translate(${x} 66)"><g class="dab" data-i="${i}"><path d="${DAB}" style="fill:var(--d,#fff);stroke:rgba(42,31,61,.45);stroke-width:2"/><path d="M-12-9c5-5 12-5 16-2" style="fill:none;stroke:#fff;stroke-width:4;opacity:.55;stroke-linecap:round"/></g></g>`).join("")}${t!=null?`<g transform="translate(150 70) scale(1.5)"><g class="dab on big" style="--d:${CK[t][2]}"><path d="${DAB}" style="fill:var(--d);stroke:rgba(42,31,61,.45);stroke-width:2"/><path d="M-12-9c5-5 12-5 16-2" style="fill:none;stroke:#fff;stroke-width:4;opacity:.55;stroke-linecap:round"/></g></g>`:""}</svg>`};
 XR.xk={draw(r,s){const q=s.querySelector(".xqc"),a=s.querySelector(".xa");
-  if(X.d===1){q.innerHTML="Écoute : touche la couleur";a.innerHTML=r.c.map(ckB).join("")}
-  else if(X.d===2){q.innerHTML=`<span class="cbig" style="--k:${CK[r.k][2]}" role="img" aria-label="Une couleur"></span>${X.n<=5?`<small dir="ltr">${CK[r.k][1]}</small>`:""}`;a.innerHTML=r.c.map((k,i)=>`<button class="xb wd" data-k="${k}" style="--c:${COLS[i%6]}" aria-label="Mot ${i+1}"><b class="ar" lang="ar" dir="rtl">${CK[k][0]}</b></button>`).join("")}
-  else{q.innerHTML=`<small dir="ltr">Lis le mot :</small><span class="ar nbg" lang="ar" dir="rtl"${r.seq.length>1?' style="font-size:clamp(30px,7.5dvh,52px)"':""}>${r.seq.map(k=>CK[k][0]).join(" ثُمَّ ")}</span>${X.n<=3?`<small dir="ltr">(${CK[r.k][1]})</small>`:""}`;a.innerHTML=r.c.map(ckB).join("")}},
+  if(X.d===1){q.innerHTML="Écoute : touche la couleur"+ckPal(r.c.length);a.innerHTML=r.c.map(ckB).join("")}
+  else if(X.d===2){q.innerHTML=`${ckPal(3,r.k)}${X.n<=5?`<small dir="ltr">${CK[r.k][1]}</small>`:""}`;a.innerHTML=r.c.map((k,i)=>`<button class="xb wd" data-k="${k}" style="--c:${COLS[i%6]}" aria-label="Mot ${i+1}"><b class="ar" lang="ar" dir="rtl">${CK[k][0]}</b></button>`).join("")}
+  else{q.innerHTML=`<small dir="ltr">Lis le mot :</small><span class="ar nbg" lang="ar" dir="rtl"${r.seq.length>1?' style="font-size:clamp(30px,7.5dvh,52px)"':""}>${r.seq.map(k=>CK[k][0]).join(" ثُمَّ ")}</span>${X.n<=3?`<small dir="ltr">(${CK[r.k][1]})</small>`:""}${ckPal(r.c.length)}`;a.innerHTML=r.c.map(ckB).join("")}},
  say(r,a){if(X.d===3){if(a)return sayC("Lis le mot et touche la couleur.");const w=r.seq.map(k=>CK[k][0]);vxStop();tts(w[0],"ar",()=>{if(w[1])setTimeout(()=>tts(w[1],"ar",()=>{}),250)});return}
   X.d===1?ckSay(r.k):(a?sayC("Quel est le mot arabe de cette couleur ?"):ckSay(r.k))},
- pick(b,r){const k=+b.dataset.k;ckSay(k);
+ pick(b,r){const k=+b.dataset.k;ckSay(k);ckSq(b,k,k===(X.d===3?r.seq[r.s]:r.k));
   if(X.d===3){const w=r.seq[r.s];if(k!==w)return xAns2(b,false);if(r.s<r.seq.length-1){r.s++;b.classList.add("yes");setTimeout(()=>b.classList.remove("yes"),800);return}return xAns2(b,true,CK[r.seq[r.seq.length-1]][1])}
   xAns2(b,k===r.k,CK[r.k][1])}};
 SLALL.push(...CK.map((x,k)=>["K"+k,x[0],x[0],"Couleur : "+x[1]+" · synthèse"]));
