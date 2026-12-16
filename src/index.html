@@ -1421,6 +1421,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.77",d:"16 décembre 2026",n:["Correction : la touche retour du téléphone ne quitte plus jamais l'appli, même après beaucoup d'appuis."]},
  {v:"0.76",d:"16 décembre 2026",n:["Le jeu « Le chameau dit » s'appelle maintenant « Le renard dit »."]},
  {v:"0.75",d:"16 décembre 2026",n:["À la fin d'une partie, un bouton « Niveau suivant » (flèche bleue) apparaît dans tous les jeux quand le niveau est réussi. Rejouer refait le même niveau."]},
  {v:"0.74",d:"16 décembre 2026",n:["Le jeu « Les chiffres » écrit maintenant 1 2 3 (chiffres arabes) par défaut. Les parents peuvent choisir les chiffres arabes orientaux ١ ٢ ٣ dans le Coin des parents, onglet Réglages, rubrique Chiffres."]},
@@ -3159,7 +3160,7 @@ const guard=()=>{if(!atRoot()&&!(history.state&&history.state.ab))history.pushSt
 ["click","keyup"].forEach(t=>document.addEventListener(t,()=>setTimeout(guard),true));
 history.pushState({ab:1},"");
 new MutationObserver(()=>guard()).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class"]});
-window.addEventListener("popstate",()=>{const keep=()=>{if(!(history.state&&history.state.ab))history.pushState({ab:1},"")};if(atRoot()){keep();return}document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));setTimeout(keep,50)});
+window.addEventListener("popstate",()=>{const keep=()=>history.pushState({ab:1},"");keep();if(atRoot())return;document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))});
 CHI=nextAct().c;renderMap();rwBar();
 if(!PID)setTimeout(()=>pfOpen(false),300);
 /* v0.44 : renard expressif (attente, réflexion, succès, échec), réagit aux jeux */

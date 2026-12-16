@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.77 — 16 décembre 2026
+- Correctif : Retour réinjecte toujours un état d'historique, ne quitte jamais l'appli.
+
 ## v0.76 — 16 décembre 2026
 - « Le chameau dit » devient « Le renard dit ».
 
