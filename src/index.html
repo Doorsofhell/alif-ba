@@ -1403,6 +1403,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.72",d:"16 décembre 2026",n:["Correction : la touche retour du téléphone ne fait plus quitter l'appli, elle revient à l'écran précédent."]},
  {v:"0.71",d:"16 décembre 2026",n:["Les jeux sont rangés en 4 onglets : Lettres, Sons, Action, Malin. On glisse du doigt pour passer de l'un à l'autre.","Icônes beaucoup plus grandes, avec un fond en relief plus soigné."]},
  {v:"0.70",d:"16 décembre 2026",n:["Le bouton maison (ou retour) en haut à gauche disparaît : le retour est dans le menu du renard, ce qui libère de la place."]},
  {v:"0.69",d:"16 décembre 2026",n:["Look plus soigné partout : boutons et tuiles brillants en relief avec ombres douces, fenêtres flottantes, fond lumineux.","Liste des jeux plus lisible : grande icône à côté du nom.","Carte : cadre arrondi aux bords fondus, niveau en cours qui brille, bannières en relief."]},
@@ -3067,7 +3068,9 @@ const SCR="gd jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc y
 const atRoot=()=>SCR.every(i=>!$(i)||$(i).hidden);
 const guard=()=>{if(!atRoot()&&!(history.state&&history.state.ab))history.pushState({ab:1},"")};
 ["click","keyup"].forEach(t=>document.addEventListener(t,()=>setTimeout(guard),true));
-window.addEventListener("popstate",()=>{if(atRoot())return;document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));setTimeout(guard,50)});
+history.pushState({ab:1},"");
+new MutationObserver(()=>guard()).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class"]});
+window.addEventListener("popstate",()=>{const keep=()=>{if(!(history.state&&history.state.ab))history.pushState({ab:1},"")};if(atRoot()){keep();return}document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));setTimeout(keep,50)});
 CHI=nextAct().c;renderMap();rwBar();
 if(!PID)setTimeout(()=>pfOpen(false),300);
 /* v0.44 : renard expressif (attente, réflexion, succès, échec), réagit aux jeux */
