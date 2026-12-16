@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.72 — 16 décembre 2026
+- Correctif : touche Retour du téléphone = écran précédent, plus de sortie de l'appli.
+
 ## v0.71 — 16 décembre 2026
 - Jeux en 4 onglets thématiques (Lettres, Sons, Action, Malin) à faire glisser ; icônes plus grandes.
 
