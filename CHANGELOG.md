@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.16 — 16 décembre 2026
+- Bulle du renard : pointe centrée sur le bas plat, chevauchant le contour (plus de décrochage), retournée vers le renard.
+
 ## v1.15 — 16 décembre 2026
 - Bulles du renard : style BD ovale (fond #FFF8E8, contour #302438, ombre corail, pointe courbée), texte centré ≤ 320 px, « ? » jamais seul, arabe en RTL automatique.
 ## v1.12 — 16 décembre 2026
