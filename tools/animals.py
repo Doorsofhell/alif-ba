@@ -23,10 +23,10 @@ class Art:
         bc=h2r(s.bg);g=f'<radialGradient id="a{s.n}bg" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="{mix(bc,(255,255,255),.55)}"/><stop offset="1" stop-color="{s.bg}"/></radialGradient>'
         return (f'<svg data-ab="2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs>{g}{"".join(s.d.values())}</defs>'
           f'<circle cx="64" cy="64" r="62" fill="url(#a{s.n}bg)"/><ellipse cx="64" cy="113" rx="36" ry="5.5" fill="#2a1f3d" opacity=".14"/>'+''.join(s.b)+'</svg>')
-A={}
+A={};FN={}
 def an(n,bg):
     def d(f):
-        a=Art(n,bg);f(a);A[n]=a;return f
+        a=Art(n,bg);f(a);A[n]=a;FN[n]=f;return f
     return d
 @an('01','#d9f2ff')
 def _(a):  # lapin
