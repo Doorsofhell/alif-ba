@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.75 — 16 décembre 2026
+- Fin de partie : bouton « Niveau suivant » dans tous les jeux (si réussi) ; Rejouer refait le même niveau.
+
 ## v0.74 — 16 décembre 2026
 - Chiffres : 1 2 3 par défaut ; option parents « chiffres arabes orientaux » ١ ٢ ٣.
 
