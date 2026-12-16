@@ -38,12 +38,13 @@ header .hv{font-size:12px;font-weight:700;opacity:.55;align-self:flex-end;margin
 .ov{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5;overflow:auto}
 .ov[hidden]{display:none}
 /* v0.88 : boss « Le coffre du gardien » */
-#bs{align-items:center;justify-content:flex-start;gap:6px}#bsc{width:min(92vw,420px);flex:0 0 auto}#bsc svg{width:100%;max-height:34dvh;display:block}
-#bsq{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;padding:0 12px}
-#bsq .bi{width:clamp(84px,24vw,140px);aspect-ratio:1;object-fit:contain;border-radius:28px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+#bs{align-items:center;justify-content:flex-start;gap:6px}#bsc{width:min(92vw,420px);flex:0 0 auto}#bsc svg{width:100%;max-height:26dvh;display:block}
+#bsq{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;width:100%;padding:0 12px}
+#bsq .bi{width:clamp(72px,22vw,130px);aspect-ratio:1;object-fit:contain;border-radius:28px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12)}
 #bsq .rw{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #bsq .bc{min-width:80px;min-height:80px;padding:6px 14px;border-radius:26px;background:var(--c,#2f8cff);color:#fff;font-size:44px;line-height:1.8;box-shadow:0 7px 0 color-mix(in srgb,var(--c,#2f8cff) 70%,#000);display:flex;align-items:center;justify-content:center}
-#bsq .bc.no{opacity:.35}#bsq .bc.ok{background:var(--leaf,#20b486)}#bsq .bc.sl{background:#fff;color:#2a1f3d;box-shadow:inset 0 0 0 3px #cfc6e3;min-width:64px}
+#bsq .cw{flex-wrap:nowrap;width:100%;max-width:420px;gap:8px}#bsq .cw .bc{min-height:72px;flex:1 1 0;min-width:0;max-width:84px;padding:6px 2px}
+#bsq .bc.no{opacity:.35}#bsq .bc.ok{background:var(--leaf,#20b486)}#bsq .bc.bsw{background:#fff;color:#2a1f3d;box-shadow:inset 0 0 0 3px #cfc6e3;min-width:64px}
 #bsq .gap{display:inline-block;min-width:1.1em;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 3px #cfc6e3;color:var(--c2,#8a5cf6);margin:0 4px}
 @media (orientation:landscape) and (max-height:560px){#bs{flex-direction:row;align-items:center;padding:0 12px 74px}#bsc{width:40vw;flex:0 0 auto}#bsc svg{max-height:62dvh}#bsq{flex:1;gap:6px}#bsq .bi{width:18dvh}#bsq .bc{font-size:34px;line-height:1.5;min-height:72px}#bsq .ar{font-size:34px!important;line-height:1.5!important}#bsm{display:none}}
 #bsc .bkey{transform-box:fill-box;transform-origin:100% 50%;animation:bkin 1s ease-in-out forwards}
@@ -1510,6 +1511,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.24",d:"16 décembre 2026",n:["Boss : l'énigme « remets les lettres dans l'ordre » s'affiche enfin correctement (cases de lettres côte à côte, tout visible sans défiler)."]},
  {v:"1.23",d:"16 décembre 2026",n:["Illustrations : coffre, clé, boutons, récompenses et icônes restants passés en volume doux (même style que les mots-images)."]},
  {v:"1.22",d:"16 décembre 2026",n:["Boss : quand une serrure s'ouvre, une petite clé dorée arrive, tourne, et le cadenas s'ouvre."]},
  {v:"1.21",d:"16 décembre 2026",n:["Vrai ou faux : sous la lettre, un mot et son image qui commencent par cette lettre."]},
@@ -3317,7 +3319,7 @@ function bsRound(){const q=BS.T[BS.k],b=$("bsq");BS.busy=false;$("bsc").innerHTM
  else if(q.t==="w")b.innerHTML=img(q.m)+rw(q.o.map((x,k)=>btn(`<b class="ar" lang="ar" dir="rtl">${esc(x.arabe)}</b>`,k,"Mot "+(k+1))).join(""));
  else if(q.t==="s")b.innerHTML=rw(q.o.map((x,k)=>`<button class="bc" data-k="${k}" style="--c:${BCOL[k%5]};padding:4px" aria-label="Image ${k+1}"><img class="bi" src="${esc(x.image)}" alt="" draggable="false"></button>`).join(""));
  else if(q.t==="k"){const t=[...q.m.arabe].map((c,i)=>c);b.innerHTML=img(q.m)+`<div class="ar" lang="ar" dir="rtl" style="font-size:48px;line-height:1.8">${qk(q.m,q.j)}</div>`+rw(q.o.map((x,k)=>btn(L(x),k,"Lettre "+(k+1))).join(""))}
- else{const ls=[...q.m.b].map(c=>byCh[c]);q.pos=0;b.innerHTML=img(q.m)+`<div class="rw" id="bsl" dir="rtl">${ls.map(()=>'<span class="bc sl"></span>').join("")}</div>`+rw(shuf(ls.map((l,i)=>[l,i])).map(([l,i])=>btn(L(l),i,"Lettre")).join(""))}
+ else{const ls=[...q.m.b].map(c=>byCh[c]);q.pos=0;b.innerHTML=img(q.m)+`<div class="rw cw" id="bsl" dir="rtl">${ls.map(()=>'<span class="bc bsw"></span>').join("")}</div>`+`<div class="rw cw">${shuf(ls.map((l,i)=>[l,i])).map(([l,i])=>btn(L(l),i,"Lettre")).join("")}</div>`}
  setTimeout(bsHear,300)}
 function qk(m,j){let n=-1,o="";for(const c of m.arabe){if(byCh[c]&&!/[ً-ْٰ]/.test(c)){n++;o+=n===j?'<span class="gap">؟</span>':esc(c)}else o+=esc(c)}return o}
 function bsRep(){if(!BS||!BS.T||BS.busy)return;const q=BS.T[BS.k];if(!q)return;bump($("bsc"));bsHear()}
@@ -3328,7 +3330,7 @@ function bsWin(){store.set("boss."+(PID||"x")+"."+BS.p,1);$("bsc").innerHTML=bsS
 function bsClose(){$("bs").hidden=true;BS=null;vxStop();uniSet(null);renderMap()}
 $("bsc").addEventListener("click",bsRep);$("bsc").setAttribute("role","button");$("bsc").setAttribute("aria-label","Réécouter la consigne");
 $("bsq").addEventListener("click",e=>{const b=e.target.closest(".bc[data-k]");if(!b||!BS||BS.busy||b.classList.contains("no"))return;const q=BS.T[BS.k],k=+b.dataset.k;
- if(q.t==="c"){const sl=$("bsl").children;if(k===q.pos){sl[q.pos].innerHTML=b.innerHTML;sl[q.pos].classList.remove("sl");sl[q.pos].classList.add("ok");b.style.visibility="hidden";q.pos++;if(q.pos>=q.m.b.length)bsOk(sl[0])}else{b.classList.add("no");setTimeout(()=>b.classList.remove("no"),600);bsSay("Presque ! Cherche la lettre qui vient après.")}return}
+ if(q.t==="c"){const sl=$("bsl").children;if(k===q.pos){sl[q.pos].innerHTML=b.innerHTML;sl[q.pos].classList.remove("bsw");sl[q.pos].classList.add("ok");b.style.visibility="hidden";q.pos++;if(q.pos>=q.m.b.length)bsOk(sl[0])}else{b.classList.add("no");setTimeout(()=>b.classList.remove("no"),600);bsSay("Presque ! Cherche la lettre qui vient après.")}return}
  const good=q.t==="l"||q.t==="f"||q.t==="k"?q.o[k]===q.a:q.o[k]===q.m;
  if(good)bsOk(b);else{b.classList.add("no");bsSay("Essaie encore, tu y es presque !")}});
 function avNext(){for(let p=0;p<AVW.length;p++)for(let i=0;i<NG;i++)if(avSt(p,i)<1)return[p,i];return null}
