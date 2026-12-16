@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.23 — 16 décembre 2026
+- Illustrations : coffre, clé, boutons, récompenses et icônes restants en volume doux.
+
 ## v1.21 — 16 décembre 2026
 - Vrai ou faux : mot-image (mWord, sans répétition) sous la lettre.
 - Illustrations semi-réalistes (dégradés doux, ombre portée, contours affinés) : 280 mots-images, icônes des jeux, famille, corps ; renard retravaillé.
