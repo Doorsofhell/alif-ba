@@ -956,7 +956,7 @@ body{background:radial-gradient(120% 70% at 50% -10%,light-dark(#fffdf6,#3a3266)
 h2{letter-spacing:.01em}
 #jx .tile{flex-direction:row;justify-content:flex-start;gap:10px;padding:4px 12px;text-align:start;border-radius:22px}
 #jx .tile .pic{height:min(80cqh,34cqw)}
-:is(#xch,#xmy,#xcm,#xlb) .pic{background:color-mix(in srgb,var(--c) 72%,#2a1f3d)}
+:is(#xch,#xmy,#xcm,#xlb,#xnb,#xbd) .pic{background:color-mix(in srgb,var(--c) 72%,#2a1f3d)}
 #home #map{border:4px solid light-dark(#fff,#3b3466);box-shadow:0 14px 30px -10px rgba(40,25,90,.35),inset 0 0 0 1px rgba(0,0,0,.05);-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent)}
 .mb.now{box-shadow:0 6px 0 var(--sh),0 0 0 7px rgba(255,226,120,.45),0 0 34px 12px rgba(255,190,50,.65)}
 .mb.ok .mst svg,.mst svg{filter:drop-shadow(0 2px 0 rgba(120,70,0,.45))}
@@ -974,9 +974,24 @@ h2{letter-spacing:.01em}
 #jpg .tile .pic{height:min(68cqh,74cqw);width:auto;aspect-ratio:1;border-radius:34%;background:radial-gradient(circle at 32% 26%,#fff 0,#fff 45%,color-mix(in srgb,var(--c) 22%,#fff) 100%);box-shadow:inset 0 -7px 0 rgba(0,0,0,.07),0 6px 14px rgba(0,0,0,.22),0 0 0 4px rgba(255,255,255,.55)}
 #jpg .tile .pic svg{width:80%;height:80%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.14))}
 #jpg .tiles>.tile:last-child:nth-child(odd){grid-column:1/-1}
-#jpg :is(#xch,#xmy,#xcm,#xlb) .pic{background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 60%,#fff) 0,var(--c) 100%)}
+#jpg :is(#xch,#xmy,#xcm,#xlb,#xnb,#xbd) .pic{background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 60%,#fff) 0,var(--c) 100%)}
 @media(orientation:landscape){#jpg>.tiles{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}#jpg .tiles>.tile:last-child:nth-child(odd){grid-column:auto}}
 @media(orientation:landscape) and (max-height:600px){#jtabs{padding-bottom:4px}#jtabs button{min-height:48px;flex-direction:row;gap:6px}#jpg .tile{flex-direction:row;justify-content:flex-start;gap:10px;padding:4px 12px;text-align:start;font-size:min(18px,2.6vw)}#jpg .tile .pic{height:min(78cqh,36cqw)}}
+/* v0.73 séries chiffres et corps */
+.qy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3em .6em;font-size:var(--qs,26px);max-width:100%}
+.qdg{display:flex;flex-wrap:wrap;gap:.2em;max-width:6em;justify-content:center}.qrs{display:flex;gap:.12em;align-items:center}
+.qd{width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff9 0 12%,var(--q) 16%);border:.07em solid #2a1f3d;box-shadow:0 .07em 0 rgba(0,0,0,.25)}
+.q10{display:block;width:.5em;height:2.4em;border-radius:.12em;border:.06em solid #2a1f3d;background:repeating-linear-gradient(var(--q) 0 .2em,#fff .2em .25em)}.q0{font:800 1.6em/1 inherit;font-style:normal;opacity:.5;color:var(--q)}
+.xb.nb b{aspect-ratio:auto;width:86%;height:78%;border-radius:22px;font-size:clamp(30px,9vw,50px);line-height:1.6}
+.qb{background:#fff;border-radius:18px;width:88%;height:84%;display:grid;place-items:center;overflow:hidden}
+.nbg{font-size:clamp(46px,12dvh,76px);line-height:1.9;display:block;padding-top:.15em}.xqc:has(.nbg){display:flex;flex-direction:column;align-items:center;gap:6px}.nbn{font-size:clamp(20px,5vw,28px);line-height:1.9;display:block;color:var(--soft)}
+.xqc:has(.qy),.xqc:has(.tq){display:flex;flex-direction:column;align-items:center;gap:6px}.xqc small{font-size:clamp(15px,3.8vw,20px);font-weight:700;display:block}
+.xb.pc svg{width:82%;height:86%;background:#fff;border-radius:24px;padding:5px;box-sizing:border-box}
+.tq svg{width:min(26dvh,50vw);height:min(26dvh,50vw);background:#fff;border-radius:30px;padding:8px;box-sizing:border-box}
+.xb.wd{height:auto;min-height:92px}.xb.wd b{aspect-ratio:auto;width:90%;height:auto;border-radius:20px;padding:2px 6px;font-size:clamp(26px,7.5vw,40px);line-height:1.9}
+.bod{height:100%;max-height:min(46dvh,420px);width:auto;aspect-ratio:200/276;touch-action:manipulation}.z{cursor:pointer;-webkit-tap-highlight-color:transparent}.z.zy{fill:var(--leaf);fill-opacity:.55}.z.zn{fill:var(--coral);fill-opacity:.5}.z.yes{fill:var(--leaf);fill-opacity:.55}.z.no{fill:var(--coral);fill-opacity:.5}
+#xq .xa:has(.bod),#xn .xa{flex:1 1 auto}
+@media(orientation:landscape) and (max-height:500px){:is(#xn,#xq) .xz{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 24px}:is(#xn,#xq) .xq{flex-direction:column}:is(#xn,#xq) .xa{flex:0 1 auto;width:auto;max-width:56vw}:is(#xn,#xq) .xm{position:absolute;bottom:2px;left:0;right:0}.bod{max-height:68dvh}.tq svg{width:22dvh;height:22dvh}.nbg{font-size:40px}.xb.nb,.xb.pc{width:min(110px,17vw);height:min(90px,24dvh)}}
 </style>
 </head>
 <body>
@@ -1018,6 +1033,8 @@ h2{letter-spacing:.01em}
     <button class="tile" id="xmy" style="--c:#8a5cf6" aria-label="Mot mystère"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="14" width="12" height="20" rx="4" fill="#fff"/><rect x="18" y="14" width="12" height="20" rx="4" fill="#ffc23a" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><rect x="32" y="14" width="12" height="20" rx="4" fill="#fff"/><text x="24" y="31" font-size="16" font-weight="800" text-anchor="middle" fill="#2a1f3d">?</text></svg></span><span>Mot mystère</span></button>
     <button class="tile" id="xcm" style="--c:#e0a85a" aria-label="Course du chameau"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26c0-6 4-10 8-6 3-5 8-2 9 4 3-1 5 0 7 2l2-9c1-3 4-2 4 1l-1 11c3 2 5 6 5 10v6h-4v-8H20v8h-4v-8h-4v8H8z" fill="#fff"/><path d="M4 41h40" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg></span><span>Course du chameau</span></button>
     <button class="tile" id="xlb" style="--c:#20b486" aria-label="Labyrinthe alphabet"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h36v36H6zM6 18h24M18 30h24M18 18v12M30 6v12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="36" r="3.4" fill="#ffc23a"/></svg></span><span>Labyrinthe alphabet</span></button>
+    <button class="tile" id="xnb" style="--c:#2f8cff" aria-label="Les chiffres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="33" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Amiri,sans-serif">٣٢١</text></svg></span><span>Les chiffres</span></button>
+    <button class="tile" id="xbd" style="--c:#ff6b5b" aria-label="Le chameau dit"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="22" r="14" fill="#fff"/><circle cx="19" cy="20" r="2.4" fill="#2a1f3d"/><circle cx="29" cy="20" r="2.4" fill="#2a1f3d"/><path d="M18 27q6 5 12 0" fill="none" stroke="#2a1f3d" stroke-width="2.6" stroke-linecap="round"/><path d="M12 40h24v4H12z" fill="#fff"/></svg></span><span>Le chameau dit</span></button>
   </div>
 </section>
 
@@ -1403,6 +1420,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.73",d:"16 décembre 2026",n:["Deux nouveaux jeux, dans l'onglet Monde : « Les chiffres » (٠ à ١٠٠, écouter, compter, associer chiffre et quantité) et « Le chameau dit » (les parties du corps, image, mot arabe, puis toucher la partie sur le bonhomme). 3 difficultés × 10 niveaux chacun, et ils sont aussi sur la carte de l'aventure.","Voix en synthèse arabe pour ces mots : à contrôler dans Parents > Vérifier les sons."]},
  {v:"0.72",d:"16 décembre 2026",n:["Correction : la touche retour du téléphone ne fait plus quitter l'appli, elle revient à l'écran précédent."]},
  {v:"0.71",d:"16 décembre 2026",n:["Les jeux sont rangés en 4 onglets : Lettres, Sons, Action, Malin. On glisse du doigt pour passer de l'un à l'autre.","Icônes beaucoup plus grandes, avec un fond en relief plus soigné."]},
  {v:"0.70",d:"16 décembre 2026",n:["Le bouton maison (ou retour) en haut à gauche disparaît : le retour est dans le menu du renard, ce qui libère de la place."]},
@@ -2442,7 +2460,7 @@ const HELP={
  fq:{t:"Lettres qui tombent",ic:"play6",l:["Écoute bien la lettre.","Choisis Facile, Moyen ou Difficile, puis un niveau.","Touche le fruit qui a cette lettre : il tombe dans le panier du renard.","Pas de panique : les fruits retombent du ciel !"],say:()=>tSay()},
  lv:{t:"Choisis ton niveau",ic:"play",l:["Choisis Facile, Moyen ou Difficile.","Touche un niveau : les niveaux gagnés ont des étoiles.","Touche Jouer ! Gagne un niveau pour ouvrir le suivant."],say:()=>{}}};
 /* v0.29 : Pêche aux lettres (xp), Train des formes (xt), Chanson de l'alphabet (xc) — 3 difficultés × 10 niveaux via l'écran commun #lv */
-const XS={xp:{t:"Pêche aux lettres",ic:"xpe"},xt:{t:"Train des formes",ic:"xtr"},xc:{t:"Chanson de l'alphabet",ic:"xch"},xr:{t:"Course du chameau",ic:"xcm"},xl:{t:"Labyrinthe alphabet",ic:"xlb"},xm:{t:"Mot mystère",ic:"xmy"}};
+const XS={xp:{t:"Pêche aux lettres",ic:"xpe"},xt:{t:"Train des formes",ic:"xtr"},xc:{t:"Chanson de l'alphabet",ic:"xch"},xr:{t:"Course du chameau",ic:"xcm"},xl:{t:"Labyrinthe alphabet",ic:"xlb"},xm:{t:"Mot mystère",ic:"xmy"},xn:{t:"Les chiffres",ic:"xnb"},xq:{t:"Le chameau dit",ic:"xbd"}};
 const XHM='<svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg>',
  XAG='<svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  XSP='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -2458,7 +2476,7 @@ for(const g in XS){const s=document.createElement("section");s.className="ov xg"
  s.querySelector(".xa").onclick=e=>{const b=e.target.closest("button");if(b&&X&&X.g===g&&!X.busy&&!b.classList.contains("no"))XR[g].pick(b,X.t[X.i])}}
 const xLet=id=>byId[id],xHear=(o,b)=>{play(o.audio&&o.audio.lettre,NOMS_AR[o.id-1]);b&&bump(b)};
 function xStart(g){const cf=lvCur(g),{d,n}=cf,tr=lvTour(order,n);
- X={g,d,n,i:0,stars:0,first:0,miss:false,busy:false,tok:0,t:g==="xp"?tr.t.map(l=>({l,c:shuf([l,...lvDis(l,tr.pool,[3,4,5][d-1]-1,d===3)])})):g==="xt"?xtBuild(d,n):g==="xc"?xcBuild(d,n):g==="xr"?xrBuild(d,n):g==="xl"?xlBuild(d,n):xmBuild(d,n)};
+ X={g,d,n,i:0,stars:0,first:0,miss:false,busy:false,tok:0,t:g==="xp"?tr.t.map(l=>({l,c:shuf([l,...lvDis(l,tr.pool,[3,4,5][d-1]-1,d===3)])})):g==="xt"?xtBuild(d,n):g==="xc"?xcBuild(d,n):g==="xr"?xrBuild(d,n):g==="xl"?xlBuild(d,n):g==="xn"?xnBuild(d,n):g==="xq"?xqBuild(d,n):xmBuild(d,n)};
  const s=xS();s.hidden=false;s.querySelector(".xe").hidden=true;s.querySelector(".xz").hidden=false;xRound()}
 function xRound(){const s=xS(),r=X.t[X.i];X.miss=false;X.busy=false;X.tok++;s.querySelector(".xm").textContent="";
  s.querySelector(".xpr").innerHTML=X.t.map((_,k)=>`<i class="${k<X.i?"ok":k===X.i?"now":""}"></i>`).join("");
@@ -2580,6 +2598,65 @@ XR.xm={draw(r,s){const m=r.m;s.querySelector(".xqc").innerHTML=(X.d<3?`<img clas
    if(o.id===l.id&&r.s<r.h.length-1){b.classList.add("yes");chime();mark(l);r.s++;X.busy=true;setTimeout(()=>{if(X&&X.g==="xm"&&!xS().hidden){X.busy=false;XR.xm.draw(r,xS())}},900);return}
    if(o.id===l.id){r.s=r.h.length;xS().querySelector(".wgs").innerHTML=`<span class="xjw ar" lang="ar" dir="rtl">${esc(r.m.arabe)}</span>`}
    xAns(b,o.id===l.id,l.id,o.id,"Le mot est complet !");if(o.id===l.id)setTimeout(()=>X&&!xS().hidden&&play(r.m.au,r.m.arabe),700)}};
+/* v0.73 séries à thème (base commune) : chiffres (xn) et corps humain (xq) ; voix = synthèse arabe, à contrôler dans Parents > Vérifier les sons */
+const AI=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]),NU=["صِفْر","وَاحِد","اثْنَان","ثَلَاثَة","أَرْبَعَة","خَمْسَة","سِتَّة","سَبْعَة","ثَمَانِيَة","تِسْعَة"],NT=["","عَشَرَة","عِشْرُون","ثَلَاثُون","أَرْبَعُون","خَمْسُون","سِتُّون","سَبْعُون","ثَمَانُون","تِسْعُون"];
+function nAr(v){if(v===100)return"مِئَة";if(v<=10)return v===10?NT[1]:NU[v];if(v<20)return v===11?"أَحَدَ عَشَر":v===12?"اثْنَا عَشَر":NU[v-10]+"َ عَشَر";const u=v%10,t=(v-u)/10;return u?NU[u]+" وَ"+NT[t]:NT[t]}
+const NR=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),NPL=n=>n<=7?NR(0,[3,5,7,9,12,15,20][n-1]):n===8?[...NR(0,20),30,40,50]:n===9?[...NR(0,20),30,40,50,60,70,80,90,23,35]:[...NR(0,20),30,40,50,60,70,80,90,100,24,37,46,58,65,72,89,99];
+const TB=[["رَأْس","la tête",'<circle cx="24" cy="25" r="16" fill="#ffd9b5"/><path d="M8 23a16 16 0 0132 0c-6-5-20-7-32 0z" fill="#5a3b2a"/><circle cx="18" cy="27" r="2" fill="#2a1f3d" stroke="none"/><circle cx="30" cy="27" r="2" fill="#2a1f3d" stroke="none"/><path d="M19 33q5 4 10 0" fill="none"/>'],
+["عَيْن","l'œil",'<path d="M4 24q20-18 40 0q-20 18-40 0z" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#2f8cff"/><circle cx="24" cy="24" r="4" fill="#2a1f3d" stroke="none"/><circle cx="21" cy="21" r="1.6" fill="#fff" stroke="none"/>'],
+["فَم","la bouche",'<path d="M6 20c6 2 12 3 18 3s12-1 18-3c-1 12-8 20-18 20S7 32 6 20z" fill="#e0405a"/><path d="M10 22c8 3 20 3 28 0v4c-8 3-20 3-28 0z" fill="#fff"/><path d="M16 36q8-5 16 0q-8 6-16 0z" fill="#ff8a95" stroke="none"/>'],
+["أَنْف","le nez",'<path d="M24 6c1 10 3 18 9 25 3 4-1 9-6 8-1 0-2 1-3 1s-2-1-3-1c-5 1-9-4-6-8 6-7 8-15 9-25z" fill="#ffd9b5"/><circle cx="19" cy="34" r="1.8" fill="#2a1f3d" stroke="none"/><circle cx="29" cy="34" r="1.8" fill="#2a1f3d" stroke="none"/>'],
+["أُذُن","l'oreille",'<path d="M22 6c-9 0-14 7-14 15 0 6 4 8 6 12 2 4 3 9 9 9 6 0 8-5 6-9 6-3 8-9 8-15 0-7-6-12-15-12z" fill="#ffd9b5"/><path d="M22 14c-5 0-8 4-8 9 0 3 2 4 3 6" fill="none"/><path d="M25 22c-2 0-3 2-3 5" fill="none"/>'],
+["يَد","la main",'<path d="M13 28V12a3 3 0 016 0v10h1V8a3 3 0 016 0v14h1V10a3 3 0 016 0v14h1V16a3 3 0 016 0v14c0 9-5 14-13 14-8 0-12-4-15-11l-3-7a3 3 0 015-3z" fill="#ffd9b5"/>'],
+["رِجْل","le pied",'<path d="M15 4h14v24c0 4 3 5 9 7 5 2 5 9 0 9H12c-3 0-4-3-4-6 0-4 7-8 7-12z" fill="#ffd9b5"/><path d="M32 40v4M37 40v4" fill="none"/>'],
+["بَطْن","le ventre",'<path d="M10 6h28c2 10 2 20-2 30-2 5-8 7-12 7s-10-2-12-7C8 26 8 16 10 6z" fill="#ffd9b5"/><circle cx="24" cy="28" r="2.4" fill="#2a1f3d" stroke="none"/>'],
+["شَعْر","les cheveux",'<path d="M8 32c-3-15 5-24 16-24s19 9 16 24c-4-7-8-11-16-11S12 25 8 32z" fill="#5a3b2a"/><path d="M16 14q-3 6-1 10M24 11v10M32 14q3 6 1 10" fill="none" stroke="#8a5a3a"/>'],
+["سِنّ","la dent",'<path d="M12 10c4-4 10-2 12-1 2-1 8-3 12 1 4 5 0 14-2 22-1 6-3 10-6 10s-3-8-4-11c-1 3-1 11-4 11s-5-4-6-10c-2-8-6-17-2-22z" fill="#fff"/>']];
+const tbS=k=>`<svg viewBox="0 0 48 48" stroke="#2a1f3d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${TB[k][2]}</svg>`;
+const tbSay=k=>play(null,TB[k][0]);
+function thTour(pool,pv){let nw=pool.filter(v=>!pv.includes(v));if(!nw.length)nw=pool;let a=shuf(nw);while(a.length<ROUNDS/2)a=a.concat(shuf(nw));let b=shuf(pool);while(b.length<ROUNDS)b=b.concat(shuf(pool));const t=a.slice(0,ROUNDS/2);for(const v of b){if(t.length>=ROUNDS)break;t.push(v)}return shuf(t)}
+function xnBuild(d,n){const pool=NPL(n),k=n<4?3:4;return thTour(pool,n>1?NPL(n-1):[]).map(v=>{let o;
+ if(d===3){const c=shuf([v-1,v+1,v-2,v+2,v-10,v+10,v*2,v+5].filter((x,i,a)=>x>=0&&x<=100&&x!==v&&a.indexOf(x)===i));o=c.slice(0,k-1)}
+ else{const c=shuf(pool.filter(x=>x!==v));o=(d===2?c.sort((a,b)=>Math.abs(a-v)-Math.abs(b-v)).slice(0,6):c);o=shuf(o).slice(0,k-1)}
+ return{v,q:QC[Math.random()*5|0],c:shuf([v,...o])}})}
+function xqBuild(d,n){const cnt=[3,4,5,6,7,8,9,10,10,10][n-1],pl=NR(0,Math.min(d===3?8:9,cnt-1)),pv=n>1?NR(0,Math.min(d===3?8:9,[3,4,5,6,7,8,9,10,10,10][n-2]-1)):[];
+ return thTour(pl,pv).map(k=>{if(d===3){const k2=shuf(pl.filter(x=>x!==k))[0];return{k,seq:n>=6?[k,k2]:[k],s:0}}return{k,c:shuf([k,...shuf(pl.filter(x=>x!==k)).slice(0,n<4?2:3)])}})}
+const QC=["#ff6b5b","#e0850a","#2f8cff","#20b486","#8a5cf6"];
+function qty(v,q,s){const t=v>=11?Math.floor(v/10):0,u=t?v%10:v;return `<span class="qy" style="--q:${q};--qs:${s}px" role="img" aria-label="${v}">${v?"":'<i class="q0">∅</i>'}${t?`<span class="qrs">${'<i class="q10"></i>'.repeat(t)}</span>`:""}${u?`<span class="qdg">${'<i class="qd"></i>'.repeat(u)}</span>`:""}</span>`}
+function xAns2(b,ok,msg){const g=X.g;if(ok){X.busy=true;X.tok++;X.stars++;if(!X.miss)X.first++;b.classList.add("yes");chime();confetti(b);flyStar(b,g+"st");xS().querySelector(".xm").textContent="Bravo ! "+(msg||"");
+ setTimeout(()=>{if(X&&X.g===g){$(g+"st").innerHTML=STAR+X.stars;bump($(g+"st"))}},800);setTimeout(()=>{if(!X||xS().hidden)return;++X.i<X.t.length?xRound():xEnd()},2300)}
+ else{X.miss=true;b.classList.add("no");xS().querySelector(".xm").textContent="Essaie encore !";setTimeout(()=>b.classList&&b.classList.remove("no"),700)}}
+const nbB=(v,k)=>`<button class="xb nb" data-v="${v}" style="--c:${COLS[k%6]}" aria-label="${v}"><b class="ar" lang="ar">${AI(v)}</b></button>`;
+XR.xn={draw(r,s){const q=s.querySelector(".xqc"),a=s.querySelector(".xa");
+  q.innerHTML=X.d===1?"Écoute : quel chiffre ?":X.d===2?qty(r.v,r.q,r.v>=40?20:30):`<b class="nbg ar" lang="ar">${AI(r.v)}</b><small class="ar nbn" lang="ar" dir="rtl">${nAr(r.v)}</small>`;
+  a.innerHTML=r.c.map((v,k)=>X.d===3?`<button class="xb nb qc" data-v="${v}" style="--c:${COLS[k%6]}" aria-label="Quantité ${k+1}"><span class="qb">${qty(v,QC[(k+r.c.length)%5],v>=40?8:v>=10?10:13)}</span></button>`:nbB(v,k)).join("")},
+ say(r,a){if(X.d===2)return a?sayC("Combien y en a-t-il ?"):sayFr("Combien y en a-t-il ?");if(X.d===3)return a?sayC("Touche la bonne quantité."):play(null,nAr(r.v));play(null,nAr(r.v))},
+ pick(b,r){const v=+b.dataset.v,ok=v===r.v;if(X.d!==1&&!ok&&X.d===2)play(null,nAr(v));xAns2(b,ok,AI(r.v)+" · "+nAr(r.v));if(ok)setTimeout(()=>X&&!xS().hidden&&play(null,nAr(r.v)),600)}};
+const BODZ=[[0,100,92,64],[8,100,34,28],[1,78,86,22],[1,122,86,22],[4,38,100,22],[4,162,100,22],[3,100,110,16],[2,100,134,22],[7,100,200,34],[5,38,222,22],[5,162,222,22],[6,82,258,18],[6,118,258,18]];
+const BODSVG=`<svg class="bod" viewBox="0 0 200 276" stroke="#2a1f3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" role="group" aria-label="Le corps">
+<rect x="70" y="150" width="60" height="22" fill="#ffd9b5"/><rect x="58" y="162" width="84" height="84" rx="18" fill="#5aa9ff"/><rect x="74" y="236" width="20" height="22" fill="#2f6fd0"/><rect x="106" y="236" width="20" height="22" fill="#2f6fd0"/>
+<ellipse cx="82" cy="262" rx="20" ry="9" fill="#ffd9b5"/><ellipse cx="118" cy="262" rx="20" ry="9" fill="#ffd9b5"/>
+<path d="M60 172L40 214M140 172L160 214" fill="none" stroke="#5aa9ff" stroke-width="16"/><circle cx="38" cy="222" r="15" fill="#ffd9b5"/><circle cx="162" cy="222" r="15" fill="#ffd9b5"/>
+<ellipse cx="36" cy="100" rx="11" ry="16" fill="#ffd9b5"/><ellipse cx="164" cy="100" rx="11" ry="16" fill="#ffd9b5"/><circle cx="100" cy="92" r="64" fill="#ffd9b5"/>
+<path d="M36 80c-4-44 30-62 64-62s68 18 64 62c-12-20-36-30-64-30S48 60 36 80z" fill="#5a3b2a"/>
+<circle cx="78" cy="88" r="9" fill="#fff"/><circle cx="122" cy="88" r="9" fill="#fff"/><circle cx="79" cy="89" r="4.5" fill="#2a1f3d"/><circle cx="123" cy="89" r="4.5" fill="#2a1f3d"/>
+<path d="M100 98c-4 8-6 12 0 14s4-2 0-14" fill="#f2b98a"/><path d="M80 122q20 18 40 0q-20-4-40 0z" fill="#e0405a"/><circle cx="100" cy="204" r="3.4" fill="#2a1f3d" stroke="none"/>
+${BODZ.map(([k,x,y,r])=>`<circle class="z" data-k="${k}" cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity="0" stroke="none" role="button" aria-label="${TB[k][1]}"/>`).join("")}</svg>`;
+const xqWords=r=>r.seq.map(k=>TB[k][0]).join(" ثُمَّ ");
+XR.xq={draw(r,s){const q=s.querySelector(".xqc"),a=s.querySelector(".xa");
+  if(X.d===1){q.innerHTML="Écoute : touche l'image";a.innerHTML=r.c.map((k,i)=>`<button class="xb pc" data-k="${k}" style="--c:${COLS[i%6]}" aria-label="Image ${i+1}">${tbS(k)}</button>`).join("")}
+  else if(X.d===2){q.innerHTML=`<span class="tq">${tbS(r.k)}</span><small dir="ltr">${TB[r.k][1]}</small>`;a.innerHTML=r.c.map((k,i)=>`<button class="xb wd" data-k="${k}" style="--c:${COLS[i%6]}" aria-label="Mot ${i+1}"><b class="ar" lang="ar" dir="rtl">${TB[k][0]}</b></button>`).join("")}
+  else{q.innerHTML=`<small dir="ltr">Le chameau dit :</small><span class="ar nbg" lang="ar" dir="rtl"${r.seq.length>1?' style="font-size:clamp(30px,7.5dvh,52px)"':""}>${xqWords(r)}</span>${X.n<=5?`<small dir="ltr">(${TB[r.k][1]})</small>`:""}`;a.innerHTML=BODSVG}},
+ say(r,a){if(X.d===3){if(a)return sayC("Le chameau dit : touche la partie du corps.");const w=r.seq.map(k=>TB[k][0]);vxStop();tts(w[0],"ar",()=>{if(w[1])setTimeout(()=>tts(w[1],"ar",()=>{}),250)});return}
+  X.d===1?tbSay(r.k):(a?sayC("Quel est le mot arabe de l'image ?"):play(null,TB[r.k][0]))},
+ pick(b,r){if(X.d===3){const k=+b.dataset.k,w=r.seq[r.s];if(k===w){tbSay(k);b.classList.add("zy");setTimeout(()=>b.classList.remove("zy"),900);if(r.s<r.seq.length-1){r.s++;return}xAns2(b,true,TB[r.seq[r.seq.length-1]][1]);return}
+   b.classList.add("zn");setTimeout(()=>b.classList.remove("zn"),500);X.miss=true;xS().querySelector(".xm").textContent="Essaie encore !";return}
+  const k=+b.dataset.k,ok=k===r.k;tbSay(k);xAns2(b,ok,TB[r.k][1])}};
+$("xq").querySelector(".xa").addEventListener("click",e=>{const z=e.target.closest(".z");if(z&&X&&X.g==="xq"&&X.d===3&&!X.busy)XR.xq.pick(z,X.t[X.i])});
+const THS=[...NR(0,10).map(v=>["N"+v,nAr(v),nAr(v),"Chiffre "+AI(v)+" · synthèse"]),...[20,30,50,100].map(v=>["N"+v,nAr(v),nAr(v),"Nombre "+AI(v)+" · synthèse"]),...TB.map((x,k)=>["C"+k,x[0],x[0],"Corps : "+x[1]+" · synthèse"])];SLALL.push(...THS);
+Object.assign(HELP,{
+ xn:{t:"Les chiffres",ic:"xnb",l:["Facile : écoute le nombre en arabe et touche le bon chiffre.","Moyen : compte les ronds (une barre = 10) et touche le bon chiffre.","Difficile : lis le chiffre et touche la bonne quantité.","Les nombres vont de 0 à 100 : choisis Facile, Moyen ou Difficile."],say:()=>X&&X.g==="xn"&&!X.busy&&XR.xn.say(X.t[X.i])},
+ xq:{t:"Le chameau dit",ic:"xbd",l:["Facile : écoute le mot arabe et touche la bonne image.","Moyen : regarde l'image et touche son mot en arabe.","Difficile : le chameau dit une partie du corps ; touche-la sur le petit bonhomme. Plus tard, il en dit deux à la suite.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xq"&&!X.busy&&XR.xq.say(X.t[X.i])}});
 Object.assign(HELP,{
  xm:{t:"Mot mystère",ic:"xmy",l:["Écoute le mot : une lettre se cache.","Touche la lettre qui manque pour compléter le mot.","Difficile : deux lettres manquent, et il n'y a plus d'image : écoute bien !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xm"&&!X.busy&&XR.xm.say(X.t[X.i])},
  xp:{t:"Pêche aux lettres",ic:"xpe",l:["Écoute bien la lettre.","Touche le poisson qui porte cette lettre : tu l'attrapes !","Le haut-parleur jaune répète le son.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xp"&&!X.busy&&XR.xp.say(X.t[X.i])},
@@ -2718,7 +2795,7 @@ const THM=[["Les prairies","linear-gradient(#bfe7ff,#c6f0c8 55%,#8fdca9)",'<circ
 ["L'espace","linear-gradient(#120d33,#34176a 70%,#5b2a8f)",'<g fill="#fff"><circle cx="40" cy="40" r="2"/><circle cx="120" cy="80" r="1.6"/><circle cx="260" cy="30" r="2"/><circle cx="340" cy="100" r="1.6"/><circle cx="200" cy="140" r="1.6"/><circle cx="60" cy="190" r="2"/></g><circle cx="300" cy="200" r="42" fill="#ff8a5b"/><ellipse cx="300" cy="200" rx="68" ry="14" fill="none" stroke="#ffd2a8" stroke-width="5" transform="rotate(-18 300 200)"/><circle cx="90" cy="120" r="22" fill="#4fd1c5"/><circle cx="80" cy="112" r="6" fill="#2bb3a8"/><circle cx="360" cy="40" r="12" fill="#ffd84a"/>'],
 ["Les bonbons","linear-gradient(#ffc6e0,#ffe6f2 60%,#ffb3d4)",'<g><rect x="58" y="140" width="6" height="110" rx="3" fill="#fff"/><circle cx="61" cy="120" r="30" fill="#ff4f9a"/><path d="M61 120m-24 0a24 24 0 0 1 48 0M61 120m-14 0a14 14 0 0 1 28 0" stroke="#fff" stroke-width="5" fill="none"/></g><g><rect x="338" y="170" width="6" height="90" rx="3" fill="#fff"/><circle cx="341" cy="150" r="26" fill="#8a5cf6"/><path d="M341 150m-18 0a18 18 0 0 1 36 0" stroke="#fff" stroke-width="5" fill="none"/></g><path d="M200 270v-50a22 22 0 0 1 44 0" fill="none" stroke="#ff6b5b" stroke-width="12" stroke-linecap="round"/><path d="M200 270v-50a22 22 0 0 1 44 0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="8 16"/><g><ellipse cx="130" cy="262" rx="12" ry="7" fill="#20b486" transform="rotate(-25 130 262)"/><ellipse cx="290" cy="276" rx="12" ry="7" fill="#ffc23a" transform="rotate(20 290 276)"/><ellipse cx="170" cy="150" rx="10" ry="6" fill="#2f8cff" transform="rotate(30 170 150)"/></g>']];
 const LTH=[THM[0],["Le village",DC_BG2(),DC[2],"0 0 400 700"],["L'atelier",DC_BG3(),DC[3],"0 0 400 700"]];
-const AVG0=["gm","am","bm","mm","zt","lm","ym","vf","fq","pc","xp","xc","xt","vm","cm","xm","xl","xr","sl"],NG=AVG0.length,AVG=[AVG0,AVG0,AVG0],AVNM=["Le pré fleuri","Le village au soir","La forêt de nuit"],AVDF=["Facile","Moyen","Difficile"];
+const AVG0=["gm","am","bm","mm","zt","lm","ym","vf","fq","pc","xp","xc","xt","vm","cm","xm","xl","xr","sl","xn","xq"],NG=AVG0.length,AVG=[AVG0,AVG0,AVG0],AVNM=["Le pré fleuri","Le village au soir","La forêt de nuit"],AVDF=["Facile","Moyen","Difficile"];
 const AVW=Array.from({length:30},(_,p)=>{const d=Math.floor(p/10)+1,n=p%10+1;return{t:THM[n-1][0]+" · "+AVDF[d-1]+" "+n,d,n,th:n-1,g:AVG[d-1]}});
 const BON=[[0,"mais","trace","play4","xpe","xch","play"],["play2","play5","loto","play6","vrai","kpt"],["play3","xtr","xmy","xlb","xcm"]];
 const PTS_P=[[22,88],[68,79],[33,66],[70,53],[30,40],[68,28],[30,15],[76,8]],PTS_L=[[7,74],[20,32],[33,72],[46,30],[59,70],[72,30],[84,70],[94,26]];
@@ -2843,7 +2920,7 @@ $("jx").addEventListener("click",()=>uniSet(null),true);$("gd").addEventListener
 $("nvj").onclick=()=>{$("jx").hidden=false;sayC(SAY_HOME);$("jxh").focus()};
 $("jxh").onclick=()=>{$("jx").hidden=true;renderMap();$("nvj").focus()};
 /* v0.71 jeux en onglets thématiques à faire glisser */
-(()=>{const T=[["Lettres","🔤","#20b486","lets play3 trace kpt mais"],["Sons","🔊","#2f8cff","play loto play2 slt xch"],["Action","🚀","#ff6b5b","play6 xpe xcm xlb play4"],["Malin","🧠","#8a5cf6","memo xmy vrai xtr play5"]],pg=document.createElement("div"),tb=document.createElement("div"),box=document.querySelector("#jx .tiles");
+(()=>{const T=[["Lettres","🔤","#20b486","lets play3 trace kpt mais"],["Sons","🔊","#2f8cff","play loto play2 slt xch"],["Action","🚀","#ff6b5b","play6 xpe xcm xlb play4"],["Malin","🧠","#8a5cf6","memo xmy vrai xtr play5"],["Monde","🌍","#e0850a","xnb xbd"]],pg=document.createElement("div"),tb=document.createElement("div"),box=document.querySelector("#jx .tiles");
 if(!box)return;pg.id="jpg";tb.id="jtabs";tb.setAttribute("role","tablist");
 T.forEach(([n,e,c,ids],k)=>{const d=document.createElement("div");d.className="tiles";ids.split(" ").forEach(i=>{const t=$(i);if(t)d.appendChild(t)});pg.appendChild(d);
 const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.style.setProperty("--tc",c);b.innerHTML=`<i>${e}</i><span>${n}</span>`;b.onclick=()=>pg.scrollTo({left:k*pg.clientWidth,behavior:"smooth"});tb.appendChild(b)});
@@ -3021,7 +3098,7 @@ function stItem(intro){
   if(t&&CA())fr(t,()=>stSnd());else if(t!=="")stSnd();
 }
 $("stq").onclick=()=>{if(SQ)fr(HELP.st.l[0],()=>stSnd())};
-if(location.hostname==="localhost")window.ABT={get X(){return X},store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z,zm:zMask,ord:()=>order,VOY,get SL(){return SL},slStart};/* recette automatique seulement */
+if(location.hostname==="localhost")window.ABT={get X(){return X},xS,nAr,NPL,TB,store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z,zm:zMask,ord:()=>order,VOY,get SL(){return SL},slStart};/* recette automatique seulement */
 function stSnd(){if(!SQ||$("st").hidden)return;const k=SQ.a.k,x=SQ.q[SQ.i];
   if(k==="dec"||k==="frm"){play(x.audio.lettre,NOMS_AR[x.id-1]);$("stl")&&bump($("stl"))}
   else if(k==="fat"){const a=SQ.a;play(x.audio.lettre,NOMS_AR[x.id-1]);setTimeout(()=>{if(SQ&&SQ.q[SQ.i]===x&&!$("st").hidden){play(x.audio.syllabes[a.v||"a"],x.lettre+VM_(SQ.a));bump($("sts"))}},1300)}
