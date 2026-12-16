@@ -356,3 +356,11 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - Liste Jeux : 20 tuiles icône + nom lisibles (portrait), colonne en paysage bas.
 - Carte : défilement interne intact (mp.js bad 0), bords fondus.
 - v0.70 : boutons maison/retour des écrans masqués (.mas-dup) quand le renard est visible ; le retour est dans le menu du renard (Accueil, Retour au parcours/aux jeux/aux niveaux) ; boutons visibles si renard désactivé.
+
+## v0.73 — Séries chiffres (xn) et corps humain (xq) (16/12/2026)
+- [ ] Jeux > onglet Monde : tuiles « Les chiffres » et « Le chameau dit », écran de niveaux 3 × 10, aide « ? » ouverte au 1er lancement.
+- [ ] Chiffres : Facile écoute→chiffre ; Moyen compter ronds/barres (barre = 10) ; Difficile chiffre→quantité ; niveaux 1 à 10 de 0 jusqu'à 100 ; cartes ≥ 80 px.
+- [ ] Corps : Facile image, Moyen mot arabe, Difficile bonhomme (une partie, puis deux à la suite dès le niveau 6) ; bonne zone verte, mauvaise zone rouge.
+- [ ] Aucun défilement (390×844, 360×640, 844×390, 1200×800), console sans erreur ; partie complète → Bravo, étoiles, niveau suivant.
+- [ ] Carte : 21 jeux par monde (630 niveaux), Les chiffres = jeu 20, Le chameau dit = jeu 21 ; les mondes suivants s'ouvrent après le 21e jeu.
+- [ ] Parents > Vérifier les sons : chiffres et mots du corps listés « synthèse », signalables.

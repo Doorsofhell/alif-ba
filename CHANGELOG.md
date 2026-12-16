@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.73 — 16 décembre 2026
+- Séries à thème : jeu « Les chiffres » (٠ à ١٠٠) et « Le chameau dit » (corps humain), 3 × 10 niveaux, onglet Monde, carte de l'aventure. Voix en synthèse à contrôler.
+
 ## v0.72 — 16 décembre 2026
 - Correctif : touche Retour du téléphone = écran précédent, plus de sortie de l'appli.
 

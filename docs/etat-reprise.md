@@ -1,5 +1,7 @@
 # État de reprise
 
+v0.73 (16/12) : séries à thème : base TH (NPL/nAr/TB/thTour/xAns2) ; jeux xn « Les chiffres » (٠-١٠٠, sections XS, tuile xnb) et xq « Le chameau dit » (corps, tuile xbd), onglet Monde, AVG0 = 21 jeux × 30 mondes. Voix = synthèse (SLALL N*/C*), à contrôler. Testé Playwright 4 tailles + partie complète 390 px ; pas d'appareil réel.
+
 v0.65 (16/12) : renderMap réécrit (PR décors, UNP/UNA/UNR univers, LUN leçons, uniSet), AVG0 = 19 jeux × 30 mondes, NG. Maquette validée : https://claude.ai/artifact/KtidSDLyAap6rn6H8qFyy9. Seuil 3 étoiles = 100 %.
 
 v0.62 (16/12) : carte : piège CSS résolu (#home #map pour surclasser #map{overflow:hidden}), THM = 10 univers, LTH = 3 univers de leçons. Appareil réel : Youssef a signalé défilement bloqué + premiers niveaux masqués (corrigés, non revérifiés sur téléphone).
