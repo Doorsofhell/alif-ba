@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.30 — 16 décembre 2026
+- Animaux (suite) redessinés : 57 mots-images (tools/animaux2.py).
+
 ## v1.29 — 16 décembre 2026
 - Objets, maison et transports redessinés (48 mots-images, tools/objets.py).
 
