@@ -349,3 +349,4 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - Étoiles : 3 = 100 %, 2 ≥ 80 %, 1 ≥ 60 % (lvEnd, kEnd, vf, sl, chute…).
 - Jeu lancé depuis la carte : fond = univers (body[data-uni]) ; lancé depuis Jeux : fond normal.
 - v0.66 : dans les jeux le bouton Accueil est masqué (menu du renard : Répète, Consignes, Parle-moi, Accueil) ; offre d'aide seulement après 6 erreurs de suite ; Lettres qui tombent : panier au-dessus de la zone du renard (aucun recouvrement, 20 jeux × 3 tailles).
+- v0.67 : renard même place/taille partout (centre bas, 88 px) ; accueil : au milieu de la barre du menu (portrait), Continuer dans son menu + ▶ ; jeux : bande réservée en bas aussi en paysage (20 jeux × 3 tailles, aucun recouvrement).

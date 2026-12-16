@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.67 — 16 décembre 2026
+- Renard : place et taille fixes (centre bas, au milieu de la barre du menu à l'accueil), Continuer dans son menu.
+
 ## v0.66 — 16 décembre 2026
 - Jeux : bouton Accueil retiré de l'écran (menu du renard) ; Répète en premier dans le menu des jeux.
 
