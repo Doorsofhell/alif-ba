@@ -1,6 +1,6 @@
 # Nouveautés
 
-## v1.13 — 16 décembre 2026
+## v1.14 — 16 décembre 2026
 - Illustrations semi-réalistes (dégradés doux, ombre portée, contours affinés) : 280 mots-images, icônes des jeux, famille, corps ; renard retravaillé.
 
 ## v1.12 — 16 décembre 2026
