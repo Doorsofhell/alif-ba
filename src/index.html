@@ -37,6 +37,17 @@ header .hv{font-size:12px;font-weight:700;opacity:.55;align-self:flex-end;margin
 /* fiche lettre */
 .ov{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5;overflow:auto}
 .ov[hidden]{display:none}
+/* v0.88 : boss « Le coffre du gardien » */
+#bs{align-items:center;justify-content:flex-start;gap:6px}#bsc{width:min(92vw,420px);flex:0 0 auto}#bsc svg{width:100%;max-height:34dvh;display:block}
+#bsq{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;padding:0 12px}
+#bsq .bi{width:clamp(84px,24vw,140px);aspect-ratio:1;object-fit:contain;border-radius:28px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+#bsq .rw{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#bsq .bc{min-width:80px;min-height:80px;padding:6px 14px;border-radius:26px;background:var(--c,#2f8cff);color:#fff;font-size:44px;line-height:1.8;box-shadow:0 7px 0 color-mix(in srgb,var(--c,#2f8cff) 70%,#000);display:flex;align-items:center;justify-content:center}
+#bsq .bc.no{opacity:.35}#bsq .bc.ok{background:var(--leaf,#20b486)}#bsq .bc.sl{background:#fff;color:#2a1f3d;box-shadow:inset 0 0 0 3px #cfc6e3;min-width:64px}
+#bsq .gap{display:inline-block;min-width:1.1em;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 3px #cfc6e3;color:var(--c2,#8a5cf6);margin:0 4px}
+@media (orientation:landscape) and (max-height:560px){#bs{flex-direction:row;align-items:center;padding:0 12px 74px}#bsc{width:40vw;flex:0 0 auto}#bsc svg{max-height:62dvh}#bsq{flex:1;gap:6px}#bsq .bi{width:18dvh}#bsq .bc{font-size:34px;line-height:1.5;min-height:72px}#bsq .ar{font-size:34px!important;line-height:1.5!important}#bsm{display:none}}
+#bsm{min-height:30px;padding:0 12px 96px;font-weight:700;text-align:center}
+
 .bar{display:flex;justify-content:space-between;padding:12px max(16px,4vw)}
 .rb{width:64px;height:64px;border-radius:50%;background:var(--card);box-shadow:0 4px 0 var(--line);display:grid;place-items:center}
 .rb svg{width:34px;height:34px}
@@ -1080,6 +1091,9 @@ h2{letter-spacing:.01em}
   </div>
 </section>
 
+<section class="ov" id="bs" hidden aria-label="Le coffre du gardien">
+  <div id="bsc"></div><div id="bsq"></div><div id="bsm" aria-live="polite"></div>
+</section>
 <section class="ov" id="gm" hidden aria-label="Écoute et touche">
   <div class="bar" style="align-items:center">
     <span class="bl2"><button class="rb" id="gcl" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7v9H5z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></svg></button><button class="rb hlp" data-h="gm" aria-label="Comment on joue ?"><b>?</b></button></span>
@@ -1440,6 +1454,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.89",d:"16 décembre 2026",n:["Parcours : le monde suivant s'ouvre quand tous ses niveaux ont au moins 1 étoile et que tu as vaincu le boss.","Un jeu bonus (satellite) après chaque boss, jouable seulement quand tout ce qui précède a 3 étoiles.","Nouveau boss à la fin de chaque monde : « Le coffre du gardien », 5 énigmes douces, sans chrono ni vies, au décor du monde."]},
  {v:"0.88",d:"16 décembre 2026",n:["Fin de partie plus claire : les étoiles montrent exactement ce qui est gagné (bonnes réponses du premier coup), et si le niveau n'est pas encore réussi, le message dit combien de bonnes réponses il faut pour ouvrir le suivant."]},
  {v:"0.87",d:"16 décembre 2026",n:["Dans les jeux et les pages, le renard a une barre en bas comme l'accueil : Répète, Consignes, Parle-moi, Accueil de chaque côté, avec une petite animation au toucher. Le bouton son flottant en bas à gauche disparaît (Répète le remplace) et le mot-réponse est centré au-dessus du renard."]},
  {v:"0.86",d:"16 décembre 2026",n:["Touche Retour du téléphone : un double appui rapide ne fait plus quitter l'appli (réserve de 6 retours, regarnie à chaque appui).","Bulles et menu du renard : toujours au-dessus de lui, même présentation partout, jamais collés aux bords."]},
@@ -2491,6 +2506,7 @@ $("slsp").onclick=slSay;$("slt").onclick=()=>lvOpen("sl");$("slcl").onclick=slCl
 LVG.sl={t:"Sons longs",ic:"slt",pg:d=>slMenuProg(d-1),play:(d,n)=>slStart(d-1,n)};
 /* aide des jeux : icône « ? », fenêtre avec consigne lue et écrite ; ouverte seule au premier lancement */
 const HELP={
+ bs:{t:"Le coffre du gardien",ic:"play",l:["Le gardien dort sur son coffre. Résous 5 énigmes pour ouvrir les 5 serrures.","Écoute, regarde, touche la bonne réponse. Pas de chrono, tu peux te tromper !"],say:()=>bsHear()},
  gd:{t:"Guide des univers",ic:"play",l:["Il y a 4 univers, dans l'ordre : jardin, village, atelier, bibliothèque.","Les jeux sont rangés et numérotés dans chaque univers.","Touche un jeu pour jouer."]},
  gm:{t:"Écoute et touche",ic:"play",l:["Écoute bien la lettre.","Touche la carte de cette lettre.","Le haut-parleur jaune répète le son."],say:()=>gSay()},
  bm:{t:"Ballons de syllabes",ic:"play2",l:["Écoute bien le son.","Touche le ballon qui fait ce son.","Le haut-parleur jaune répète le son."],say:()=>bSay()},
@@ -2795,7 +2811,7 @@ $("inst").onclick=async()=>{if(!ask)return;ask.prompt();try{await ask.userChoice
 if(window.top===window&&window.isSecureContext&&"serviceWorker" in navigator){{const had=!!navigator.serviceWorker.controller,T0=Date.now();let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl&&Date.now()-T0<6000){rl=1;window.SPLSHOW&&window.SPLSHOW("Nouvelle version !");setTimeout(()=>location.reload(),600)}});
   navigator.serviceWorker.register("sw.js").then(r=>{const up=()=>r.update().catch(()=>{}).then(()=>{window.UPDOK=true});up()}).catch(()=>{})}}
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf sl fq zt lv".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
+  if(e.key==="Escape"&&"gm bm cm am vm mm lm ym pc vf sl fq zt lv bs".split(" ").some(i=>!$(i).hidden))e.preventDefault();/* v0.23 : Échap dans un jeu revient à Jeux, pas au parcours */
   if(!$("nv").hidden){if(e.key==="Escape")$("nvc").click();return}
   if(!$("cv").hidden){if(e.key==="Escape")$("cvc").click();return}
   if(!$("pq").hidden){if(e.key==="Escape")$("pqc").click();return}
@@ -2810,6 +2826,7 @@ document.addEventListener("keydown",e=>{
   if(!$("vm").hidden){if(e.key==="Escape")vClose();else if(VM&&VM.libre&&e.key==="ArrowLeft")vLet(1);else if(VM&&VM.libre&&e.key==="ArrowRight")vLet(-1);return}
   if(!$("mm").hidden){if(e.key==="Escape")mClose();return}
   if(!$("fq").hidden){if(e.key==="Escape")tClose();return}
+  if(!$("bs").hidden){if(e.key==="Escape")bsClose();return}
   if(!$("zt").hidden){if(e.key==="Escape")zClose();return}
   if(!$("lm").hidden){if(e.key==="Escape")lClose();return}
   if(!$("ym").hidden){if(e.key==="Escape")yClose();return}
@@ -2907,11 +2924,12 @@ const THM=[["Les prairies","linear-gradient(#bfe7ff,#c6f0c8 55%,#8fdca9)",'<circ
 const LTH=[THM[0],["Le village",DC_BG2(),DC[2],"0 0 400 700"],["L'atelier",DC_BG3(),DC[3],"0 0 400 700"]];
 const AVG0=["gm","am","bm","mm","zt","lm","ym","vf","fq","pc","xp","xc","xt","vm","cm","xm","xl","xr","sl","xn","xq","xk","xj","xf"],NG=AVG0.length,AVG=[AVG0,AVG0,AVG0],AVNM=["Le pré fleuri","Le village au soir","La forêt de nuit"],AVDF=["Facile","Moyen","Difficile"];
 const AVW=Array.from({length:30},(_,p)=>{const d=Math.floor(p/10)+1,n=p%10+1;return{t:THM[n-1][0]+" · "+AVDF[d-1]+" "+n,d,n,th:n-1,g:AVG[d-1]}});
+const BONL="play3 kpt xmy xtr play5 loto play2 play6 xpe xcm xlb memo vrai play4 mais xch slt trace play xnb xbd xkb xjb xfb".split(" "),sat3=p=>{for(let q=0;q<=p;q++)if(!bossWon(q)||!AVW[q].g.every((_,i)=>avSt(q,i)>=3))return 0;return 1},BONS='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#ffc23a" stroke="#fff" stroke-width="3"/><ellipse cx="24" cy="24" rx="22" ry="6" fill="none" stroke="#8a5cf6" stroke-width="3" transform="rotate(-20 24 24)"/><path d="M24 15l2.6 6 6.4.5-4.9 4.2 1.5 6.3L24 28.6l-5.6 3.4 1.5-6.3L15 21.5l6.4-.5z" fill="#fff"/></svg>';
 const BON=[[0,"mais","trace","play4","xpe","xch","play"],["play2","play5","loto","play6","vrai","kpt"],["play3","xtr","xmy","xlb","xcm"]];
 const PTS_P=[[22,88],[68,79],[33,66],[70,53],[30,40],[68,28],[30,15],[76,8]],PTS_L=[[7,74],[20,32],[33,72],[46,30],[59,70],[72,30],[84,70],[94,26]];
 let MFL=null,MAPFIRST=1,MSEG=[],MYS=[],MT=null,GF=null;
 const MSEQ=(()=>{const q=[],sg=[];for(let ci=0;ci<3;ci++){const a=q.length;CHAP[ci].s.forEach((_,i)=>q.push({k:"l",ci,i}));q.push({k:"b",ci});sg.push({a,b:q.length-1,t:CHAP[ci].t,w:1,th:LTH[ci]})}
- for(let p=0;p<AVW.length;p++){const a=q.length;for(let i=0;i<NG;i++)q.push({k:"g",p,i});q.push({k:"c",p});sg.push({a,b:q.length-1,t:AVW[p].t,w:AVW[p].d,th:THM[AVW[p].th]})}MSEG=sg;return q})();
+ for(let p=0;p<AVW.length;p++){const a=q.length;for(let i=0;i<NG;i++)q.push({k:"g",p,i});q.push({k:"c",p});q.push({k:"s",p});sg.push({a,b:q.length-1,t:AVW[p].t,w:AVW[p].d,th:THM[AVW[p].th]})}MSEG=sg;return q})();
 function mapTitle(){const m=$("map");if(!MYS.length)return;const cy=m.scrollTop+m.clientHeight/2;let k=0,bd=1e9;MYS.forEach((y,j)=>{const d=Math.abs(y-cy);if(d<bd){bd=d;k=j}});const sg=MSEG.find(g=>k>=g.a&&k<=g.b);if(sg)$("cht").textContent=sg.t}
 /* v0.63 : carte façon jeu à carte (maquette validée le 16/12) : route pavée, gros niveaux brillants, décor propre à chaque univers, portails */
 const PR={tree:'<ellipse cx="0" cy="26" rx="22" ry="6" fill="rgba(0,0,0,.18)"/><rect x="-4" y="6" width="8" height="20" rx="3" fill="#7a4a24"/><circle cx="0" cy="-4" r="20" fill="#2f9a4a"/><circle cx="-10" cy="2" r="13" fill="#38ad55"/><circle cx="8" cy="-12" r="8" fill="#5cc96e"/>',
@@ -2965,12 +2983,12 @@ function renderMap(){
   const segOf=j=>MSEG.findIndex(g=>j>=g.a&&j<=g.b),ys=[];let yy=0;MSEQ.forEach((_,j)=>{if(j&&MSEG.some(g=>g.a===j))yy+=GAP;else if(j)yy+=STEP;ys.push(yy)});
   const H=Math.max(Hv,yy+nb*2.6+GAP),PS=MSEQ.map((_,j)=>[cx+A*Math.sin(j*.78+.6),H-nb*1.3-ys[j]]);MYS=PS.map(p=>p[1]);
   const cache={},SS=(g,d)=>cache[g+d]||(cache[g+d]=lvP(g,d).s),gst=(p,i)=>{const w=AVW[p];return SS(w.g[i],w.d)[w.n-1]||0},gop=(p,i)=>i?gst(p,i-1)>=1:!p||wDone(p-1);
-  const lessDone=[0,1,2].every(c=>cDone(c));GF=null;for(let p=0;p<AVW.length&&!GF;p++)for(let i=0;i<NG;i++)if(gst(p,i)<1){GF=[p,i];break}
+  const lessDone=[0,1,2].every(c=>cDone(c));GF=null;for(let p=0;p<AVW.length&&!GF;p++){for(let i=0;i<NG;i++)if(gst(p,i)<1){GF=[p,i];break}if(!GF&&!bossWon(p))GF=[p,-1]}
   const icon={},ic=g=>icon[g]||(icon[g]=document.querySelector("#"+LVG[g].ic+" .pic svg")?.outerHTML||"");
   const ST3=n=>`<span class="mst" aria-hidden="true">${[1,2,3].map(k=>k<=n?STAR:STAR.replace("<svg",'<svg class="off"')).join("")}</span>`,LK='<span class="mlk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#8f86a6"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="#8f86a6" stroke-width="2.6"/></svg></span>';
   let h="",tgt=-1,tot=0;const fl=MSEQ.findIndex(o=>o.k==="l"&&!(P&&P.s[KEY(o.ci,o.i)]&&P.s[KEY(o.ci,o.i)].d));MFL=fl<0?null:MSEQ[fl];
   let curL=nx.t!=="r"&&nx.c<3?MSEQ.findIndex(o=>o.k==="l"&&o.ci===nx.c&&o.i===nx.i):-1;if(curL<0&&fl>=0&&!lessDone)curL=fl;
-  if(!lessDone)tgt=curL;else if(GF)tgt=MSEQ.findIndex(o=>o.k==="g"&&o.p===GF[0]&&o.i===GF[1]);
+  if(!lessDone)tgt=curL;else if(GF)tgt=MSEQ.findIndex(o=>GF[1]<0?o.k==="c"&&o.p===GF[0]:o.k==="g"&&o.p===GF[0]&&o.i===GF[1]);
   MSEQ.forEach((o,j)=>{const[px,py]=PS[j],sty=`left:${px.toFixed(0)}px;top:${py.toFixed(0)}px`;let cl="mb",body="",ex="",at="",lab="";
     if(o.k==="l"){const s=CHAP[o.ci].s[o.i],q=P&&P.s[KEY(o.ci,o.i)];const sv=q&&q.st||0;tot+=sv;
       cl+=j===curL?" now":q&&q.d?" ok":q&&q.c?" ok":" lk";body=`<b class="ar" lang="ar" dir="rtl">${esc(s.ic)}</b>`;ex=(q&&q.d?ST3(sv):"")+(q&&q.c?'<span class="mgi" aria-hidden="true">↻</span>':"")+(cl.includes("lk")?LK:"");
@@ -2979,7 +2997,8 @@ function renderMap(){
     else if(o.k==="g"){const w=AVW[o.p],g=w.g[o.i],s3=gst(o.p,o.i),op=gop(o.p,o.i),fr=GF&&GF[0]===o.p&&GF[1]===o.i;tot+=s3;
       cl+=j===tgt?" now":s3>=1?" ok":op?" op":" lk";body=`<b>${o.p*NG+o.i+1}</b>`;ex=(s3?ST3(s3):"")+(op?`<span class="mgi" aria-hidden="true">${ic(g)}</span>`:LK);
       at=`data-g="${o.p}.${o.i}"`;lab=`Niveau ${o.p*NG+o.i+1} : ${esc(LVG[g].t)}, ${AVW[o.p].t}${s3?", "+s3+" étoiles":op?", à jouer":", fermé"}`}
-    else{const dn=wDone(o.p);cl+=" box"+(dn?"":" lk");body=BOXS;ex=dn?"":LK;at=`data-c="${o.p}"`;lab="Coffre du monde"+(dn?"":" (fermé)")}
+    else if(o.k==="s"){const un=sat3(o.p);cl+=" box sat"+(un?" now":" lk");body=BONS;ex=un?"":LK;at=`data-s="${o.p}"`;lab="Jeu bonus"+(un?", à jouer":" (fermé : 3 étoiles partout avant)")}
+    else{const rd=AVW[o.p].g.every((_,i)=>gst(o.p,i)>=1),dn=bossWon(o.p);cl+=" box"+(rd?"":" lk")+(rd&&!dn?" now":"");body=BOXS;ex=dn?ST3(3):rd?"":LK;at=`data-c="${o.p}"`;lab="Boss : le coffre du gardien"+(dn?", vaincu":rd?", à ouvrir":" (fermé)")}
     h+=`<button class="${cl}" ${at} style="${sty}" aria-label="${lab}">${body}${ex}</button>`});
   if(tgt>=0){const[tx,ty]=PS[tgt],nx2=(PS[tgt+1]||PS[tgt-1])[0],lf=nx2>tx?tx>90:tx>W-90;h+=`<div class="mpin" style="left:${(tx+(lf?-nb*1.25:nb*1.25)).toFixed(0)}px;top:${(ty+nb*.2).toFixed(0)}px"><span>${foxMk()}</span></div>`}
   /* univers : bandes, route, décor, portails */
@@ -3007,6 +3026,39 @@ const AV9P=[[14,90],[50,85],[86,76],[64,63],[26,57],[15,41],[44,31],[80,24],[60,
 const avN=(p,i)=>({g:AVW[p].g[i],d:AVW[p].d,n:AVW[p].n}),avSt=(p,i)=>{const x=avN(p,i);return lvP(x.g,x.d).s[x.n-1]||0},
  avOpen=(p,i)=>i?avSt(p,i-1)>=1:!p||wDone(p-1);
 const wDone=p=>AVW[p].g.every((_,i)=>avSt(p,i)>=1)&&bossWon(p),bossWon=p=>!!store.get("boss."+(PID||"x")+"."+p);
+/* v0.88 : boss de fin de monde « Le coffre du gardien » : 5 serrures, énigmes douces (sans chrono ni vies), variété et difficulté selon le monde, décor du monde */
+let BS=null;const BCOL=["#2f8cff","#ff6b5b","#20b486","#8a5cf6","#ffc23a"],BGN=["Le gardien du pré","Le gardien des dunes","Le gardien du désert","Le gardien des bois","Le gardien des neiges","Le gardien du volcan","Le gardien des mers","Le gardien des nuages","Le gardien des étoiles","Le gardien des bonbons"],BHU=[130,45,35,150,200,12,190,215,265,330],BTY=["l","f","w","c","s","k"];
+function bsScene(k,win){const th=AVW[BS.p].th,hue=BHU[th],g=`hsl(${hue} 70% 62%)`,d=`hsl(${hue} 60% 42%)`,dc=UNP[th],
+ lk=Array.from({length:5},(_,i)=>`<g transform="translate(${88+i*61} 196)"><rect x="-14" y="-4" width="28" height="22" rx="5" fill="${i<k?"#20b486":"#ffc23a"}" stroke="#4a2a0a" stroke-width="3"/>${i<k?'<path d="M-6 8l4 5 8-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>':'<path d="M-8-4v-6a8 8 0 0116 0v6" stroke="#8f86a6" stroke-width="4" fill="none"/>'}</g>`).join("");
+ return `<svg viewBox="0 0 420 260" role="img" aria-label="${BGN[th]} et son coffre : ${k} serrures ouvertes sur 5"><ellipse cx="210" cy="246" rx="170" ry="10" fill="rgba(0,0,0,.15)"/>
+ <g transform="translate(36 190) scale(1.7)">${PR[dc[0]]}</g><g transform="translate(386 190) scale(1.7)">${PR[dc[1]]}</g><g transform="translate(70 100) scale(1.1)">${PR[dc[2]]}</g><g transform="translate(352 100) scale(1.1)">${PR[dc[3%dc.length]]}</g>
+ <g><ellipse cx="210" cy="86" rx="70" ry="64" fill="${g}"/><ellipse cx="210" cy="102" rx="48" ry="36" fill="#fff6e4" opacity=".55"/><path d="M152 40l16 24M268 40l-16 24" stroke="${d}" stroke-width="12" stroke-linecap="round"/>${win?'<path d="M180 78q9-11 18 0M222 78q9-11 18 0" stroke="#2a1f3d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M192 104q18 22 36 0z" fill="#ff6b5b"/>':'<path d="M180 80q9 8 18 0M222 80q9 8 18 0" stroke="#2a1f3d" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="210" cy="108" rx="8" ry="5" fill="#2a1f3d" opacity=".5"/>'}<circle cx="172" cy="98" r="8" fill="#ff9fb0" opacity=".6"/><circle cx="248" cy="98" r="8" fill="#ff9fb0" opacity=".6"/>${win?"":'<text x="268" y="40" font-size="24" fill="#fff" font-weight="700" opacity=".9">z</text><text x="288" y="22" font-size="18" fill="#fff" font-weight="700" opacity=".8">z</text>'}</g>
+ <g><rect x="52" y="152" width="316" height="86" rx="14" fill="${d}" stroke="#fff" stroke-width="4"/><path d="M52 160a158 46 0 01316 0z" fill="${win?"#ffd84a":g}" stroke="#fff" stroke-width="4" ${win?'transform="translate(0 -24) rotate(-4 210 160)"':""}/>${win?'<circle cx="210" cy="150" r="10" fill="#fff"/><circle cx="170" cy="138" r="6" fill="#fff"/><circle cx="250" cy="138" r="6" fill="#fff"/>':""}${lk}</g></svg>`}
+function bsPool(){const w=BS.p,n=w%10,d=Math.floor(w/10)+1,ids=new Set(order.slice(0,LVK[n]).map(l=>l.lettre));let W=MOTS.filter(m=>[...m.b].every(c=>ids.has(c))&&(d>1||m.b.length<=2+(n>3)));if(W.length<7)W=MOTS.filter(m=>[...m.b].every(c=>ids.has(c)));if(W.length<7)W=MOTS.filter(m=>m.b.length<=3);return{L:order.slice(0,LVK[n]),W,nc:d+2}}
+function bsMake(){const{L,W,nc}=bsPool(),w=BS.p,ty=BTY.filter((_,i)=>i!==w%6),T=[],lt=shuf(L),ws=shuf(W),ls=(a)=>[a,...shuf(L.filter(x=>x!==a)).slice(0,nc-1)],wo=m=>[m,...shuf(W.filter(x=>x!==m)).slice(0,Math.min(nc,4)-1)];
+ const u=[];ty.forEach((t,i)=>{const m=ws[i%ws.length];if(t==="l")T.push({t,a:lt[i%lt.length],o:null});else if(t==="f")T.push({t,m,a:byCh[m.b[0]]});else if(t==="k"){const j=Math.min(1,m.b.length-1);T.push({t,m,j,a:byCh[m.b[j]]})}else T.push({t,m})});
+ T.forEach(q=>{if(q.t==="l"||q.t==="f"||q.t==="k")q.o=shuf(ls(q.a));else if(q.t==="w"||q.t==="s")q.o=shuf(wo(q.m))});
+ return shuf(T.slice(0,5)).sort((a,b)=>(a.t==="c")-(b.t==="c"))}
+function bsStart(p){BS={p,k:0,busy:false};BS.T=bsMake();$("bs").hidden=false;bsRound();sayFr(BGN[AVW[p].th]+" dort sur son coffre. Ouvre les serrures !")}
+function bsSay(t){$("bsm").textContent=t;sayFr(t)}
+function bsRound(){const q=BS.T[BS.k],b=$("bsq");BS.busy=false;$("bsc").innerHTML=bsScene(BS.k,0);$("bsm").textContent=matchMedia("(orientation:landscape) and (max-height:560px)").matches?"":["Écoute et touche la bonne lettre.","Quelle est la première lettre du mot ?","Quel mot va avec l'image ?","Remets les lettres dans l'ordre.","Écoute le mot : touche la bonne image.","Quelle lettre manque dans le mot ?"][BTY.indexOf(q.t)];
+ const L=x=>`<b class="ar" lang="ar" dir="rtl">${esc(x.lettre)}</b>`,btn=(o,k,h)=>`<button class="bc" data-k="${k}" style="--c:${BCOL[k%5]}" aria-label="${esc(h)}">${o}</button>`,img=m=>`<img class="bi" src="${esc(m.image)}" alt="" draggable="false">`,rw=a=>`<div class="rw">${a}</div>`;
+ if(q.t==="l")b.innerHTML=rw(q.o.map((x,k)=>btn(L(x),k,"Lettre "+(k+1))).join(""));
+ else if(q.t==="f")b.innerHTML=(BS.p<20?img(q.m):"")+rw(q.o.map((x,k)=>btn(L(x),k,"Lettre "+(k+1))).join(""));
+ else if(q.t==="w")b.innerHTML=img(q.m)+rw(q.o.map((x,k)=>btn(`<b class="ar" lang="ar" dir="rtl">${esc(x.arabe)}</b>`,k,"Mot "+(k+1))).join(""));
+ else if(q.t==="s")b.innerHTML=rw(q.o.map((x,k)=>`<button class="bc" data-k="${k}" style="--c:${BCOL[k%5]};padding:4px" aria-label="Image ${k+1}"><img class="bi" src="${esc(x.image)}" alt="" draggable="false"></button>`).join(""));
+ else if(q.t==="k"){const t=[...q.m.arabe].map((c,i)=>c);b.innerHTML=img(q.m)+`<div class="ar" lang="ar" dir="rtl" style="font-size:48px;line-height:1.8">${qk(q.m,q.j)}</div>`+rw(q.o.map((x,k)=>btn(L(x),k,"Lettre "+(k+1))).join(""))}
+ else{const ls=[...q.m.b].map(c=>byCh[c]);q.pos=0;b.innerHTML=img(q.m)+`<div class="rw" id="bsl" dir="rtl">${ls.map(()=>'<span class="bc sl"></span>').join("")}</div>`+rw(shuf(ls.map((l,i)=>[l,i])).map(([l,i])=>btn(L(l),i,"Lettre")).join(""))}
+ setTimeout(bsHear,300)}
+function qk(m,j){let n=-1,o="";for(const c of m.arabe){if(byCh[c]&&!/[ً-ْٰ]/.test(c)){n++;o+=n===j?'<span class="gap">؟</span>':esc(c)}else o+=esc(c)}return o}
+function bsHear(){const q=BS&&BS.T[BS.k];if(!q)return;if(q.t==="l")play(q.a.audio&&q.a.audio.lettre,NOMS_AR[q.a.id-1]);else play(q.m.au,q.m.arabe)}
+function bsOk(el){if(BS.busy)return;BS.busy=true;el&&el.classList.add("ok");confetti(el||$("bsc"));BS.k++;setTimeout(()=>{if($("bs").hidden)return;if(BS.k<5){bsSay("Une serrure s'ouvre !");setTimeout(bsRound,1100)}else bsWin()},700)}
+function bsWin(){store.set("boss."+(PID||"x")+"."+BS.p,1);$("bsc").innerHTML=bsScene(5,1);$("bsq").innerHTML='<h2>Bravo, le coffre est ouvert !</h2><button class="bc" id="bgo" style="--c:#20b486;font-size:26px;line-height:1.3">Continuer l\'aventure</button>';$("bsm").textContent=BS.p<AVW.length-1?"Le monde suivant est ouvert.":"Tu as fini toute l'aventure !";confetti($("bsc"));sayFr("Bravo, le coffre est ouvert !");$("bgo").onclick=bsClose}
+function bsClose(){$("bs").hidden=true;BS=null;vxStop();uniSet(null);renderMap()}
+$("bsq").addEventListener("click",e=>{const b=e.target.closest(".bc[data-k]");if(!b||!BS||BS.busy||b.classList.contains("no"))return;const q=BS.T[BS.k],k=+b.dataset.k;
+ if(q.t==="c"){const sl=$("bsl").children;if(k===q.pos){sl[q.pos].innerHTML=b.innerHTML;sl[q.pos].classList.remove("sl");sl[q.pos].classList.add("ok");b.style.visibility="hidden";q.pos++;if(q.pos>=q.m.b.length)bsOk(sl[0])}else{b.classList.add("no");setTimeout(()=>b.classList.remove("no"),600);bsSay("Presque ! Cherche la lettre qui vient après.")}return}
+ const good=q.t==="l"||q.t==="f"||q.t==="k"?q.o[k]===q.a:q.o[k]===q.m;
+ if(good)bsOk(b);else{b.classList.add("no");bsSay("Essaie encore, tu y es presque !")}});
 function avNext(){for(let p=0;p<AVW.length;p++)for(let i=0;i<NG;i++)if(avSt(p,i)<1)return[p,i];return null}
 function uniSet(T){if(!T){delete document.body.dataset.uni;return}const b=document.body.style;b.setProperty("--unibg",T[1]);b.setProperty("--unideco",`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${T[3]||"0 0 400 300"}">${T[2]}</svg>`)}")`);document.body.dataset.uni=1}
 function avGo(g,d,n){if(LVG[g].pg)LVG[g].play(d,n);else{const o=lvGet(g);o.d=d;o.n=n;store.set(lvKey(g),o);LVG[g].go()}helpFirst(g)}
@@ -3014,13 +3066,14 @@ new ResizeObserver(()=>renderMap()).observe($("map"));
 $("nodes").addEventListener("click",e=>{const b=e.target.closest(".mb");if(!b)return;const d=b.dataset;
   if(d.g!==undefined){const[p,i]=d.g.split(".").map(Number),w=AVW[p],gs=lvP(w.g[i],w.d).s,op=avOpen(p,i);
     if(op){uniSet(THM[w.th]);avGo(w.g[i],w.d,w.n)}else{bump(b);sayFr("Gagne au moins 1 étoile au niveau d'avant pour ouvrir celui-ci !")}return}
-  if(d.c!==undefined){const p=+d.c,w=AVW[p];if(b.classList.contains("lk")){bump(b);sayFr("Gagne au moins 1 étoile à chaque niveau de ce monde pour ouvrir le boss !")}else sayFr(p<AVW.length-1?"Bravo ! Le monde suivant est ouvert.":"Bravo, tu as fini toute l'aventure !");return}
+  if(d.s!==undefined){const p=+d.s,t=$(BONL[p%BONL.length]);if(b.classList.contains("lk")){bump(b);sayFr("Ce jeu bonus s'ouvre quand tout ce qui précède a 3 étoiles, boss compris !")}else if(t){uniSet(THM[AVW[p].th]);t.click()}return}
+  if(d.c!==undefined){const p=+d.c,w=AVW[p];if(b.classList.contains("lk")){bump(b);sayFr("Gagne au moins 1 étoile à chaque niveau de ce monde pour réveiller le gardien !")}else{uniSet(THM[w.th]);bsStart(p)}return}
   if(d.b!==undefined){if(b.classList.contains("lk")){bump(b);sayFr("Termine toutes les étapes pour ouvrir ton petit livre !")}else{CHI=+d.b;openBook()}return}
   if(d.l!==undefined){const[ci,i]=d.l.split(".").map(Number),nx=nextAct(),q=P&&P.s[KEY(ci,i)];
     if(q||(nx.c===ci&&i===nx.i)||(MFL&&MFL.ci===ci&&MFL.i===i)){CHI=ci;uniSet(LTH[ci]);stGo({t:q&&q.c?"c":"s",c:ci,i})}else{bump(b);sayFr("Cette étape viendra bientôt. Commence par celle qui brille !")}}});
 $("map").addEventListener("scroll",()=>{if(!MAPFIRST)requestAnimationFrame(mapTitle)});
 $("chp").onclick=()=>{CHI=Math.max(0,CHI-1);renderMap()};$("chn").onclick=()=>{CHI=Math.min(CHAP.length+AVW.length-1,CHI+1);renderMap();if(CHAP[CHI]&&CHAP[CHI].soon)sayFr("Ce chapitre arrive bientôt !")};
-$("cont").onclick=()=>{if(!PID)return pfOpen(true);if(![0,1,2].every(c=>cDone(c))){const n=nextAct();uniSet(LTH[Math.min(2,n.c||0)]);return stGo(n)}if(GF){const w=AVW[GF[0]];uniSet(THM[w.th]);avGo(w.g[GF[1]],w.d,w.n)}};
+$("cont").onclick=()=>{if(!PID)return pfOpen(true);if(![0,1,2].every(c=>cDone(c))){const n=nextAct();uniSet(LTH[Math.min(2,n.c||0)]);return stGo(n)}if(GF){const w=AVW[GF[0]];uniSet(THM[w.th]);GF[1]<0?bsStart(GF[0]):avGo(w.g[GF[1]],w.d,w.n)}};
 const UNI=[["Le jardin des lettres",0,"var(--leaf)","lets play play4 mais trace xpe xch"],["Le village des voyelles",1,"var(--grape)","play5 play2 loto play6 vrai"],["L'atelier des mots",2,"#e0850a","play3 xtr xmy xlb xcm kpt"],["La bibliothèque des histoires",3,"var(--sky)","slt memo"]];
 function gdOpen(){const nc=nextAct().c;$("gdl").innerHTML=UNI.map(([t,c,col,ids],k)=>{const ch=CHAP[c],n=ch&&!ch.soon&&P?ch.s.filter((_,i)=>sDone(i,c)).length:0,st=!ch||ch.soon?"bientôt":n+"/"+ch.s.length+" étapes";
   return `<div class="gu${nc===c?" now":""}" style="--c:${col}"><h3><b>${k+1}</b><span>${esc(t)}</span><i>${st}</i></h3><div class="gg">${ids.split(" ").map((id,j)=>{const T=$(id);return T?`<button data-t="${id}" style="--c:${T.style.getPropertyValue("--c")||"var(--sky)"}" aria-label="${esc(T.getAttribute("aria-label")||"")}">${T.querySelector(".pic")?.outerHTML||""}<u aria-hidden="true">${j+1}</u></button>`:""}).join("")}</div></div>`}).join("");
@@ -3252,7 +3305,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)
   if(!$("tb").hidden)$("tb").hidden=true;else if(!$("sn").hidden)$("sn").hidden=true;else if(!$("tr").hidden&&$("hp").hidden&&$("pp").hidden)$("trh").click();else if(!$("pf").hidden&&PID)$("pf").hidden=true;else if(!$("bk").hidden)$("bk").hidden=true;
   else if($("hp").hidden&&$("pp").hidden&&(!$("st").hidden||!$("win").hidden))stQuit();
   else if(!$("gd").hidden&&SCR.every(i=>i==="gd"||$(i)===null||$(i).hidden))$("gdh").click();
-  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf sl fq zt lv".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
+  else if(!$("jx").hidden&&$("ov").hidden&&$("pth").hidden&&[..."gm bm cm am vm mm lm ym pc vf sl fq zt lv bs".split(" ")].every(i=>$(i).hidden))$("jxh").click()});
 /* v0.27 : touche Retour du téléphone = écran précédent (comme Échap) ; sur l'écran principal, elle quitte */
 const SCR="gd jx pth ov gm tr st win sn pq tb pf bk vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm hp nv cv pp lv".split(" ");
 const atRoot=()=>SCR.every(i=>!$(i)||$(i).hidden);
