@@ -342,3 +342,4 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - #map a overflow-y:auto (vérifier le style calculé) et défile à la molette/au doigt ; s'ouvre centrée sur le niveau en cours (ou en bas si rien).
 - 10 univers distincts, couleurs d2/d3 décalées ; pas de défilement de la page.
 - v0.63 : questions des jeux X (.xqc textes simples) dites par le renard en bulle ; consignes vocales jamais auto (CA() = false, option parents retirée, sayC pour les automatismes). Test t21.
+- v0.64 : menu du renard dynamique (build() lit les boutons visibles .rb[aria-label], .row button, #nav, #cont, #gdb, #prof), taille S=clamp(72,22 pourcent du min(W,H),128), zone --mz, menu en bulle BD (anchor(), classes up/dn/rt/lf). Tests t22 (accueil/jeu) + t7.
