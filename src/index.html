@@ -1473,6 +1473,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.95",d:"16 décembre 2026",n:["Barre du renard : jamais plus de 4 icônes, Accueil toujours là et en premier à gauche, puis Répète, Rejouer et Parle-moi (micro) ; ces boutons disparaissent du haut des jeux."]},
  {v:"0.94",d:"16 décembre 2026",n:["Les histoires sont devenues une petite bibliothèque, 100 % en arabe vocalisé : une page par histoire, très courte, racontée avec « je ». On touche un mot pour l'entendre, on écoute toute l'histoire, puis on choisit quoi faire et l'histoire réagit. Plus de niveaux ni d'étoiles."]},
  {v:"0.93",d:"16 décembre 2026",n:["Les boss sont aussi dans Jeux, nouvelle catégorie « Boss » : un gardien par univers, rejouable quand son monde est débloqué."]},
  {v:"0.92",d:"16 décembre 2026",n:["Parcours : le monde suivant s'ouvre quand tous ses niveaux ont au moins 1 étoile et que tu as vaincu le boss.","Un jeu bonus (satellite) après chaque boss, jouable seulement quand tout ce qui précède a 3 étoiles.","Nouveau boss à la fin de chaque monde : « Le coffre du gardien », 5 énigmes douces, sans chrono ni vies, au décor du monde."]},
@@ -3452,13 +3453,16 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
  function set(s,ms){clearTimeout(tm);sv.dataset.s=s;if(ms)tm=setTimeout(()=>set("idle"),ms)}
  function mv(x,y){d.style.left=x+"px";d.style.top=y+"px"}
  function place(){if(d.hidden)return;const W=innerWidth,H=innerHeight,S=H<500?84:104,z=S+14;document.body.style.setProperty("--mz",z+"px");d.style.width=d.style.height=S+"px";mv(Math.round((W-S)/2),Math.round(H-z+(z-S)/2))}
- const GM="gm vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm".split(" ");
- function markDup(){const on=!d.hidden;const ct=$("cont");if(ct)ct.classList.toggle("mas-dup",on);document.querySelectorAll(".ov:not(#hp) .rb[aria-label]").forEach(b=>{if(/^(accueil|maison|retour)/i.test(b.getAttribute("aria-label")))b.classList.toggle("mas-dup",on)})}
- const BS={"Retour au parcours":"Parcours","Changer d'enfant":"Enfant","Guide des univers":"Guide"};
+ const GM="gm vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm xn xq xk xj xf xh".split(" ");
+ function markDup(){const on=!d.hidden;const ct=$("cont");if(ct)ct.classList.toggle("mas-dup",on);document.querySelectorAll('.ov:not(#hp) .rb[aria-label],.ov:not(#hp) button[aria-label*="ecommenc" i]').forEach(b=>{const l=b.getAttribute("aria-label");if(/^(accueil|maison|retour)/i.test(l)||(/^rejou|recommenc/i.test(l)&&!b.closest('[id$="end"],[id^="gend"],#cend,.xe,#win')))b.classList.toggle("mas-dup",on)});
+  const s=top();if(s&&GM.includes(s.id)){s.querySelectorAll('button[aria-label*="coute" i]').forEach(b=>{if(!on)b.classList.remove("mas-dup");else if(!b.classList.contains("mas-dup")){const q=b.getBoundingClientRect();if(q.width>0&&q.width<130&&q.top<innerHeight*.32)b.classList.add("mas-dup")}})}}
+ const BS={"Effacer et recommencer":"Recommencer","Retour au parcours":"Parcours","Changer d'enfant":"Enfant","Guide des univers":"Guide"};
  const mb=document.createElement("div");mb.id="mbar";mb.hidden=true;mb.setAttribute("role","toolbar");document.body.appendChild(mb);let bacts=[],bkey="",bo=false;
  function bar(){const s=top();if(d.hidden||!s||!document.body.classList.contains("mas-ov")||!bo){mb.hidden=true;bkey="";if(!s||d.hidden)bo=false;return}
-  const a=build().slice(0,4);if(a.length<4){const have=a.map(x=>x[1].toLowerCase()).join(" "),goH=()=>{for(let i=0;i<6&&!atRoot();i++)document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))};
-   for(const [i,l,f,id] of [["🏠","Accueil",goH,""],["🎮","Jeux",()=>{goH();$("nvj").click()},"jx"],["🎁","Trésors",()=>{goH();$("nvt").click()},"tr"],["🗺️","Parcours",()=>{goH();$("nvp").click()},"par"],["👤","Enfant",()=>{goH();$("prof").click()},""]]){if(a.length>=4)break;if(have.includes(l.toLowerCase().slice(0,6))||(id&&s.id===id)||(l==="Accueil"&&have.includes("parcours"))||(l==="Parcours"&&have.includes("accueil")))continue;a.push([i,l,f])}}
+  const goH=()=>{for(let i=0;i<6&&!atRoot();i++)document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))},P=l=>/accueil|parcours/i.test(l)?0:/répète/i.test(l)?1:/rejou|recommenc/i.test(l)?2:/parle/i.test(l)?3:/consigne/i.test(l)?4:5;
+  /* v0.90 : jamais plus de 4 icônes ; Accueil toujours là et en premier à gauche, puis Répète, Rejouer, Parle-moi, Consignes */
+  let a=build();if(!a.some(x=>P(x[1])===0))a.push(["🏠","Accueil",goH]);a=a.map((x,i)=>[P(x[1]),i,x]).sort((u,v)=>u[0]-v[0]||u[1]-v[1]).map(x=>x[2]).slice(0,4);if(a.length<4){const have=a.map(x=>x[1].toLowerCase()).join(" ");
+   for(const [i,l,f,id] of [["🏠","Accueil",goH,""],["🎮","Jeux",()=>{goH();$("nvj").click()},"jx"],["🎁","Trésors",()=>{goH();$("nvt").click()},"tr"],["🗺️","Parcours",()=>{goH();$("nvp").click()},"par"],["👤","Enfant",()=>{goH();$("prof").click()},""]]){if(a.length>=4)break;if(have.includes(l.toLowerCase().slice(0,6))||(id&&s.id===id)||(l==="Parcours"&&have.includes("accueil")))continue;a.push([i,l,f])}}
   const L=Math.min(2,Math.ceil(a.length/2)),key=a.map(x=>x[1]).join("|");mb.hidden=!a.length;if(key===bkey)return;bkey=key;bacts=a;
   mb.innerHTML=a.map((x,i)=>`<button type="button" data-i="${i}" aria-label="${esc(x[1])}" style="grid-column:${i<L?i+1:4+i-L};--fx:${i<L?(L-i)*60:-(i-L+1)*60}px"><span aria-hidden="true">${x[0]}</span>${esc(BS[x[1]]||x[1])}</button>`).join("")}
  mb.onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=bacts[+b.dataset.i];set("ok",900);bo=false;bar();if(a)a[2]()};
@@ -3506,7 +3510,7 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
   if(h&&gm)core.push(["🔊","Répète",()=>sayNow(g)]);
   if(h)core.push(["📖","Consignes",()=>helpOpen(g)]);
   if(gm&&micOK())core.push(["🎤","Parle-moi",()=>listen(g)]);
-  if(s){[...s.querySelectorAll(".rb[aria-label],.row button")].filter(vis).forEach(e=>{let l=e.getAttribute("aria-label")||e.textContent;if(/[ée]couter|aide|son/i.test(l)&&!/rejou/i.test(l))return;if(/accueil|maison/i.test(l))l="Accueil";add(l,()=>e.click())});return core.concat(A)}
+  if(s){[...s.querySelectorAll('.rb[aria-label],.row button,button[aria-label*="ecommenc" i]')].filter(vis).forEach(e=>{let l=e.getAttribute("aria-label")||e.textContent;if(/[ée]couter|aide|son/i.test(l)&&!/rejou/i.test(l))return;if(/accueil|maison/i.test(l))l="Accueil";add(l,()=>e.click())});return core.concat(A)}
   const c=$("cont");if(vis(c))add("Continuer",()=>c.click());const gd=$("gdb");if(vis(gd))add("Guide des univers",()=>gd.click());const pr=$("prof");if(vis(pr))add("Changer d'enfant",()=>pr.click());
   return A.concat(core)}
  /* expressif dans le temps : somnolent si on tarde, puis propose son aide ; aide proposée après 2 erreurs de suite */
