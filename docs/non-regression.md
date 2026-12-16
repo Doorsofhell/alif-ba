@@ -364,3 +364,6 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Aucun défilement (390×844, 360×640, 844×390, 1200×800), console sans erreur ; partie complète → Bravo, étoiles, niveau suivant.
 - [ ] Carte : 21 jeux par monde (630 niveaux), Les chiffres = jeu 20, Le chameau dit = jeu 21 ; les mondes suivants s'ouvrent après le 21e jeu.
 - [ ] Parents > Vérifier les sons : chiffres et mots du corps listés « synthèse », signalables.
+
+## v0.74 — Option chiffres (16/12/2026)
+- [ ] Coin des parents > Réglages > Chiffres : « Chiffres arabes : 1 2 3 » (défaut) ou « Chiffres arabes orientaux : ١ ٢ ٣ » ; le choix change l'affichage dans Les chiffres (cartes, grand chiffre, message) sans défilement.

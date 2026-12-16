@@ -1033,7 +1033,7 @@ h2{letter-spacing:.01em}
     <button class="tile" id="xmy" style="--c:#8a5cf6" aria-label="Mot mystère"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="14" width="12" height="20" rx="4" fill="#fff"/><rect x="18" y="14" width="12" height="20" rx="4" fill="#ffc23a" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><rect x="32" y="14" width="12" height="20" rx="4" fill="#fff"/><text x="24" y="31" font-size="16" font-weight="800" text-anchor="middle" fill="#2a1f3d">?</text></svg></span><span>Mot mystère</span></button>
     <button class="tile" id="xcm" style="--c:#e0a85a" aria-label="Course du chameau"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26c0-6 4-10 8-6 3-5 8-2 9 4 3-1 5 0 7 2l2-9c1-3 4-2 4 1l-1 11c3 2 5 6 5 10v6h-4v-8H20v8h-4v-8h-4v8H8z" fill="#fff"/><path d="M4 41h40" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg></span><span>Course du chameau</span></button>
     <button class="tile" id="xlb" style="--c:#20b486" aria-label="Labyrinthe alphabet"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h36v36H6zM6 18h24M18 30h24M18 18v12M30 6v12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="36" r="3.4" fill="#ffc23a"/></svg></span><span>Labyrinthe alphabet</span></button>
-    <button class="tile" id="xnb" style="--c:#2f8cff" aria-label="Les chiffres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="33" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Amiri,sans-serif">٣٢١</text></svg></span><span>Les chiffres</span></button>
+    <button class="tile" id="xnb" style="--c:#2f8cff" aria-label="Les chiffres"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="33" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif">123</text></svg></span><span>Les chiffres</span></button>
     <button class="tile" id="xbd" style="--c:#ff6b5b" aria-label="Le chameau dit"><span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="22" r="14" fill="#fff"/><circle cx="19" cy="20" r="2.4" fill="#2a1f3d"/><circle cx="29" cy="20" r="2.4" fill="#2a1f3d"/><path d="M18 27q6 5 12 0" fill="none" stroke="#2a1f3d" stroke-width="2.6" stroke-linecap="round"/><path d="M12 40h24v4H12z" fill="#fff"/></svg></span><span>Le chameau dit</span></button>
   </div>
 </section>
@@ -1420,6 +1420,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.74",d:"16 décembre 2026",n:["Le jeu « Les chiffres » écrit maintenant 1 2 3 (chiffres arabes) par défaut. Les parents peuvent choisir les chiffres arabes orientaux ١ ٢ ٣ dans le Coin des parents, onglet Réglages, rubrique Chiffres."]},
  {v:"0.73",d:"16 décembre 2026",n:["Deux nouveaux jeux, dans l'onglet Monde : « Les chiffres » (٠ à ١٠٠, écouter, compter, associer chiffre et quantité) et « Le chameau dit » (les parties du corps, image, mot arabe, puis toucher la partie sur le bonhomme). 3 difficultés × 10 niveaux chacun, et ils sont aussi sur la carte de l'aventure.","Voix en synthèse arabe pour ces mots : à contrôler dans Parents > Vérifier les sons."]},
  {v:"0.72",d:"16 décembre 2026",n:["Correction : la touche retour du téléphone ne fait plus quitter l'appli, elle revient à l'écran précédent."]},
  {v:"0.71",d:"16 décembre 2026",n:["Les jeux sont rangés en 4 onglets : Lettres, Sons, Action, Malin. On glisse du doigt pour passer de l'un à l'autre.","Icônes beaucoup plus grandes, avec un fond en relief plus soigné."]},
@@ -2599,7 +2600,7 @@ XR.xm={draw(r,s){const m=r.m;s.querySelector(".xqc").innerHTML=(X.d<3?`<img clas
    if(o.id===l.id){r.s=r.h.length;xS().querySelector(".wgs").innerHTML=`<span class="xjw ar" lang="ar" dir="rtl">${esc(r.m.arabe)}</span>`}
    xAns(b,o.id===l.id,l.id,o.id,"Le mot est complet !");if(o.id===l.id)setTimeout(()=>X&&!xS().hidden&&play(r.m.au,r.m.arabe),700)}};
 /* v0.73 séries à thème (base commune) : chiffres (xn) et corps humain (xq) ; voix = synthèse arabe, à contrôler dans Parents > Vérifier les sons */
-const AI=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]),NU=["صِفْر","وَاحِد","اثْنَان","ثَلَاثَة","أَرْبَعَة","خَمْسَة","سِتَّة","سَبْعَة","ثَمَانِيَة","تِسْعَة"],NT=["","عَشَرَة","عِشْرُون","ثَلَاثُون","أَرْبَعُون","خَمْسُون","سِتُّون","سَبْعُون","ثَمَانُون","تِسْعُون"];
+const ORI=()=>store.get("chf","occ")==="ori",AI=s=>ORI()?String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(s),DGC=()=>ORI()?'class="ar" lang="ar"':'class="lt"',NU=["صِفْر","وَاحِد","اثْنَان","ثَلَاثَة","أَرْبَعَة","خَمْسَة","سِتَّة","سَبْعَة","ثَمَانِيَة","تِسْعَة"],NT=["","عَشَرَة","عِشْرُون","ثَلَاثُون","أَرْبَعُون","خَمْسُون","سِتُّون","سَبْعُون","ثَمَانُون","تِسْعُون"];
 function nAr(v){if(v===100)return"مِئَة";if(v<=10)return v===10?NT[1]:NU[v];if(v<20)return v===11?"أَحَدَ عَشَر":v===12?"اثْنَا عَشَر":NU[v-10]+"َ عَشَر";const u=v%10,t=(v-u)/10;return u?NU[u]+" وَ"+NT[t]:NT[t]}
 const NR=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),NPL=n=>n<=7?NR(0,[3,5,7,9,12,15,20][n-1]):n===8?[...NR(0,20),30,40,50]:n===9?[...NR(0,20),30,40,50,60,70,80,90,23,35]:[...NR(0,20),30,40,50,60,70,80,90,100,24,37,46,58,65,72,89,99];
 const TB=[["رَأْس","la tête",'<circle cx="24" cy="25" r="16" fill="#ffd9b5"/><path d="M8 23a16 16 0 0132 0c-6-5-20-7-32 0z" fill="#5a3b2a"/><circle cx="18" cy="27" r="2" fill="#2a1f3d" stroke="none"/><circle cx="30" cy="27" r="2" fill="#2a1f3d" stroke="none"/><path d="M19 33q5 4 10 0" fill="none"/>'],
@@ -2626,9 +2627,9 @@ function qty(v,q,s){const t=v>=11?Math.floor(v/10):0,u=t?v%10:v;return `<span cl
 function xAns2(b,ok,msg){const g=X.g;if(ok){X.busy=true;X.tok++;X.stars++;if(!X.miss)X.first++;b.classList.add("yes");chime();confetti(b);flyStar(b,g+"st");xS().querySelector(".xm").textContent="Bravo ! "+(msg||"");
  setTimeout(()=>{if(X&&X.g===g){$(g+"st").innerHTML=STAR+X.stars;bump($(g+"st"))}},800);setTimeout(()=>{if(!X||xS().hidden)return;++X.i<X.t.length?xRound():xEnd()},2300)}
  else{X.miss=true;b.classList.add("no");xS().querySelector(".xm").textContent="Essaie encore !";setTimeout(()=>b.classList&&b.classList.remove("no"),700)}}
-const nbB=(v,k)=>`<button class="xb nb" data-v="${v}" style="--c:${COLS[k%6]}" aria-label="${v}"><b class="ar" lang="ar">${AI(v)}</b></button>`;
+const nbB=(v,k)=>`<button class="xb nb" data-v="${v}" style="--c:${COLS[k%6]}" aria-label="${v}"><b ${DGC()}>${AI(v)}</b></button>`;
 XR.xn={draw(r,s){const q=s.querySelector(".xqc"),a=s.querySelector(".xa");
-  q.innerHTML=X.d===1?"Écoute : quel chiffre ?":X.d===2?qty(r.v,r.q,r.v>=40?20:30):`<b class="nbg ar" lang="ar">${AI(r.v)}</b><small class="ar nbn" lang="ar" dir="rtl">${nAr(r.v)}</small>`;
+  q.innerHTML=X.d===1?"Écoute : quel chiffre ?":X.d===2?qty(r.v,r.q,r.v>=40?20:30):`<b ${DGC().replace('class="','class="nbg ')}>${AI(r.v)}</b><small class="ar nbn" lang="ar" dir="rtl">${nAr(r.v)}</small>`;
   a.innerHTML=r.c.map((v,k)=>X.d===3?`<button class="xb nb qc" data-v="${v}" style="--c:${COLS[k%6]}" aria-label="Quantité ${k+1}"><span class="qb">${qty(v,QC[(k+r.c.length)%5],v>=40?8:v>=10?10:13)}</span></button>`:nbB(v,k)).join("")},
  say(r,a){if(X.d===2)return a?sayC("Combien y en a-t-il ?"):sayFr("Combien y en a-t-il ?");if(X.d===3)return a?sayC("Touche la bonne quantité."):play(null,nAr(r.v));play(null,nAr(r.v))},
  pick(b,r){const v=+b.dataset.v,ok=v===r.v;if(X.d!==1&&!ok&&X.d===2)play(null,nAr(v));xAns2(b,ok,AI(r.v)+" · "+nAr(r.v));if(ok)setTimeout(()=>X&&!xS().hidden&&play(null,nAr(r.v)),600)}};
@@ -2653,7 +2654,7 @@ XR.xq={draw(r,s){const q=s.querySelector(".xqc"),a=s.querySelector(".xa");
    b.classList.add("zn");setTimeout(()=>b.classList.remove("zn"),500);X.miss=true;xS().querySelector(".xm").textContent="Essaie encore !";return}
   const k=+b.dataset.k,ok=k===r.k;tbSay(k);xAns2(b,ok,TB[r.k][1])}};
 $("xq").querySelector(".xa").addEventListener("click",e=>{const z=e.target.closest(".z");if(z&&X&&X.g==="xq"&&X.d===3&&!X.busy)XR.xq.pick(z,X.t[X.i])});
-const THS=[...NR(0,10).map(v=>["N"+v,nAr(v),nAr(v),"Chiffre "+AI(v)+" · synthèse"]),...[20,30,50,100].map(v=>["N"+v,nAr(v),nAr(v),"Nombre "+AI(v)+" · synthèse"]),...TB.map((x,k)=>["C"+k,x[0],x[0],"Corps : "+x[1]+" · synthèse"])];SLALL.push(...THS);
+const THS=[...NR(0,10).map(v=>["N"+v,nAr(v),nAr(v),"Chiffre "+v+" · synthèse"]),...[20,30,50,100].map(v=>["N"+v,nAr(v),nAr(v),"Nombre "+v+" · synthèse"]),...TB.map((x,k)=>["C"+k,x[0],x[0],"Corps : "+x[1]+" · synthèse"])];SLALL.push(...THS);
 Object.assign(HELP,{
  xn:{t:"Les chiffres",ic:"xnb",l:["Facile : écoute le nombre en arabe et touche le bon chiffre.","Moyen : compte les ronds (une barre = 10) et touche le bon chiffre.","Difficile : lis le chiffre et touche la bonne quantité.","Les nombres vont de 0 à 100 : choisis Facile, Moyen ou Difficile."],say:()=>X&&X.g==="xn"&&!X.busy&&XR.xn.say(X.t[X.i])},
  xq:{t:"Le chameau dit",ic:"xbd",l:["Facile : écoute le mot arabe et touche la bonne image.","Moyen : regarde l'image et touche son mot en arabe.","Difficile : le chameau dit une partie du corps ; touche-la sur le petit bonhomme. Plus tard, il en dit deux à la suite.","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>X&&X.g==="xq"&&!X.busy&&XR.xq.say(X.t[X.i])}});
@@ -2950,6 +2951,7 @@ function ppFill(){const x=prof();if(!x||!P){$("pst").innerHTML=`<p>Aucun enfant 
 <details><summary>Règles du suivi</summary><p style="font-size:13px;color:var(--soft)">Règle actuelle (simple et réglable, non validée scientifiquement) : une lettre est « acquise » après 3 réussites sans aide, sur au moins 2 jours. Une erreur sur une lettre acquise la remet « à revoir ». Les étoiles sont une récompense de jeu, pas une mesure de maîtrise.</p></details>
 <div class="r"><button id="ptb">Ouvrir le tableau de bord</button></div>`;
   $("pre").innerHTML=`<div class="pcam"><span class="cam" aria-hidden="true">${CAMS}</span><p>Le chameau guide et encourage l'enfant dans les jeux. Le renard reste son compagnon d'aventure.</p></div><div class="r"><button id="pcm" aria-pressed="${CAMON()}">Chameau guide : ${CAMON()?"oui":"non"}</button></div><div class="r"><button id="pmx" aria-pressed="${MASON()}">Renard expressif : ${MASON()?"oui":"non"}</button></div><div class="r"><button id="pmc" aria-pressed="${store.get("mic",true)!==false}">Micro du renard : ${store.get("mic",true)!==false?"oui":"non"}</button></div><p>Le micro n'écoute que quand l'enfant touche « Parle-moi » ; rien n'est enregistré par l'application.</p>
+<h3>Chiffres</h3><div class="rg" id="pcf"><button data-v="occ" aria-pressed="${!ORI()}">Chiffres arabes : 1 2 3</button><button data-v="ori" aria-pressed="${ORI()}">Chiffres arabes orientaux : <bdi class="ar" lang="ar">١ ٢ ٣</bdi></button></div>
 <h3>Volume</h3><div class="rg" id="pvo">${VOLS.map(([n,v])=>`<button data-v="${v}" aria-pressed="${VOL()===v}">${n}</button>`).join("")}</div>
 <h3>Vitesse de la voix</h3><div class="rg" id="pvi">${VITS.map(([n,v])=>`<button data-v="${v}" aria-pressed="${VIT()===v}">${n}</button>`).join("")}</div><div class="r"><button id="pte">Tester le son</button></div>
 <h3>Voix en français</h3><p>Les consignes ne sont jamais dites toutes seules : l'enfant touche le renard (Répète, Consignes) ou le bouton Réécouter pour les entendre.</p>
@@ -2961,6 +2963,7 @@ function ppFill(){const x=prof();if(!x||!P){$("pst").innerHTML=`<p>Aucun enfant 
   $("pcm").onclick=()=>{store.set("cam",!CAMON());ppFill();ppTab("pre")};
   $("pmc").onclick=()=>{store.set("mic",store.get("mic",true)===false);ppFill();ppTab("pre")};
   $("pmx").onclick=()=>{store.set("mas",!MASON());MAS.sync();ppFill();ppTab("pre")};
+  $("pcf").onclick=e=>{const b=e.target.closest("button");if(b){store.set("chf",b.dataset.v);ppFill();ppTab("pre")}};
   $("pvo").onclick=e=>{const b=e.target.closest("button");if(b){store.set("vol",+b.dataset.v);ppFill();ppTab("pre");voix("Voilà le volume !")}};
   $("pvi").onclick=e=>{const b=e.target.closest("button");if(b){store.set("vit",+b.dataset.v);ppFill();ppTab("pre");voix("Voilà la vitesse !")}};
   $("pte").onclick=()=>play(order[0]&&order[0].audio&&order[0].audio.lettre,"alif");

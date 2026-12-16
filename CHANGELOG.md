@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.74 — 16 décembre 2026
+- Chiffres : 1 2 3 par défaut ; option parents « chiffres arabes orientaux » ١ ٢ ٣.
+
 ## v0.73 — 16 décembre 2026
 - Séries à thème : jeu « Les chiffres » (٠ à ١٠٠) et « Le chameau dit » (corps humain), 3 × 10 niveaux, onglet Monde, carte de l'aventure. Voix en synthèse à contrôler.
 
