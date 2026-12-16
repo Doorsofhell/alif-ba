@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.59 — 16 décembre 2026
+- Renard : menu avec Fermer, micro avec aide visuelle et bouton Arrêter, « Me ranger » retiré (réglage Parents).
+
 ## v0.58 — 16 décembre 2026
 - Renard : somnolent si on tarde puis propose son aide ; coup de pouce après 2 erreurs ; bouton Accueil dans son menu.
 

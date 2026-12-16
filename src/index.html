@@ -1318,6 +1318,7 @@ body.mas-ov .ov:not(#hp){padding-bottom:calc(100px + env(safe-area-inset-bottom)
 <script>
 {
 const VERSIONS=[
+ {v:"0.59",d:"16 décembre 2026",n:["Renard : le menu a un bouton Fermer ; « Parle-moi » affiche ce qu'on peut dire (« aide », « répète », « accueil ») avec un bouton Arrêter (toucher le renard arrête aussi) ; « Me ranger » est retiré : le renard est toujours là, il s'active ou se désactive dans Coin des parents > Réglages."]},
  {v:"0.58",d:"16 décembre 2026",n:["Le renard reste expressif dans le temps : si on tarde, il s'endort (zZ) puis propose son aide ; après deux erreurs de suite, il offre un coup de pouce. Son menu s'enrichit d'un bouton Accueil."]},
  {v:"0.57",d:"16 décembre 2026",n:["Le renard sert aussi de micro : touche-le puis « Parle-moi » et dis « aide », « répète » ou « range-toi ». Si le micro n'est pas disponible ou ne comprend pas, le renard rassure, sans aucune pénalité. Option dans Coin des parents > Réglages."]},
  {v:"0.56",d:"16 décembre 2026",n:["Le renard remplace le « ? » : touche-le pour ouvrir son menu (Répète, Consignes, Me ranger). Il est plus grand, présent partout, et se place pour ne jamais masquer le jeu."]},
@@ -2932,7 +2933,7 @@ window.SPLSHOW=mkSpl;
   fin=()=>{clearInterval(iv);e.classList.add("out");setTimeout(()=>e.remove(),350)},chk=()=>{const el=Date.now()-t0;if(el>=3500||(el>=1800&&(window.UPDOK||!navigator.serviceWorker)))fin();else setTimeout(chk,100)};chk()}
 const MASON=()=>store.get("mas",true)!==false;
 const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="button";d.setAttribute("aria-label","Le renard : aide et consignes");d.setAttribute("aria-haspopup","menu");d.hidden=true;d.innerHTML=FOXE("idle");document.body.appendChild(d);const sv=d.firstChild;let tm,pt,man=null,moved=false,cur,away=false,pq=0;
- const mn=document.createElement("div");mn.id="masm";mn.setAttribute("role","menu");mn.hidden=true;mn.innerHTML='<button type="button" role="menuitem" data-a="mic" id="masmic">🎤 Parle-moi</button><button type="button" role="menuitem" data-a="say">🔊 Répète</button><button type="button" role="menuitem" data-a="help">📖 Consignes</button><button type="button" role="menuitem" data-a="home">🏠 Accueil</button><button type="button" role="menuitem" data-a="away">🙈 Me ranger</button>';document.body.appendChild(mn);
+ const mn=document.createElement("div");mn.id="masm";mn.setAttribute("role","menu");mn.hidden=true;mn.innerHTML='<button type="button" role="menuitem" data-a="mic" id="masmic">🎤 Parle-moi</button><button type="button" role="menuitem" data-a="say">🔊 Répète</button><button type="button" role="menuitem" data-a="help">📖 Consignes</button><button type="button" role="menuitem" data-a="home">🏠 Accueil</button><button type="button" role="menuitem" data-a="close">✖ Fermer</button>';document.body.appendChild(mn);
  const ovs=()=>[...document.querySelectorAll(".ov")].filter(e=>!e.hidden&&e.id!=="hp"),top=()=>ovs().pop()||null;
  function gk(){const o=ovs();for(let i=o.length-1;i>=0;i--){const h=o[i].querySelector(".hlp");if(h&&HELP[h.dataset.h])return h.dataset.h}const h=document.querySelector("header .hlp")||document.querySelector(".hlp");return h&&h.dataset.h}
  function set(s,ms){clearTimeout(tm);sv.dataset.s=s;if(ms)tm=setTimeout(()=>set("idle"),ms)}
@@ -2944,19 +2945,20 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
  function later(){clearTimeout(pq);pq=setTimeout(place,300)}
  function menu(o){if(o===false||!mn.hidden){mn.hidden=true;d.setAttribute("aria-expanded","false");return}micUi();bb.hidden=true;mn.hidden=false;d.setAttribute("aria-expanded","true");const r=d.getBoundingClientRect(),w=mn.offsetWidth,h=mn.offsetHeight;let x=r.right+8;if(x+w>innerWidth-6)x=r.left-8-w;x=Math.max(6,x);mn.style.left=x+"px";mn.style.top=Math.max(6,Math.min(innerHeight-h-6,r.top+r.height/2-h/2))+"px";mn.querySelector("button:not([hidden])").focus()}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,bb=document.createElement("div");bb.id="masb";bb.hidden=true;bb.setAttribute("role","status");document.body.appendChild(bb);let rc=null,bt;
- function bub(t,ms,act){clearTimeout(bt);bb.textContent=t;if(act){bb.insertAdjacentHTML("beforeend",'<div class="bo"><button type="button" data-o="y">📖 Oui, aide-moi</button><button type="button" data-o="n">Non merci</button></div>')}bb.hidden=false;const r=d.getBoundingClientRect(),w=bb.offsetWidth,h=bb.offsetHeight;if(innerWidth<innerHeight){bb.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+"px";bb.style.top=Math.max(6,r.top-h-10)+"px"}else{let x=r.right+10;if(x+w>innerWidth-6)x=r.left-10-w;bb.style.left=Math.max(6,x)+"px";bb.style.top=Math.max(6,Math.min(innerHeight-h-6,r.top+r.height/2-h/2))+"px"}if(ms)bt=setTimeout(()=>{bb.hidden=true},ms)}
+ function bub(t,ms,act){clearTimeout(bt);bb.textContent=t;if(act==="stop")bb.insertAdjacentHTML("beforeend",'<div class="bo"><button type="button" data-o="s">✖ Arrêter</button></div>');else if(act){bb.insertAdjacentHTML("beforeend",'<div class="bo"><button type="button" data-o="y">📖 Oui, aide-moi</button><button type="button" data-o="n">Non merci</button></div>')}bb.hidden=false;const r=d.getBoundingClientRect(),w=bb.offsetWidth,h=bb.offsetHeight;if(innerWidth<innerHeight){bb.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+"px";bb.style.top=Math.max(6,r.top-h-10)+"px"}else{let x=r.right+10;if(x+w>innerWidth-6)x=r.left-10-w;bb.style.left=Math.max(6,x)+"px";bb.style.top=Math.max(6,Math.min(innerHeight-h-6,r.top+r.height/2-h/2))+"px"}if(ms)bt=setTimeout(()=>{bb.hidden=true},ms)}
  function micOK(){return !!SR&&store.get("mic",true)!==false}
  function stopL(){if(rc){try{rc.abort()}catch(e){}rc=null}d.classList.remove("ls")}
  /* le micro n'a jamais de pénalité : pas compris / indisponible = le renard rassure, rien n'est noté */
+ function goHome(){const s=top(),h=s&&s.querySelector(".home,.xh,.rb[aria-label*=Maison],.rb[aria-label*=Retour]");if(h)h.click()}
  function listen(g){if(!micOK()){set("think",1500);bub("Je n'ai pas d'oreilles ici. Touche les boutons !",3500);return}
   stopL();let got=false;try{rc=new SR;rc.lang="fr-FR";rc.interimResults=false;rc.maxAlternatives=3;rc.continuous=false}catch(e){bub("Je n'arrive pas à écouter. Touche les boutons !",3500);return}
-  const me=rc;d.classList.add("ls");set("think");bub("Je t'écoute… dis « aide » ou « répète »");
+  const me=rc;d.classList.add("ls");set("think");bub("🎤 Je t'écoute ! Dis : « aide », « répète » ou « accueil ».",0,"stop");
   const end=()=>{if(rc===me){rc=null;d.classList.remove("ls")}if(!got){set("idle")}};
   me.onresult=ev=>{got=true;const t=[...ev.results[0]].map(a=>a.transcript.toLowerCase()).join(" ");d.classList.remove("ls");
    if(/aide|consigne|comment|explique/.test(t)){bb.hidden=true;set("ok",1400);if(g)helpOpen(g)}
    else if(/r[ée]p[eè]te|encore|redis|r[ée]coute|r[ée]ponse/.test(t)){bb.hidden=true;set("ok",1400);const h=g&&HELP[g];if(h&&h.say)h.say();else if(h)sayFr(h.t+". "+h.l.join(" "))}
-   else if(/range|cache|part|au revoir/.test(t)){bb.hidden=true;away=true;sync()}
-   else{set("think",1500);bub("Je n'ai pas compris, ce n'est pas grave ! Dis « aide » ou touche un bouton.",4000)}};
+   else if(/accueil|maison|retour|sortir|quitter/.test(t)){bb.hidden=true;set("ok",1000);goHome()}
+   else{set("think",1500);bub("Je n'ai pas compris, ce n'est pas grave ! Dis « aide », « répète » ou « accueil », ou touche un bouton.",4000)}};
   me.onerror=ev=>{got=true;d.classList.remove("ls");set("idle");bub(ev.error==="not-allowed"||ev.error==="service-not-allowed"?"Le micro est bloqué. Un parent peut l'autoriser.":"Je n'ai rien entendu, ce n'est pas grave !",3500)};
   me.onend=end;try{me.start();setTimeout(()=>{if(rc===me)try{me.stop()}catch(e){}},7000)}catch(e){end();bub("Je n'arrive pas à écouter. Touche les boutons !",3500)}}
  const mb=mn.querySelector("#masmic");function micUi(){mb.hidden=!micOK()}micUi();
@@ -2964,17 +2966,16 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
  let it,kn=0;const act=()=>{const s=top();return !d.hidden&&s&&s.querySelector(".hlp")&&$("hp").hidden};
  function offer(m){if(!act())return;set("think");bub(m,0,true)}
  function arm(){clearTimeout(it);if(!act())return;it=setTimeout(()=>{if(!act())return;set("zz");it=setTimeout(()=>offer("Tu veux un coup de main ?"),12000)},15000)}
- bb.onclick=e=>{const b=e.target.closest("button");if(!b)return;bb.hidden=true;set("idle");if(b.dataset.o==="y"){const g=gk();if(g)helpOpen(g)}arm()};
+ bb.onclick=e=>{const b=e.target.closest("button");if(!b)return;bb.hidden=true;stopL();set("idle");if(b.dataset.o==="y"){const g=gk();if(g)helpOpen(g)}arm()};
  ["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>{if(sv.dataset.s==="zz"){set("idle");if(bb.querySelector(".bo"))bb.hidden=true}arm()},true));
  mn.onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=gk(),a=b.dataset.a;menu(false);
   if(a==="mic"){listen(g)}
   else if(a==="say"){set("think",1200);const h=g&&HELP[g];if(h&&h.say)h.say();else if(h)sayFr(h.t+". "+h.l.join(" "))}
   else if(a==="help"){if(g)helpOpen(g)}
-  else if(a==="home"){const s=top(),h=s&&s.querySelector(".home,.xh,.rb[aria-label*=Maison],.rb[aria-label*=Retour]");if(h)h.click()}
-  else{away=true;sync()}};
+  else if(a==="home")goHome()};
  document.addEventListener("pointerdown",e=>{if(!mn.hidden&&!mn.contains(e.target)&&!d.contains(e.target))menu(false)},true);
  function sync(){const e=top();if(e!==cur){cur=e;away=false;kn=0;menu(false);if(typeof arm==="function")arm()}const on=MASON()&&$("hp").hidden&&!away;if(d.hidden===on){d.hidden=!on;document.body.classList.toggle("mas-on",on);if(!on)menu(false);if(on){set("think",1300);place()}}else if(on)later();document.body.classList.toggle("mas-ov",on&&!!e)}
- d.onclick=()=>{set("think",1000);menu()};
+ d.onclick=()=>{if(rc){stopL();bb.hidden=true;set("idle");return}set("think",1000);menu()};
  addEventListener("resize",later);
  new MutationObserver(ms=>{for(const m of ms){if(m.attributeName==="hidden"){sync();continue}if(d.hidden||m.target===d||d.contains(m.target)||mn.contains(m.target))continue;const c=m.target.classList,o=" "+(m.oldValue||"")+" ",h=w=>o.includes(" "+w+" ");
   if((c.contains("yes")&&!h("yes"))||(c.contains("ok")&&!h("ok"))){kn=0;set("ok",1700)}else if((c.contains("no")&&!h("no"))||(c.contains("shk")&&!h("shk"))){set("ko",1700);if(++kn>=2){kn=0;setTimeout(()=>offer("Pas facile ? Je peux t'aider !"),2000)}}}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","hidden"],attributeOldValue:true});
