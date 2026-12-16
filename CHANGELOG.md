@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.1 — 16 décembre 2026
+- Titre de chaque jeu en haut (bandeau avec l'icône du jeu).
+
 ## v0.100 — 16 décembre 2026
 - Barre du renard : doublons supprimés (une seule maison, pas deux fois la même icône), contrôlé sur tous les jeux et pages.
 
