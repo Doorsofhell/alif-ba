@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.98 — 16 décembre 2026
+- Page Jeux : pastille « catégorie ▾ » + panneau de grandes cartes à la place des 7 onglets, titre et bouton son retirés.
+
 ## v0.96 — 16 décembre 2026
 - Mots-images variés (Maison, Écoute et touche, Memory, Chasse aux points), jamais deux fois le même d'affilée.
 ## v0.95 — 16 décembre 2026

@@ -982,6 +982,10 @@ h2{letter-spacing:.01em}
 .mban{box-shadow:0 5px 0 #2c5fa8,0 10px 16px -4px rgba(0,0,0,.35);background-image:linear-gradient(180deg,#7cb6ff,#3b78c8)}
 @media(orientation:landscape) and (max-height:600px){#jx .tile{flex-direction:column;gap:3px;padding:4px;text-align:center}#jx .tile .pic{height:min(50cqh,70cqw)}}
 /* v0.71 jeux en onglets */
+#jtabs{display:none!important}#jx #jpill{margin:0 auto;min-height:56px;padding:0 20px;border:0;border-radius:28px;background:var(--tc,#20b486);color:#fff;font-family:inherit;font-weight:800;font-size:22px;line-height:1;display:flex;align-items:center;gap:10px;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer}#jpill i{font-style:normal;font-size:28px}#jpill b{font-size:16px}#jpill:active{transform:translateY(2px)}
+#jpan{position:absolute;left:12px;right:12px;top:84px;bottom:calc(var(--mz,0px) + 10px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;padding:12px;background:var(--bg);border-radius:26px;box-shadow:0 0 0 3px var(--line),0 12px 40px rgba(0,0,0,.35);align-content:stretch;animation:win .25s}#jpan[hidden]{display:none}#jpan button{border:0;border-radius:22px;background:var(--tc);color:#fff;font-family:inherit;font-weight:800;font-size:clamp(17px,4.6vw,22px);line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;box-shadow:0 5px 0 rgba(0,0,0,.22);cursor:pointer}#jpan button i{font-style:normal;font-size:clamp(30px,8vw,44px)}#jpan button:active{transform:translateY(2px)}
+body.mas-ov #hsay{display:none}
+@media(orientation:landscape) and (max-height:600px){#jpan{grid-template-columns:repeat(4,1fr);top:64px}}
 #jtabs{display:flex;gap:8px;padding:2px max(12px,3vw) 10px;justify-content:center}
 #jtabs button{flex:1;max-width:170px;min-height:52px;border-radius:18px;background:light-dark(#fff,#3b3466);color:inherit;font:800 clamp(13px,3.6vw,17px)/1.1 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.14);border:3px solid transparent;padding:4px}
 #jtabs button i{font-style:normal;font-size:22px;line-height:1}
@@ -1474,6 +1478,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.98",d:"16 décembre 2026",n:["Page Jeux allégée : une seule pastille avec la catégorie (Lettres ▾) ; au toucher, un panneau de grandes cartes pour changer de catégorie ; on peut toujours glisser. Titre et bouton son du haut retirés."]},
  {v:"0.97",d:"16 décembre 2026",n:["Nouveau logo : deux tuiles ا et ب, en haut de l'accueil et comme icône de l'application."]},
  {v:"0.96",d:"16 décembre 2026",n:["Maison des lettres, Écoute et touche, Memory et Chasse aux points : les mots-images varient (plusieurs mots par lettre, jamais le même deux fois de suite)."]},
  {v:"0.95",d:"16 décembre 2026",n:["Barre du renard : jamais plus de 4 icônes, Accueil toujours là et en premier à gauche, puis Répète, Rejouer et Parle-moi (micro) ; ces boutons disparaissent du haut des jeux."]},
@@ -3184,7 +3189,14 @@ if(!box)return;pg.id="jpg";tb.id="jtabs";tb.setAttribute("role","tablist");
 T.forEach(([n,e,c,ids],k)=>{const d=document.createElement("div");d.className="tiles";ids.split(" ").forEach(i=>{const t=$(i);if(t)d.appendChild(t)});pg.appendChild(d);
 const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.style.setProperty("--tc",c);b.innerHTML=`<i>${e}</i><span>${n}</span>`;b.onclick=()=>pg.scrollTo({left:k*pg.clientWidth,behavior:"smooth"});tb.appendChild(b)});
 box.replaceWith(pg);pg.before(tb);
-const on=()=>{const k=Math.round(pg.scrollLeft/Math.max(1,pg.clientWidth));[...tb.children].forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-selected",j===k)})};
+/* v0.96 : haut allégé, pastille « catégorie ▾ » qui ouvre un panneau de grandes cartes (les onglets restent en coulisse pour le glisser) */
+const jb=document.querySelector("#jx .bar"),ttl=jb&&jb.querySelector("h2.jt"),pill=document.createElement("button"),pan=document.createElement("div");pill.type="button";pill.id="jpill";pill.setAttribute("aria-haspopup","true");pan.id="jpan";pan.hidden=true;
+T.forEach(([n,e,c],k)=>{const b=document.createElement("button");b.type="button";b.style.setProperty("--tc",c);b.innerHTML=`<i>${e}</i><span>${n}</span>`;b.onclick=()=>{pg.scrollTo({left:k*pg.clientWidth});pan.hidden=true;pill.setAttribute("aria-expanded","false")};pan.appendChild(b)});
+if(ttl){ttl.replaceWith(pill);$("jx").appendChild(pan)}
+pill.onclick=()=>{pan.hidden=!pan.hidden;pill.setAttribute("aria-expanded",String(!pan.hidden))};
+$("jx").addEventListener("pointerdown",e=>{if(!pan.hidden&&!pan.contains(e.target)&&!pill.contains(e.target)){pan.hidden=true;pill.setAttribute("aria-expanded","false")}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pan.hidden){pan.hidden=true;e.preventDefault()}},true);
+const on=()=>{const k=Math.round(pg.scrollLeft/Math.max(1,pg.clientWidth));[...tb.children].forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-selected",j===k)});const t=T[k]||T[0];pill.innerHTML=`<i>${t[1]}</i><span>${t[0]}</span><b aria-hidden="true">▾</b>`;pill.style.setProperty("--tc",t[2])};
 pg.addEventListener("scroll",on,{passive:true});on()})();
 
 $("nvp").onclick=()=>{CHI=nextAct().c;renderMap();sayC("Voici ton aventure. Touche Continuer !")};
