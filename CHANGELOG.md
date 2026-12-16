@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.70 — 16 décembre 2026
+- Boutons maison/retour des écrans masqués : retour via le menu du renard.
+
 ## v0.69 — 16 décembre 2026
 - Style premium commun : tuiles et boutons brillants en relief, ombres douces colorées, fenêtres flottantes floutées, fond lumineux.
 - Liste des jeux : grande icône à côté du nom (icônes blanches de Chanson, Mot mystère, Course, Labyrinthe enfin visibles).

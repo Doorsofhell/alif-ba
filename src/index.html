@@ -1388,6 +1388,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.70",d:"16 décembre 2026",n:["Le bouton maison (ou retour) en haut à gauche disparaît : le retour est dans le menu du renard, ce qui libère de la place."]},
  {v:"0.69",d:"16 décembre 2026",n:["Look plus soigné partout : boutons et tuiles brillants en relief avec ombres douces, fenêtres flottantes, fond lumineux.","Liste des jeux plus lisible : grande icône à côté du nom.","Carte : cadre arrondi aux bords fondus, niveau en cours qui brille, bannières en relief."]},
  {v:"0.68",d:"16 décembre 2026",n:["Le menu du renard ne propose que ce qui a un sens sur l'écran : Répète et Parle-moi seulement dans les jeux ; sur la page des jeux, seulement Consignes et le retour au parcours."]},
  {v:"0.67",d:"16 décembre 2026",n:["Le renard a toujours la même place et la même taille : au centre en bas, au milieu de la barre du menu à l'accueil. Le bouton Continuer est maintenant dans son menu (un ▶ vert l'indique). Ses options changent selon l'écran."]},
@@ -3091,7 +3092,7 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
  function mv(x,y){d.style.left=x+"px";d.style.top=y+"px"}
  function place(){if(d.hidden)return;const W=innerWidth,H=innerHeight,S=88,z=S+14;document.body.style.setProperty("--mz",z+"px");d.style.width=d.style.height=S+"px";mv(Math.round((W-S)/2),Math.round(H-z+(z-S)/2))}
  const GM="gm vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm".split(" ");
- function markDup(){const on=!d.hidden;const ct=$("cont");if(ct)ct.classList.toggle("mas-dup",on);GM.forEach(id=>{const sc=$(id);if(sc)sc.querySelectorAll('.rb[aria-label*="accueil" i],.rb[aria-label*="Maison"],.rb.home,.rb.xh').forEach(b=>b.classList.toggle("mas-dup",on))})}
+ function markDup(){const on=!d.hidden;const ct=$("cont");if(ct)ct.classList.toggle("mas-dup",on);document.querySelectorAll(".ov:not(#hp) .rb[aria-label]").forEach(b=>{if(/^(accueil|maison|retour)/i.test(b.getAttribute("aria-label")))b.classList.toggle("mas-dup",on)})}
  function later(){clearTimeout(pq);pq=setTimeout(()=>{place();markDup()},300)}
  function menu(o){if(o===false||!mn.hidden){mn.hidden=true;d.setAttribute("aria-expanded","false");return}acts=build();mn.innerHTML=acts.map((a,i)=>`<button type="button" role="menuitem" data-i="${i}">${a[0]} ${esc(a[1])}</button>`).join("");bb.hidden=true;mn.hidden=false;d.setAttribute("aria-expanded","true");anchor(mn,foxR());mn.querySelector("button:not([hidden])").focus()}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,bb=document.createElement("div");bb.id="masb";bb.hidden=true;bb.setAttribute("role","status");document.body.appendChild(bb);let rc=null,bt,lastQ="";
@@ -3128,7 +3129,7 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
   if(h&&gm)core.push(["🔊","Répète",()=>sayNow(g)]);
   if(h)core.push(["📖","Consignes",()=>helpOpen(g)]);
   if(gm&&micOK())core.push(["🎤","Parle-moi",()=>listen(g)]);
-  if(s){[...s.querySelectorAll(".rb[aria-label],.row button")].filter(vis).forEach(e=>{let l=e.getAttribute("aria-label")||e.textContent;if(/[ée]couter|aide|son/i.test(l)&&!/rejou/i.test(l))return;if(/accueil|maison|retour/i.test(l)&&!/niveau|parcours/i.test(l))l="Accueil";add(l,()=>e.click())});return core.concat(A)}
+  if(s){[...s.querySelectorAll(".rb[aria-label],.row button")].filter(vis).forEach(e=>{let l=e.getAttribute("aria-label")||e.textContent;if(/[ée]couter|aide|son/i.test(l)&&!/rejou/i.test(l))return;if(/accueil|maison/i.test(l))l="Accueil";add(l,()=>e.click())});return core.concat(A)}
   const c=$("cont");if(vis(c))add("Continuer",()=>c.click());const gd=$("gdb");if(vis(gd))add("Guide des univers",()=>gd.click());const pr=$("prof");if(vis(pr))add("Changer d'enfant",()=>pr.click());
   return A.concat(core)}
  /* expressif dans le temps : somnolent si on tarde, puis propose son aide ; aide proposée après 2 erreurs de suite */
