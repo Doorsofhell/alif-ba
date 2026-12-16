@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.56 — 16 décembre 2026
+- Le renard remplace le « ? » : menu Répète / Consignes / Me ranger, un peu plus grand, présent sur tous les écrans, placé hors du jeu.
+
 ## v0.55 — 16 décembre 2026
 - Aventure des jeux façon Candy Crush : 30 mondes (3 difficultés × 10 niveaux), 8 jeux par monde, 3 étoiles pour ouvrir le niveau suivant, chemin en S, décors pré / village au soir / forêt de nuit.
 
