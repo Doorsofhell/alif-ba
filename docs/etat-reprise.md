@@ -1,6 +1,7 @@
 # État de reprise
 
-v0.90 (16/12, PR parcours boss) : monde suivant = tous niveaux ≥1 étoile + boss « Le coffre du gardien » vaincu (bsStart/bsMake, #bs, clé alifba.boss.<profil>.<monde>, 5 serrures, énigmes l/f/w/c/s/k variées, choix 3→4→5 selon difficulté, décor du monde) ; satellite bonus (noeud k:"s" après le coffre, BONL, ouvert si tout ≤ monde a 3 étoiles + boss). Testé Playwright 390/844x390/1000 (boss complet), carte vérifiée ; pas d'appareil réel. Reste : satellites = jeux déjà existants (aucun jeu hors niveaux), à valider ; « Niveau suivant » libre = PR 101.
+v0.92 (16/12, PR parcours boss) : monde suivant = tous niveaux ≥1 étoile + boss « Le coffre du gardien » vaincu (bsStart/bsMake, #bs, clé alifba.boss.<profil>.<monde>, 5 serrures, énigmes l/f/w/c/s/k variées, choix 3→4→5 selon difficulté, décor du monde) ; satellite bonus (noeud k:"s" après le coffre, BONL, ouvert si tout ≤ monde a 3 étoiles + boss). Testé Playwright 390/844x390/1000 (boss complet), carte vérifiée ; pas d'appareil réel. Reste : satellites = jeux déjà existants (aucun jeu hors niveaux), à valider ; « Niveau suivant » libre = PR 101.
+v0.91 (16/12) : jeu xh Histoires (20 histoires HIST, {n} = prénom du profil, texte sans accord de genre) ; onglet Histoires, AVG0 = 25 jeux. Pages lues par voix() automatiquement (exception aux consignes : c'est le contenu). Testé Playwright 3 tailles, parties complètes 390 px ; texte à relire par Youssef.
 
 v0.79 (16/12) : jeux xk Les couleurs, xj Les jours, xf La famille (XS, XR, HELP, AVG0 = 24 jeux, tuiles xkb/xjb/xfb dans Monde). Voix = synthèse (SLALL K*/J*/F*). Testé Playwright 3 tailles ; pas d'appareil réel. Dessins de la famille à valider par Youssef.
 
