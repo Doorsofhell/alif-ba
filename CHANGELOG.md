@@ -1,7 +1,7 @@
 # Nouveautés
 
 ## v0.87 — 16 décembre 2026
-- Barre d'actions du renard dans les jeux et pages (comme l'accueil), bouton son flottant retiré, mot-réponse centré.
+- Barre du renard : toujours 4 icônes (raccourcis ajoutés si l écran en propose moins), dépliage animé. Barre d’actions dans les jeux et pages (comme l’accueil), bouton son flottant retiré, mot-réponse centré.
 
 ## v0.86 — 16 décembre 2026
 - Bulles et menu du renard : toujours au-dessus du renard, même présentation sur tous les écrans, marge de 16 px aux bords, boutons à la ligne.
