@@ -347,7 +347,7 @@ body.mas-ov #mwd img{width:min(64px,10dvh)}body.mas-ov #mwd b{font-size:min(44px
 #vfz{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(18px,2.5dvh);padding:0 16px 14px}
 #vfr{display:flex;align-items:center;gap:16px;--s:min(60vw,46dvh)}
 #vfc{width:var(--s);height:var(--s);background:var(--card);border-radius:36px;box-shadow:0 8px 0 var(--line);display:grid;place-items:center;border:6px solid transparent;transition:border-color .3s}
-#vfc b{font-size:calc(var(--s)*.5);line-height:1.8}
+#vfc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}#vfc #vft{font-size:calc(var(--s)*.4);line-height:1.6}#vfw{display:flex;align-items:center;gap:8px;max-width:92%;margin-top:-4px}#vfw[hidden]{display:none}#vfwi{width:calc(var(--s)*.2);height:calc(var(--s)*.2);object-fit:contain}#vfwt{font-size:calc(var(--s)*.14);line-height:1.8;color:var(--soft)}
 #vfc.yes{border-color:var(--leaf);animation:win .45s}#vfc.shk{animation:shake .45s}
 #vfsp{flex:none;width:84px;height:84px;border-radius:50%;background:var(--sun);box-shadow:0 7px 0 #d79b16;display:grid;place-items:center}
 #vfsp{display:none!important}#vfsp svg{width:58%;height:58%}#vfsp.pop{animation:pulse .5s}
@@ -1466,7 +1466,7 @@ body.mas-ov #hsay{display:none}
     <div id="vfst" aria-live="polite"></div>
   </div>
   <div id="vfz">
-    <div id="vfr"><div id="vfc"><b class="ar" lang="ar" dir="rtl" id="vft"></b></div><button id="vfsp" aria-label="Réécouter"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div id="vfr"><div id="vfc"><b class="ar" lang="ar" dir="rtl" id="vft"></b><div id="vfw" aria-hidden="true"><img alt="" id="vfwi" draggable="false"><b class="ar" lang="ar" dir="rtl" id="vfwt"></b></div></div><button id="vfsp" aria-label="Réécouter"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div id="vfb"><button id="vfv" aria-label="Vrai : c'est le même son"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 25l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="vff" aria-label="Faux : ce n'est pas le même son"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 13l22 22M35 13L13 35" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></button></div>
     <p id="vfm" dir="ltr" aria-live="polite"></p>
   </div>
@@ -1505,6 +1505,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.21",d:"16 décembre 2026",n:["Vrai ou faux : sous la lettre, un mot et son image qui commencent par cette lettre."]},
  {v:"1.20",d:"16 décembre 2026",n:["Illustrations semi-réalistes : volumes doux, ombre portée et contours affinés sur les 280 images de mots, les icônes de jeux, la famille et le corps ; renard retravaillé (même personnage)."]},
  {v:"1.19",d:"16 décembre 2026",n:["Vrai ou faux : plus d'icône volume, on touche la lettre pour réécouter le son."]},
  {v:"1.18",d:"16 décembre 2026",n:["Mots croisés : une vraie grille carrée avec des cases noires, comme dans un journal : 4×4 en Facile, 5×5 en Moyen, 6×6 en Difficile, avec plus de mots croisés."]},
@@ -2515,7 +2516,7 @@ function vfStart(dd,nn){
   $("vf").hidden=false;$("vfe").hidden=true;$("vfd").hidden=true;vfRound();
 }
 function vfRound(){
-  const r=VF.t[VF.i];VF.busy=false;$("vft").textContent=r.s.l.lettre+(r.s.v?r.s.v.m:"");
+  const r=VF.t[VF.i];VF.busy=false;$("vft").textContent=r.s.l.lettre+(r.s.v?r.s.v.m:"");{const w=mWord(r.s.l);$("vfwi").src=w.m.image||"";$("vfwi").hidden=!w.m.image;$("vfwt").textContent=w.m.arabe}
   $("vfc").className="";$("vfb").className="";$("vfv").className="";$("vff").className="";$("vfm").textContent="";
   $("vfpr").innerHTML=VF.t.map((_,k)=>`<i class="${k<VF.i?"ok":k===VF.i?"now":""}"></i>`).join("");
   $("vfst").innerHTML=STAR+VF.stars;setTimeout(()=>VF&&vfSay(),300);
