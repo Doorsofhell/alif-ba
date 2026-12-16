@@ -1,7 +1,10 @@
 # Nouveautés
 
-## v1.11 — 16 décembre 2026
+## v1.13 — 16 décembre 2026
 - Illustrations semi-réalistes (dégradés doux, ombre portée, contours affinés) : 280 mots-images, icônes des jeux, famille, corps ; renard retravaillé.
+
+## v1.12 — 16 décembre 2026
+- Mots croisés : grille pré-remplie à compléter (3 grilles par niveau, 3 difficultés × 10 niveaux), intégré à tous les mondes du parcours.
 
 ## v1.8 — 16 décembre 2026
 - Phrases d'usage refaites : tuiles rectangulaires (grande icône + personnage), phrase en rectangle en haut qui se remplit pendant la voix, toucher pour réécouter.
