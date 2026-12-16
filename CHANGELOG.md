@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.61 — 16 décembre 2026
+- Messages des jeux et consignes dits par le renard dans une bulle de BD.
+
 ## v0.59 — 16 décembre 2026
 - Renard : menu avec Fermer, micro avec aide visuelle et bouton Arrêter, « Me ranger » retiré (réglage Parents).
 
