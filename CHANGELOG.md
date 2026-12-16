@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.1 — 16 décembre 2026
+- Nouveau jeu « Phrases d'usage » (onglet Histoires) : 55 phrases du quotidien en arabe avec images-scènes, 3 difficultés × 10 niveaux.
+
 ## v0.100 — 16 décembre 2026
 - Barre du renard : doublons supprimés (une seule maison, pas deux fois la même icône), contrôlé sur tous les jeux et pages.
 
