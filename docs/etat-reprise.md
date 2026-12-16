@@ -1,5 +1,7 @@
 # État de reprise
 
+v0.91 (16/12) : jeu xh Histoires (20 histoires HIST, {n} = prénom du profil, texte sans accord de genre) ; onglet Histoires, AVG0 = 25 jeux. Pages lues par voix() automatiquement (exception aux consignes : c'est le contenu). Testé Playwright 3 tailles, parties complètes 390 px ; texte à relire par Youssef.
+
 v0.79 (16/12) : jeux xk Les couleurs, xj Les jours, xf La famille (XS, XR, HELP, AVG0 = 24 jeux, tuiles xkb/xjb/xfb dans Monde). Voix = synthèse (SLALL K*/J*/F*). Testé Playwright 3 tailles ; pas d'appareil réel. Dessins de la famille à valider par Youssef.
 
 v0.75 (16/12) : bouton « Niveau suivant » en fin de partie (lvNxBtn pour jeux lvEnd, vfnx, slnx) ; Rejouer refait le même niveau. Testé Playwright 390 px (gm) ; vf/sl non joués.

@@ -383,3 +383,10 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 - v0.80 : pas de ▶ vert sur le renard à l'accueil ; Continuer reste 1er du menu.
 - v0.80 (suite) : renard 104 px (84 px si hauteur < 500) ; bulles et menu choisissent côté/au-dessus selon le moins de recouvrement ; labyrinthe paysage recalé ; 22 jeux × 3 tailles sans recouvrement.
+
+## v0.91 — Histoires (xh) (16/12/2026)
+- [ ] Onglet « Histoires » (📖) dans Jeux : tuile → écran de niveaux 3 × 10, aide « ? » au 1er lancement.
+- [ ] Page d'histoire : prénom du profil, lecture vocale automatique (voix française), bouton Suite ; Facile = décision, Moyen = + question, Difficile = + remettre dans l'ordre ; mauvaise réponse = réaction drôle puis réessayer.
+- [ ] Fin : étoiles sur les questions seulement ; carte : 25 jeux par monde.
+- [ ] 360×640, 390×700, 844×390 : aucun défilement, bulle du renard ne cache pas les réponses.
+
