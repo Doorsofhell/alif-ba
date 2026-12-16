@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.82 — 16 décembre 2026
+- Icônes et illustrations en volume doux : images de mots restylées à la construction (tools/premium.py, sources à plat dans src/img-flat), 25 icônes de jeux et icônes d'interface redessinées (tools/icons.py).
+
 ## v0.81 — 16 décembre 2026 (refonte graphique, aperçu)
 - Système graphique commun (src/ui/refonte.css), renard redessiné, carte, catalogue, exercice et fin de partie refondus. Détails et limites : docs/refonte-graphique.md.
 
