@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v1.21 — 16 décembre 2026
+- Vrai ou faux : mot-image (mWord, sans répétition) sous la lettre.
+- Illustrations semi-réalistes (dégradés doux, ombre portée, contours affinés) : 280 mots-images, icônes des jeux, famille, corps ; renard retravaillé.
+
+
 ## v1.19 — 16 décembre 2026
 - Vrai ou faux : icône volume retirée, un appui sur la lettre rejoue le son.
 - Mots croisés : vraie grille carrée avec cases noires, taille selon la difficulté (4×4, 5×5, 6×6).
