@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.76 — 16 décembre 2026
+- « Le chameau dit » devient « Le renard dit ».
+
 ## v0.75 — 16 décembre 2026
 - Fin de partie : bouton « Niveau suivant » dans tous les jeux (si réussi) ; Rejouer refait le même niveau.
 
