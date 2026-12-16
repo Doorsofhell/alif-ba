@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.2 — 16 décembre 2026
+- Nouveau jeu « Phrases d'usage » (onglet Histoires) : 55 phrases du quotidien en arabe avec images-scènes, 3 difficultés × 10 niveaux.
+
 ## v1.1 — 16 décembre 2026
 - Titre de chaque jeu en haut (bandeau avec l'icône du jeu).
 
