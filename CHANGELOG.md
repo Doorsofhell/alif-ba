@@ -2,6 +2,8 @@
 
 ## v0.96 — 16 décembre 2026
 - Mots-images variés (Maison, Écoute et touche, Memory, Chasse aux points), jamais deux fois le même d'affilée.
+## v0.95 — 16 décembre 2026
+- Barre du renard : 4 icônes maximum, Accueil toujours en premier à gauche, puis Répète, Rejouer, Parle-moi ; boutons Rejouer/Réécouter du haut retirés dans les jeux.
 
 ## v0.89 — 16 décembre 2026
 - Barre du renard dans les jeux et pages : masquée au départ, se déploie au toucher du renard (animation), se referme après un choix.
