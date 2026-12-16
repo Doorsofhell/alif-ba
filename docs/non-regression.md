@@ -343,3 +343,8 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - 10 univers distincts, couleurs d2/d3 décalées ; pas de défilement de la page.
 - v0.63 : questions des jeux X (.xqc textes simples) dites par le renard en bulle ; consignes vocales jamais auto (CA() = false, option parents retirée, sayC pour les automatismes). Test t21.
 - v0.64 : menu du renard dynamique (build() lit les boutons visibles .rb[aria-label], .row button, #nav, #cont, #gdb, #prof), taille S=clamp(72,22 pourcent du min(W,H),128), zone --mz, menu en bulle BD (anchor(), classes up/dn/rt/lf). Tests t22 (accueil/jeu) + t7.
+
+## v0.65 — Carte jeu à carte, 570 niveaux
+- Carte : 621 points, défilement interne, ouverture sur le niveau en cours, portails + bannières, décor par univers, animations (coupées si mouvement réduit).
+- Étoiles : 3 = 100 %, 2 ≥ 80 %, 1 ≥ 60 % (lvEnd, kEnd, vf, sl, chute…).
+- Jeu lancé depuis la carte : fond = univers (body[data-uni]) ; lancé depuis Jeux : fond normal.
