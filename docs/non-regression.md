@@ -337,3 +337,7 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - #map défile en interne (pas la page) ; ouvre centrée sur le niveau en cours ; 291 points ; titre de zone qui suit ; toucher une leçon, un niveau, un livre, un coffre ; Continuer = prochaine leçon puis prochain niveau de jeu.
 - Verrous : niveau de jeu = 3 étoiles au précédent ; leçons inchangées.
 - v0.61 : messages (zones aria-live hors *st) et consignes en bulle BD du renard (#masb .up/.rt/.lf, #hp ol). Seules les zones aria-live sont captées (vfm, slm) : vérifier les autres jeux. Test t19.
+
+## v0.62 — Carte : défilement, univers
+- #map a overflow-y:auto (vérifier le style calculé) et défile à la molette/au doigt ; s'ouvre centrée sur le niveau en cours (ou en bas si rien).
+- 10 univers distincts, couleurs d2/d3 décalées ; pas de défilement de la page.

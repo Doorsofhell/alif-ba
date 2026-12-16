@@ -1,5 +1,7 @@
 # État de reprise
 
+v0.62 (16/12) : carte : piège CSS résolu (#home #map pour surclasser #map{overflow:hidden}), THM = 10 univers, LTH = 3 univers de leçons. Appareil réel : Youssef a signalé défilement bloqué + premiers niveaux masqués (corrigés, non revérifiés sur téléphone).
+
 v0.57 (16/12) : carte unique scrollable (#map > #mw > #mbands/#mpath/#nodes, MSEQ = leçons ch.1-3 + 30 mondes AVW, renderMap réécrit). Les pages-chapitres/flèches sont masquées.
 
 v0.55 (16/12) : aventure des jeux = pages CHI>=CHAP.length (AVW 30 mondes, AVG jeux par difficulté, renderAv, avN/avSt/avOpen). Progression lue via lvP(g,d). Test : Playwright seulement ; flow.js trop long (>100 s).
