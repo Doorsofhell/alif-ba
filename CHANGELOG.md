@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.80 — 16 décembre 2026
+- Renard : ▶ vert retiré de l'accueil ; tête plus grande (104 px) et plus vivante ; bulles et menu placés là où ils masquent le moins.
+
 ## v0.78 — 16 décembre 2026
 - Anti-répétition dans tous les jeux : jamais deux fois de suite le même élément, répétitions réparties, début différent de la partie précédente.
 
