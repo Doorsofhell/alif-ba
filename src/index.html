@@ -1478,6 +1478,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"0.100",d:"16 décembre 2026",n:["Barre du renard : plus aucune icône en double (une seule maison, jamais deux fois la même icône ni le même nom), vérifié sur tous les jeux et pages."]},
  {v:"0.99",d:"16 décembre 2026",n:["Logo et icônes transparents : ils s'adaptent au mode clair et au mode sombre. « Alif Ba » est collé aux tuiles."]},
  {v:"0.98",d:"16 décembre 2026",n:["Page Jeux allégée : une seule pastille avec la catégorie (Lettres ▾) ; au toucher, un panneau de grandes cartes pour changer de catégorie ; on peut toujours glisser. Titre et bouton son du haut retirés."]},
  {v:"0.97",d:"16 décembre 2026",n:["Nouveau logo : deux tuiles ا et ب, en haut de l'accueil et comme icône de l'application."]},
@@ -3479,8 +3480,8 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
  function bar(){const s=top();if(d.hidden||!s||!document.body.classList.contains("mas-ov")||!bo){mb.hidden=true;bkey="";if(!s||d.hidden)bo=false;return}
   const goH=()=>{for(let i=0;i<6&&!atRoot();i++)document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}))},P=l=>/accueil|parcours/i.test(l)?0:/répète/i.test(l)?1:/rejou|recommenc/i.test(l)?2:/parle/i.test(l)?3:/consigne/i.test(l)?4:5;
   /* v0.90 : jamais plus de 4 icônes ; Accueil toujours là et en premier à gauche, puis Répète, Rejouer, Parle-moi, Consignes */
-  let a=build();if(!a.some(x=>P(x[1])===0))a.push(["🏠","Accueil",goH]);a=a.map((x,i)=>[P(x[1]),i,x]).sort((u,v)=>u[0]-v[0]||u[1]-v[1]).map(x=>x[2]).slice(0,4);if(a.length<4){const have=a.map(x=>x[1].toLowerCase()).join(" ");
-   for(const [i,l,f,id] of [["🏠","Accueil",goH,""],["🎮","Jeux",()=>{goH();$("nvj").click()},"jx"],["🎁","Trésors",()=>{goH();$("nvt").click()},"tr"],["🗺️","Parcours",()=>{goH();$("nvp").click()},"par"],["👤","Enfant",()=>{goH();$("prof").click()},""]]){if(a.length>=4)break;if(have.includes(l.toLowerCase().slice(0,6))||(id&&s.id===id)||(l==="Parcours"&&have.includes("accueil")))continue;a.push([i,l,f])}}
+  let a=build();if(!a.some(x=>P(x[1])===0))a.push(["🏠","Accueil",goH]);a=a.map((x,i)=>[P(x[1]),i,x]).sort((u,v)=>u[0]-v[0]||u[1]-v[1]).map(x=>x[2]).filter((x,i,r)=>r.findIndex(y=>y[1].toLowerCase()===x[1].toLowerCase()||(x[0]!=="▸"&&y[0]===x[0]))===i).slice(0,4);if(a.length<4){const have=a.map(x=>x[1].toLowerCase()).join(" "),ics=a.map(x=>x[0]);
+   for(const [i,l,f,id] of [["🏠","Accueil",goH,""],["🎮","Jeux",()=>{goH();$("nvj").click()},"jx"],["🎁","Trésors",()=>{goH();$("nvt").click()},"tr"],["🗺️","Parcours",()=>{goH();$("nvp").click()},"par"],["👤","Enfant",()=>{goH();$("prof").click()},""]]){if(a.length>=4)break;if(ics.includes(i)||have.includes(l.toLowerCase().slice(0,6))||(id&&s.id===id)||(l==="Parcours"&&have.includes("accueil")))continue;a.push([i,l,f])}}
   const L=Math.min(2,Math.ceil(a.length/2)),key=a.map(x=>x[1]).join("|");mb.hidden=!a.length;if(key===bkey)return;bkey=key;bacts=a;
   mb.innerHTML=a.map((x,i)=>`<button type="button" data-i="${i}" aria-label="${esc(x[1])}" style="grid-column:${i<L?i+1:4+i-L};--fx:${i<L?(L-i)*60:-(i-L+1)*60}px"><span aria-hidden="true">${x[0]}</span>${esc(BS[x[1]]||x[1])}</button>`).join("")}
  mb.onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=bacts[+b.dataset.i];set("ok",900);bo=false;bar();if(a)a[2]()};
