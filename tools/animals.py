@@ -12,7 +12,9 @@ class Art:
             r=h2r(c);s.d[i]=f'<linearGradient id="{i}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="{mix(r,(255,255,255),.3)}"/><stop offset=".55" stop-color="{c}"/><stop offset="1" stop-color="{mix(r,(42,31,61),.25)}"/></linearGradient>'
         return f'url(#{i})'
     def add(s,x):s.b.append(x)
-    def P(s,d,c,sw=1.8,extra=''):s.b.append(f'<path d="{d}" fill="{s.F(c)}" stroke="{K}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"{extra}/>')
+    def P(s,d,c,sw=1.8,extra=''):
+        if c=='none':return s.N(d,'none',sw)
+        s.b.append(f'<path d="{d}" fill="{s.F(c)}" stroke="{K}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"{extra}/>')
     def E(s,cx,cy,rx,ry,c,sw=1.8,extra=''):s.b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{s.F(c)}" stroke="{K}" stroke-width="{sw}"{extra}/>')
     def N(s,d,c='none',w=1.8,col=K):s.b.append(f'<path d="{d}" fill="{c}" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
     def O(s,x,y,r=3.4):s.b.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{K}"/><circle cx="{x-r*.3:.1f}" cy="{y-r*.35:.1f}" r="{r*.32:.1f}" fill="#fff"/>')
