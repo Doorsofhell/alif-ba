@@ -141,3 +141,9 @@ header h1 .lat{font-size:clamp(13px,3.4vw,17px);margin-top:-6px}
  :is(#gend,#gend2,#gend3,#gend4,#cend) .row{flex-direction:row-reverse;width:100%;gap:8px}
  :is(#gend,#gend2,#gend3,#gend4,#cend) .row .rb,:is(#gend,#gend2,#gend3,#gend4,#cend) .row .lvnx{min-height:52px;font-size:16px;padding:6px 10px}
 }
+/* --- corrections petits écrans --- */
+.pch{max-width:none;flex:none}
+@media(orientation:portrait){body.mas-on:not(.mas-ov) #nav{grid-template-columns:1fr 1fr 72px 1fr 1fr;gap:4px;padding:5px}}
+#nav button{font-size:12.5px;letter-spacing:-.01em}
+.mb.now::after{left:88%;top:-8px;transform:rotate(-5deg)}
+.dlg h2,.box>h2{padding:0 56px}

@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.81 — 16 décembre 2026 (refonte graphique, aperçu)
+- Système graphique commun (src/ui/refonte.css), renard redessiné, carte, catalogue, exercice et fin de partie refondus. Détails et limites : docs/refonte-graphique.md.
+
 ## v0.80 — 16 décembre 2026
 - Renard : ▶ vert retiré de l'accueil ; tête plus grande (104 px) et plus vivante ; bulles et menu placés là où ils masquent le moins.
 
