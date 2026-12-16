@@ -1339,7 +1339,7 @@ body.mas-ov .ov:not(#hp){padding-bottom:calc(100px + env(safe-area-inset-bottom)
 <script>
 {
 const VERSIONS=[
- {v:"0.61",d:"16 décembre 2026",n:["Le renard parle dans une bulle de BD : les messages des jeux (« Écoute encore… ») et les consignes sont dits par lui, avec une bulle qui pointe vers sa tête."]},
+ {v:"0.61",d:"16 décembre 2026",n:["Le renard parle dans une bulle de BD : les messages des jeux (« Écoute encore… ») et les consignes sont dits par lui, avec une bulle qui pointe vers sa tête. Le menu du renard n'a plus de bouton Fermer : toucher en dehors suffit."]},
  {v:"0.60",d:"16 décembre 2026",n:["Une seule grande carte façon Candy Crush : les leçons puis les 30 mondes de jeux sur un même chemin en serpentin qui monte, centré sur ton niveau, avec le renard expressif. Seule la carte se fait glisser, jamais la page."]},
  {v:"0.59",d:"16 décembre 2026",n:["Renard : le menu a un bouton Fermer ; « Parle-moi » affiche ce qu'on peut dire (« aide », « répète », « accueil ») avec un bouton Arrêter (toucher le renard arrête aussi) ; « Me ranger » est retiré : le renard est toujours là, il s'active ou se désactive dans Coin des parents > Réglages."]},
  {v:"0.58",d:"16 décembre 2026",n:["Le renard reste expressif dans le temps : si on tarde, il s'endort (zZ) puis propose son aide ; après deux erreurs de suite, il offre un coup de pouce. Son menu s'enrichit d'un bouton Accueil."]},
@@ -2951,7 +2951,7 @@ window.SPLSHOW=mkSpl;
   fin=()=>{clearInterval(iv);e.classList.add("out");setTimeout(()=>e.remove(),350)},chk=()=>{const el=Date.now()-t0;if(el>=3500||(el>=1800&&(window.UPDOK||!navigator.serviceWorker)))fin();else setTimeout(chk,100)};chk()}
 const MASON=()=>store.get("mas",true)!==false;
 const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="button";d.setAttribute("aria-label","Le renard : aide et consignes");d.setAttribute("aria-haspopup","menu");d.hidden=true;d.innerHTML=FOXE("idle");document.body.appendChild(d);const sv=d.firstChild;let tm,pt,man=null,moved=false,cur,away=false,pq=0;
- const mn=document.createElement("div");mn.id="masm";mn.setAttribute("role","menu");mn.hidden=true;mn.innerHTML='<button type="button" role="menuitem" data-a="mic" id="masmic">🎤 Parle-moi</button><button type="button" role="menuitem" data-a="say">🔊 Répète</button><button type="button" role="menuitem" data-a="help">📖 Consignes</button><button type="button" role="menuitem" data-a="home">🏠 Accueil</button><button type="button" role="menuitem" data-a="close">✖ Fermer</button>';document.body.appendChild(mn);
+ const mn=document.createElement("div");mn.id="masm";mn.setAttribute("role","menu");mn.hidden=true;mn.innerHTML='<button type="button" role="menuitem" data-a="mic" id="masmic">🎤 Parle-moi</button><button type="button" role="menuitem" data-a="say">🔊 Répète</button><button type="button" role="menuitem" data-a="help">📖 Consignes</button><button type="button" role="menuitem" data-a="home">🏠 Accueil</button>';document.body.appendChild(mn);
  const ovs=()=>[...document.querySelectorAll(".ov")].filter(e=>!e.hidden&&e.id!=="hp"),top=()=>ovs().pop()||null;
  function gk(){const o=ovs();for(let i=o.length-1;i>=0;i--){const h=o[i].querySelector(".hlp");if(h&&HELP[h.dataset.h])return h.dataset.h}const h=document.querySelector("header .hlp")||document.querySelector(".hlp");return h&&h.dataset.h}
  function set(s,ms){clearTimeout(tm);sv.dataset.s=s;if(ms)tm=setTimeout(()=>set("idle"),ms)}
