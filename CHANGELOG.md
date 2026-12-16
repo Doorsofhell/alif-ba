@@ -1,6 +1,6 @@
 # Nouveautés
 
-## v0.88 — 16 décembre 2026
+## v0.89 — 16 décembre 2026
 - Barre du renard dans les jeux et pages : masquée au départ, se déploie au toucher du renard (animation), se referme après un choix.
 
 ## v0.88 — 16 décembre 2026
