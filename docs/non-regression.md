@@ -355,3 +355,4 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 ## v0.69 — Style premium
 - Liste Jeux : 20 tuiles icône + nom lisibles (portrait), colonne en paysage bas.
 - Carte : défilement interne intact (mp.js bad 0), bords fondus.
+- v0.70 : boutons maison/retour des écrans masqués (.mas-dup) quand le renard est visible ; le retour est dans le menu du renard (Accueil, Retour au parcours/aux jeux/aux niveaux) ; boutons visibles si renard désactivé.
