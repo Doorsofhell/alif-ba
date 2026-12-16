@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.8 — 16 décembre 2026
+- Phrases d'usage refaites : tuiles rectangulaires (grande icône + personnage), phrase en rectangle en haut qui se remplit pendant la voix, toucher pour réécouter.
+
 ## v1.6 — 16 décembre 2026
 - Jeux de lettres : bonne réponse = mot-image commençant par la lettre dans le bandeau-titre, sans répétition.
 
