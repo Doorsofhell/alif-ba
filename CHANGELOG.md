@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.64 — 16 décembre 2026
+- Renard dynamique : menu contextuel qui centralise les actions de chaque écran, taille adaptée à l'écran, plus grand quand il réagit.
+
 ## v0.63 — 16 décembre 2026
 - Consignes vocales jamais automatiques : uniquement sur demande (renard ou Réécouter) ; l'option parents est retirée.
 - Questions des jeux (Pêche, Train, Chanson, Course, Labyrinthe, Mot mystère) dites par le renard dans sa bulle ; Répète la réaffiche.
