@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.18 — 16 décembre 2026
+- Mots croisés : vraie grille carrée avec cases noires, taille selon la difficulté (4×4, 5×5, 6×6).
+
 ## v1.16 — 16 décembre 2026
 - Bulle du renard : pointe centrée sur le bas plat, chevauchant le contour (plus de décrochage), retournée vers le renard.
 
