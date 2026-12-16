@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.88 — 16 décembre 2026
+- Jeux libres : finir un niveau ouvre toujours le suivant ; étoiles 1/2/3 selon le premier coup.
+
 ## v0.87 — 16 décembre 2026
 - Barre du renard : toujours 4 icônes (raccourcis ajoutés si l écran en propose moins), dépliage animé. Barre d’actions dans les jeux et pages (comme l’accueil), bouton son flottant retiré, mot-réponse centré.
 
