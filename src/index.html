@@ -1038,11 +1038,12 @@ h2{letter-spacing:.01em}
 .hch{position:absolute;inset:0;background:var(--bg,#fff6e4);display:flex;flex-direction:column;align-items:center;gap:10px;padding:64px 12px 110px;z-index:3;overflow:hidden}
 .hch[hidden]{display:none}.hcx{position:absolute;top:10px;left:10px}.hco{display:flex;flex-direction:column;gap:10px;align-items:center}.hre{margin:0;min-height:2.4em;font-size:clamp(20px,5.4vw,26px);line-height:1.8;font-weight:700;text-align:center}
 @media(orientation:landscape) and (max-height:500px){.hlg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hc .hci{font-size:34px}.hc b{font-size:16px;line-height:1.5}.hem{width:48px;height:48px;font-size:26px}.hs{font-size:20px;line-height:1.6}#hr .hrb{gap:2px}.hch{padding:56px 12px 90px;gap:6px}#hr .hra{position:absolute;left:12px;top:50%;transform:translateY(-50%);flex-direction:column;width:210px;padding:0}#hr .hra .xb.hq{width:200px}#hr .hrb{margin:0 0 0 230px;width:auto;max-width:none}.hco{flex-direction:row;flex-wrap:wrap;justify-content:center}.xb.hq{width:min(260px,30vw)}}
+.lgo{flex:none;display:inline-flex;align-self:center}@media(max-width:480px){.lgw{display:none}}.lgw{font-size:.8em;color:#2F2A4A;font-family:"Baloo Bhaijaan 2",sans-serif}@media(prefers-color-scheme:dark){.lgw{color:#FFF6E4}}
 </style>
 </head>
 <body>
 <header>
-  <h1><span class="ar" lang="ar">أَلِف بَاء</span></h1><span class="hv" id="vno3" dir="ltr"></span>
+  <h1 aria-label="Alif Ba"><span class="lgo" aria-hidden="true"><svg viewBox="0 0 60 32" width="68" height="36"><g transform="rotate(-7 15 16)"><rect x="1" y="2" width="29" height="29" rx="8" fill="#FF6B5B"/><rect x="13" y="7" width="4.5" height="17" rx="2.2" fill="#fff"/></g><g transform="rotate(6 44 16)"><rect x="29" y="2" width="29" height="29" rx="8" fill="#20B486"/><path d="M38 14 q0 6 4 6 h8 q4 0 4-6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" transform="translate(-3 1)"/><circle cx="43" cy="25" r="2.4" fill="#fff"/></g></svg></span><span class="lgw" dir="ltr">Alif Ba</span></h1><span class="hv" id="vno3" dir="ltr"></span>
   <span class="sp"></span>
 <button class="rb" id="gdb" aria-label="Guide : les 4 univers dans l'ordre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#ffc23a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg></button><button class="rb hlp" data-h="home" aria-label="Aide"><b>?</b></button>
   <button class="pch" id="prof" aria-label="Changer d'enfant"><span class="av" id="pav"></span><span id="pnm"></span></button>
@@ -1473,6 +1474,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.97",d:"16 décembre 2026",n:["Nouveau logo : deux tuiles ا et ب, en haut de l'accueil et comme icône de l'application."]},
  {v:"0.96",d:"16 décembre 2026",n:["Maison des lettres, Écoute et touche, Memory et Chasse aux points : les mots-images varient (plusieurs mots par lettre, jamais le même deux fois de suite)."]},
  {v:"0.95",d:"16 décembre 2026",n:["Barre du renard : jamais plus de 4 icônes, Accueil toujours là et en premier à gauche, puis Répète, Rejouer et Parle-moi (micro) ; ces boutons disparaissent du haut des jeux."]},
  {v:"0.94",d:"16 décembre 2026",n:["Les histoires sont devenues une petite bibliothèque, 100 % en arabe vocalisé : une page par histoire, très courte, racontée avec « je ». On touche un mot pour l'entendre, on écoute toute l'histoire, puis on choisit quoi faire et l'histoire réagit. Plus de niveaux ni d'étoiles."]},
