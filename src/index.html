@@ -3290,6 +3290,14 @@ const FOXE=(s,k="mclip")=>`<svg viewBox="0 0 240 220" data-s="${s}" role="img" a
 <g class="st k" fill="none" stroke="#3B1F14" stroke-width="3.5" stroke-linecap="round"><path d="M100,146 V150"/><path d="M87,152 Q100,164 113,152"/></g>
 </g></g></svg>`;
 /* v0.81 refonte : renard « J'écoute », fins de partie (renard, prénom, étoiles réelles), titres courts des jeux */
+const FOXB=(st,pose,k)=>{const h=FOXE("idle",k+"h").replace(/^<svg[^>]*>|<\/svg>$/g,""),c="#FF8A2B",d="#7B3F1E",up=pose==="cheer";
+return `<svg viewBox="0 0 240 300" data-s="${st}" role="img" aria-label="Renard" class="foxb">
+<g class="tail"><path d="M150,262 C226,268 252,196 218,140 C214,190 184,208 140,214Z" fill="${c}" stroke="#E4691A" stroke-width="3" stroke-linejoin="round"/><path d="M218,140 C232,166 236,196 222,222 C214,232 200,238 190,240 C214,216 220,180 218,140Z" fill="#FFF3E0"/></g>
+<ellipse cx="120" cy="226" rx="50" ry="62" fill="${c}" stroke="#E4691A" stroke-width="3"/><ellipse cx="120" cy="236" rx="30" ry="44" fill="#FFF3E0"/>
+<ellipse cx="94" cy="284" rx="24" ry="12" fill="${d}"/><ellipse cx="146" cy="284" rx="24" ry="12" fill="${d}"/>
+<g class="arm l"><path d="M84,196 ${up?"Q60,168 58,138":"Q66,226 82,252"}" fill="none" stroke="${c}" stroke-width="20" stroke-linecap="round"/><circle cx="${up?58:82}" cy="${up?136:254}" r="12" fill="${d}"/></g>
+<g class="arm r"><path d="M156,196 ${up||pose==="wave"?"Q184,170 186,138":"Q174,226 158,252"}" fill="none" stroke="${c}" stroke-width="20" stroke-linecap="round"/><circle cx="${up||pose==="wave"?186:158}" cy="${up||pose==="wave"?136:254}" r="12" fill="${d}"/></g>
+<g transform="translate(16,-16) scale(.92)">${h}</g></svg>`};
 const foxL=()=>{try{const v=document.querySelector("#mas svg");if(v&&v.dataset.s==="idle")MAS.set("listen",1800)}catch(e){}};
 {const SH={play:"Écoute",play2:"Ballons",play3:"Mots",play4:"Arrose",play5:"Voyelles",mais:"Maisons",play6:"Lettres qui tombent",kpt:"Points",trace:"Tracé",vrai:"Vrai ou faux",slt:"Sons longs",xpe:"Pêche",xtr:"Formes",xch:"Chanson",xmy:"Mot mystère",xcm:"Course",xlb:"Labyrinthe",xnb:"Chiffres",xbd:"Le renard dit",xkb:"Couleurs",xjb:"Jours",xfb:"Famille",lets:"Mes lettres"};
  for(const[id,t]of Object.entries(SH)){const sp=document.querySelector("#"+id+" > span:last-child");if(sp&&sp.tagName==="SPAN"&&!sp.classList.contains("pic")){sp.textContent=t}}
@@ -3297,7 +3305,7 @@ const foxL=()=>{try{const v=document.querySelector("#mas svg");if(v&&v.dataset.s
   const st=e.dataset.st;if(st===undefined)return;const n=+st,nm=(prof()||{}).nom||"";
   e.querySelectorAll(".efox,.rstars,.rn").forEach(x=>x.remove());
   const h=e.querySelector("h2");if(h)h.textContent=n>0?(nm?`Bravo, ${nm} !`:"Bravo !"):(nm?`On réessaie, ${nm} !`:"On réessaie !");
-  const f=document.createElement("div");f.className="efox";f.innerHTML=FOXE(n>0?"ok":"ko","ef"+e.id);(h||e.firstChild).before?.call(h||e.firstChild,f);
+  const f=document.createElement("div");f.className="efox";f.innerHTML=FOXB(n>0?"ok":"ko",n>0?"cheer":"wave","ef"+e.id);(h||e.firstChild).before?.call(h||e.firstChild,f);
   const old=e.querySelector(".stars");if(old){old.classList.add("rh");const r=document.createElement("div");r.className="rstars";r.setAttribute("role","img");r.setAttribute("aria-label",`${n} étoile${n>1?"s":""} sur 3`);r.innerHTML=[1,2,3].map(k=>k<=n?STAR:STAR.replace("<svg",'<svg class="off"')).join("");const t=document.createElement("p");t.className="rn";t.textContent=`${n} étoile${n>1?"s":""} sur 3`;old.before(r);r.after(t)}};
  ENDS.forEach(e=>new MutationObserver(()=>rf(e)).observe(e,{attributes:true,attributeFilter:["hidden","data-st"]}))}
 function mkSpl(m){let e=document.getElementById("spl");if(!e){e=document.createElement("div");e.id="spl";e.setAttribute("role","status");document.body.appendChild(e)}
