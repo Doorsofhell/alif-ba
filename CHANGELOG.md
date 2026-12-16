@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v0.69 — 16 décembre 2026
+- Style premium commun : tuiles et boutons brillants en relief, ombres douces colorées, fenêtres flottantes floutées, fond lumineux.
+- Liste des jeux : grande icône à côté du nom (icônes blanches de Chanson, Mot mystère, Course, Labyrinthe enfin visibles).
+- Carte : cadre blanc, bords fondus, niveau en cours lumineux, bannières en relief.
+
 ## v0.68 — 16 décembre 2026
 - Menu du renard : uniquement les options adaptées à l'écran (Répète/Parle-moi seulement en jeu).
 
