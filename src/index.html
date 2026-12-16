@@ -1495,6 +1495,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.13",d:"16 décembre 2026",n:["Boss : toucher le gardien ou « Répète » rejoue la consigne vocale puis le son ; plus aucune voix automatique dans le boss (seulement si les consignes vocales sont activées)."]},
  {v:"1.12",d:"16 décembre 2026",n:["Nouveau jeu « Mots croisés » : une petite grille presque remplie, à compléter avec les lettres qui manquent. Les images donnent les indices. 3 difficultés de 10 niveaux ; Difficile : lettres en trop et parfois pas d'image.","Le jeu est dans chacun des 30 mondes de l'aventure, en dernier niveau de chaque monde (les mondes sont donc un peu plus longs)."]},
  {v:"1.10",d:"16 décembre 2026",n:["Boss : 10 prédateurs différents, un par univers (loup, crocodile, lion, tigre, ours, dragon, poulpe géant, aigle, requin, panthère), endormis sur leur coffre puis souriants quand tu les vaincs."]},
  {v:"1.9",d:"16 décembre 2026",n:["Les histoires sont devenues une petite bibliothèque, 100 % en arabe vocalisé : une page par histoire, très courte, racontée avec « je ». On touche un mot pour l'entendre, on écoute toute l'histoire, puis on choisit quoi faire et l'histoire réagit. Plus de niveaux ni d'étoiles."]},
@@ -2581,7 +2582,7 @@ $("slsp").onclick=slSay;$("slt").onclick=()=>lvOpen("sl");$("slcl").onclick=slCl
 LVG.sl={t:"Sons longs",ic:"slt",pg:d=>slMenuProg(d-1),play:(d,n)=>slStart(d-1,n)};
 /* aide des jeux : icône « ? », fenêtre avec consigne lue et écrite ; ouverte seule au premier lancement */
 const HELP={
- bs:{t:"Le coffre du gardien",ic:"play",l:["Le gardien dort sur son coffre. Résous 5 énigmes pour ouvrir les 5 serrures.","Écoute, regarde, touche la bonne réponse. Pas de chrono, tu peux te tromper !"],say:()=>bsHear()},
+ bs:{t:"Le coffre du gardien",ic:"play",l:["Le gardien dort sur son coffre. Résous 5 énigmes pour ouvrir les 5 serrures.","Écoute, regarde, touche la bonne réponse. Pas de chrono, tu peux te tromper !"],say:()=>bsRep()},
  gd:{t:"Guide des univers",ic:"play",l:["Il y a 4 univers, dans l'ordre : jardin, village, atelier, bibliothèque.","Les jeux sont rangés et numérotés dans chaque univers.","Touche un jeu pour jouer."]},
  gm:{t:"Écoute et touche",ic:"play",l:["Écoute bien la lettre.","Touche la carte de cette lettre.","Le haut-parleur jaune répète le son."],say:()=>gSay()},
  bm:{t:"Ballons de syllabes",ic:"play2",l:["Écoute bien le son.","Touche le ballon qui fait ce son.","Le haut-parleur jaune répète le son."],say:()=>bSay()},
@@ -3246,6 +3247,7 @@ const avN=(p,i)=>({g:AVW[p].g[i],d:AVW[p].d,n:AVW[p].n}),avSt=(p,i)=>{const x=av
  avOpen=(p,i)=>UNL()||(i?avSt(p,i-1)>=1:!p||wDone(p-1));
 const UNL=()=>store.get("unl",false)===true,wDone=p=>UNL()||AVW[p].g.every((_,i)=>avSt(p,i)>=1)&&bossWon(p),bossWon=p=>!!store.get("boss."+(PID||"x")+"."+p);
 /* v0.88 : boss de fin de monde « Le coffre du gardien » : 5 serrures, énigmes douces (sans chrono ni vies), variété et difficulté selon le monde, décor du monde */
+const BSQ=["Écoute et touche la bonne lettre.","Quelle est la première lettre du mot ?","Quel mot va avec l'image ?","Remets les lettres dans l'ordre.","Écoute le mot : touche la bonne image.","Quelle lettre manque dans le mot ?"];
 let BS=null;const BCOL=["#2f8cff","#ff6b5b","#20b486","#8a5cf6","#ffc23a"],BGN=["Le loup des prés","Le crocodile de la plage","Le lion du désert","Le tigre de la forêt","L'ours des neiges","Le dragon du volcan","Le poulpe géant des mers","L'aigle du ciel","Le requin des étoiles","La panthère des bonbons"],BHU=[130,45,35,150,200,12,190,215,265,330],BTY=["l","f","w","c","s","k"];
 /* v1.10 : 10 prédateurs, un par univers (SVG maison) : endormis sur leur coffre, éveillés et souriants une fois vaincus */
 const bsK="#2a1f3d",bsE=(w,y,a,b)=>`<path d="${w?`M${a} ${y}q10-12 20 0M${b} ${y}q10-12 20 0`:`M${a} ${y}q10 9 20 0M${b} ${y}q10 9 20 0`}" stroke="${bsK}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
@@ -3276,9 +3278,9 @@ function bsMake(){const{L,W,nc}=bsPool(),w=BS.p,ty=BTY.filter((_,i)=>i!==w%6),T=
  const u=[];ty.forEach((t,i)=>{const m=ws[i%ws.length];if(t==="l")T.push({t,a:lt[i%lt.length],o:null});else if(t==="f")T.push({t,m,a:byCh[m.b[0]]});else if(t==="k"){const j=Math.min(1,m.b.length-1);T.push({t,m,j,a:byCh[m.b[j]]})}else T.push({t,m})});
  T.forEach(q=>{if(q.t==="l"||q.t==="f"||q.t==="k")q.o=shuf(ls(q.a));else if(q.t==="w"||q.t==="s")q.o=shuf(wo(q.m))});
  return shuf(T.slice(0,5)).sort((a,b)=>(a.t==="c")-(b.t==="c"))}
-function bsStart(p){BS={p,k:0,busy:false};BS.T=bsMake();$("bs").hidden=false;bsRound();sayFr(BGN[AVW[p].th]+" dort sur son coffre. Ouvre les serrures !")}
-function bsSay(t){$("bsm").textContent=t;sayFr(t)}
-function bsRound(){const q=BS.T[BS.k],b=$("bsq");BS.busy=false;$("bsc").innerHTML=bsScene(BS.k,0);$("bsm").textContent=matchMedia("(orientation:landscape) and (max-height:560px)").matches?"":["Écoute et touche la bonne lettre.","Quelle est la première lettre du mot ?","Quel mot va avec l'image ?","Remets les lettres dans l'ordre.","Écoute le mot : touche la bonne image.","Quelle lettre manque dans le mot ?"][BTY.indexOf(q.t)];
+function bsStart(p){BS={p,k:0,busy:false};BS.T=bsMake();$("bs").hidden=false;bsRound()}
+function bsSay(t){$("bsm").textContent=t;sayC(t)}
+function bsRound(){const q=BS.T[BS.k],b=$("bsq");BS.busy=false;$("bsc").innerHTML=bsScene(BS.k,0);$("bsm").textContent=matchMedia("(orientation:landscape) and (max-height:560px)").matches?"":BSQ[BTY.indexOf(q.t)];
  const L=x=>`<b class="ar" lang="ar" dir="rtl">${esc(x.lettre)}</b>`,btn=(o,k,h)=>`<button class="bc" data-k="${k}" style="--c:${BCOL[k%5]}" aria-label="${esc(h)}">${o}</button>`,img=m=>`<img class="bi" src="${esc(m.image)}" alt="" draggable="false">`,rw=a=>`<div class="rw">${a}</div>`;
  if(q.t==="l")b.innerHTML=rw(q.o.map((x,k)=>btn(L(x),k,"Lettre "+(k+1))).join(""));
  else if(q.t==="f")b.innerHTML=(BS.p<20?img(q.m):"")+rw(q.o.map((x,k)=>btn(L(x),k,"Lettre "+(k+1))).join(""));
@@ -3288,10 +3290,12 @@ function bsRound(){const q=BS.T[BS.k],b=$("bsq");BS.busy=false;$("bsc").innerHTM
  else{const ls=[...q.m.b].map(c=>byCh[c]);q.pos=0;b.innerHTML=img(q.m)+`<div class="rw" id="bsl" dir="rtl">${ls.map(()=>'<span class="bc sl"></span>').join("")}</div>`+rw(shuf(ls.map((l,i)=>[l,i])).map(([l,i])=>btn(L(l),i,"Lettre")).join(""))}
  setTimeout(bsHear,300)}
 function qk(m,j){let n=-1,o="";for(const c of m.arabe){if(byCh[c]&&!/[ً-ْٰ]/.test(c)){n++;o+=n===j?'<span class="gap">؟</span>':esc(c)}else o+=esc(c)}return o}
+function bsRep(){if(!BS||!BS.T||BS.busy)return;const q=BS.T[BS.k];if(!q)return;const t=BSQ[BTY.indexOf(q.t)];bump($("bsc"));voix(t,()=>{if(BS&&!$("bs").hidden)bsHear()})}
 function bsHear(){const q=BS&&BS.T[BS.k];if(!q)return;if(q.t==="l")play(q.a.audio&&q.a.audio.lettre,NOMS_AR[q.a.id-1]);else play(q.m.au,q.m.arabe)}
 function bsOk(el){if(BS.busy)return;BS.busy=true;el&&el.classList.add("ok");confetti(el||$("bsc"));BS.k++;setTimeout(()=>{if($("bs").hidden)return;if(BS.k<5){bsSay("Une serrure s'ouvre !");setTimeout(bsRound,1100)}else bsWin()},700)}
-function bsWin(){store.set("boss."+(PID||"x")+"."+BS.p,1);$("bsc").innerHTML=bsScene(5,1);$("bsq").innerHTML='<h2>Bravo, le coffre est ouvert !</h2><button class="bc" id="bgo" style="--c:#20b486;font-size:26px;line-height:1.3">Continuer l\'aventure</button>';$("bsm").textContent=BS.p<AVW.length-1?"Le monde suivant est ouvert.":"Tu as fini toute l'aventure !";confetti($("bsc"));sayFr("Bravo, le coffre est ouvert !");$("bgo").onclick=bsClose}
+function bsWin(){store.set("boss."+(PID||"x")+"."+BS.p,1);$("bsc").innerHTML=bsScene(5,1);$("bsq").innerHTML='<h2>Bravo, le coffre est ouvert !</h2><button class="bc" id="bgo" style="--c:#20b486;font-size:26px;line-height:1.3">Continuer l\'aventure</button>';$("bsm").textContent=BS.p<AVW.length-1?"Le monde suivant est ouvert.":"Tu as fini toute l'aventure !";confetti($("bsc"));sayC("Bravo, le coffre est ouvert !");$("bgo").onclick=bsClose}
 function bsClose(){$("bs").hidden=true;BS=null;vxStop();uniSet(null);renderMap()}
+$("bsc").addEventListener("click",bsRep);$("bsc").setAttribute("role","button");$("bsc").setAttribute("aria-label","Réécouter la consigne");
 $("bsq").addEventListener("click",e=>{const b=e.target.closest(".bc[data-k]");if(!b||!BS||BS.busy||b.classList.contains("no"))return;const q=BS.T[BS.k],k=+b.dataset.k;
  if(q.t==="c"){const sl=$("bsl").children;if(k===q.pos){sl[q.pos].innerHTML=b.innerHTML;sl[q.pos].classList.remove("sl");sl[q.pos].classList.add("ok");b.style.visibility="hidden";q.pos++;if(q.pos>=q.m.b.length)bsOk(sl[0])}else{b.classList.add("no");setTimeout(()=>b.classList.remove("no"),600);bsSay("Presque ! Cherche la lettre qui vient après.")}return}
  const good=q.t==="l"||q.t==="f"||q.t==="k"?q.o[k]===q.a:q.o[k]===q.m;
