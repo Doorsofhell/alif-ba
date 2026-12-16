@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v0.86 — 16 décembre 2026
+- Bulles et menu du renard : toujours au-dessus du renard, même présentation sur tous les écrans, marge de 16 px aux bords, boutons à la ligne.
+- Retour : tampon d'historique de 6 entrées créé pendant un geste et regarni à chaque retour (le double Retour rapide quittait l'appli).
+
 ## v0.85 — 16 décembre 2026
 - Maison des lettres : mot-réponse en bulle du renard (image + arabe), sans recouvrement.
 
