@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.26 — 16 décembre 2026
+- Animaux redessinés (15 mots-images, tools/animals.py) ; mains jointes et marcheur des phrases d'usage améliorés.
+
 ## v1.24 — 16 décembre 2026
 - Phrases d'usage : objets dessinés (plus d'émojis).
 
