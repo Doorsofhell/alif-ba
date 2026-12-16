@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.28 — 16 décembre 2026
+- Fruits et aliments redessinés (33 mots-images, tools/foods.py).
+
 ## v1.26 — 16 décembre 2026
 - Animaux redessinés (15 mots-images, tools/animals.py) ; mains jointes et marcheur des phrases d'usage améliorés.
 
