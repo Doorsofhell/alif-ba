@@ -407,3 +407,4 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Grille : case vide + lettre du bas = rempli ; mauvaise lettre = tremble, « Essaie encore » ; image = dit le mot et surligne ; 3 grilles puis Bravo.
 - [ ] Parcours : le jeu est le 25e niveau de chacun des 30 mondes ; progression existante inchangée.
 - [ ] Aucun défilement (360×640, 390×800, 844×390, 1200×800) ; lettres du bas ≥ 48 px.
+- v1.15 : bulle #masb ovale BD ; contrôler textes court/long/arabe à 320/360/412 px (aucun texte coupé, pointe sans trait de jonction) ; le menu #masm garde son style.
