@@ -1,5 +1,7 @@
 # État de reprise
 
+v1.35 (16/12) : page Jeux en boucle (#jpg, bloc « v1.30 » : touchstart/touchend aux bords, wrap() saute sans snap + animation jwl/jwr). Testé Playwright 390 px (événements tactiles CDP) ; défilement natif non simulable en headless, à vérifier sur téléphone.
+
 v1.5 (16/12) : bibliothèque ≥10 mots-images par lettre (data/contenu.json mots_plus, public/img/NN_k.svg k≥4, audio null = synthèse) ; mWord() = tirage sans répétition (sac WBAG par lettre). Testé Playwright 390 px (sac, fiche 15 mots) ; arabe/voix à relire par Youssef.
 
 v1.2 (16/12) : jeu xu Phrases d'usage (tuile xub, onglet Histoires ; PU 55 phrases, PUN pools par niveau, scènes SVG puS = personnages FM + bulle emoji ; 3 × 10 niveaux via #lv, hors carte AVG0). Testé Playwright 3 tailles + partie complète 390 px ; voix = synthèse, arabe à relire par Youssef ; emojis selon la police du système.

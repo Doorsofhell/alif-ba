@@ -414,3 +414,7 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Grille carrée avec cases noires : 4×4 Facile, 5×5 Moyen, 6×6 Difficile ; aucun défilement (360×640, 390×800, 844×390) ; une case vide se touche puis la lettre du bas.
 - v1.19 : Vrai ou faux sans bouton volume ; toucher la lettre (#vfc) rejoue le son ; « Répète » du renard fonctionne.
 - v1.21 : Vrai ou faux affiche un mot + image commençant par la lettre (mWord) ; toucher la carte rejoue le son ; pas de débordement 390/844.
+
+## v1.35 — Page Jeux en boucle (16/12/2026)
+- [ ] Sur Lettres, glisser le doigt vers la droite amène sur Histoires ; sur Histoires, glisser vers la gauche ramène sur Lettres (petite animation, pastille mise à jour).
+- [ ] Entre deux catégories du milieu, le glisser habituel marche comme avant ; un petit geste ou un défilement vertical ne change rien.
