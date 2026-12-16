@@ -1,8 +1,15 @@
 # Nouveautés
 
-## v1.16 — 16 décembre 2026
+## v1.20 — 16 décembre 2026
 - Illustrations semi-réalistes (dégradés doux, ombre portée, contours affinés) : 280 mots-images, icônes des jeux, famille, corps ; renard retravaillé.
 
+
+## v1.19 — 16 décembre 2026
+- Vrai ou faux : icône volume retirée, un appui sur la lettre rejoue le son.
+- Mots croisés : vraie grille carrée avec cases noires, taille selon la difficulté (4×4, 5×5, 6×6).
+
+## v1.16 — 16 décembre 2026
+- Bulle du renard : pointe centrée sur le bas plat, chevauchant le contour (plus de décrochage), retournée vers le renard.
 
 ## v1.15 — 16 décembre 2026
 - Bulles du renard : style BD ovale (fond #FFF8E8, contour #302438, ombre corail, pointe courbée), texte centré ≤ 320 px, « ? » jamais seul, arabe en RTL automatique.

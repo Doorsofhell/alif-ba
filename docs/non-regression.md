@@ -408,3 +408,8 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Parcours : le jeu est le 25e niveau de chacun des 30 mondes ; progression existante inchangée.
 - [ ] Aucun défilement (360×640, 390×800, 844×390, 1200×800) ; lettres du bas ≥ 48 px.
 - v1.15 : bulle #masb ovale BD ; contrôler textes court/long/arabe à 320/360/412 px (aucun texte coupé, pointe sans trait de jonction) ; le menu #masm garde son style.
+- v1.16 : pointe de #masb collée au contour (zoom x3 à 320 px), --tx borné à 30–70 % de la largeur, classe .fl si le renard est à gauche.
+
+## v1.18 — Mots croisés carrés
+- [ ] Grille carrée avec cases noires : 4×4 Facile, 5×5 Moyen, 6×6 Difficile ; aucun défilement (360×640, 390×800, 844×390) ; une case vide se touche puis la lettre du bas.
+- v1.19 : Vrai ou faux sans bouton volume ; toucher la lettre (#vfc) rejoue le son ; « Répète » du renard fonctionne.
