@@ -326,3 +326,4 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - Après les 4 chapitres de leçons, flèche > : 30 pages. Un niveau s'ouvre seulement avec 3 étoiles au précédent ; toucher un niveau ouvert lance le jeu à la bonne difficulté et au bon niveau ; étoiles relues dans la progression de chaque jeu (rien de dupliqué).
 - Aucun défilement, 5 tailles clair/sombre ; leçons et bonus inchangés.
 - v0.56 : renard = bouton d aide (« ? » masqués), zone réservée par padding sur .ov (body.mas-ov), accueil = emplacement du « ? ». Éléments position:absolute (ex. #zt) à décaler à la main. Test t7 : 20 tuiles x 3 tailles.
+- v0.57 : micro du renard (menu « Parle-moi », SpeechRecognition fr-FR, commandes aide/répète/range-toi, repli sans pénalité, réglage Parents > Micro). Test t15 : sans SR, aide, répète, inconnu, refusé, silence.

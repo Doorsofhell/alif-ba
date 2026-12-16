@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.57 — 16 décembre 2026
+- Le renard sert de micro (« Parle-moi » : aide, répète, range-toi) avec repli sans pénalité ; réglage Parents > Micro du renard.
+
 ## v0.56 — 16 décembre 2026
 - Le renard remplace le « ? » : menu Répète / Consignes / Me ranger, un peu plus grand, présent sur tous les écrans, placé hors du jeu.
 
