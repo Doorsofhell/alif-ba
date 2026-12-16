@@ -1,8 +1,11 @@
 # Nouveautés
 
-## v1.14 — 16 décembre 2026
+## v1.16 — 16 décembre 2026
 - Illustrations semi-réalistes (dégradés doux, ombre portée, contours affinés) : 280 mots-images, icônes des jeux, famille, corps ; renard retravaillé.
 
+
+## v1.15 — 16 décembre 2026
+- Bulles du renard : style BD ovale (fond #FFF8E8, contour #302438, ombre corail, pointe courbée), texte centré ≤ 320 px, « ? » jamais seul, arabe en RTL automatique.
 ## v1.12 — 16 décembre 2026
 - Mots croisés : grille pré-remplie à compléter (3 grilles par niveau, 3 difficultés × 10 niveaux), intégré à tous les mondes du parcours.
 
