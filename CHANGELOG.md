@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.85 — 16 décembre 2026
+- Maison des lettres : mot-réponse en bulle du renard (image + arabe), sans recouvrement.
+
 ## v0.84 — 16 décembre 2026
 - Retour à l'apparence de la v0.80 (annulation des v0.81 à v0.83 : refonte graphique, icônes, bulles).
 

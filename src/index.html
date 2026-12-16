@@ -187,6 +187,9 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 #mm.walk .k1{animation:stp .3s infinite alternate}#mm.walk .k2{animation:stp .3s infinite alternate-reverse}
 @keyframes stp{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
 #mwd{position:absolute;right:16px;bottom:16px;z-index:3;background:var(--card);border-radius:28px;padding:8px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 0 var(--line);animation:win .4s}
+body.mas-ov #mwd{position:fixed;left:124px;right:auto;bottom:calc(var(--mz,100px) + 18px + env(safe-area-inset-bottom));max-width:calc(100% - 136px);z-index:61;background:#fff;color:#2a1f3d;border:3px solid #2a1f3d;border-radius:24px;padding:6px 16px;gap:10px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+body.mas-ov #mwd::after{content:"";position:absolute;bottom:-12px;left:clamp(22px,calc(50vw - 124px),calc(100% - 40px));width:20px;height:20px;background:#fff;border:3px solid #2a1f3d;border-top:0;border-left:0;transform:rotate(45deg)}
+body.mas-ov #mwd img{width:min(64px,10dvh)}body.mas-ov #mwd b{font-size:min(44px,8dvh)}
 #mwd[hidden]{display:none}#mwd img{width:min(90px,14dvh);height:auto}#mwd b{font-size:min(52px,9dvh);line-height:1.3}
 #mend,#vfe{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
 #mend[hidden],#vfe[hidden]{display:none}#mend h2,#vfe h2{margin:0;font-size:56px;line-height:1}
@@ -1435,6 +1438,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.85",d:"16 décembre 2026",n:["Maison des lettres : le mot-réponse (image + arabe) apparaît dans une bulle du renard, au lieu d'une carte qui le recouvrait."]},
  {v:"0.84",d:"16 décembre 2026",n:["Retour à l'apparence de la version 0.80 (avant la refonte graphique et les nouvelles icônes)."]},
  {v:"0.80",d:"16 décembre 2026",n:["Le ▶ vert sur le renard de l'accueil est retiré : Continuer reste en premier dans son menu. Sa tête est un peu plus grande (104 px) et plus vivante au repos : elle se balance, cligne d'un œil et remue les oreilles. Ses bulles se placent à côté ou au-dessus, là où elles masquent le moins."]},
  {v:"0.79",d:"16 décembre 2026",n:["Trois nouveaux jeux dans l'onglet Monde : « Les couleurs » (écouter, associer couleur et mot arabe, lire), « Les jours » (reconnaître, avant / après, jour qui manque) et « La famille » (papa, maman, frère, sœur…). 3 difficultés × 10 niveaux chacun, ajoutés au parcours."]},
