@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.33 — 16 décembre 2026
+- Nature, ciel, corps et vêtements redessinés : 77 mots-images (tools/nature.py).
+
 ## v1.32 — 16 décembre 2026
 - Les couleurs : palette d'artiste et tubes de peinture (le tube se presse, la peinture jaillit sur la palette ; animations de réussite et d'échec).
 
