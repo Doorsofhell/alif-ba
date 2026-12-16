@@ -2365,12 +2365,12 @@ function lvNxBtn(box,c,show,o){const row=box.querySelector(".row"),ag=row&&row.q
     b.onclick=()=>{box._rp=null;ag.click()};
     box.addEventListener("click",e=>{if(box._rp&&e.target.closest(".again")&&!e.target.closest(".lvnx")){const r=box._rp,q=lvGet(r.g);q.d=r.d;q.n=r.n;store.set(lvKey(r.g),q)}},true)}
   b.hidden=!show;box._rp=show?{g:LVg_end,d:c.d,n:c.n}:null;if(show)setTimeout(()=>b.focus(),50)}
-function lvEnd(g,first,box){LVg_end=g;const o=lvGet(g),c=lvCur(g),r=first/ROUNDS,st=r>=1?3:r>=.8?2:r>=.6?1:0,ok=st>0;
+function lvEnd(g,first,box){LVg_end=g;const o=lvGet(g),c=lvCur(g),r=first/ROUNDS,st=r>=.9?3:r>=.7?2:1,ok=true;
   o.s[c.d][c.n-1]=Math.max(o.s[c.d][c.n-1],st);let msg;
   if(ok&&c.n<10){o.d=c.d;o.n=c.n+1;msg=`Niveau ${c.n} réussi ! Le niveau ${c.n+1} t'attend.`}
   else if(ok&&c.d<3){o.d=c.d+1;o.n=lvOpenTo(o,o.d);msg=`Niveau 10 réussi ! À toi le niveau ${LVD[c.d].t} !`}
   else if(ok)msg="Tous les niveaux sont réussis, champion !";
-  else{o.d=c.d;o.n=c.n;msg=`Presque ! Il faut ${Math.ceil(ROUNDS*.6)} bonnes réponses du premier coup sur ${ROUNDS} pour ouvrir le niveau ${c.n+1>10?"suivant":c.n+1}. Encore un essai !`}
+  else{o.d=c.d;o.n=c.n;msg=""}
   store.set(lvKey(g),o);{const sb=box.querySelector(".stars");if(sb)sb.innerHTML=Array.from({length:3},(_,k)=>k<st?STAR:STAR.replace("<svg",'<svg style="opacity:.25"')).join("")}lvNxBtn(box,c,ok&&(c.n<10||c.d<3),o);let p=box.querySelector(".lvm");if(!p){p=document.createElement("p");p.className="lvm";p.dir="ltr";box.querySelector(".stars").after(p)}p.innerHTML=(CAMON()?`<span class="cam" role="img" aria-label="Le chameau">${CAMS}</span>`:"")+`<span>${esc(msg)}</span>`;p.classList.toggle("cm",CAMON());camSay(msg);return ok}
 /* jeu Vrai ou faux (v0.14) : une lettre (ou syllabe) est montrée, la voix dit un son ; même son ? vrai / faux */
 let VF=null;
