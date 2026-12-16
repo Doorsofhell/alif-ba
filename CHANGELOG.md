@@ -6,6 +6,12 @@
 ## v0.58 — 16 décembre 2026
 - Renard : somnolent si on tarde puis propose son aide ; coup de pouce après 2 erreurs ; bouton Accueil dans son menu.
 
+## v0.60 — 16 décembre 2026
+- Une seule grande carte façon Candy Crush : leçons puis 30 mondes de jeux sur un chemin en serpentin qui monte, centré sur ton niveau ; seule la carte se fait glisser (la page ne défile pas).
+
+## v0.56 — 16 décembre 2026
+- Carte des mondes en serpentin ; renard expressif commun sur la carte.
+
 ## v0.57 — 16 décembre 2026
 - Le renard sert de micro (« Parle-moi » : aide, répète, range-toi) avec repli sans pénalité ; réglage Parents > Micro du renard.
 

@@ -1,5 +1,7 @@
 # État de reprise
 
+v0.57 (16/12) : carte unique scrollable (#map > #mw > #mbands/#mpath/#nodes, MSEQ = leçons ch.1-3 + 30 mondes AVW, renderMap réécrit). Les pages-chapitres/flèches sont masquées.
+
 v0.55 (16/12) : aventure des jeux = pages CHI>=CHAP.length (AVW 30 mondes, AVG jeux par difficulté, renderAv, avN/avSt/avOpen). Progression lue via lvP(g,d). Test : Playwright seulement ; flow.js trop long (>100 s).
 
 v0.48 (16/12) : parcours façon jeu à niveaux (CSS .nd brillants), satellites bonus BON[chap][étape] (jeu ouvert si étape réussie), guide #gd (UNI). Testé Playwright seulement. Piste : chemin plus sinueux/ramifié.
