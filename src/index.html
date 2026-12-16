@@ -598,13 +598,34 @@ body.mas-ov #zbox{bottom:calc(112px + env(safe-area-inset-bottom))}body.mas-ov #
 .nd.sat{width:max(48px,calc(var(--nd)*.8));height:max(48px,calc(var(--nd)*.8));background:var(--c);border-width:3px;box-shadow:0 5px 0 rgba(0,0,0,.28),0 8px 10px rgba(40,20,80,.2);padding:0}
 .nd.sat .pic{width:62%;height:62%;display:block}.nd.sat .pic svg{width:100%;height:100%}.nd.sat.lk{background:radial-gradient(circle at 35% 28%,#c9c0dd 0,#8f86a6 75%)}.nd.sat.lk .pic{opacity:.45;filter:grayscale(1)}
 .nd.sat .lkb{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#fff;font-style:normal;font-size:12px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
-#map.w1{--sk1:#bfe7ff;--sk2:#c6f0c8;--sk3:#6fd38f}
-#map.w2{background:radial-gradient(circle at 80% 18%,#fff3b0 0 9%,transparent 10%),linear-gradient(#ffb27a,#ff9eb5 45%,#c58ae8)}
-#map.w3{background:radial-gradient(circle at 84% 14%,#fff7c8 0 6%,transparent 7%),radial-gradient(#fff 1px,transparent 1.5px) 0 0/34px 41px,radial-gradient(#ffe9a8 1.2px,transparent 1.8px) 17px 20px/53px 47px,linear-gradient(#1d2f6b,#4a3b9a 60%,#2b6a73)}
+.zb.w1{background:linear-gradient(#bfe7ff,#c6f0c8 55%,#8fdca9)}
+.zb.w2{background:radial-gradient(circle at 80% 18%,#fff3b0 0 9%,transparent 10%),linear-gradient(#ffb27a,#ff9eb5 45%,#c58ae8)}
+.zb.w3{background:radial-gradient(circle at 84% 14%,#fff7c8 0 6%,transparent 7%),radial-gradient(#fff 1px,transparent 1.5px) 0 0/34px 41px,radial-gradient(#ffe9a8 1.2px,transparent 1.8px) 17px 20px/53px 47px,linear-gradient(#1d2f6b,#4a3b9a 60%,#2b6a73)}
 .nd.avn .pic{width:62%;height:62%;display:block}.nd.avn .pic svg{width:100%;height:100%}
 .nd.avn.ok{background:radial-gradient(circle at 35% 28%,#3fe0aa 0,#0f8a66 75%)}.nd.avn:not(.ok):not(.lk):not(.now){background:radial-gradient(circle at 35% 28%,#ff8a7b 0,#e2402f 75%)}
 .nd.avn.lk{background:radial-gradient(circle at 35% 28%,#c9c0dd 0,#8f86a6 75%)}.nd.avn.lk .pic{opacity:.5;filter:grayscale(1)}
 .nd.avn .lkb{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#fff;font-style:normal;font-size:12px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.mfox .st{display:none}
+.mfox svg[data-s=idle] .i,.mfox svg[data-s=think] .t,.mfox svg[data-s=ok] .o,.mfox svg[data-s=ko] .k{display:inline}
+.mfox .hd{transform-origin:100px 170px}
+.mfox .ear{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s}
+.mfox .eye,.mfox .pu,.mfox .star,.mfox .tear,.mfox .dot{transform-box:fill-box;transform-origin:center}
+.mfox svg[data-s=idle] .hd{animation:mbreathe 3.4s ease-in-out infinite}
+.mfox svg[data-s=think] .hd{animation:mtilt 3s ease-in-out infinite}
+.mfox svg[data-s=ok] .hd{animation:mjump .7s ease-in-out infinite}
+.mfox svg[data-s=ko] .hd{animation:mslump 2.6s ease-in-out infinite}
+.mfox svg[data-s=idle] .ear.r{animation:mtwitch 5s infinite}
+.mfox svg[data-s=think] .ear.l{transform:rotate(-4deg)}.mfox svg[data-s=think] .ear.r{transform:rotate(16deg)}
+.mfox svg[data-s=ok] .ear.l{animation:mwigL .35s ease-in-out infinite alternate}.mfox svg[data-s=ok] .ear.r{animation:mwigR .35s ease-in-out infinite alternate}
+.mfox svg[data-s=ko] .ear.l{transform:rotate(-20deg)}.mfox svg[data-s=ko] .ear.r{transform:rotate(20deg)}
+.mfox svg[data-s=idle] .eye,.mfox svg[data-s=think] .eye{animation:mblink 4s infinite}
+.mfox svg[data-s=idle] .pu{animation:mglance 7s ease-in-out infinite}
+.mfox svg[data-s=think] .pu{animation:mlook 2.6s ease-in-out infinite}
+.mfox svg[data-s=ko] .pu{transform:translateY(6px)}
+.mfox svg{display:block;width:100%;height:auto;overflow:visible}
+#map{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;-webkit-overflow-scrolling:touch}#map::-webkit-scrollbar{display:none}
+#mw{position:relative;width:100%}#mbands{position:absolute;inset:0}.zb{position:absolute;left:0;right:0;overflow:hidden}.zb svg{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0 auto;max-width:none}
+#chp,#chn{display:none}#chap{justify-content:center}
 /* v0.11 : parcours d'aventure */
 .pch{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px 0 6px;border-radius:28px;background:var(--card);box-shadow:0 4px 0 var(--line);font-weight:800;font-size:20px}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c,var(--sky));font-weight:800;font-size:22px;flex:none}
@@ -903,7 +924,7 @@ body.mas-ov .ov:not(#hp){padding-bottom:calc(100px + env(safe-area-inset-bottom)
 </header>
 <main id="home">
   <div id="chap"><button class="rb cnv" id="chp" aria-label="Chapitre précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="cht"></h2><button class="rb cnv" id="chn" aria-label="Chapitre suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-  <div id="map"><svg id="mdec" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg id="mpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="nodes"></div></div>
+  <div id="map"><div id="mw"><div id="mbands"></div><svg id="mpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="nodes"></div></div></div>
   <div id="hbot">
     <button class="go" id="cont"><b class="ar" lang="ar" dir="rtl" id="contl"></b><span id="contt">Continuer</span></button>
     <nav id="nav"><button id="nvp" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c5 0 3-6 8-6s3-7 8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="4" cy="19" r="2.6" fill="currentColor"/><path d="M18 3v6l4-2z" fill="#ff6b5b"/></svg><span>Parcours</span></button><button id="nvj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#2f8cff"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#20b486"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#8a5cf6"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#ffc23a"/></svg><span>Jeux</span></button><button id="nvt"><span class="dot" id="nvtd" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.5 11h-11z" fill="#ffc23a"/><path d="M4 6h16v3H4z" fill="#ff6b5b"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0" fill="none" stroke="#ff6b5b" stroke-width="2"/><path d="M12 6v14" stroke="#fff" stroke-width="2"/></svg><span>Trésors</span></button><button id="par" aria-label="Coin des parents"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor"/><path d="M2 20c0-4 3-6.5 6-6.5s6 2.5 6 6.5zM13 20c0-3 1.5-5 3.5-5s4.5 2 4.5 5z" fill="currentColor"/></svg><span>Parents</span></button></nav>
@@ -1318,6 +1339,7 @@ body.mas-ov .ov:not(#hp){padding-bottom:calc(100px + env(safe-area-inset-bottom)
 <script>
 {
 const VERSIONS=[
+ {v:"0.60",d:"16 décembre 2026",n:["Une seule grande carte façon Candy Crush : les leçons puis les 30 mondes de jeux sur un même chemin en serpentin qui monte, centré sur ton niveau, avec le renard expressif. Seule la carte se fait glisser, jamais la page."]},
  {v:"0.59",d:"16 décembre 2026",n:["Renard : le menu a un bouton Fermer ; « Parle-moi » affiche ce qu'on peut dire (« aide », « répète », « accueil ») avec un bouton Arrêter (toucher le renard arrête aussi) ; « Me ranger » est retiré : le renard est toujours là, il s'active ou se désactive dans Coin des parents > Réglages."]},
  {v:"0.58",d:"16 décembre 2026",n:["Le renard reste expressif dans le temps : si on tarde, il s'endort (zZ) puis propose son aide ; après deux erreurs de suite, il offre un coup de pouce. Son menu s'enrichit d'un bouton Accueil."]},
  {v:"0.57",d:"16 décembre 2026",n:["Le renard sert aussi de micro : touche-le puis « Parle-moi » et dis « aide », « répète » ou « range-toi ». Si le micro n'est pas disponible ou ne comprend pas, le renard rassure, sans aucune pénalité. Option dans Coin des parents > Réglages."]},
@@ -2608,63 +2630,58 @@ const AVG=[["gm","am","lm","ym","bm","mm","vf","zt"],["gm","bm","fq","xp","am","
 const AVW=Array.from({length:30},(_,p)=>{const d=Math.floor(p/10)+1,n=p%10+1;return{t:AVDF[d-1]+" · niveau "+n+"/10",d,n,g:AVG[d-1]}});
 const BON=[[0,"mais","trace","play4","xpe","xch","play"],["play2","play5","loto","play6","vrai","kpt"],["play3","xtr","xmy","xlb","xcm"]];
 const PTS_P=[[22,88],[68,79],[33,66],[70,53],[30,40],[68,28],[30,15],[76,8]],PTS_L=[[7,74],[20,32],[33,72],[46,30],[59,70],[72,30],[84,70],[94,26]];
+let MAPFIRST=1,MSEG=[],MYS=[],MT=null,GF=null;
+const MSEQ=(()=>{const q=[],sg=[];for(let ci=0;ci<3;ci++){const a=q.length;CHAP[ci].s.forEach((_,i)=>q.push({k:"l",ci,i}));q.push({k:"b",ci});sg.push({a,b:q.length-1,t:CHAP[ci].t,w:1})}
+ for(let p=0;p<AVW.length;p++){const a=q.length;for(let i=0;i<8;i++)q.push({k:"g",p,i});q.push({k:"c",p});sg.push({a,b:q.length-1,t:AVW[p].t,w:AVW[p].d})}MSEG=sg;return q})();
+function mapTitle(){const m=$("map");if(!MYS.length)return;const cy=m.scrollTop+m.clientHeight/2;let k=0,bd=1e9;MYS.forEach((y,j)=>{const d=Math.abs(y-cy);if(d<bd){bd=d;k=j}});const sg=MSEG.find(g=>k>=g.a&&k<=g.b);if(sg)$("cht").textContent=sg.t}
 function renderMap(){
   const x=prof();$("pav").outerHTML=x?avatar(x).replace('class="av"','class="av" id="pav"'):'<span class="av" id="pav">?</span>';$("pnm").textContent=x?x.nom:"Qui joue ?";
-  const NPG=CHAP.length+AVW.length;if(CHI>=CHAP.length)return renderAv(NPG);
-  $("map").className="w1";$("mdec").innerHTML=DC[1];const c=CHAP[CHI];$("cht").textContent=c.t;$("chp").disabled=CHI===0;$("chn").disabled=false;
-  const nx=nextAct(),st=!P||!Object.keys(P.s).length;if(!c.soon)CH=c;
-  $("contt").textContent=st?"Commencer":"Continuer";$("contl").textContent=actStep(nx).ic;
-  if(c.soon){$("mpath").innerHTML="";$("nodes").innerHTML=`<div class="soon">${FOXS}<span>Bientôt !</span></div>`;return}
-  const r=$("map").getBoundingClientRect(),land=r.width>r.height*1.15,pts=land?PTS_L:PTS_P;
-  const nn=c.s.length,d=smooth(pts.slice(0,nn+1));$("mpath").innerHTML=`<path d="${d}"/><path d="${d}"/>`;
-  const ci=CHI,cur=nx.t==="r"||nx.c!==ci?-1:nx.i;let fox="";
-  const h=CH.s.map((s,i)=>{const p=pts[i],q=P&&P.s[KEY(ci,i)];let cl="",ex="";
-    if(q&&q.c)cl="cs",ex=`<span class="bd" aria-hidden="true">↻</span>`;else if(q&&q.d)cl="ok",ex=`<i aria-hidden="true">${[1,2,3].map(k=>k<=q.st?STAR:STAR.replace("<svg",'<svg style="filter:grayscale(1);opacity:.35"')).join("")}</i>`;
-    if(i===cur){cl+=" now";ex+=`<span class="flag${p[1]<22?" dn":""}">À toi !</span>`;fox=`<div class="mfox" style="left:${p[0]+(p[0]>50?-15:15)}%;top:${p[1]+(land?14:0)}%">${FOXS}</div>`}
-    return `<button class="nd ${cl}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="Étape ${i+1} : ${esc(s.n)}${q&&q.d?", réussie":""}${i===cur?", à toi":""}"><b class="ar" lang="ar" dir="rtl">${esc(s.ic)}</b><u class="nn" aria-hidden="true">${i+1}</u>${ex}</button>`}).join("");
-  const cl2=(v,a,b)=>Math.max(a,Math.min(b,v));let sat="",br="";
-  CH.s.forEach((s,i)=>{const id=(BON[ci]||[])[i],T=id&&$(id);if(!T)return;const p=pts[i],q=P&&P.s[KEY(ci,i)],op=!!(q&&(q.d||q.c)),
-    sx=land?cl2(p[0]+9,6,94):cl2(p[0]+(p[0]<50?-17:17),9,91),sy=land?cl2(p[1]>50?p[1]+16:p[1]-16,12,88):cl2(p[1]-7,10,90);
-    br+=`<path class="br" d="M${p[0]} ${p[1]} L${sx} ${sy}"/>`;
-    sat+=`<button class="nd sat${op?"":" lk"}" data-t="${id}" data-o="${op?1:""}" style="left:${sx}%;top:${sy}%;--c:${T.style.getPropertyValue("--c")||"var(--sky)"}" aria-label="Jeu bonus : ${esc(T.getAttribute("aria-label")||"")}${op?"":" (ferme : termine d'abord l'étape "+(i+1)+")"}">${T.querySelector(".pic")?.outerHTML||""}${op?"":'<em class="lkb" aria-hidden="true">🔒</em>'}</button>`});
-  $("mpath").insertAdjacentHTML("beforeend",br);
-  const lk=!cDone(ci),pd=pts[nn];
-  $("nodes").innerHTML=h+`<button class="nd dest${lk?" lk":""}" id="dest" style="left:${pd[0]}%;top:${pd[1]}%" aria-label="Mon petit livre${lk?" (fermé)":""}">${BOOK}</button>`+sat+fox;
-}
-const smooth=p=>{let d="M"+p[0][0]+" "+p[0][1];for(let i=0;i<p.length-1;i++){const b=p[i],c=p[i+1],m=(c[1]-b[1])/2;d+=` C${b[0]} ${b[1]+m} ${c[0]} ${c[1]-m} ${c[0]} ${c[1]}`}return d};
+  const m=$("map"),W=m.clientWidth,Hv=m.clientHeight;if(!W||!Hv)return;
+  const nx=nextAct(),st=!P||!Object.keys(P.s).length,keep=m.scrollTop,nd=Math.max(54,Math.min(96,innerWidth*.15,innerHeight*.095)),rh=Math.round(nd*1.5),Wi=Math.min(W,520),X0=(W-Wi)/2,N=MSEQ.length,H=Math.max(Hv,Math.ceil(N/3)*rh+nd*2);
+  const pos=j=>{const row=j/3|0,col=j%3,dir=row%2?2-col:col;return[X0+[.17,.5,.83][dir]*Wi,H-nd-row*rh-(dir===1?rh*.22:0)]},PS=MSEQ.map((_,j)=>pos(j));MYS=PS.map(p=>p[1]);
+  const cache={},SS=(g,d)=>cache[g+d]||(cache[g+d]=lvP(g,d).s),gst=(p,i)=>{const w=AVW[p];return SS(w.g[i],w.d)[w.n-1]||0},gop=(p,i)=>i?gst(p,i-1)>=3:!p||gst(p-1,7)>=3;
+  const lessDone=[0,1,2].every(c=>cDone(c));GF=null;for(let p=0;p<AVW.length&&!GF;p++)for(let i=0;i<8;i++)if(gst(p,i)<3){GF=[p,i];break}
+  const icon={},ic=g=>icon[g]||(icon[g]=document.querySelector("#"+LVG[g].ic+" .pic")?.outerHTML||"");
+  const stars=n=>`<i aria-hidden="true">${[1,2,3].map(k=>k<=n?STAR:STAR.replace("<svg",'<svg style="filter:grayscale(1);opacity:.35"')).join("")}</i>`;
+  let h="",tgt=-1;const curL=nx.t!=="r"&&nx.c<3?MSEQ.findIndex(o=>o.k==="l"&&o.ci===nx.c&&o.i===nx.i):-1;
+  if(!lessDone)tgt=curL;else if(GF)tgt=MSEQ.findIndex(o=>o.k==="g"&&o.p===GF[0]&&o.i===GF[1]);
+  MSEQ.forEach((o,j)=>{const[px,py]=PS[j],sty=`left:${px.toFixed(0)}px;top:${py.toFixed(0)}px`;let cl="",ex="",body="",at="",lab="";
+    if(o.k==="l"){const s=CHAP[o.ci].s[o.i],q=P&&P.s[KEY(o.ci,o.i)];if(q&&q.c)cl="cs",ex=`<span class="bd" aria-hidden="true">↻</span>`;else if(q&&q.d)cl="ok",ex=stars(q.st);
+      if(j===curL)cl+=" now";body=`<b class="ar" lang="ar" dir="rtl">${esc(s.ic)}</b>`;at=`data-l="${o.ci}.${o.i}"`;lab=`Leçon ${o.i+1} : ${esc(s.n)}${q&&q.d?", réussie":""}`}
+    else if(o.k==="b"){const lk=!cDone(o.ci);cl="dest"+(lk?" lk":"");body=BOOK;at=`data-b="${o.ci}"`;lab="Mon petit livre"+(lk?" (fermé)":"")}
+    else if(o.k==="g"){const w=AVW[o.p],g=w.g[o.i],s3=gst(o.p,o.i),op=gop(o.p,o.i),fr=GF&&GF[0]===o.p&&GF[1]===o.i;cl="avn"+(s3>=3?" ok":fr?" now":!op?" lk":"");if(fr&&!lessDone)cl=cl.replace(" now","");
+      body=ic(g);ex=(op?"":'<em class="lkb" aria-hidden="true">🔒</em>')+(s3?stars(s3):"");at=`data-g="${o.p}.${o.i}"`;lab=`Niveau ${o.i+1} : ${esc(LVG[g].t)}, ${AVW[o.p].t}${s3?", "+s3+" étoiles":op?", à jouer":", fermé"}`}
+    else{const dn=gst(o.p,7)>=3;cl="dest"+(dn?"":" lk");body=BOOK;at=`data-c="${o.p}"`;lab="Coffre du monde"+(dn?"":" (fermé)")}
+    h+=`<button class="nd ${cl}" ${at} style="${sty}" aria-label="${lab}">${body}${o.k==="b"||o.k==="c"?"":`<u class="nn" aria-hidden="true">${o.k==="l"?o.i+1:o.i+1}</u>`}${ex}${j===tgt?'<span class="flag">À toi !</span>':""}</button>`});
+  if(tgt>=0){const[tx,ty]=PS[tgt];h+=`<div class="mfox" style="left:${(tx+(tx>W/2?-nd*1.1:nd*1.1)).toFixed(0)}px;top:${(ty-nd*.1).toFixed(0)}px">${foxMk()}</div>`}
+  $("mw").style.height=H+"px";$("mpath").setAttribute("viewBox","0 0 "+W+" "+H);$("mpath").innerHTML=`<path d="${smooth(PS)}"/><path d="${smooth(PS)}"/>`;
+  $("mbands").innerHTML=MSEG.map((g,k)=>{const bot=k?(PS[g.a-1][1]+PS[g.a][1])/2:H,top=k<MSEG.length-1?(PS[g.b][1]+PS[g.b+1][1])/2:0;return `<div class="zb w${g.w}" style="top:${top.toFixed(0)}px;height:${(bot-top).toFixed(0)}px"><svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${DC[g.w]}</svg></div>`}).join("");
+  $("nodes").innerHTML=h;
+  $("contt").textContent=st?"Commencer":"Continuer";$("contl").style.display=lessDone?"none":"";$("contl").textContent=lessDone?"":actStep(nx).ic;
+  if(MAPFIRST&&tgt>=0){MAPFIRST=0;m.scrollTop=Math.max(0,PS[tgt][1]-Hv/2)}else m.scrollTop=keep;mapTitle()}
+const foxMk=()=>{try{return FOXE("idle")}catch(e){return FOXS}};
+const smooth=p=>{let d="M"+p[0][0]+" "+p[0][1];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d};
 /* v0.55 : l'aventure des jeux — 6 mondes, la difficulté monte le long du chemin ; l'avancée se lit dans les étoiles de chaque jeu (aucun stockage en plus) */
 const DC={
 1:'<circle cx="320" cy="80" r="62" fill="#fff6b8" opacity=".55"/><circle cx="320" cy="80" r="34" fill="#ffd84a"/><g fill="#fff" opacity=".9"><ellipse cx="90" cy="70" rx="42" ry="14"/><ellipse cx="116" cy="58" rx="26" ry="16"/><ellipse cx="230" cy="130" rx="34" ry="11"/><ellipse cx="250" cy="120" rx="20" ry="12"/></g><path d="M0 520q90-90 200-40t200-50v270H0z" fill="#9be3a8"/><path d="M0 590q120-70 230-20t170-30v160H0z" fill="#6fd38f"/><g><rect x="44" y="470" width="9" height="30" rx="3" fill="#8a5a2c"/><circle cx="48" cy="462" r="24" fill="#2fb170"/><circle cx="38" cy="470" r="12" fill="#3cc582"/><rect x="346" y="440" width="9" height="30" rx="3" fill="#8a5a2c"/><circle cx="350" cy="430" r="26" fill="#2fb170"/><circle cx="340" cy="438" r="13" fill="#3cc582"/></g><g><circle cx="30" cy="640" r="6" fill="#ff6b5b"/><circle cx="120" cy="660" r="6" fill="#ffc23a"/><circle cx="215" cy="645" r="6" fill="#fff"/><circle cx="300" cy="668" r="6" fill="#ff4f9a"/><circle cx="372" cy="640" r="6" fill="#ffc23a"/><circle cx="170" cy="610" r="5" fill="#8a5cf6"/><circle cx="70" cy="600" r="5" fill="#fff"/></g>',
 2:'<circle cx="310" cy="120" r="86" fill="#fff3b0" opacity=".45"/><circle cx="310" cy="120" r="48" fill="#fff0a0"/><g fill="#ffd2e0" opacity=".85"><ellipse cx="80" cy="90" rx="46" ry="13"/><ellipse cx="190" cy="150" rx="36" ry="10"/></g><g stroke="#6b3fa0" stroke-width="3" fill="none" stroke-linecap="round"><path d="M120 60q8-9 16 0q8-9 16 0"/><path d="M200 100q6-7 12 0q6-7 12 0"/></g><path d="M0 470q100-70 210-20t190-50v320H0z" fill="#b57fe0"/><path d="M0 560q130-60 240-10t160-30v180H0z" fill="#8f55c9"/><g fill="#5a2f8f"><rect x="40" y="440" width="34" height="28"/><path d="M34 440l23-20 23 20z"/><rect x="300" y="420" width="40" height="34"/><path d="M294 420l26-22 26 22z"/><rect x="330" y="460" width="26" height="22"/><path d="M326 460l17-15 17 15z"/></g><g fill="#ffd86b"><rect x="50" y="450" width="8" height="9"/><rect x="310" y="432" width="9" height="10"/><rect x="326" y="432" width="9" height="10"/><rect x="338" y="469" width="7" height="8"/></g>',
 3:'<path d="M200 80a46 46 0 1 0 46 52a36 36 0 0 1-46-52z" fill="#fff7c8"/><circle cx="300" cy="60" r="2.5" fill="#fff"/><path d="M60 40l60 22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M0 480l70-90 60 70 70-110 80 100 60-60 60 80v230H0z" fill="#2b3f86"/><path d="M0 560l90-70 70 50 80-80 90 90 70-40v150H0z" fill="#1f3270"/><g fill="#164a58"><path d="M30 600l22-56 22 56z"/><path d="M60 610l26-70 26 70z"/><path d="M330 600l22-56 22 56z"/><path d="M300 612l24-64 24 64z"/></g><g fill="#fff59d"><circle cx="110" cy="540" r="4"/><circle cx="260" cy="520" r="4"/><circle cx="340" cy="560" r="4"/><circle cx="190" cy="600" r="4"/><circle cx="70" cy="500" r="3"/></g><g fill="#fff59d" opacity=".3"><circle cx="110" cy="540" r="11"/><circle cx="260" cy="520" r="11"/><circle cx="340" cy="560" r="11"/><circle cx="190" cy="600" r="11"/></g>'};
-const AV9P=[[22,90],[72,80],[26,69],[72,58],[26,47],[72,36],[28,25],[70,15],[46,6]],AV9L=[[6,72],[17,30],[28,72],[39,30],[50,72],[61,30],[72,72],[83,30],[94,66]];
+const AV9P=[[14,90],[50,85],[86,76],[64,63],[26,57],[15,41],[44,31],[80,24],[60,8]],AV9L=[[7,72],[27,64],[47,76],[67,66],[90,46],[72,24],[50,32],[28,22],[7,30]];
 const avN=(p,i)=>({g:AVW[p].g[i],d:AVW[p].d,n:AVW[p].n}),avSt=(p,i)=>{const x=avN(p,i);return lvP(x.g,x.d).s[x.n-1]||0},
  avOpen=(p,i)=>i?avSt(p,i-1)>=3:!p||avSt(p-1,7)>=3;
 function avNext(){for(let p=0;p<AVW.length;p++)for(let i=0;i<8;i++)if(avSt(p,i)<3)return[p,i];return null}
 function avGo(g,d,n){if(LVG[g].pg)LVG[g].play(d,n);else{const o=lvGet(g);o.d=d;o.n=n;store.set(lvKey(g),o);LVG[g].go()}helpFirst(g)}
-function renderAv(NPG){const p=CHI-CHAP.length,W=AVW[p];$("cht").textContent=W.t;$("chp").disabled=false;$("chn").disabled=CHI===NPG-1;
-  const m=$("map");m.className="w"+W.d;$("mdec").innerHTML=DC[W.d];const r=m.getBoundingClientRect(),land=r.width>r.height*1.15,pts=land?AV9L:AV9P,nx=avNext(),cur=nx&&nx[0]===p?nx[1]:-1;
-  $("mpath").innerHTML=`<path d="${smooth(pts)}"/><path d="${smooth(pts)}"/>`;
-  let h="",fox="";
-  for(let i=0;i<8;i++){const x=avN(p,i),st=avSt(p,i),op=avOpen(p,i),pt=pts[i],T=document.querySelector("#"+LVG[x.g].ic+" .pic");let cl="avn";
-    if(st>=3)cl+=" ok";else if(i===cur)cl+=" now";else if(!op)cl+=" lk";
-    const ex=st?`<i aria-hidden="true">${[1,2,3].map(k=>k<=st?STAR:STAR.replace("<svg",'<svg style="filter:grayscale(1);opacity:.35"')).join("")}</i>`:"";
-    if(i===cur){h+="";fox=`<div class="mfox" style="left:${pt[0]+(pt[0]>50?-15:15)}%;top:${pt[1]+(land?14:0)}%">${FOXS}</div>`}
-    h+=`<button class="nd ${cl}" data-av="${i}" style="left:${pt[0]}%;top:${pt[1]}%" aria-label="Niveau ${i+1} : ${esc(LVG[x.g].t)}${st?", "+st+" étoiles":op?", à jouer":", fermé"}">${T?T.outerHTML:""}<u class="nn" aria-hidden="true">${i+1}</u>${op?"":'<em class="lkb" aria-hidden="true">🔒</em>'}${ex}${i===cur?'<span class="flag">À toi !</span>':""}</button>`}
-  const done=avSt(p,7)>=3,pd=pts[8];h+=`<button class="nd dest${done?"":" lk"}" data-avd="1" style="left:${pd[0]}%;top:${pd[1]}%" aria-label="Coffre du monde${done?"":" (fermé)"}">${BOOK}</button>`;
-  $("nodes").innerHTML=h+fox;
-  const gi=nx&&LVG[avN(nx[0],nx[1]).g].ic;$("contt").textContent=!P||!nx||(nx[0]===0&&nx[1]===0)?"Jouer":"Continuer";$("contl").textContent="";$("contl").style.display="none"}
 new ResizeObserver(()=>renderMap()).observe($("map"));
-$("nodes").addEventListener("click",e=>{const b=e.target.closest(".nd");if(!b)return;
-  if(b.dataset.av!==undefined){const p=CHI-CHAP.length,i=+b.dataset.av;if(avOpen(p,i)){const x=avN(p,i);avGo(x.g,x.d,x.n)}else{bump(b);sayFr("Obtiens les 3 étoiles du niveau d'avant pour ouvrir celui-ci !")}return}
-  if(b.dataset.avd){const p=CHI-CHAP.length;if(avSt(p,7)>=3){if(p<AVW.length-1){CHI++;renderMap();sayFr("Bravo ! Voici le monde suivant.")}else sayFr("Bravo, tu as fini toute l'aventure !")}else{bump(b);sayFr("Obtiens les 3 étoiles aux 8 niveaux pour ouvrir le coffre !")}return}
-  if(b.dataset.t){if(b.dataset.o)$(b.dataset.t).click();else{bump(b);sayFr("Ce jeu bonus s'ouvre quand tu réussis l'étape à côté !")}return}
-  if(b.id==="dest"){if(b.classList.contains("lk")){bump(b);sayFr("Termine toutes les étapes pour ouvrir ton petit livre !")}else openBook();return}
-  const i=+b.dataset.i,nx=nextAct(),q=P&&P.s[KEY(CHI,i)];
-  if(q||(nx.c===CHI&&i===nx.i))stGo({t:q&&q.c?"c":"s",c:CHI,i});
-  else{bump(b);sayFr("Cette étape viendra bientôt. Commence par celle qui brille !")}});
+$("nodes").addEventListener("click",e=>{const b=e.target.closest(".nd");if(!b)return;const d=b.dataset;
+  if(d.g!==undefined){const[p,i]=d.g.split(".").map(Number),w=AVW[p],gs=lvP(w.g[i],w.d).s,op=i?(lvP(w.g[i-1],w.d).s[w.n-1]||0)>=3:!p||(lvP(AVW[p-1].g[7],AVW[p-1].d).s[AVW[p-1].n-1]||0)>=3;
+    if(op)avGo(w.g[i],w.d,w.n);else{bump(b);sayFr("Obtiens les 3 étoiles du niveau d'avant pour ouvrir celui-ci !")}return}
+  if(d.c!==undefined){const p=+d.c,w=AVW[p];if(b.classList.contains("lk")){bump(b);sayFr("Obtiens les 3 étoiles aux 8 niveaux pour ouvrir le coffre !")}else sayFr(p<AVW.length-1?"Bravo ! Le monde suivant est ouvert.":"Bravo, tu as fini toute l'aventure !");return}
+  if(d.b!==undefined){if(b.classList.contains("lk")){bump(b);sayFr("Termine toutes les étapes pour ouvrir ton petit livre !")}else{CHI=+d.b;openBook()}return}
+  if(d.l!==undefined){const[ci,i]=d.l.split(".").map(Number),nx=nextAct(),q=P&&P.s[KEY(ci,i)];
+    if(q||(nx.c===ci&&i===nx.i)){CHI=ci;stGo({t:q&&q.c?"c":"s",c:ci,i})}else{bump(b);sayFr("Cette étape viendra bientôt. Commence par celle qui brille !")}}});
+$("map").addEventListener("scroll",()=>{if(!MAPFIRST)requestAnimationFrame(mapTitle)});
 $("chp").onclick=()=>{CHI=Math.max(0,CHI-1);renderMap()};$("chn").onclick=()=>{CHI=Math.min(CHAP.length+AVW.length-1,CHI+1);renderMap();if(CHAP[CHI]&&CHAP[CHI].soon)sayFr("Ce chapitre arrive bientôt !")};
-$("cont").onclick=()=>{if(!PID)return pfOpen(true);if(CHI>=CHAP.length){const n=avNext()||[CHI-CHAP.length,0],x=avN(n[0],n[1]);if(n[0]!==CHI-CHAP.length){CHI=CHAP.length+n[0];renderMap()}return avGo(x.g,x.d,x.n)}$("contl").style.display="";stGo(nextAct())};
+$("cont").onclick=()=>{if(!PID)return pfOpen(true);if(![0,1,2].every(c=>cDone(c)))return stGo(nextAct());if(GF){const w=AVW[GF[0]];avGo(w.g[GF[1]],w.d,w.n)}};
 const UNI=[["Le jardin des lettres",0,"var(--leaf)","lets play play4 mais trace xpe xch"],["Le village des voyelles",1,"var(--grape)","play5 play2 loto play6 vrai"],["L'atelier des mots",2,"#e0850a","play3 xtr xmy xlb xcm kpt"],["La bibliothèque des histoires",3,"var(--sky)","slt memo"]];
 function gdOpen(){const nc=nextAct().c;$("gdl").innerHTML=UNI.map(([t,c,col,ids],k)=>{const ch=CHAP[c],n=ch&&!ch.soon&&P?ch.s.filter((_,i)=>sDone(i,c)).length:0,st=!ch||ch.soon?"bientôt":n+"/"+ch.s.length+" étapes";
   return `<div class="gu${nc===c?" now":""}" style="--c:${col}"><h3><b>${k+1}</b><span>${esc(t)}</span><i>${st}</i></h3><div class="gg">${ids.split(" ").map((id,j)=>{const T=$(id);return T?`<button data-t="${id}" style="--c:${T.style.getPropertyValue("--c")||"var(--sky)"}" aria-label="${esc(T.getAttribute("aria-label")||"")}">${T.querySelector(".pic")?.outerHTML||""}<u aria-hidden="true">${j+1}</u></button>`:""}).join("")}</div></div>`}).join("");

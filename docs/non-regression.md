@@ -329,3 +329,10 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - v0.57 : micro du renard (menu « Parle-moi », SpeechRecognition fr-FR, commandes aide/répète/range-toi, repli sans pénalité, réglage Parents > Micro). Test t15 : sans SR, aide, répète, inconnu, refusé, silence.
 - v0.58 : renard somnolent (état zz) après 15 s sans toucher puis offre d aide 12 s plus tard ; offre après 2 erreurs de suite ; menu Accueil. Test t16/t17.
 - v0.59 : menu renard = Parle-moi/Répète/Consignes/Accueil/Fermer (plus de « Me ranger »), micro avec bulle d aide + Arrêter. Test t18.
+
+## v0.60 — Serpentin + renard commun
+- Carte des mondes : 9 points en serpentin portrait et paysage, aucun chevauchement ni défilement ; renard animé sur le niveau en cours.
+
+## v0.60 — Carte unique
+- #map défile en interne (pas la page) ; ouvre centrée sur le niveau en cours ; 291 points ; titre de zone qui suit ; toucher une leçon, un niveau, un livre, un coffre ; Continuer = prochaine leçon puis prochain niveau de jeu.
+- Verrous : niveau de jeu = 3 étoiles au précédent ; leçons inchangées.
