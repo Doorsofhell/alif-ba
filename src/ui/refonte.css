@@ -1,0 +1,163 @@
+/* ===== v0.81 Refonte graphique « Aventure douce » — couche de style unique (tokens + composants) ===== */
+:root{
+--bg:light-dark(#fff6e8,#1f1428);--ink:light-dark(#351b3e,#fff3e0);--soft:light-dark(#6b5575,#cdbfd9);
+--card:light-dark(#fffaf0,#2f2140);--line:light-dark(#ecd9b8,#47345c);--cream2:light-dark(#fdeccd,#3a2a4e);
+--sun:#ffc94a;--sun-d:#d9a01c;--coral:#e5483a;--coral-d:#b4301f;--coral-l:#ff715f;--sky:#2f6fe0;--sky-d:#1f4fa8;--sky-l:#428dff;
+--leaf:#19b79a;--leaf-d:#0e8670;--grape:#7b4a8c;--rose:#ff4f9a;--on-leaf:#10303a;
+--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;
+--r-s:14px;--r-m:22px;--r-l:30px;--r-pill:999px;
+--sh-1:0 3px 0 var(--line);--sh-2:0 5px 0 rgba(53,27,62,.22),0 8px 14px rgba(53,27,62,.14);--hi:inset 0 2px 0 rgba(255,255,255,.55);
+--t-fast:.12s;--t-med:.28s;--ease:cubic-bezier(.3,1.5,.5,1);--focus:#2f6fe0}
+body{background:var(--bg) radial-gradient(circle at 12% 18%,rgba(255,201,74,.16) 0 70px,transparent 71px),radial-gradient(circle at 88% 70%,rgba(25,183,154,.12) 0 90px,transparent 91px);background-attachment:fixed}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px;border-radius:var(--r-s)}
+button:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--focus)!important}
+/* --- boutons tactiles bombés : normal / pressé / focus / désactivé / réussite / erreur --- */
+.rb,.say,#gsp,.pch,.mstc,#nav,.tile,#lvd button,#lvg button,#lvf{background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0) 55%)}
+.rb{background-color:var(--card);box-shadow:var(--hi),var(--sh-2);transition:transform var(--t-fast),box-shadow var(--t-fast)}
+.rb:active,.say:active,#gsp:active,.go:active,#lvp:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(53,27,62,.25)!important}
+.rb[disabled],.go[disabled],#lvp[disabled],#lvg button:disabled{opacity:.5;filter:saturate(.4);box-shadow:none}
+.say,#gsp{background-color:var(--sun);color:var(--ink);box-shadow:var(--hi),0 5px 0 var(--sun-d),0 8px 12px rgba(53,27,62,.16)}
+.go,#lvp{background-image:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 52%);background-color:var(--coral);color:#fff;text-shadow:0 2px 0 rgba(120,20,10,.35);box-shadow:var(--hi),0 6px 0 var(--coral-d),0 10px 14px rgba(120,20,10,.2)}
+#lvp{background-color:var(--coral)}
+.ok,.yes{--okc:var(--leaf)}
+.rb.again,#gend .again{background-color:var(--cream2);color:var(--ink);box-shadow:var(--hi),0 5px 0 var(--line)}
+.rb.nxl{background-color:var(--coral);color:#fff}
+/* --- en-tête : identité, profil actif, étoiles --- */
+header{position:relative;max-width:none;padding:10px max(14px,3vw) 4px;background:linear-gradient(light-dark(#d8f0ff,#2a1e45),transparent);gap:10px}
+header h1 .ar{color:var(--coral);text-shadow:0 2px 0 rgba(255,201,74,.6)}
+header h1 .lat{font-size:.62em;letter-spacing:.06em;font-weight:800;color:var(--ink);text-transform:uppercase}
+header .hv{display:none}
+header::before,header::after{content:"";position:absolute;top:0;width:72px;height:60px;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 60'%3E%3Cpath d='M0 0h40c-6 14-18 22-40 22z' fill='%2362b85a'/%3E%3Cpath d='M0 14c14 0 26 8 30 22-14 0-26-6-30-16z' fill='%2340a050'/%3E%3Cpath d='M20 0c8 4 14 12 14 24-10-4-16-12-14-24z' fill='%2385cc6a'/%3E%3C/svg%3E");opacity:.9}
+header::before{left:0}header::after{right:0;transform:scaleX(-1)}
+.pch{background-color:var(--card);box-shadow:var(--hi),var(--sh-2);border-radius:var(--r-pill)}
+.mstc{background-color:var(--card);box-shadow:var(--hi),var(--sh-2);border-radius:var(--r-pill);height:44px}
+#chap{padding:2px max(14px,3vw)}
+#chap h2{display:inline-block;margin:0 auto;padding:6px 22px;border-radius:var(--r-pill);background:var(--card);box-shadow:var(--hi),var(--sh-1);font-size:clamp(18px,4.8vw,26px);flex:1 1 auto}
+/* --- carte d'aventure --- */
+#home #map{border-radius:var(--r-l);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 6px var(--line),0 6px 0 var(--line);margin:0 max(10px,2.5vw)}
+.mb{border:4px solid #fffaf0;box-shadow:var(--hi),0 6px 0 var(--sh),0 11px 14px rgba(53,27,62,.28)}
+.mb::before{content:"";position:absolute;left:50%;bottom:-13px;width:118%;height:24%;transform:translateX(-50%);border-radius:50%;background:#8d8498;box-shadow:0 4px 0 #5f5870;z-index:-1}
+.mb.ok{--a:#8ff0d6;--b:#19b79a;--sh:#0e8670;color:var(--on-leaf);text-shadow:none}
+.mb.ok::after{content:"";position:absolute;right:-9px;top:-9px;width:28px;height:28px;border-radius:50%;background:#19b79a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat;border:3px solid #fffaf0;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.mb.now{--a:#ff9a86;--b:#ee5240;--sh:#a82a1c;color:#fff;text-shadow:0 2px 0 rgba(120,20,10,.4);animation:rfpulse 2s ease-in-out infinite}
+.mb.now::after{content:"À toi !";position:absolute;left:62%;top:-30px;white-space:nowrap;padding:3px 12px 4px;border-radius:6px 14px 14px 6px;background:var(--coral-l);color:#2a0c14;font:800 14px/1.2 "Baloo Bhaijaan 2",sans-serif;box-shadow:0 3px 0 var(--coral-d);text-shadow:none}
+.mb.lk{--a:#e6e0ea;--b:#a79eb8;--sh:#6f6785;color:#4a3d58;text-shadow:none}
+.mb.op{--a:#a4d6ff;--b:#428dff;--sh:#1f4fa8;color:#0d2147;text-shadow:none}
+@keyframes rfpulse{50%{transform:translate(-50%,-50%) scale(1.07)}}
+.mpin span{background:var(--cream2);border-color:#fffaf0}
+/* --- navigation --- */
+#nav{background-color:var(--card);border-radius:var(--r-l);box-shadow:var(--hi),var(--sh-2);padding:6px}
+#nav button{border-radius:var(--r-m);color:var(--ink);font-weight:800;transition:background var(--t-med)}
+#nav button.on{background:linear-gradient(rgba(255,255,255,.3),transparent 55%) var(--coral);color:#fff;box-shadow:var(--hi),0 4px 0 var(--coral-d);text-shadow:0 1px 0 rgba(120,20,10,.4)}
+#nav button svg{filter:drop-shadow(0 2px 0 rgba(53,27,62,.18))}
+.go{border-radius:var(--r-l)}
+/* --- catalogue des jeux : cartes illustrées --- */
+#jx .bar h2,.jt{font-size:clamp(24px,6vw,32px);font-weight:800;color:var(--ink)}
+.tile{background-color:var(--card);color:var(--ink);border-radius:var(--r-l);box-shadow:var(--hi),0 6px 0 var(--line),0 12px 16px rgba(53,27,62,.14);border:3px solid color-mix(in srgb,var(--c) 40%,#fffaf0);font-size:clamp(17px,4.4vw,22px);text-shadow:none;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 80% 14%,rgba(255,255,255,.75) 0 12%,transparent 13%),linear-gradient(color-mix(in srgb,var(--c) 26%,#fffaf0) 0 62%,color-mix(in srgb,var(--c) 55%,#fffaf0) 62%);opacity:.95}
+.tile::after{content:"";position:absolute;left:-10%;right:-10%;top:48%;height:40%;border-radius:50% 50% 0 0;background:color-mix(in srgb,var(--c) 62%,#fff);opacity:.5}
+.tile>*{position:relative;z-index:1}
+.tile .pic{background:color-mix(in srgb,#fff 82%,var(--c));box-shadow:var(--hi),0 4px 0 color-mix(in srgb,var(--c) 55%,#000 5%),0 8px 10px rgba(53,27,62,.18)}
+.tile>span:last-child{background:var(--card);padding:2px 12px 3px;border-radius:var(--r-pill);box-shadow:var(--sh-1);font-weight:800;max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.tile:active{transform:translateY(5px);box-shadow:0 2px 0 var(--line)}
+#jx .tabs button,#jxt button{background-color:var(--card);color:var(--ink);box-shadow:var(--hi),var(--sh-1)}
+/* --- exercice : un décor discret, une tâche --- */
+.ov{background:var(--bg)}
+.ov>.bar{background:var(--card);border-radius:0 0 var(--r-l) var(--r-l);box-shadow:0 4px 0 var(--line);padding-top:max(8px,env(safe-area-inset-top));margin-bottom:6px}
+#gst,#bst,#cst,#ast{color:var(--ink)}
+#gpr i,#bpr i,#cpr i,#apr i{width:16px;height:16px;border:2px solid var(--line)}
+#gpr i.ok,#bpr i.ok,#cpr i.ok,#apr i.ok{background:var(--leaf);border-color:var(--leaf-d)}
+#gpr i.now,#bpr i.now,#cpr i.now,#apr i.now{background:var(--sun);border-color:var(--sun-d)}
+#gch button,.card,.ans{background-color:var(--card);border-radius:var(--r-l);box-shadow:var(--hi),0 6px 0 var(--line),0 10px 14px rgba(53,27,62,.12);color:var(--ink)}
+/* --- fenêtre de niveaux --- */
+#lv .box,#nv .box,#cv .box{background:var(--card);border-radius:var(--r-l);box-shadow:var(--hi),0 8px 0 var(--line),0 18px 30px rgba(53,27,62,.3)}
+#lvd button.on{background-color:var(--c);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+#lvg button.on{outline:4px solid var(--focus)}
+/* --- réussite : renard, prénom, étoiles réelles, Continuer / Rejouer --- */
+#gend,#gend2,#gend3,#gend4,#cend,#win .end{background:var(--card);border-radius:var(--r-l);box-shadow:var(--hi),0 8px 0 var(--line);padding:var(--sp-4) var(--sp-5)}
+.efox{width:min(150px,22dvh);aspect-ratio:240/220;margin:-6px auto -4px}.efox svg{width:100%;height:100%;display:block}
+.efox svg .st{display:none}.efox svg[data-s=ok] .o,.efox svg[data-s=ko] .k{display:inline}
+.efox svg .hd{transform-origin:100px 170px}.efox svg[data-s=ok] .hd{animation:mjump .8s ease-in-out 3}
+.efox svg .eye,.efox svg .pu,.efox svg .star{transform-box:fill-box;transform-origin:center}
+.rstars{display:flex;gap:6px;justify-content:center}.rstars svg{width:min(56px,8dvh);height:min(56px,8dvh);filter:drop-shadow(0 3px 0 rgba(53,27,62,.2))}
+.rstars svg.off path{fill:#e3d6c0;stroke:#bba98c}
+.rstars+.rn{margin:0;font-weight:800;font-size:15px;color:var(--soft)}
+[id^=gend] .stars.rh,#cend .stars.rh{display:none}
+[id^=gend] .row,#cend .row{display:flex;flex-direction:column-reverse;align-items:stretch;gap:10px;width:min(360px,86vw)}
+[id^=gend] .row .rb,#cend .row .rb{width:100%;height:auto;min-height:56px;border-radius:var(--r-pill);display:flex;gap:10px;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:inherit}
+[id^=gend] .row .rb svg,#cend .row .rb svg{width:30px;height:30px}
+[id^=gend] .row .again::after,#cend .row .again::after{content:"Rejouer"}
+[id^=gend] .row .lvnx::after,#cend .row .lvnx::after{content:"Continuer · niveau suivant"}
+[id^=gend] .row .lvnx,#cend .row .lvnx{min-height:68px;font-size:clamp(19px,5vw,24px);background-color:var(--coral);background-image:linear-gradient(rgba(255,255,255,.3),transparent 52%);box-shadow:var(--hi),0 6px 0 var(--coral-d),0 10px 14px rgba(120,20,10,.22);color:#fff;text-shadow:0 2px 0 rgba(120,20,10,.35)}
+[id^=gend] .row .lvnx[hidden],#cend .row .lvnx[hidden]{display:none}
+[id^=gend] .row [id$=hm],#cend .row [id$=hm],[id^=gend] .row .hm{min-height:48px;font-size:17px;box-shadow:var(--hi),var(--sh-1)}
+[id^=gend] .row [id$=hm]::after{content:"Retour aux jeux"}
+/* --- renard : états ajoutés (écoute) et encouragement doux --- */
+#mas svg[data-s=listen] .l,.mfox svg[data-s=listen] .l,#spl svg[data-s=listen] .l{display:inline}
+#mas svg[data-s=listen] .hd{animation:mtilt 2.4s ease-in-out infinite}
+#mas svg[data-s=ko] .ear.l,#spl svg[data-s=ko] .ear.l,.mfox svg[data-s=ko] .ear.l{transform:rotate(-6deg)}
+#mas svg[data-s=ko] .ear.r,#spl svg[data-s=ko] .ear.r,.mfox svg[data-s=ko] .ear.r{transform:rotate(6deg)}
+#mas svg[data-s=ko] .hd,#spl svg[data-s=ko] .hd,.mfox svg[data-s=ko] .hd{animation:mtilt 3.4s ease-in-out infinite}
+#mas svg[data-s=ko] .pu,#spl svg[data-s=ko] .pu,.mfox svg[data-s=ko] .pu{transform:none}
+#mas svg{filter:drop-shadow(0 4px 3px rgba(53,27,62,.28))}
+/* --- mouvement réduit --- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* --- ajustements en-tête / navigation (petits écrans) --- */
+header h1{flex-direction:column;align-items:center;gap:0;line-height:.95;flex:none}
+header h1 .ar{font-size:clamp(24px,6.4vw,34px);line-height:1.5}
+header h1 .lat{font-size:clamp(13px,3.4vw,17px);margin-top:-6px}
+.pch{padding:0 12px 0 5px;font-size:18px;min-width:0;max-width:44vw}.pch #pnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nav button{font-size:13.5px;padding:0 2px;min-width:0}
+#nav button span{white-space:nowrap}
+/* --- cartes de réponse : lettres très lisibles, réussite/erreur lisibles sans la couleur --- */
+.gc{position:relative;background-color:var(--card)!important;color:var(--ink)!important;border:3px solid color-mix(in srgb,var(--c) 45%,#fffaf0);width:clamp(96px,29vw,170px)}
+.gc b{font-size:clamp(60px,17vw,104px)}
+.gc.yes::after,.gc.no::after{position:absolute;right:-8px;top:-8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 22px/1 "Baloo Bhaijaan 2",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.2);border:3px solid #fffaf0}
+.gc.yes::after{content:"✓";background:var(--leaf);color:var(--on-leaf)}
+.gc.no::after{content:"↻";background:var(--sun);color:var(--ink)}
+.gc.yes{box-shadow:0 0 0 6px var(--leaf),0 8px 0 var(--leaf-d)!important}
+/* --- fins de partie : sélecteurs renforcés (ID) --- */
+:is(#gend,#gend2,#gend3,#gend4,#cend) .stars.rh{display:none}
+:is(#gend,#gend2,#gend3,#gend4,#cend) h2{font-size:clamp(28px,8vw,44px);line-height:1.1}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row{display:flex;flex-direction:column-reverse;align-items:stretch;gap:10px;width:min(360px,86vw)}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row .rb{width:100%;height:auto;min-height:56px;border-radius:999px;display:flex;gap:10px;align-items:center;justify-content:center;font:800 20px/1.1 "Baloo Bhaijaan 2",sans-serif;color:var(--ink);background-color:var(--cream2);box-shadow:var(--hi),0 5px 0 var(--line);padding:8px 18px}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row .rb svg{width:28px;height:28px;flex:none}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row .lvnx{min-height:68px;font-size:clamp(19px,5vw,24px);background-color:var(--coral);color:#fff;text-shadow:0 2px 0 rgba(120,20,10,.35);box-shadow:var(--hi),0 6px 0 var(--coral-d),0 10px 14px rgba(120,20,10,.22)}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row .lvnx[hidden]{display:none}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row:not(:has(.lvnx:not([hidden]))) .again{min-height:68px;background-color:var(--coral);color:#fff;font-size:24px;text-shadow:0 2px 0 rgba(120,20,10,.35);box-shadow:var(--hi),0 6px 0 var(--coral-d),0 10px 14px rgba(120,20,10,.22)}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row .again::after{content:"Rejouer"}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row .lvnx::after{content:"Continuer · niveau suivant"}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row .rb[id$=hm]::after{content:"Accueil"}
+:is(#gend,#gend2,#gend3,#gend4,#cend) .row .rb[id]:not(.again):not(.lvnx){min-height:48px;font-size:17px}
+@media (max-height:520px){
+ :is(#gend,#gend2,#gend3,#gend4,#cend){display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center;justify-items:center;padding:10px 18px;max-height:calc(100dvh - 70px);overflow:hidden}
+ :is(#gend,#gend2,#gend3,#gend4,#cend)[hidden]{display:none!important}
+ :is(#gend,#gend2,#gend3,#gend4,#cend) .efox{grid-column:1;grid-row:1/span 6;width:min(130px,34dvh);margin:0}
+ :is(#gend,#gend2,#gend3,#gend4,#cend)>:not(.efox){grid-column:2}
+ :is(#gend,#gend2,#gend3,#gend4,#cend) h2{font-size:26px}
+ :is(#gend,#gend2,#gend3,#gend4,#cend) .rn,:is(#gend,#gend2,#gend3,#gend4,#cend) .lvm{display:none}
+ :is(#gend,#gend2,#gend3,#gend4,#cend) .rstars svg{width:36px;height:36px}
+ :is(#gend,#gend2,#gend3,#gend4,#cend) .row{flex-direction:row-reverse;width:100%;gap:8px}
+ :is(#gend,#gend2,#gend3,#gend4,#cend) .row .rb,:is(#gend,#gend2,#gend3,#gend4,#cend) .row .lvnx{min-height:52px;font-size:16px;padding:6px 10px}
+}
+/* --- corrections petits écrans --- */
+.pch{max-width:none;flex:none}
+@media(orientation:portrait){body.mas-on:not(.mas-ov) #nav{grid-template-columns:1fr 1fr 72px 1fr 1fr;gap:4px;padding:5px}}
+#nav button{font-size:12.5px;letter-spacing:-.01em}
+.mb.now::after{left:88%;top:-8px;transform:rotate(-5deg)}
+.dlg h2,.box>h2{padding:0 56px}
+/* --- renard corps entier (fins de partie) --- */
+.efox{aspect-ratio:240/300;width:min(150px,24dvh)}
+.efox svg .tail{transform-box:fill-box;transform-origin:10% 80%;animation:rftail 2.4s ease-in-out infinite}
+.efox svg .arm{transform-box:fill-box;transform-origin:50% 100%}
+.efox svg[data-s=ok] .arm.l{animation:rfwave .5s ease-in-out infinite alternate}.efox svg[data-s=ok] .arm.r{animation:rfwave .5s .15s ease-in-out infinite alternate-reverse}
+.efox svg[data-s=ko] .arm.r{animation:rfwave .9s ease-in-out infinite alternate}
+@keyframes rftail{50%{transform:rotate(7deg)}}@keyframes rfwave{to{transform:rotate(-12deg)}}
+@media(max-height:520px){:is(#gend,#gend2,#gend3,#gend4,#cend) .efox{width:min(110px,36dvh)}}
+/* --- décors de cartes de jeux : 4 motifs (colline, nuages, nuit, vagues) --- */
+.tile::after{left:0;right:0;top:0;height:100%;border-radius:0;background:var(--sc) center/100% 100% no-repeat;opacity:1}
+.tile:nth-child(4n+1){--sc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'%3E%3Ccircle cx='170' cy='24' r='14' fill='%23fff' opacity='.8'/%3E%3Cpath d='M0 120V74Q40 40 90 72T200 60V120Z' fill='%23fff' opacity='.35'/%3E%3Cpath d='M0 120V94Q50 66 110 92T200 84V120Z' fill='%23fff' opacity='.3'/%3E%3C/svg%3E")}.tile:nth-child(4n+2){--sc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'%3E%3Cg fill='%23fff' opacity='.7'%3E%3Cellipse cx='48' cy='26' rx='26' ry='9'/%3E%3Cellipse cx='64' cy='20' rx='16' ry='9'/%3E%3Cellipse cx='150' cy='44' rx='22' ry='7'/%3E%3Cellipse cx='162' cy='39' rx='12' ry='7'/%3E%3C/g%3E%3Cpath d='M0 120V96Q50 80 100 98T200 92V120Z' fill='%23fff' opacity='.3'/%3E%3C/svg%3E")}.tile:nth-child(4n+3){--sc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'%3E%3Cg fill='%23fff' opacity='.85'%3E%3Cpath d='M30 22l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z'/%3E%3Cpath d='M166 40l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z'/%3E%3Ccircle cx='100' cy='16' r='3'/%3E%3Ccircle cx='70' cy='56' r='2'/%3E%3Ccircle cx='140' cy='18' r='2'/%3E%3C/g%3E%3Cpath d='M0 120V98Q60 84 110 100T200 94V120Z' fill='%23fff' opacity='.3'/%3E%3C/svg%3E")}.tile:nth-child(4n+4){--sc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'%3E%3Ccircle cx='30' cy='26' r='12' fill='%23fff' opacity='.8'/%3E%3Cpath d='M0 78q25-14 50 0t50 0 50 0 50 0V120H0Z' fill='%23fff' opacity='.35'/%3E%3Cpath d='M0 98q25-12 50 0t50 0 50 0 50 0V120H0Z' fill='%23fff' opacity='.3'/%3E%3C/svg%3E")}
+@media(max-height:520px){.tile>span:last-child{background:none;box-shadow:none;padding:0;text-align:start;white-space:normal;overflow:visible;max-width:none;font-size:clamp(15px,4.2dvh,20px);flex:1}}
+/* --- profondeur de la carte (ombres internes fixes, ne défilent pas) --- */
+#home #map{box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 6px var(--line),inset 0 22px 22px -14px rgba(255,255,255,.45),inset 0 -22px 26px -14px rgba(53,27,62,.22),0 6px 0 var(--line)}
+@media(max-width:480px){#tr .bar h2{visibility:visible;text-align:center;flex:1;padding:0}}
