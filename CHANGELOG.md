@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.62 — 16 décembre 2026
+- Carte : défilement au doigt réparé (une règle CSS l'annulait), ouverture sur le niveau en cours, 10 univers différents (prairies, plage, désert, forêt, neige, volcan, océan, ciel, espace, bonbons) avec couleurs selon la difficulté.
+
 ## v0.61 — 16 décembre 2026
 - Messages des jeux et consignes dits par le renard dans une bulle de BD ; menu sans bouton Fermer (toucher en dehors ferme).
 
