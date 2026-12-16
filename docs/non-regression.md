@@ -381,3 +381,5 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Parents > Vérifier les sons : entrées K*, J*, F* (synthèse arabe).
 - [ ] 360×640, 390×700, 844×390 : rien de coupé, pas de défilement, cibles ≥ 48 px (testé Playwright, parties complètes 390 px).
 
+- v0.80 : pas de ▶ vert sur le renard à l'accueil ; Continuer reste 1er du menu.
+- v0.80 (suite) : renard 104 px (84 px si hauteur < 500) ; bulles et menu choisissent côté/au-dessus selon le moins de recouvrement ; labyrinthe paysage recalé ; 22 jeux × 3 tailles sans recouvrement.
