@@ -942,6 +942,26 @@ body.mas-hm #mas::after{content:"▶";position:absolute;right:-4px;top:-2px;widt
 #masb{position:fixed;z-index:61;max-width:min(260px,60vw);padding:12px 16px;background:#fff;color:#2a1f3d;border:3px solid #2a1f3d;border-radius:24px;box-shadow:0 5px 0 rgba(0,0,0,.18);font-weight:800;font-size:18px;line-height:1.3}#masb.nb{pointer-events:none}#masm::after,#masb::after{content:"";position:absolute;width:20px;height:20px;background:#fff;border:3px solid #2a1f3d;transform:rotate(45deg)}#masm.dn::after,#masb.dn::after{top:-12px;left:var(--tx,50%);margin-left:-10px;border-bottom:0;border-right:0}#masm.up::after,#masb.up::after{bottom:-12px;left:var(--tx,50%);margin-left:-10px;border-top:0;border-left:0}#masm.rt::after,#masb.rt::after{left:-12px;top:var(--ty,50%);margin-top:-10px;border-right:0;border-top:0}#masm.lf::after,#masb.lf::after{right:-12px;top:var(--ty,50%);margin-top:-10px;border-left:0;border-bottom:0}.mas-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}#masb[hidden]{display:none}#mas.ls::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid #FF6B5B;animation:mls 1s ease-out infinite;pointer-events:none}@keyframes mls{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}@media(prefers-reduced-motion:reduce){#mas.ls::after{animation:none}}
 #mas.dg{transition:none}#mas[hidden]{display:none}#mas svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}#mas:focus-visible{outline:3px solid #2F8CFF;border-radius:14px}
 @media(prefers-reduced-motion:reduce){#mas *{animation:none!important;transition:none!important}}
+/* v0.69 premium */
+body{background:radial-gradient(120% 70% at 50% -10%,light-dark(#fffdf6,#3a3266) 0,transparent 60%),radial-gradient(90% 60% at 100% 110%,light-dark(#ffe9c7,#241f45) 0,transparent 70%),var(--bg)}
+.tile,.gc,.big{background-image:linear-gradient(180deg,rgba(255,255,255,.32) 0,rgba(255,255,255,.06) 48%,rgba(0,0,0,.08) 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.08),0 8px 0 color-mix(in srgb,var(--c,var(--coral)) 66%,#000),0 16px 22px -8px color-mix(in srgb,var(--c,var(--coral)) 70%,transparent)}
+.t,.ct,.tdf,.tln,.yd,#lvp{background-image:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.05) 50%,rgba(0,0,0,.08) 100%)}
+.t,.ct,.yd{box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 6px 0 color-mix(in srgb,var(--c,var(--coral)) 68%,#000),0 12px 18px -6px color-mix(in srgb,var(--c,var(--coral)) 65%,transparent)}
+.tile .pic,.big b{text-shadow:0 3px 0 rgba(0,0,0,.12)}
+.tile .pic{box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.16)}
+.rb,.ko,.kn,.kdf,.wc,.mstc{background-image:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 60%)}
+@media(prefers-color-scheme:dark){.rb,.ko,.kn,.kdf,.wc,.mstc{background-image:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 60%)}}
+.box{box-shadow:0 24px 60px -12px rgba(30,15,70,.45),inset 0 2px 0 rgba(255,255,255,.5)}
+#lv,#nv{backdrop-filter:blur(4px)}
+h2{letter-spacing:.01em}
+#jx .tile{flex-direction:row;justify-content:flex-start;gap:10px;padding:4px 12px;text-align:start;border-radius:22px}
+#jx .tile .pic{height:min(80cqh,34cqw)}
+:is(#xch,#xmy,#xcm,#xlb) .pic{background:color-mix(in srgb,var(--c) 72%,#2a1f3d)}
+#home #map{border:4px solid light-dark(#fff,#3b3466);box-shadow:0 14px 30px -10px rgba(40,25,90,.35),inset 0 0 0 1px rgba(0,0,0,.05);-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.mb.now{box-shadow:0 6px 0 var(--sh),0 0 0 7px rgba(255,226,120,.45),0 0 34px 12px rgba(255,190,50,.65)}
+.mb.ok .mst svg,.mst svg{filter:drop-shadow(0 2px 0 rgba(120,70,0,.45))}
+.mban{box-shadow:0 5px 0 #2c5fa8,0 10px 16px -4px rgba(0,0,0,.35);background-image:linear-gradient(180deg,#7cb6ff,#3b78c8)}
+@media(orientation:landscape) and (max-height:600px){#jx .tile{flex-direction:column;gap:3px;padding:4px;text-align:center}#jx .tile .pic{height:min(50cqh,70cqw)}}
 </style>
 </head>
 <body>
@@ -1368,6 +1388,7 @@ body.mas-hm #mas::after{content:"▶";position:absolute;right:-4px;top:-2px;widt
 <script>
 {
 const VERSIONS=[
+ {v:"0.69",d:"16 décembre 2026",n:["Look plus soigné partout : boutons et tuiles brillants en relief avec ombres douces, fenêtres flottantes, fond lumineux.","Liste des jeux plus lisible : grande icône à côté du nom.","Carte : cadre arrondi aux bords fondus, niveau en cours qui brille, bannières en relief."]},
  {v:"0.68",d:"16 décembre 2026",n:["Le menu du renard ne propose que ce qui a un sens sur l'écran : Répète et Parle-moi seulement dans les jeux ; sur la page des jeux, seulement Consignes et le retour au parcours."]},
  {v:"0.67",d:"16 décembre 2026",n:["Le renard a toujours la même place et la même taille : au centre en bas, au milieu de la barre du menu à l'accueil. Le bouton Continuer est maintenant dans son menu (un ▶ vert l'indique). Ses options changent selon l'écran."]},
  {v:"0.66",d:"16 décembre 2026",n:["Dans les jeux, le bouton Accueil disparaît de l'écran : il est dans le menu du renard (qui commence par Répète et Consignes). Les boutons restent si le renard est désactivé dans le Coin des parents. Le coup de pouce du renard n'arrive qu'après 6 erreurs de suite. Dans Lettres qui tombent, le panier se place au-dessus de la zone du renard."]},
