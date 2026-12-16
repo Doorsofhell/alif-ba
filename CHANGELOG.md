@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.88 — 16 décembre 2026
+- Fin de partie : étoiles = réussite du premier coup ; message explicite quand le niveau n'est pas réussi (6 bonnes réponses sur 10 pour ouvrir le suivant).
+
 ## v0.87 — 16 décembre 2026
 - Barre du renard : toujours 4 icônes (raccourcis ajoutés si l écran en propose moins), dépliage animé. Barre d’actions dans les jeux et pages (comme l’accueil), bouton son flottant retiré, mot-réponse centré.
 
