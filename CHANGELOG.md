@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.8 — 16 décembre 2026
+- Phrases d'usage refaites : tuiles rectangulaires (grande icône + personnage), phrase en rectangle en haut qui se remplit pendant la voix, toucher pour réécouter.
+
 ## v1.5 — 16 décembre 2026
 - Bibliothèque de mots-images : au moins 10 mots par lettre (arabe vocalisé, image maison, son), tirés au hasard sans répétition dans les jeux de lettres.
 
