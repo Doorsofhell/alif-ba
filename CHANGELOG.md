@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.58 — 16 décembre 2026
+- Renard : somnolent si on tarde puis propose son aide ; coup de pouce après 2 erreurs ; bouton Accueil dans son menu.
+
 ## v0.57 — 16 décembre 2026
 - Le renard sert de micro (« Parle-moi » : aide, répète, range-toi) avec repli sans pénalité ; réglage Parents > Micro du renard.
 
