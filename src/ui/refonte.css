@@ -161,3 +161,18 @@ header h1 .lat{font-size:clamp(13px,3.4vw,17px);margin-top:-6px}
 /* --- profondeur de la carte (ombres internes fixes, ne défilent pas) --- */
 #home #map{box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 6px var(--line),inset 0 22px 22px -14px rgba(255,255,255,.45),inset 0 -22px 26px -14px rgba(53,27,62,.22),0 6px 0 var(--line)}
 @media(max-width:480px){#tr .bar h2{visibility:visible;text-align:center;flex:1;padding:0}}
+/* --- icônes premium : relief léger --- */
+.tile .pic svg{filter:drop-shadow(0 2px 1.5px rgba(53,27,62,.25))}
+svg.off circle{display:none}
+/* --- le renard ne masque jamais rien : éléments posés en bas, relevés au-dessus de sa bande --- */
+body.mas-ov :is(#msp,#vsp){bottom:calc(var(--mz,100px) + 12px + env(safe-area-inset-bottom))}
+body.mas-ov #mwd{bottom:calc(var(--mz,100px) + 12px + env(safe-area-inset-bottom))}
+body.mas-ov #vfm{bottom:calc(var(--mz,100px) + 6px + env(safe-area-inset-bottom))}
+@media(max-width:480px){#mwd{max-width:calc(100% - 140px);padding:6px 12px;gap:8px}#mwd img{width:min(60px,10dvh)}#mwd b{font-size:min(40px,7dvh)}}
+/* --- fins de partie plein écran : la bande du renard reste libre --- */
+body.mas-ov :is(#gend3,#gend4,#kend,#lend,#sle,#tbend,#vfe,#yend,#zend,#mend){box-sizing:border-box;padding-bottom:calc(var(--mz,100px) + 8px + env(safe-area-inset-bottom));padding-top:64px}
+@media(max-height:520px){body.mas-ov :is(#gend3,#gend4,#kend,#lend,#sle,#tbend,#vfe,#yend,#zend,#mend){gap:6px;padding-top:56px}
+ body.mas-ov :is(#gend3,#gend4,#kend,#lend,#sle,#tbend,#vfe,#yend,#zend,#mend) h2{font-size:30px}
+ body.mas-ov :is(#gend3,#gend4,#kend,#lend,#sle,#tbend,#vfe,#yend,#zend,#mend) .rb{width:60px;height:60px}
+ body.mas-ov :is(#gend3,#gend4,#kend,#lend,#sle,#tbend,#vfe,#yend,#zend,#mend) .rb svg{width:34px;height:34px}
+ body.mas-ov :is(#gend3,#gend4,#kend,#lend,#sle,#tbend,#vfe,#yend,#zend,#mend) .stars svg{width:30px;height:30px}}

@@ -17,3 +17,8 @@ src/ui/refonte.css (nouveau), src/index.html (FOXE, bloc JS « v0.81 », lvEnd d
 - Illustrations de cartes de jeux : pictos actuels sur fond pastel ; à remplacer par des scènes dédiées (une par jeu).
 - Renard : corps entier et poses (bienvenue, à toi, bravo, gagné…) comme sur la planche ; aujourd'hui tête + écharpe, 6 expressions.
 - Médailles/album de la planche Trésors ; avatars de profils.
+
+## v0.82 — icônes et images premium
+- Images : src/img-flat (SVG d'origine) → tools/premium.py au build : dégradés par couleur, contours adoucis, relief (feSpecularLighting) et ombre portée. Les SVG d'origine ne sont pas modifiés.
+- Icônes : tools/icons.py (idempotent) remplace les pictos des 25 tuiles, la navigation, maison, haut-parleur, étoile ; dégradés partagés dans un sprite après <body>.
+- Limites : images toujours des SVG (pas de rendu 3D photoréaliste) ; icônes de commande (flèches, fermer, rejouer) restent en traits arrondis ; icônes internes des jeux anciens non refaites.
