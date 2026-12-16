@@ -413,3 +413,4 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 ## v1.18 — Mots croisés carrés
 - [ ] Grille carrée avec cases noires : 4×4 Facile, 5×5 Moyen, 6×6 Difficile ; aucun défilement (360×640, 390×800, 844×390) ; une case vide se touche puis la lettre du bas.
 - v1.19 : Vrai ou faux sans bouton volume ; toucher la lettre (#vfc) rejoue le son ; « Répète » du renard fonctionne.
+- v1.21 : Vrai ou faux affiche un mot + image commençant par la lettre (mWord) ; toucher la carte rejoue le son ; pas de débordement 390/844.
