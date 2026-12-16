@@ -1461,6 +1461,7 @@ h2{letter-spacing:.01em}
 <script>
 {
 const VERSIONS=[
+ {v:"0.93",d:"16 décembre 2026",n:["Les boss sont aussi dans Jeux, nouvelle catégorie « Boss » : un gardien par univers, rejouable quand son monde est débloqué."]},
  {v:"0.92",d:"16 décembre 2026",n:["Parcours : le monde suivant s'ouvre quand tous ses niveaux ont au moins 1 étoile et que tu as vaincu le boss.","Un jeu bonus (satellite) après chaque boss, jouable seulement quand tout ce qui précède a 3 étoiles.","Nouveau boss à la fin de chaque monde : « Le coffre du gardien », 5 énigmes douces, sans chrono ni vies, au décor du monde."]},
  {v:"0.91",d:"16 décembre 2026",n:["Nouvel onglet « Histoires » : 20 petites histoires drôles, avec ton prénom, sur l'école, la famille et les bonnes valeurs. On écoute, on choisit quoi faire, puis on répond aux questions. 3 difficultés × 10 niveaux, ajouté au parcours."]},
  {v:"0.88",d:"16 décembre 2026",n:["Fin de partie plus claire : les étoiles montrent exactement ce qui est gagné (bonnes réponses du premier coup), et si le niveau n'est pas encore réussi, le message dit combien de bonnes réponses il faut pour ouvrir le suivant."]},
@@ -3129,10 +3130,14 @@ function gdOpen(){const nc=nextAct().c;$("gdl").innerHTML=UNI.map(([t,c,col,ids]
 $("gdb").onclick=gdOpen;$("gdh").onclick=()=>{$("gd").hidden=true;$("gdb").focus()};
 $("gdl").onclick=e=>{const b=e.target.closest("button");if(b)$(b.dataset.t).click()};
 $("jx").addEventListener("click",()=>uniSet(null),true);$("gd").addEventListener("click",()=>uniSet(null),true);
-$("nvj").onclick=()=>{$("jx").hidden=false;sayC(SAY_HOME);$("jxh").focus()};
+$("nvj").onclick=()=>{bsTiles();$("jx").hidden=false;sayC(SAY_HOME);$("jxh").focus()};
 $("jxh").onclick=()=>{$("jx").hidden=true;renderMap();$("nvj").focus()};
+/* v0.93 : les boss dans Jeux, catégorie « Boss » : un gardien par univers, rejouable une fois son monde débloqué (le plus difficile ouvert) */
+const bsWorld=th=>{let w=-1;for(let d=0;d<3;d++){const p=th+10*d;if(AVW[p].g.every((_,i)=>avSt(p,i)>=1))w=p}return w};
+(()=>{const box=document.querySelector("#jx .tiles");if(!box)return;BGN.forEach((n,k)=>{const b=document.createElement("button");b.className="tile";b.id="bsb"+k;b.style.setProperty("--c",`hsl(${BHU[k]} 60% 40%)`);b.setAttribute("aria-label",n);b.innerHTML=`<span class="pic"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="22" rx="16" ry="15" fill="hsl(${BHU[k]} 70% 62%)" stroke="#fff" stroke-width="2"/><path d="M12 10l4 6M36 10l-4 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M17 21q3 3 6 0M25 21q3 3 6 0" stroke="#2a1f3d" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="8" y="32" width="32" height="12" rx="3" fill="#e39a3b" stroke="#fff" stroke-width="2"/></svg></span><span>Boss ${n.replace(/^Le gardien (des |du )/,"")}</span>`;b.onclick=()=>{const w=bsWorld(k);if(w<0){bump(b);sayFr("Gagne au moins 1 étoile à chaque niveau de ce monde pour réveiller le gardien !");return}uniSet(THM[AVW[w].th]);bsStart(w)};box.appendChild(b)})})();
+const bsTiles=()=>BGN.forEach((_,k)=>{const b=$("bsb"+k);if(b)b.style.opacity=bsWorld(k)<0?".5":""});
 /* v0.71 jeux en onglets thématiques à faire glisser */
-(()=>{const T=[["Lettres","🔤","#20b486","lets play3 trace kpt mais"],["Sons","🔊","#2f8cff","play loto play2 slt xch"],["Action","🚀","#ff6b5b","play6 xpe xcm xlb play4"],["Malin","🧠","#8a5cf6","memo xmy vrai xtr play5"],["Monde","🌍","#e0850a","xnb xbd xkb xjb xfb"],["Histoires","📖","#8a5cf6","xhb"]],pg=document.createElement("div"),tb=document.createElement("div"),box=document.querySelector("#jx .tiles");
+(()=>{const T=[["Lettres","🔤","#20b486","lets play3 trace kpt mais"],["Sons","🔊","#2f8cff","play loto play2 slt xch"],["Action","🚀","#ff6b5b","play6 xpe xcm xlb play4"],["Malin","🧠","#8a5cf6","memo xmy vrai xtr play5"],["Monde","🌍","#e0850a","xnb xbd xkb xjb xfb"],["Boss","🏆","#c9780a","bsb0 bsb1 bsb2 bsb3 bsb4 bsb5 bsb6 bsb7 bsb8 bsb9"],["Histoires","📖","#8a5cf6","xhb"]],pg=document.createElement("div"),tb=document.createElement("div"),box=document.querySelector("#jx .tiles");
 if(!box)return;pg.id="jpg";tb.id="jtabs";tb.setAttribute("role","tablist");
 T.forEach(([n,e,c,ids],k)=>{const d=document.createElement("div");d.className="tiles";ids.split(" ").forEach(i=>{const t=$(i);if(t)d.appendChild(t)});pg.appendChild(d);
 const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.style.setProperty("--tc",c);b.innerHTML=`<i>${e}</i><span>${n}</span>`;b.onclick=()=>pg.scrollTo({left:k*pg.clientWidth,behavior:"smooth"});tb.appendChild(b)});
