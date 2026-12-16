@@ -7,22 +7,18 @@ root = pathlib.Path(__file__).resolve().parent.parent
 dist = root / "dist"
 d = json.loads((root / "data/contenu.json").read_text(encoding="utf-8"))
 keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niveau": l["niveau"], "son_enfant": l["son_enfant"], "formes": l["formes"], "se_lie_a_gauche": l["se_lie_a_gauche"],
-                     "mot": l["mot"], "mots_plus": [m for m in l.get("mots_plus", []) if (root / "src/img-flat" / pathlib.Path(m["image"]).name).exists()], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot"), "syllabes": l["audio"].get("syllabes")}} for l in d["lettres"]],
+                     "mot": l["mot"], "mots_plus": [m for m in l.get("mots_plus", []) if (root / "public" / m["image"]).exists()], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot"), "syllabes": l["audio"].get("syllabes")}} for l in d["lettres"]],
         "ordre_apprentissage": d["ordre_apprentissage"]}
 lex = json.loads((root / "data/lexique-audio.json").read_text(encoding="utf-8"))
 keep["lex"] = {t["id"]: {"ar": t["ar"], "fr": t["fr"], "a": t["audio"]} for t in lex["termes"]}
 src = (root / "src/index.html").read_text(encoding="utf-8")
 assert "/*DATA*/null" in src
 version = re.search(r'VERSIONS=\[\s*\{v:"([^"]+)"', src)[1]
-src = src.replace("/*REFONTE*/", (root / "src/ui/refonte.css").read_text(encoding="utf-8"))
 html = src.replace("/*DATA*/null", json.dumps(keep, ensure_ascii=False).replace("</", "<\\/"))
 
 if dist.exists():
     shutil.rmtree(dist)
 shutil.copytree(root / "public", dist)
-# illustrations : style « volume doux » généré à partir des SVG à plat (src/img-flat)
-import subprocess, sys
-subprocess.run([sys.executable, str(root / "tools/premium.py"), str(root / "src/img-flat"), str(dist / "img")], check=True, stdout=subprocess.DEVNULL)
 shutil.copytree(root / "src/icons", dist / "icons")
 shutil.copy(root / "src/manifest.webmanifest", dist)
 (dist / "index.html").write_text(html, encoding="utf-8")

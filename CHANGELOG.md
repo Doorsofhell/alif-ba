@@ -1,11 +1,7 @@
 # Nouveautés
 
-## v0.82 — 16 décembre 2026
-- Icônes et illustrations en volume doux : images de mots restylées à la construction (tools/premium.py, sources à plat dans src/img-flat), 25 icônes de jeux et icônes d'interface redessinées (tools/icons.py).
-- Le renard ne masque plus rien : éléments posés en bas et écrans de fin de partie plein écran relevés au-dessus de sa bande (contrôle automatique des 25 jeux à 360×640, 360×700, 360×800, 390×760, 390×844, 844×390).
-
-## v0.81 — 16 décembre 2026 (refonte graphique, aperçu)
-- Système graphique commun (src/ui/refonte.css), renard redessiné, carte, catalogue, exercice et fin de partie refondus. Détails et limites : docs/refonte-graphique.md.
+## v0.84 — 16 décembre 2026
+- Retour à l'apparence de la v0.80 (annulation des v0.81 à v0.83 : refonte graphique, icônes, bulles).
 
 ## v0.80 — 16 décembre 2026
 - Renard : ▶ vert retiré de l'accueil ; tête plus grande (104 px) et plus vivante ; bulles et menu placés là où ils masquent le moins.
