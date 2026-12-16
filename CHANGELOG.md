@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.29 — 16 décembre 2026
+- Objets, maison et transports redessinés (48 mots-images, tools/objets.py).
+
 ## v1.28 — 16 décembre 2026
 - Fruits et aliments redessinés (33 mots-images, tools/foods.py).
 
