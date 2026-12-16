@@ -539,6 +539,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #zpal button{width:48px;height:48px;border-radius:50%;background:var(--c);border:4px solid var(--card);box-shadow:0 0 0 3px var(--line),0 4px 0 rgba(0,0,0,.18)}
 #zpal button.on{box-shadow:0 0 0 5px var(--ink,#2a1f3d),0 4px 0 rgba(0,0,0,.18);transform:scale(1.12)}
 @media(orientation:landscape){#zpal{left:auto;right:12px;bottom:auto;top:calc(var(--s) + 20px);width:122px;flex-wrap:wrap;gap:8px}}
+body.mas-ov #tbas{bottom:calc(var(--mz,100px) + env(safe-area-inset-bottom))}body.mas-ov #tz{bottom:calc(var(--mz,100px) + var(--w) * .9 + env(safe-area-inset-bottom))}@media(min-aspect-ratio:1/1){body.mas-ov #tbas{bottom:0;left:calc(50% + var(--mz,100px) / 2)}body.mas-ov #tz{bottom:calc(var(--w) * .9);left:calc(var(--s) + 24px + var(--mz,100px))}}
 body.mas-ov #bsky{bottom:calc(var(--mz,100px) + env(safe-area-inset-bottom))}@media(min-aspect-ratio:1/1){body.mas-ov #bsky{bottom:0;left:calc(var(--mz,100px) + env(safe-area-inset-left))}}
 body.mas-ov #zbox{bottom:calc(var(--mz,100px) + 12px + env(safe-area-inset-bottom))}body.mas-ov #zpal{bottom:calc(var(--mz,100px) + 14px + env(safe-area-inset-bottom))}@media(min-aspect-ratio:1/1){body.mas-ov #zbox{bottom:12px;left:calc(var(--s) + var(--mz,100px) + 30px + env(safe-area-inset-left))}body.mas-ov #zpal{bottom:auto}body.mas-ov #zsp,body.mas-ov #zrs{left:calc(var(--mz,100px) + 12px + env(safe-area-inset-left))}}
 #zend{position:absolute;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
@@ -934,6 +935,7 @@ body.mas-ov .ov:not(#hp){padding-bottom:calc(var(--mz,100px) + env(safe-area-ins
 #mas svg[data-s=zz] .z{display:inline}#mas svg[data-s=zz] .hd{animation:mbreathe 5s ease-in-out infinite}#mas svg[data-s=zz] .ear.l{transform:rotate(-14deg)}#mas svg[data-s=zz] .ear.r{transform:rotate(14deg)}#mas .zq{animation:mdots 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 #masb .bo{display:flex;flex-wrap:nowrap;gap:8px;margin-top:8px}#masb .bo button{font:inherit;font-weight:800;font-size:15px;min-height:48px;padding:6px 10px;border:0;border-radius:14px;background:#f1e7d4;color:#2a1f3d;cursor:pointer}#masb .bo button:first-child{background:var(--sun);color:#2a1f3d}
 @media(max-height:560px){#masm{display:grid;grid-template-columns:1fr 1fr}}#mas svg[data-s=ok],#mas svg[data-s=ko]{transform:scale(1.15);transform-origin:50% 100%}#mas svg{transition:transform .3s}
+.mas-dup{display:none!important}
 #masb{position:fixed;z-index:61;max-width:min(260px,60vw);padding:12px 16px;background:#fff;color:#2a1f3d;border:3px solid #2a1f3d;border-radius:24px;box-shadow:0 5px 0 rgba(0,0,0,.18);font-weight:800;font-size:18px;line-height:1.3}#masb.nb{pointer-events:none}#masm::after,#masb::after{content:"";position:absolute;width:20px;height:20px;background:#fff;border:3px solid #2a1f3d;transform:rotate(45deg)}#masm.dn::after,#masb.dn::after{top:-12px;left:var(--tx,50%);margin-left:-10px;border-bottom:0;border-right:0}#masm.up::after,#masb.up::after{bottom:-12px;left:var(--tx,50%);margin-left:-10px;border-top:0;border-left:0}#masm.rt::after,#masb.rt::after{left:-12px;top:var(--ty,50%);margin-top:-10px;border-right:0;border-top:0}#masm.lf::after,#masb.lf::after{right:-12px;top:var(--ty,50%);margin-top:-10px;border-left:0;border-bottom:0}.mas-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}#masb[hidden]{display:none}#mas.ls::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid #FF6B5B;animation:mls 1s ease-out infinite;pointer-events:none}@keyframes mls{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}@media(prefers-reduced-motion:reduce){#mas.ls::after{animation:none}}
 #mas.dg{transition:none}#mas[hidden]{display:none}#mas svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}#mas:focus-visible{outline:3px solid #2F8CFF;border-radius:14px}
 @media(prefers-reduced-motion:reduce){#mas *{animation:none!important;transition:none!important}}
@@ -1363,6 +1365,7 @@ body.mas-ov .ov:not(#hp){padding-bottom:calc(var(--mz,100px) + env(safe-area-ins
 <script>
 {
 const VERSIONS=[
+ {v:"0.66",d:"16 décembre 2026",n:["Dans les jeux, le bouton Accueil disparaît de l'écran : il est dans le menu du renard (qui commence par Répète et Consignes). Les boutons restent si le renard est désactivé dans le Coin des parents. Le coup de pouce du renard n'arrive qu'après 6 erreurs de suite. Dans Lettres qui tombent, le panier se place au-dessus de la zone du renard."]},
  {v:"0.65",d:"16 décembre 2026",n:["Nouvelle carte d'aventure, comme la maquette validée : route pavée qui serpente, gros niveaux brillants numérotés avec leurs étoiles, renard sur ton niveau, portail et bannière à l'entrée de chaque monde, décor propre à chaque univers (arbres, palmiers, cactus, bonhommes de neige, volcans, coraux, nuages, planètes, sucettes…) avec oiseaux, lucioles, flocons, bulles qui bougent. Compteur d'étoiles en haut.","Chaque jeu lancé depuis la carte prend le décor et les couleurs de l'univers de son niveau.","3 étoiles = 100 % de bonnes réponses. Chaque monde contient tous les jeux (19) : 30 mondes, 570 niveaux. Le monde suivant s'ouvre quand tous les jeux du monde ont 3 étoiles."]},
  {v:"0.64",d:"16 décembre 2026",n:["Le renard devient dynamique : son menu change à chaque écran et regroupe les actions (Continuer, Jeux, Trésors, Parents, Guide, Changer d'enfant sur l'accueil ; Répète, Consignes, Rejouer, Accueil… dans les jeux). Sa taille s'adapte à l'écran et il grossit un peu quand il réagit."]},
  {v:"0.63",d:"16 décembre 2026",n:["Les consignes vocales ne se lancent plus jamais toutes seules : seulement quand l'enfant touche le renard (Répète, Consignes) ou Réécouter. Dans Pêche, Train, Chanson, Course, Labyrinthe et Mot mystère, la question (« Quel wagon est différent ? ») est posée par le renard dans sa bulle, et revient quand on touche Répète. Plus de texte sur l'écran de jeu."]},
@@ -3064,7 +3067,9 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
   if(e){S=Math.max(72,Math.min(128,Math.round(Math.min(W,H)*.22)));const z=S+14;document.body.style.setProperty("--mz",z+"px");if(W>=H){x=Math.round((z-S)/2);y=Math.round((H-S)/2)}else{x=Math.round((W-S)/2);y=Math.round(H-z+(z-S)/2)}}
   else{const h=document.querySelector("header .hlp");if(!h)return;const r=h.getBoundingClientRect();S=Math.round(r.width)||56;x=Math.round(r.left);y=Math.round(r.top)}
   d.style.width=d.style.height=S+"px";mv(x,y)}
- function later(){clearTimeout(pq);pq=setTimeout(place,300)}
+ const GM="gm vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm".split(" ");
+ function markDup(){const on=!d.hidden;GM.forEach(id=>{const sc=$(id);if(sc)sc.querySelectorAll('.rb[aria-label*="accueil" i],.rb[aria-label*="Maison"],.rb.home,.rb.xh').forEach(b=>b.classList.toggle("mas-dup",on))})}
+ function later(){clearTimeout(pq);pq=setTimeout(()=>{place();markDup()},300)}
  function menu(o){if(o===false||!mn.hidden){mn.hidden=true;d.setAttribute("aria-expanded","false");return}acts=build();mn.innerHTML=acts.map((a,i)=>`<button type="button" role="menuitem" data-i="${i}">${a[0]} ${esc(a[1])}</button>`).join("");bb.hidden=true;mn.hidden=false;d.setAttribute("aria-expanded","true");anchor(mn,foxR());mn.querySelector("button:not([hidden])").focus()}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,bb=document.createElement("div");bb.id="masb";bb.hidden=true;bb.setAttribute("role","status");document.body.appendChild(bb);let rc=null,bt,lastQ="";
  function anchor(el,r){const w=el.offsetWidth,h=el.offsetHeight;el.classList.remove("up","dn","rt","lf");
@@ -3091,16 +3096,16 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
   me.onend=end;try{me.start();setTimeout(()=>{if(rc===me)try{me.stop()}catch(e){}},7000)}catch(e){end();bub("Je n'arrive pas à écouter. Touche les boutons !",3500)}}
 
  /* menu dynamique : les options changent selon l'écran et centralisent les actions visibles */
- function sayNow(g){set("think",1200);const h=g&&HELP[g];if(h&&h.say)h.say();else if(h)sayFr(h.t+". "+h.l.join(" "));if(lastQ)bub(lastQ,9000)}
+ function sayNow(g){set("think",1200);const sc=top(),sp=sc&&sc.querySelector('button[aria-label*="coute"]');if(sp&&!sp.disabled){sp.click();if(lastQ)bub(lastQ,9000);return}const h=g&&HELP[g];if(h&&h.say)h.say();else if(h)sayFr(h.t+". "+h.l.join(" "));if(lastQ)bub(lastQ,9000)}
  const ico=l=>/accueil|maison|retour|quitter/i.test(l)?"🏠":/rejou|recommenc/i.test(l)?"🔁":/suiv|continuer|jouer|suite/i.test(l)?"▶️":/niveau/i.test(l)?"🎚️":/jeux/i.test(l)?"🎮":/tr[ée]sor/i.test(l)?"🎁":/parent/i.test(l)?"👨‍👩‍👧":/parcours/i.test(l)?"🧭":/guide|carte|univers/i.test(l)?"🗺️":/enfant|profil/i.test(l)?"👤":"▸";
- const vis=e=>e&&e.offsetParent!==null&&!e.disabled&&!e.classList.contains("hlp")&&!mn.contains(e)&&e!==d;
- function build(){const g=gk(),s=top(),h=g&&HELP[g],A=[],seen=new Set(["parle-moi","répète","consignes"]);
+ const vis=e=>e&&(e.offsetParent!==null||e.classList.contains("mas-dup"))&&!e.disabled&&!e.classList.contains("hlp")&&!mn.contains(e)&&e!==d;
+ function build(){const g=gk(),s=top(),h=g&&HELP[g],core=[],A=[],seen=new Set(["parle-moi","répète","consignes"]);
   const add=(l,fn)=>{l=(l||"").replace(/\s+/g," ").trim();if(!l||l.length>28)return;const k=l.toLowerCase();if(seen.has(k)||A.length>=9)return;seen.add(k);A.push([ico(l),l,fn])};
-  if(micOK())A.push(["🎤","Parle-moi",()=>listen(g)]);
-  if(h){A.push(["🔊","Répète",()=>sayNow(g)]);A.push(["📖","Consignes",()=>helpOpen(g)])}
-  if(s){[...s.querySelectorAll(".rb[aria-label],.row button")].filter(vis).forEach(e=>{let l=e.getAttribute("aria-label")||e.textContent;if(/[ée]couter|aide|son/i.test(l)&&!/rejou/i.test(l))return;if(/accueil|maison|retour/i.test(l))l="Accueil";add(l,()=>e.click())})}
-  else{const c=$("cont");if(vis(c))add("Continuer",()=>c.click());document.querySelectorAll("#nav button").forEach(e=>{if(vis(e)&&!e.classList.contains("on"))add(e.textContent,()=>e.click())});const gd=$("gdb");if(vis(gd))add("Guide des univers",()=>gd.click());const pr=$("prof");if(vis(pr))add("Changer d'enfant",()=>pr.click())}
-  return A}
+  if(h){core.push(["🔊","Répète",()=>sayNow(g)]);core.push(["📖","Consignes",()=>helpOpen(g)])}
+  if(micOK())core.push(["🎤","Parle-moi",()=>listen(g)]);
+  if(s){[...s.querySelectorAll(".rb[aria-label],.row button")].filter(vis).forEach(e=>{let l=e.getAttribute("aria-label")||e.textContent;if(/[ée]couter|aide|son/i.test(l)&&!/rejou/i.test(l))return;if(/accueil|maison|retour/i.test(l)&&!/niveau|parcours/i.test(l))l="Accueil";add(l,()=>e.click())});return core.concat(A)}
+  const c=$("cont");if(vis(c))add("Continuer",()=>c.click());document.querySelectorAll("#nav button").forEach(e=>{if(vis(e)&&!e.classList.contains("on"))add(e.textContent,()=>e.click())});const gd=$("gdb");if(vis(gd))add("Guide des univers",()=>gd.click());const pr=$("prof");if(vis(pr))add("Changer d'enfant",()=>pr.click());
+  return A.concat(core)}
  /* expressif dans le temps : somnolent si on tarde, puis propose son aide ; aide proposée après 2 erreurs de suite */
  let it,kn=0;const act=()=>{const s=top();return !d.hidden&&s&&s.querySelector(".hlp")&&$("hp").hidden};
  function offer(m){if(!act())return;set("think");bub(m,0,true)}
@@ -3109,11 +3114,11 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
  ["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>{if(sv.dataset.s==="zz"){set("idle");if(bb.querySelector(".bo"))bb.hidden=true}arm()},true));
  mn.onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=acts[+b.dataset.i];menu(false);if(a)a[2]()};
  document.addEventListener("pointerdown",e=>{if(!mn.hidden&&!mn.contains(e.target)&&!d.contains(e.target))menu(false)},true);
- function sync(){const e=top();if(e!==cur){cur=e;away=false;kn=0;lastQ="";menu(false);if(typeof arm==="function")arm()}const on=MASON()&&$("hp").hidden&&!away;if(d.hidden===on){d.hidden=!on;document.body.classList.toggle("mas-on",on);if(!on)menu(false);if(on){set("think",1300);place()}}else if(on)later();document.body.classList.toggle("mas-ov",on&&!!e)}
+ function sync(){const e=top();if(e!==cur){cur=e;away=false;kn=0;lastQ="";menu(false);if(typeof arm==="function")arm()}const on=MASON()&&$("hp").hidden&&!away;if(d.hidden===on){d.hidden=!on;document.body.classList.toggle("mas-on",on);if(!on)menu(false);markDup();if(on){set("think",1300);place()}}else if(on)later();document.body.classList.toggle("mas-ov",on&&!!e)}
  d.onclick=()=>{if(rc){stopL();bb.hidden=true;set("idle");return}set("think",1000);menu()};
  addEventListener("resize",later);
  new MutationObserver(ms=>{for(const m of ms){if(m.attributeName==="hidden"){sync();continue}if(d.hidden||m.target===d||d.contains(m.target)||mn.contains(m.target))continue;const c=m.target.classList,o=" "+(m.oldValue||"")+" ",h=w=>o.includes(" "+w+" ");
-  if((c.contains("yes")&&!h("yes"))||(c.contains("ok")&&!h("ok"))){kn=0;set("ok",1700)}else if((c.contains("no")&&!h("no"))||(c.contains("shk")&&!h("shk"))){set("ko",1700);if(++kn>=2){kn=0;setTimeout(()=>offer("Pas facile ? Je peux t'aider !"),2000)}}}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","hidden"],attributeOldValue:true});
+  if((c.contains("yes")&&!h("yes"))||(c.contains("ok")&&!h("ok"))){kn=0;set("ok",1700)}else if((c.contains("no")&&!h("no"))||(c.contains("shk")&&!h("shk"))){set("ko",1700);if(++kn>=6){kn=0;setTimeout(()=>offer("Pas facile ? Je peux t'aider !"),2000)}}}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","hidden"],attributeOldValue:true});
  /* messages des jeux (zones aria-live, hors compteurs d'étoiles) : dits par le renard dans une bulle de BD */
  new MutationObserver(ms=>{if(d.hidden)return;for(const m of ms){const n=m.target.nodeType===3?m.target.parentElement:m.target,e=n&&n.closest&&n.closest("[aria-live],.xqc");if(!e||e===bb||/st$/.test(e.id))continue;const q=e.classList.contains("xqc"),t=e.textContent.trim();
    if(q){const plain=!e.querySelector(".ar,.notes,.nt,img,svg");e.classList.toggle("mas-sr",plain);if(plain&&t.length>=8){lastQ=t;bub(t,9000)}continue}
