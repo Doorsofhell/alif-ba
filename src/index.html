@@ -111,7 +111,7 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 #car::-webkit-scrollbar{display:none}
 .sl{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;padding:6px 0 14px}
 .wc{width:min(74vw,300px);border-radius:36px;background:var(--card);box-shadow:0 8px 0 var(--line);padding:16px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.wc img{width:68%;aspect-ratio:1;height:auto}
+.wc img{width:68%;aspect-ratio:1;height:auto}.wc svg{width:68%;aspect-ratio:1;height:auto}
 .wc .ar{font-size:44px;line-height:1.3;font-weight:800}
 .wc small{color:var(--soft);font-size:15px}
 .wc:active{transform:translateY(4px)}
@@ -418,7 +418,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 #car{margin-top:0;flex:none}
 .sl{padding:4px 0 10px}
 .wc{padding:min(16px,1.6dvh);width:min(74vw,300px,40dvh)}
-.wc img{width:auto;height:min(19dvh,200px)}
+.wc img{width:auto;height:min(19dvh,200px)}.wc svg{width:auto;height:min(19dvh,200px)}
 .wc .ar{font-size:min(44px,5dvh)}
 .cnav .rb{width:min(64px,7.5dvh);height:min(64px,7.5dvh)}
 #tip{font-size:13px}
@@ -429,7 +429,7 @@ header{width:100%;flex:none;padding-top:10px;padding-bottom:4px}
 @media(orientation:landscape) and (max-height:600px){
 #big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;place-items:center;align-content:stretch}
 #bl{grid-area:1/1;width:min(38vw,56dvh)}#nm{grid-area:2/1;margin:0}#car{grid-area:1/2;align-self:center}.cnav{grid-area:2/2}
-.wc{width:min(40vw,62dvh)}.wc img{height:min(34dvh,200px)}
+.wc{width:min(40vw,62dvh)}.wc img{height:min(34dvh,200px)}.wc svg{height:min(34dvh,200px)}
 #gbody{flex-direction:row;padding-bottom:12px}.gc{max-height:62dvh}
 #pp .hint,#voice{display:none!important}#nvl>li:nth-child(n+2){display:none}}
 /* aide des jeux (v0.6.2) */
@@ -1478,6 +1478,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.0",d:"16 décembre 2026",n:["Mes lettres : chaque lettre montre maintenant tous les mots avec image de l'application qui commencent par elle (corps, famille, couleurs, mots des lettres), avec leur son."]},
  {v:"0.101",d:"16 décembre 2026",n:["Histoires : la phrase en cours de lecture reste lisible en mode sombre (le surlignage ne cache plus les lettres), flèches de la bibliothèque visibles."]},
  {v:"0.100",d:"16 décembre 2026",n:["Barre du renard : plus aucune icône en double (une seule maison, jamais deux fois la même icône ni le même nom), vérifié sur tous les jeux et pages."]},
  {v:"0.99",d:"16 décembre 2026",n:["Logo et icônes transparents : ils s'adaptent au mode clair et au mode sombre. « Alif Ba » est collé aux tuiles."]},
@@ -1664,14 +1665,23 @@ function show(i){
   $("bl").style.setProperty("--c",c);
   $("blt").textContent=l.lettre;
   $("nm").textContent=l.nom;
-  W=[{...l.mot,audio:l.audio&&l.audio.mot},...(l.mots_plus||[])];
-  $("car").innerHTML=W.map((w,k)=>`<div class="sl"><button class="wc" data-k="${k}" aria-label="Écouter le mot ${esc(w.francais)}">${w.image?`<img src="${esc(w.image)}" alt="" width="200" height="200">`:""}<span class="ar" lang="ar" dir="rtl">${esc(w.arabe)}</span><small>${esc(w.francais)}</small></button></div>`).join("");
+  W=wordsFor(l);
+  $("car").innerHTML=W.map((w,k)=>`<div class="sl"><button class="wc" data-k="${k}" aria-label="Écouter le mot ${esc(w.francais)}">${w.image?`<img src="${esc(w.image)}" alt="" width="200" height="200">`:w.svg||""}<span class="ar" lang="ar" dir="rtl">${esc(w.arabe)}</span><small>${esc(w.francais)}</small></button></div>`).join("");
   $("wdots").innerHTML=W.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("");
   $("car").scrollLeft=0;wk=0;$("wnx").parentElement.hidden=W.length<2;
   $("tip").textContent="Pour les parents : "+l.son_enfant;
   $("bl").setAttribute("aria-label","Écouter la lettre "+l.nom);
   playLetter();
 }
+/* v1.0 tous les mots-images de l'app qui commencent par la lettre (img, corps, famille, couleurs) */
+let WX=null;
+function wordsFor(l){const base=[{...l.mot,audio:l.audio&&l.audio.mot},...(l.mots_plus||[])];
+ if(!WX){WX={};const fl=a=>{const c=[...a.replace(HAR,"").replace(/ـ/g,"")][0];return"أإآٱ".includes(c)?"ا":c};
+  const add=(a,f,svg)=>{const c=fl(a);(WX[c]=WX[c]||[]).push({arabe:a,francais:f,svg})};
+  try{TB.forEach((t,k)=>add(t[0],t[1],tbS(k)));FM.forEach((t,k)=>add(t[0],t[1],fmS(k)));
+   CK.forEach(c=>add(c[0],c[1],`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="${c[2]}" stroke="#2a1f3d" stroke-width="2.4"/></svg>`))}catch(e){}}
+ const key=a=>a.replace(HAR,""),seen=new Set(base.map(w=>key(w.arabe)));
+ return base.concat((WX[l.lettre]||[]).filter(w=>!seen.has(key(w.arabe))&&seen.add(key(w.arabe))))}
 function bump(el){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
 function playLetter(){const l=order[cur];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);mark(l);bump($("bl"))}
 /* mots-images à faire glisser */
