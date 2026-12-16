@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.24 — 16 décembre 2026
+- Phrases d'usage : objets dessinés (plus d'émojis).
+
 ## v1.23 — 16 décembre 2026
 - Illustrations : coffre, clé, boutons, récompenses et icônes restants en volume doux.
 
