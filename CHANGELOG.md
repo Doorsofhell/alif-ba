@@ -1,5 +1,9 @@
 # Nouveautés
 
+## v1.4 — 16 décembre 2026
+- Démarrage : seul le renard s'affiche.
+- Changements d'écran plus rapides (décor du parcours mis en cache).
+
 ## v1.2 — 16 décembre 2026
 - Nouveau jeu « Phrases d'usage » (onglet Histoires) : 55 phrases du quotidien en arabe avec images-scènes, 3 difficultés × 10 niveaux.
 
