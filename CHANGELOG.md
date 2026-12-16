@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v0.78 — 16 décembre 2026
+- Anti-répétition dans tous les jeux : jamais deux fois de suite le même élément, répétitions réparties, début différent de la partie précédente.
+
 ## v0.77 — 16 décembre 2026
 - Correctif : Retour réinjecte toujours un état d'historique, ne quitte jamais l'appli.
 

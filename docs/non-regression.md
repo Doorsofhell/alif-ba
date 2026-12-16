@@ -370,3 +370,6 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 
 ## v0.76 — Renommage (16/12/2026)
 - [ ] Le jeu du corps s'appelle « Le renard dit » (tuile, niveaux, aide, question) ; plus aucune mention « chameau dit ».
+
+## v0.78 — Anti-répétition (16/12/2026)
+- [ ] Dans chaque jeu, jamais deux manches de suite sur la même lettre/mot/question ; une nouvelle partie ne commence pas par la même lettre que la précédente (Labyrinthe : chemin ordonné, inchangé).
