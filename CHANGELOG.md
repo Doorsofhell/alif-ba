@@ -1,3 +1,10 @@
+# v1.40 — Fenêtre Mes étoiles et logo (web)
+
+- Fenêtre C : liste compacte et semi-transparente, scores par monde, jeu et leçon.
+- Total cohérent avec le compteur de l’accueil ; données de l’enfant courant, sans double comptage des boss et bonus.
+- Fermer par la croix, à l’extérieur ou avec Retour/Échap ; le parcours reste en arrière-plan.
+- Logo vert et corail de la maquette en haut à gauche.
+
 # v1.39 — Portrait, sexe et accueil (web)
 
 - Suppression de l’icône de carte en haut de l’accueil ; guide disponible dans le menu du renard.

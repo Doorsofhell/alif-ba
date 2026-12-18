@@ -41,7 +41,7 @@ for t in keep["lex"].values():
     if "./" + t["a"] not in pre:
         pre.append("./" + t["a"])
 # Ambience is bundled for offline use, including scripts, credits and ten world themes.
-pre += ["./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png"]
+pre += ["./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png"]
 pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music") for p in sorted(folder.iterdir()) if p.is_file()]
 sw = (root / "src/sw.js").read_text(encoding="utf-8").replace("__VERSION__", version)
 sw = re.sub(r"const FILES = \[.*?\];", "const FILES = " + json.dumps(pre) + ";", sw, flags=re.S)

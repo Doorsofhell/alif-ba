@@ -6,7 +6,7 @@ Application web très simple pour apprendre les lettres de l'arabe classique (fu
 https://doorsofhell.github.io/alif-ba/ (publiée automatiquement à chaque fusion sur `main`, voir `.github/workflows/pages.yml`).
 Pour l'installer : bouton « Installer » (Chrome, Edge) ou Partager > Sur l'écran d'accueil (Safari iPhone).
 
-## Version actuelle : v1.39 (web)
+## Version actuelle : v1.40 (web)
 - Premier démarrage guidé : profils multiples, prénom ou pseudo, âge, avatar ou photo recadrée.
 - Changement d’enfant protégé par le calcul parental ; reprise du dernier profil.
 - Installable (manifeste + service worker), marche hors connexion.

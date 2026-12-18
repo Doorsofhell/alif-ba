@@ -457,3 +457,11 @@ Test automatisé : `python3 tools/build.py` puis `CHROMIUM_PATH=/chemin/chromium
 - Changer le sexe ne supprime pas une photo personnelle ; ouvrir puis quitter la galerie la conserve également.
 
 - Accueil : aucune icône de carte en haut ; le guide reste disponible depuis le menu du renard.
+
+
+## v1.40 — Mes étoiles
+- Toucher le compteur : fenêtre flottante C, fond visible, défilement interne et scores du profil courant.
+- Totaux leçons et jeux identiques au compteur ; ne pas ajouter les boss et bonus une deuxième fois.
+- Déplier chaque monde pour voir tous ses jeux.
+- Croix, clic extérieur et Retour/Échap ferment uniquement la fenêtre et rendent le focus à l’étoile.
+- Vérifier le logo, les formats téléphone/paysage/tablette et la disponibilité hors connexion des nouveaux fichiers.
