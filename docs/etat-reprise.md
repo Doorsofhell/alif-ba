@@ -1,5 +1,7 @@
 # État de reprise
 
+v1.36 (18/12) : ambiance cartoon isolée dans public/game-audio.js + CSS ; voix Renard Cartoon 7, musique originale dix univers, ducking pédagogique et halo de succès commun. Réglages alifba.audio.v1, secours ?audio=legacy. Voir docs/audio-v1.36.md pour le fonctionnement et le retour arrière.
+
 v1.35 (16/12) : page Jeux en boucle (#jpg, bloc « v1.30 » : touchstart/touchend aux bords, wrap() saute sans snap + animation jwl/jwr). Testé Playwright 390 px (événements tactiles CDP) ; défilement natif non simulable en headless, à vérifier sur téléphone.
 
 v1.5 (16/12) : bibliothèque ≥10 mots-images par lettre (data/contenu.json mots_plus, public/img/NN_k.svg k≥4, audio null = synthèse) ; mWord() = tirage sans répétition (sac WBAG par lettre). Testé Playwright 390 px (sac, fiche 15 mots) ; arabe/voix à relire par Youssef.

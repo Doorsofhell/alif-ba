@@ -1,5 +1,15 @@
 # Nouveautés
 
+## v1.36 — 18 décembre 2026
+- Sept réactions cartoon validées : sons locaux et expressions du renard synchronisés au démarrage audio.
+- Courte réaction avant la réponse pédagogique, attente plafonnée à 1,25 seconde et annulée dès un nouveau son ou changement d’écran.
+- Motif musical original, dix variations par univers, musique de fond légère et atténuée pendant les sons pédagogiques.
+- Halo de bonne réponse émeraude/doré partagé, respect du mouvement réduit.
+- Suppression de la proposition d’aide après inactivité ; rappel discret unique.
+- Réglages musique/effets séparés et mode sonore précédent réactivable sans toucher aux progrès.
+- Voix CC BY 4.0, musique originale CC0, ressources hors connexion.
+- Passage à la question suivante après la réponse pédagogique ; animations de compteurs annulées si le jeu a été fermé.
+
 ## v1.35 — 16 décembre 2026
 - Page Jeux : glisser en boucle entre les catégories (Histoires → Lettres et Lettres → Histoires).
 

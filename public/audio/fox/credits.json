@@ -1,0 +1,63 @@
+[
+  {
+    "file": "success.mp3",
+    "author": "ManuelGraf",
+    "source": "https://freesound.org/people/ManuelGraf/sounds/209739/",
+    "license": "CC BY 4.0",
+    "changes": "None; success sound chosen by user",
+    "duration_seconds": 0.766
+  },
+  {
+    "file": "correct.mp3",
+    "author": "ManuelGraf",
+    "source": "https://freesound.org/people/ManuelGraf/sounds/209736/",
+    "license": "CC BY 4.0",
+    "changes": "Unmodified original MP3 preview",
+    "assignment": "Proposed gameplay use; original recording may describe a different context.",
+    "duration_seconds": 0.673
+  },
+  {
+    "file": "error.mp3",
+    "author": "ManuelGraf",
+    "source": "https://freesound.org/people/ManuelGraf/sounds/209732/",
+    "license": "CC BY 4.0",
+    "changes": "Unmodified original MP3 preview",
+    "assignment": "Proposed gameplay use; original recording may describe a different context.",
+    "duration_seconds": 1.103
+  },
+  {
+    "file": "surprise.mp3",
+    "author": "ManuelGraf",
+    "source": "https://freesound.org/people/ManuelGraf/sounds/209730/",
+    "license": "CC BY 4.0",
+    "changes": "Unmodified original MP3 preview",
+    "assignment": "Proposed gameplay use; original recording may describe a different context.",
+    "duration_seconds": 1.184
+  },
+  {
+    "file": "victory.mp3",
+    "author": "ManuelGraf",
+    "source": "https://freesound.org/people/ManuelGraf/sounds/209737/",
+    "license": "CC BY 4.0",
+    "changes": "Unmodified original MP3 preview",
+    "assignment": "Proposed gameplay use; original recording may describe a different context.",
+    "duration_seconds": 0.662
+  },
+  {
+    "file": "encourage.mp3",
+    "author": "ManuelGraf",
+    "source": "https://freesound.org/people/ManuelGraf/sounds/209735/",
+    "license": "CC BY 4.0",
+    "changes": "Unmodified original MP3 preview",
+    "assignment": "Proposed gameplay use; original recording may describe a different context.",
+    "duration_seconds": 0.971
+  },
+  {
+    "file": "wait.mp3",
+    "author": "dersuperanton",
+    "source": "https://freesound.org/people/dersuperanton/sounds/436158/",
+    "license": "CC BY 4.0",
+    "changes": "None; different performer, proposed alternative for waiting",
+    "duration_seconds": 0.546
+  }
+]

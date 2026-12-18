@@ -15,3 +15,11 @@ Illustrations dessinées pour Alif Ba (SVG originaux, style « autocollant »), 
 ## Polices (dossier fonts/)
 - **Baloo Bhaijaan 2** (Ek Type), SIL Open Font License 1.1 : fonts/OFL-BalooBhaijaan2.txt
 - **Amiri** (Khaled Hosny), SIL Open Font License 1.1 : fonts/OFL-Amiri.txt
+
+
+## Voix du renard — v1.36
+Six réactions : ManuelGraf, série « Despicable Me Like Minion Sounds », enregistrements de sa propre voix. Attente : dersuperanton, « Hm Mouse Squirrel Cartoon ». Licence CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/
+Sources exactes : audio/fox/credits.json. Préécoutes MP3 conservées, aucune imitation générée, aucun audio Epidemic Sound inclus.
+
+## Musique « Le chemin du renard » — v1.36
+Composition et synthèse instrumentale originales réalisées pour Alif Ba, dix arrangements d’un même motif ; aucun extrait musical tiers. Audio et composition dédiés au domaine public sous CC0 1.0. Source de rendu reproductible : tools/compose_music.py ; manifeste : audio/music/manifest.json.

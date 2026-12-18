@@ -418,3 +418,20 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 ## v1.35 — Page Jeux en boucle (16/12/2026)
 - [ ] Sur Lettres, glisser le doigt vers la droite amène sur Histoires ; sur Histoires, glisser vers la gauche ramène sur Lettres (petite animation, pastille mise à jour).
 - [ ] Entre deux catégories du milieu, le glisser habituel marche comme avant ; un petit geste ou un défilement vertical ne change rien.
+
+
+## v1.36 — Ambiance cartoon et bonnes réponses (18/12/2026)
+
+- [x] 26 jeux ouverts à 360×640, 390×844, 844×390 et 1200×800 sans débordement horizontal (104 ouvertures).
+- [x] Sept réactions et dix boucles musicales décodées par Chromium.
+- [x] Erreur puis réessai correct : réaction avant la réponse pédagogique ; réponse entièrement lue.
+- [x] Halo émeraude/doré, coche et expression du renard synchronisée au son réel.
+- [x] Musique maintenue à faible niveau sous la pédagogie, puis remontée douce ; dix univers sélectionnables.
+- [x] Volumes/activation séparés persistés, mode sonore précédent disponible.
+- [x] Réduction des animations respectée, ressources d'ambiance précachées, rechargement hors connexion.
+- [x] Partie complète (10 manches, 3 étoiles), sortie pendant une réaction, réussite dans Voyelle magique, attente sans demande d’aide, progrès conservés après retour aux sons précédents.
+- [x] Réessai rapide : ancien rappel annulé, nouvelle réaction entièrement lue, un seul lancement pédagogique.
+- [x] Aucune erreur JavaScript dans ces tests.
+- [ ] Écoute subjective et réglage éventuel des volumes sur téléphone physique (Android/iOS).
+
+Tests reproductibles : `tools/test_audio.py` et `tools/test_audio_edges.py`, `tools/test_audio_rapid.py` (Playwright, Chromium). Les coches décrivent cette couverture ; elles ne certifient pas un parcours exhaustif des trente mondes sur chaque appareil.

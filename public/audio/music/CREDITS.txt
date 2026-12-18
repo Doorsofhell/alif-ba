@@ -1,0 +1,5 @@
+Le chemin du renard — composition originale pour Alif Ba, 18 décembre 2026.
+Dix arrangements d’un même motif, 112 BPM, boucles de 16 mesures.
+Composition et enregistrements synthétisés : CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Aucun extrait musical tiers ni échantillon de jeu existant. Aucun service payant.
+Source reproductible : tools/compose_music.py (synthèse instrumentale originale, numpy/scipy/ffmpeg).

@@ -1,0 +1,102 @@
+[
+  {
+    "world": 0,
+    "name": "Prairies",
+    "file": "world-0.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "marimba",
+    "counter": "flute",
+    "license": "CC0-1.0"
+  },
+  {
+    "world": 1,
+    "name": "Plage",
+    "file": "world-1.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "pluck",
+    "counter": "marimba",
+    "license": "CC0-1.0"
+  },
+  {
+    "world": 2,
+    "name": "Désert",
+    "file": "world-2.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "pluck",
+    "counter": "flute",
+    "license": "CC0-1.0"
+  },
+  {
+    "world": 3,
+    "name": "Forêt",
+    "file": "world-3.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "pizz",
+    "counter": "flute",
+    "license": "CC0-1.0"
+  },
+  {
+    "world": 4,
+    "name": "Neige",
+    "file": "world-4.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "celesta",
+    "counter": "bell",
+    "license": "CC0-1.0"
+  },
+  {
+    "world": 5,
+    "name": "Volcan",
+    "file": "world-5.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "pizz",
+    "counter": "marimba",
+    "license": "CC0-1.0"
+  },
+  {
+    "world": 6,
+    "name": "Océan",
+    "file": "world-6.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "harp",
+    "counter": "flute",
+    "license": "CC0-1.0"
+  },
+  {
+    "world": 7,
+    "name": "Nuages",
+    "file": "world-7.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "flute",
+    "counter": "celesta",
+    "license": "CC0-1.0"
+  },
+  {
+    "world": 8,
+    "name": "Espace",
+    "file": "world-8.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "bell",
+    "counter": "harp",
+    "license": "CC0-1.0"
+  },
+  {
+    "world": 9,
+    "name": "Friandises",
+    "file": "world-9.ogg",
+    "duration_seconds": 34.286,
+    "bpm": 112,
+    "lead": "marimba",
+    "counter": "celesta",
+    "license": "CC0-1.0"
+  }
+]
