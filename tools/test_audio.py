@@ -64,8 +64,9 @@ def run():
         checks.append('Wrong answer: one error reaction, then teaching audio')
         page.wait_for_function('AlifAudio.status.foreground===0')
         page.evaluate('events=[]');page.locator(f'#gch button[data-id="{target}"]').click()
-        page.wait_for_function('document.querySelector(".answer-halo")')
-        assert page.locator('.answer-correct').count()>0
+        page.wait_for_timeout(150)
+        assert page.locator('.answer-halo,.answer-correct').count()==0
+        assert page.locator('.fly').count()==1
         assert page.evaluate('document.querySelector("#mas").classList.contains("voice-active")')
         page.screenshot(path=str(ROOT.parent/'alif-ba-success.png'))
         page.wait_for_timeout(3300)
@@ -75,7 +76,7 @@ def run():
         assert plays and plays[0]['t']>=starts[0]['t']+650,ev
         # The answer letter reaches ended rather than being cut by the next question.
         assert any(e.get('n')=='ended' and e['src']==plays[0]['src'] for e in ev),ev
-        checks.append('Success: halo, fox animation, reaction before complete teaching audio')
+        checks.append('Success: shared flying star from correct answer, fox animation, reaction before complete teaching audio')
         # Music keeps looping softly under pedagogy and restores its gain afterwards.
         page.wait_for_function('AlifAudio.status.foreground===0');page.evaluate('AlifAudio.foreground("test",true)');page.wait_for_timeout(350)
         low=page.evaluate('AlifAudio.status');assert low['playing'] and low['musicGain']<0.08,low
@@ -98,7 +99,7 @@ def run():
         checks.append('Reduced-motion halo does not animate')
         # Service worker includes new assets in its real installed offline cache.
         page.evaluate('''async()=>{await navigator.serviceWorker.ready}''')
-        cached=page.evaluate('''async()=>{const names=await caches.keys(),c=await caches.open(names.find(n=>n==='alifba-1.36'));return (await c.keys()).map(r=>new URL(r.url).pathname)}''')
+        cached=page.evaluate('''async()=>{const names=await caches.keys(),c=await caches.open(names.find(n=>n==='alifba-1.37'));return (await c.keys()).map(r=>new URL(r.url).pathname)}''')
         assert sum('/audio/fox/' in f and f.endswith('.mp3') for f in cached)==7
         assert sum('/audio/music/' in f and f.endswith('.ogg') for f in cached)==10
         context.set_offline(True);page.reload();page.wait_for_function('window.ABT && window.AlifAudio')

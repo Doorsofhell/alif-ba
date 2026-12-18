@@ -1,5 +1,11 @@
 # Nouveautés
 
+## v1.37 — 18 décembre 2026
+- Double appui sur le renard : répétition du contenu arabe en cours, sans consignes vocales ; appui simple pour le menu.
+- Suppression des propositions automatiques d’aide, y compris après plusieurs erreurs.
+- Réutilisation de flyStar : étoile s’envolant depuis la bonne réponse vers son compteur. Retrait du halo et de la coche supplémentaires ; nettoyage des étoiles en quittant le jeu.
+- Version Android autonome signée, contenu identique à la version web, ressources embarquées hors connexion.
+
 ## v1.36 — 18 décembre 2026
 - Sept réactions cartoon validées : sons locaux et expressions du renard synchronisés au démarrage audio.
 - Courte réaction avant la réponse pédagogique, attente plafonnée à 1,25 seconde et annulée dès un nouveau son ou changement d’écran.

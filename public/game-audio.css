@@ -1,9 +1,5 @@
-/* One shared success cue; existing layout and game transforms stay intact. */
-.answer-correct{outline:3px solid #159b72!important;outline-offset:3px;border-color:#159b72!important;box-shadow:0 0 0 7px #24c58b38,0 0 24px #ffd45a9c!important}
- .answer-halo{position:fixed;pointer-events:none;z-index:120;border:2px solid #ffd45a;border-radius:20px;box-shadow:0 0 16px #27c98b80;animation:answerHalo .8s ease-out forwards}.answer-halo::after{content:"✓";position:absolute;right:-8px;top:-10px;width:25px;height:25px;border-radius:50%;background:#159b72;color:white;font:bold 19px/25px sans-serif;text-align:center;box-shadow:0 2px 6px #0002}
-@keyframes answerHalo{0%{outline-color:#fff3b0;box-shadow:0 0 0 2px #24c58b66,0 0 8px #ffd45a}45%{outline-color:#159b72;box-shadow:0 0 0 10px #24c58b20,0 0 30px #ffd45a99}100%{outline-color:#159b72;box-shadow:0 0 0 7px #24c58b38,0 0 24px #ffd45a9c}}
 #mas.voice-active .fox-mouth{transform-box:fill-box;transform-origin:center;animation:foxMouth .16s ease-in-out infinite alternate}
 #mas.voice-active[data-voice="victory"]{filter:drop-shadow(0 0 8px #ffd45a)}
 @keyframes foxMouth{from{transform:scaleY(.75)}to{transform:scaleY(1.05)}}
-@media(prefers-reduced-motion:reduce){.answer-halo{animation:none;opacity:.8}#mas.voice-active .fox-mouth{animation:none}}
+@media(prefers-reduced-motion:reduce){#mas.voice-active .fox-mouth{animation:none}}
 #paudio .rg{display:flex;flex-wrap:wrap;gap:8px}#paudio input[type=range]{width:min(230px,65vw);vertical-align:middle}#paudio label{display:block;margin:.5em 0}

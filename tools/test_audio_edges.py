@@ -35,7 +35,7 @@ with sync_playwright() as p:
     page.wait_for_function('AlifAudio.status.foreground===0');page.wait_for_timeout(500)
     correct=page.evaluate('ABT.states.vm.t[ABT.states.vm.r].v.k')
     page.evaluate('events=[]');page.locator(f'#vtr button[data-k="{correct}"]').click()
-    page.wait_for_function('document.querySelector("#vtr .answer-correct")')
+    page.wait_for_timeout(150);assert page.locator('.answer-halo').count()==0
     page.wait_for_function('ABT.states.vm.r===1')
     assert any(e.get('phase')=='start' and e.get('type')=='success' for e in page.evaluate('events'))
     print('Voyelle magique: new common success cue and progression',flush=True)

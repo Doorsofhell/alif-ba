@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.github.doorsofhell.alifba'
+    buildFeatures { buildConfig true }
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'io.github.doorsofhell.alifba'
+        minSdk 26
+        targetSdk 36
+        versionCode 13700
+        versionName '1.37'
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('ALIFBA_KEYSTORE')) {
+                storeFile file(System.getenv('ALIFBA_KEYSTORE'))
+                storePassword System.getenv('ALIFBA_STORE_PASSWORD')
+                keyAlias 'alifba-release'
+                keyPassword System.getenv('ALIFBA_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            debuggable false
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress += ['mp3', 'ogg', 'ttf'] }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.15.0'; implementation 'androidx.activity:activity:1.10.1' }
+def prepareWeb = tasks.register('prepareWeb', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'python3', 'prepare_assets.py'
+    inputs.dir('../../src'); inputs.dir('../../public'); inputs.dir('../../data')
+    inputs.file('../android-speech.js'); inputs.file('../prepare_assets.py')
+    outputs.dir(layout.buildDirectory.dir('generated/web-assets'))
+}
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/web-assets'))
+tasks.named('preBuild').configure { dependsOn prepareWeb }

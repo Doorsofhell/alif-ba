@@ -159,3 +159,12 @@ vite.config.ts.timestamp-*
 # Python build/test artifacts
 __pycache__/
 *.pyc
+
+# Android build outputs and private signing material
+android/.gradle/
+android/**/build/
+android/local.properties
+*.jks
+*.keystore
+*.p12
+*.pk8
