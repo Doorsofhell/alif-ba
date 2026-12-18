@@ -1,3 +1,11 @@
+# v1.38 — Profils des enfants (web)
+
+- Premier démarrage : nombre d’enfants, prénom ou pseudo, âge et portrait.
+- 16 avatars illustrés, galerie et cadrage tactile avec zoom.
+- Changement d’enfant protégé par le calcul parental existant.
+- Ajout et modification de profils ; reprise du dernier enfant.
+- Migration sans suppression des profils ni de leur progression.
+
 # Nouveautés
 
 ## v1.37 — 18 décembre 2026

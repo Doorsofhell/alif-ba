@@ -435,3 +435,16 @@ Remplace (v0.7) : le niveau 1-4 automatique (alifba.mots_niveau) ; la tuile ouvr
 - [ ] Écoute subjective et réglage éventuel des volumes sur téléphone physique (Android/iOS).
 
 Tests reproductibles : `tools/test_audio.py` et `tools/test_audio_edges.py`, `tools/test_audio_rapid.py` (Playwright, Chromium). Les coches décrivent cette couverture ; elles ne certifient pas un parcours exhaustif des trente mondes sur chaque appareil.
+
+
+## v1.38 — Profils et premier démarrage (web)
+- Installation neuve : aucun profil fictif, choix du nombre d’enfants puis nom, âge et portrait.
+- Vérifier les 16 portraits, la galerie, le cadrage par glissement et le zoom.
+- Vérifier le refus d’un prénom vide et le retour sans perte de saisie.
+- Choisir un enfant, recharger : reprise de ce profil sans nouvel assistant.
+- Toucher le prénom : calcul parental obligatoire ; annuler ou se tromper conserve l’enfant courant.
+- Après validation : changement, modification et ajout de plusieurs enfants.
+- Les anciens identifiants et progressions restent intacts après complément des profils.
+- L’APK Android reste en v1.37.
+
+Test automatisé : `python3 tools/build.py` puis `CHROMIUM_PATH=/chemin/chromium python3 tools/test_family.py`.

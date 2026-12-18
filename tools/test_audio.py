@@ -14,6 +14,8 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_): pass
 
 INIT = """
+localStorage.setItem('alifba.profils',JSON.stringify([{id:"amir",nom:"Amir",c:0,age:6,avatar:8}]));
+localStorage.setItem('alifba.familySetup','true');
 localStorage.setItem('alifba.profil','"amir"');
 window.events=[];
 const OriginalAudio=window.Audio;
@@ -99,9 +101,10 @@ def run():
         checks.append('Reduced-motion halo does not animate')
         # Service worker includes new assets in its real installed offline cache.
         page.evaluate('''async()=>{await navigator.serviceWorker.ready}''')
-        cached=page.evaluate('''async()=>{const names=await caches.keys(),c=await caches.open(names.find(n=>n==='alifba-1.37'));return (await c.keys()).map(r=>new URL(r.url).pathname)}''')
+        cached=page.evaluate('''async()=>{const names=await caches.keys(),c=await caches.open(names.find(n=>n==='alifba-1.38'));return (await c.keys()).map(r=>new URL(r.url).pathname)}''')
         assert sum('/audio/fox/' in f and f.endswith('.mp3') for f in cached)==7
         assert sum('/audio/music/' in f and f.endswith('.ogg') for f in cached)==10
+        assert '/family.css' in cached and '/images/family-avatars.png' in cached
         context.set_offline(True);page.reload();page.wait_for_function('window.ABT && window.AlifAudio')
         checks.append('New audio assets precached and app reloads offline')
         assert not errors,errors
