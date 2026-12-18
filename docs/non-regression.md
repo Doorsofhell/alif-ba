@@ -465,3 +465,10 @@ Test automatisé : `python3 tools/build.py` puis `CHROMIUM_PATH=/chemin/chromium
 - Déplier chaque monde pour voir tous ses jeux.
 - Croix, clic extérieur et Retour/Échap ferment uniquement la fenêtre et rendent le focus à l’étoile.
 - Vérifier le logo, les formats téléphone/paysage/tablette et la disponibilité hors connexion des nouveaux fichiers.
+
+
+## v1.41 — Charte graphique et logo
+- Mes étoiles : vérifier les étoiles SVG communes, les reliefs et les cartes en modes clair/sombre et sur téléphone.
+- Aucun numéro affiché à côté du logo.
+- Cliquer plusieurs fois : logo latin → version courante → logo arabe → logo latin.
+- Vérifier les touches Entrée/Espace, la réduction des animations et les trois faces hors connexion.

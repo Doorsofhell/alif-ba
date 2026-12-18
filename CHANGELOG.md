@@ -1,3 +1,10 @@
+# v1.41 — Charte graphique des étoiles et logo à bascule (web)
+
+- Fenêtre des étoiles harmonisée avec les cartes, reliefs, boutons, couleurs et étoiles illustrées de l’application.
+- Chaque clic sur le logo fait défiler Alif Ba → version → logo arabe → Alif Ba.
+- Suppression du numéro de version à côté du logo ; affichage sur sa propre face en lettres arrondies blanches sur vert et corail.
+- Respect de la réduction des animations et conservation du fonctionnement hors connexion.
+
 # v1.40 — Fenêtre Mes étoiles et logo (web)
 
 - Fenêtre C : liste compacte et semi-transparente, scores par monde, jeu et leçon.
