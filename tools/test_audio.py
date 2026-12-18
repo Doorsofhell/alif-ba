@@ -3,7 +3,7 @@
 CHROMIUM_PATH=/path/to/chromium python3 tools/test_audio.py
 No network service, account or audio generation is needed.
 """
-import json, os, threading
+import json, os, re, threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -101,7 +101,8 @@ def run():
         checks.append('Reduced-motion halo does not animate')
         # Service worker includes new assets in its real installed offline cache.
         page.evaluate('''async()=>{await navigator.serviceWorker.ready}''')
-        cached=page.evaluate('''async()=>{const names=await caches.keys(),c=await caches.open(names.find(n=>n==='alifba-1.38'));return (await c.keys()).map(r=>new URL(r.url).pathname)}''')
+        cache_name=re.search(r'const CACHE = "([^"]+)"', (ROOT/'dist/sw.js').read_text())[1]
+        cached=page.evaluate('''async(name)=>{const c=await caches.open(name);return (await c.keys()).map(r=>new URL(r.url).pathname)}''',cache_name)
         assert sum('/audio/fox/' in f and f.endswith('.mp3') for f in cached)==7
         assert sum('/audio/music/' in f and f.endswith('.ogg') for f in cached)==10
         assert '/family.css' in cached and '/images/family-avatars.png' in cached

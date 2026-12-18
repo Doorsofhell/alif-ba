@@ -448,3 +448,12 @@ Tests reproductibles : `tools/test_audio.py` et `tools/test_audio_edges.py`, `to
 - L’APK Android reste en v1.37.
 
 Test automatisé : `python3 tools/build.py` puis `CHROMIUM_PATH=/chemin/chromium python3 tools/test_family.py`.
+
+
+## v1.39 — Portrait et sexe
+- Toucher le portrait ouvre la galerie, dans la création et la modification des profils, y compris avec une photo personnelle.
+- Sous le portrait, ♀ Fille / ♂ Garçon actualise le portrait proposé et filtre les huit avatars correspondants.
+- Le choix et le portrait sont conservés après enregistrement et rechargement.
+- Changer le sexe ne supprime pas une photo personnelle ; ouvrir puis quitter la galerie la conserve également.
+
+- Accueil : aucune icône de carte en haut ; le guide reste disponible depuis le menu du renard.

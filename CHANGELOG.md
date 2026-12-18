@@ -1,3 +1,12 @@
+# v1.39 — Portrait, sexe et accueil (web)
+
+- Suppression de l’icône de carte en haut de l’accueil ; guide disponible dans le menu du renard.
+
+- Un clic sur le portrait ouvre la galerie d’avatars.
+- Symboles ♀ Fille / ♂ Garçon placés sous le portrait.
+- Le portrait proposé et les huit avatars disponibles suivent le choix ; le choix est enregistré dans le profil.
+- Les photos personnelles et les progressions sont conservées.
+
 # v1.38 — Profils des enfants (web)
 
 - Premier démarrage : nombre d’enfants, prénom ou pseudo, âge et portrait.
