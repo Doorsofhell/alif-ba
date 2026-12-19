@@ -142,14 +142,14 @@ body .ov .home-control{position:relative;z-index:10}
 .letter-pair.revealed .letter-hint{display:none}
 body .letter-pair .word-example{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;max-width:none;max-height:none!important;margin:0!important;padding:8px;gap:3px;border:0;border-radius:0;background:none;box-shadow:none;overflow:hidden}
 body .letter-pair .word-example[hidden]{display:none!important}body .letter-pair .word-example :is(img,svg){width:min(100%,22dvh);height:68%;min-height:0;object-fit:contain;border-radius:0;flex:0 1 auto}
-body .letter-pair .word-example b{display:block!important;max-width:100%;font-size:clamp(20px,4.5vw,32px);line-height:1.55;white-space:normal;text-align:center}
+body .letter-pair .word-example b{display:block!important;max-width:100%;color:var(--ink);font-weight:800;font-size:clamp(24px,5vw,34px);line-height:1.6;white-space:normal;text-align:center}
 .letter-pair.revealed .word-example{animation:letterImageReveal .42s ease-out}
 @keyframes letterHintFloat{50%{transform:translateY(-5px)}}@keyframes letterImageReveal{from{opacity:0;transform:translateY(7px) scale(.9)}to{opacity:1;transform:none}}
 #pc.letter-pair-game #kup,#vf.letter-pair-game #vfr{width:100%;gap:0}#pc.letter-pair-game #kbig{width:100%;height:100%;aspect-ratio:auto;background:none;border-radius:0;box-shadow:none;overflow:hidden}
 #pc.letter-pair-game #ksp{width:44px;height:44px;min-width:44px;min-height:44px;margin-left:6px;box-shadow:0 3px 0 #d79b16}#pc.letter-pair-game #ksp svg{width:26px;height:26px}
 #vf.letter-pair-game #vfc{width:100%;height:100%;border:0;background:none;border-radius:0;box-shadow:none}#vf.letter-pair-game #vfc #vft{font-size:clamp(70px,16dvh,120px)}#vf.letter-pair-game #vfw{display:none!important}
 #vm.letter-pair-game #vbd{width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:none;box-shadow:none}#vm.letter-pair-game #vstg{width:100%}
-@media(orientation:landscape) and (max-height:560px){.letter-pair{height:clamp(110px,40dvh,175px)}#pc.letter-pair-game #kup{max-width:650px}#vf.letter-pair-game #vfr{max-width:650px}#vm.letter-pair-game #vstg{flex:1;min-height:0}.letter-question{font-size:65px}body .letter-pair .word-example :is(img,svg){width:min(100%,29dvh);height:65%}body .letter-pair .word-example b{font-size:22px}}
+@media(orientation:landscape) and (max-height:560px){.letter-pair{height:clamp(110px,40dvh,175px)}#pc.letter-pair-game #kup{max-width:650px}#vf.letter-pair-game #vfr{max-width:650px}#vm.letter-pair-game #vstg{flex:1;min-height:0}.letter-question{font-size:65px}body .letter-pair .word-example :is(img,svg){width:min(100%,29dvh);height:65%}body .letter-pair .word-example b{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.letter-hint,.letter-pair.revealed .word-example{animation:none!important}}
 #vf.letter-pair-game .letter-preview .word-example:not([hidden]){display:flex!important}
 #vf.letter-pair-game #vfb button.hint{margin:0}#vf.letter-pair-game #vfm{height:3.1em;min-height:3.1em;flex:none;overflow:hidden}
