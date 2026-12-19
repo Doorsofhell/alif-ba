@@ -57,8 +57,10 @@ for atlas in game_atlases:
 pre += ["./game-thumbnails.css", "./game-thumbnails.js", "./game-thumbnails/manifest.json"]
 pre += ["./" + atlas for atlas in game_atlases]
 # Ambience is bundled for offline use, including scripts, credits and ten world themes.
+for world in range(10):
+    assert (dist / f"audio/nature/world-{world}.ogg").exists(), f"Missing nature world {world}"
 pre += ["./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
-pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music") for p in sorted(folder.iterdir()) if p.is_file()]
+pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music", dist / "audio/nature") for p in sorted(folder.iterdir()) if p.is_file()]
 sw = (root / "src/sw.js").read_text(encoding="utf-8").replace("__VERSION__", version)
 sw = re.sub(r"const FILES = \[.*?\];", "const FILES = " + json.dumps(pre) + ";", sw, flags=re.S)
 (dist / "sw.js").write_text(sw, encoding="utf-8")

@@ -1,3 +1,10 @@
+# v1.43 — Mots illustrés et nature à l’accueil (web)
+
+- Composant existant mot arabe + vignette réutilisé dans les gardiens et le Memory, y compris en paysage et sans renard.
+- Exemple lié à l’image affichée ; conservation du mot pendant sa prononciation et annulation des lectures différées à la sortie.
+- Bruits de nature originaux sans musique à l’accueil, selon le paysage, avec réglage séparé, priorité aux paroles et cache hors connexion.
+- [Audit du périmètre des dessins internes et des associations image/son](docs/audit-images-sons-1.43.md).
+
 # v1.42 — Illustrations des mots (web)
 
 - 280 illustrations cartoon, selon le style validé.

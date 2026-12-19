@@ -27,3 +27,7 @@ Sources exactes : audio/fox/credits.json. Préécoutes MP3 conservées, aucune i
 
 ## Musique « Le chemin du renard » — v1.36
 Composition et synthèse instrumentale originales réalisées pour Alif Ba, dix arrangements d’un même motif ; aucun extrait musical tiers. Audio et composition dédiés au domaine public sous CC0 1.0. Source de rendu reproductible : tools/compose_music.py ; manifeste : audio/music/manifest.json.
+
+## Nature à l’accueil (1.43)
+
+Dix créations sonores synthétiques originales, non musicales, sous CC0 1.0. Générateur : `tools/compose_nature.py`. Détail : `audio/nature/CREDITS.md`.
