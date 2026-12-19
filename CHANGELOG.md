@@ -1,3 +1,10 @@
+# v1.56 — Panneau mystère des jeux d’écoute (web)
+
+- Maquette validée appliquée à Écoute et touche, Ballons de syllabes, Arrose la lettre, Lettres qui tombent, Maison des lettres, Loto des sons, Pêche aux lettres, Course du chameau et Sons longs.
+- Image floutée et « ? » à gauche ; écoute à droite avant réponse. Après réussite, même image nette avec mot arabe, lettre/son trouvé et petit bouton de réécoute.
+- Même composant que Chasse aux points, Vrai ou faux et Voyelle magique en défi ; lisibilité du thème conservée. Une erreur ne révèle pas l’image ni la lettre.
+- Dispositions adaptées aux cartes, grilles et scènes animées ; règles, scores et progressions conservés.
+
 # v1.55 — Lisibilité du mot sous l’image (web)
 
 - Mot arabe du panneau partagé en couleur de texte du thème, pour un contraste correct en mode sombre comme en mode clair.

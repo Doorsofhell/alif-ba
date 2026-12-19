@@ -157,3 +157,68 @@ body .letter-pair .word-example b{display:block!important;max-width:100%;color:v
 #vf.letter-pair-game .letter-feedback-space{height:68px;min-height:68px;width:100%;flex:none}
 @media(orientation:landscape) and (max-height:560px){#vf.letter-pair-game .letter-feedback-space{display:none}}
 @media(orientation:landscape) and (max-height:560px){.letter-pair{height:clamp(90px,28dvh,130px)}#pc.letter-pair-game #kup,#vf.letter-pair-game #vfr{max-width:none}#pc.letter-pair-game #kch .ko{width:64px;min-width:64px;border-radius:20px}#pc.letter-pair-game #kgo{gap:4px;padding-bottom:8px}}
+
+/* Shared mystery panel for listening games. Answer controls and game scenes remain separate. */
+.audio-pair-game{--audio-panel-h:clamp(125px,22dvh,185px)}
+.audio-pair-game .audio-mystery{height:var(--audio-panel-h);flex:none;width:100%;margin:0 0 8px}
+.audio-pair-game .audio-pair-glyph{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;height:100%}
+body .audio-pair-game .audio-pair-glyph>button.audio-listen{display:grid!important;place-items:center;position:static!important;inset:auto!important;margin:0!important;transform:none!important;flex:none;width:clamp(60px,12dvh,96px);height:clamp(60px,12dvh,96px);min-width:48px;min-height:48px;aspect-ratio:1;border:0;border-radius:50%;background:var(--sun);color:#2a1f3d;box-shadow:0 5px 0 #d79b16;z-index:2}
+body .audio-pair-game .audio-listen svg{display:block;width:58%!important;height:58%!important}
+.audio-answer{font-size:clamp(40px,10dvh,85px);line-height:1.55;color:var(--coral);max-width:100%;text-align:center;overflow-wrap:anywhere;font-weight:800}
+.audio-answer[hidden]{display:none!important}
+body .audio-pair-game .letter-pair[data-correct="1"] .audio-listen{position:absolute!important;right:7px!important;bottom:7px!important;width:44px;height:44px;min-width:44px;min-height:44px;box-shadow:0 3px 0 #d79b16}
+.audio-pair-game .letter-pair[data-correct="1"] .audio-answer{padding:0 8px 26px;animation:letterImageReveal .35s ease-out}
+body .audio-pair-game .audio-mystery .word-example :is(img,svg){height:62%;width:min(100%,19dvh)}
+body .audio-pair-game .audio-mystery .word-example b{font-size:24px;line-height:1.5}
+body :is(#bm,#am,#fq,#mm).audio-pair-game>.audio-mystery{width:calc(100% - 32px);margin:0 16px 8px}
+body #gm.audio-pair-game #gbody{flex-direction:column;justify-content:center;gap:14px;padding:4px 16px 16px}
+#gm.audio-pair-game{--audio-panel-h:clamp(150px,28dvh,250px)}
+body #bm.audio-pair-game #bsky{top:var(--audio-stage-top,270px)}
+body #fq.audio-pair-game #tz{top:var(--audio-stage-top,270px)}
+body #am.audio-pair-game #agd{padding-top:6px;align-items:stretch}
+body #am.audio-pair-game #agd .fl{height:100%;max-height:40dvh;min-height:0}body #am.audio-pair-game .fl svg{width:100%;height:100%}
+#mm.audio-pair-game #msc{min-height:130px}
+#lm.audio-pair-game #lbody,#sl.audio-pair-game #slz{gap:10px;justify-content:center}
+#lm.audio-pair-game #lcard{max-height:none}
+body :is(#xp,#xr).audio-pair-game .xz{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}
+body :is(#xp,#xr).audio-pair-game .xq{display:none}
+body :is(#xp,#xr).audio-pair-game .xa{min-height:125px;max-width:none;flex:1;align-self:stretch}
+body #xp.audio-pair-game .pond{height:100%;min-height:125px;max-height:none}
+body .audio-pair-game:has(.level-result:not([hidden])) .audio-mystery{display:none}
+@media(orientation:landscape) and (max-height:560px){
+ .audio-pair-game{--audio-panel-h:84px}#gm.audio-pair-game{--audio-panel-h:90px}
+ body .audio-pair-game .audio-pair-glyph>button.audio-listen{width:60px;height:60px;min-width:48px;min-height:48px}
+ .audio-answer{font-size:42px;line-height:1.3}.audio-pair-game .letter-pair[data-correct="1"] .audio-answer{padding-bottom:10px}
+ body .audio-pair-game .letter-pair[data-correct="1"] .audio-listen{width:36px;height:36px;min-width:36px;min-height:36px;right:5px!important;bottom:5px!important}
+ body .audio-pair-game .audio-mystery .word-example{padding:3px;gap:0}body .audio-pair-game .audio-mystery .word-example :is(img,svg){height:55%;width:min(100%,20dvh)}body .audio-pair-game .audio-mystery .word-example b{font-size:22px;line-height:1.45}
+ body #gm.audio-pair-game #gbody{gap:8px;padding:0 16px 6px}#gm.audio-pair-game .gc{width:100px;height:110px;aspect-ratio:auto;max-height:none}#gm.audio-pair-game .gc b{font-size:42px}#gm.audio-pair-game .gc img{height:46%;padding:3%}
+ body #am.audio-pair-game #agun{position:absolute;left:8px;bottom:calc(var(--mz,98px) + 2px);width:85px;height:70px}body #am.audio-pair-game #agd{padding-left:85px;padding-bottom:4px}
+ #mm.audio-pair-game{display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:12px;padding-right:16px}
+ #mm.audio-pair-game>.gtl,#mm.audio-pair-game>.bar{grid-column:1/-1}body #mm.audio-pair-game>.audio-mystery{grid-column:1;grid-row:3;align-self:center;width:100%;height:min(100%,170px);margin:0 0 0 12px}#mm.audio-pair-game #msc{grid-column:2;grid-row:3;height:100%;min-height:125px}
+ #lm.audio-pair-game #lbody{flex-direction:row;align-items:stretch}#lm.audio-pair-game .audio-mystery{width:34%;height:min(100%,170px);align-self:center}#lm.audio-pair-game #lcard{flex:1;max-height:none}
+ body :is(#xp,#xr).audio-pair-game .xa{min-height:90px}body #xp.audio-pair-game .pond{min-height:90px}.audio-pair-game .xm{display:none}
+ #xr.audio-pair-game .rtk{--cw:60px}#xr.audio-pair-game .rtk .ln2{height:60px}#xr.audio-pair-game .rtk .me{height:60px;width:50px}#xr.audio-pair-game .rch .xb{height:52px;min-height:48px}#xr.audio-pair-game .rch{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.audio-pair-game .letter-pair[data-correct="1"] .audio-answer{animation:none}}
+/* Keep generous targets and visual balance; landscape uses space beside the game. */
+.audio-pair-game{--audio-panel-h:clamp(150px,26dvh,210px)}
+body .audio-pair-game .letter-pair[data-correct="1"] .audio-listen{width:48px;height:48px;min-width:48px;min-height:48px}
+@media(orientation:portrait) and (max-height:680px){.audio-pair-game{--audio-panel-h:140px}#gm.audio-pair-game{--audio-panel-h:160px}}
+@media(orientation:landscape) and (max-height:560px){
+ .audio-pair-game{--audio-panel-h:180px}#gm.audio-pair-game{--audio-panel-h:180px}
+ body .audio-pair-game .audio-pair-glyph>button.audio-listen{width:76px;height:76px;min-width:48px;min-height:48px}
+ body .audio-pair-game .letter-pair[data-correct="1"] .audio-listen{width:48px;height:48px;min-width:48px;min-height:48px}
+ body .audio-pair-game .audio-mystery .word-example :is(img,svg){height:62%;width:min(100%,28dvh)}body .audio-pair-game .audio-mystery .word-example b{font-size:24px;line-height:1.5}
+ .audio-pair-game .letter-pair[data-correct="1"] .audio-answer{padding-bottom:32px}.audio-answer{font-size:48px}
+ body #gm.audio-pair-game #gbody{flex-direction:row;align-items:center;gap:22px;padding:4px 16px 10px}#gm.audio-pair-game .audio-mystery{flex:0 0 42%;width:42%;height:min(100%,210px);min-height:150px;margin:0}#gm.audio-pair-game #gch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:100%;max-height:200px;gap:12px;flex:1;align-items:center}#gm.audio-pair-game #gch.n4{grid-template-columns:repeat(2,minmax(0,1fr))}#gm.audio-pair-game .gc{width:100%;height:100%;max-height:170px;min-width:0}#gm.audio-pair-game #gch.n4 .gc{max-height:90px}#gm.audio-pair-game .gc b{font-size:42px}
+ body :is(#xp,#xr).audio-pair-game .xz{flex-direction:row;gap:20px;align-items:stretch;padding:4px 16px 12px}body :is(#xp,#xr).audio-pair-game .audio-mystery{flex:0 0 38%;width:38%;height:min(100%,200px);min-height:150px;align-self:center;margin:0}body :is(#xp,#xr).audio-pair-game .xa{flex:1;min-width:0;min-height:170px}body #xp.audio-pair-game .pond{min-height:170px}#xr.audio-pair-game .rtk{--cw:70px}#xr.audio-pair-game .rch .xb{height:64px;min-height:64px}#xr.audio-pair-game .rch{gap:10px}
+ #sl.audio-pair-game #slz{flex-direction:row;align-items:center;gap:20px;padding:4px 16px 12px}#sl.audio-pair-game .audio-mystery{flex:0 0 42%;width:42%;height:min(100%,200px);min-height:150px;margin:0}#sl.audio-pair-game #slo{flex:1;min-width:0;gap:12px}#sl.audio-pair-game #slm{position:absolute;bottom:calc(var(--mz,98px) + 2px);font-size:14px}
+ :is(#bm,#fq,#am).audio-pair-game{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:18px;padding-right:16px}
+ :is(#bm,#fq,#am).audio-pair-game>.gtl,:is(#bm,#fq,#am).audio-pair-game>.bar{grid-column:1/-1}
+ body :is(#bm,#fq,#am).audio-pair-game>.audio-mystery{grid-column:1;grid-row:3;align-self:center;width:100%;height:min(100%,200px);min-height:150px;margin:0 0 0 12px}
+ body #bm.audio-pair-game #bsky{position:relative;inset:auto;grid-column:2;grid-row:3;height:100%;width:100%;margin:0}
+ body #fq.audio-pair-game #tz{position:relative;inset:auto;grid-column:2;grid-row:3;align-self:start;height:calc(100% - 85px);min-height:100px;width:100%}body #fq.audio-pair-game #tbas{left:72%;width:140px}
+ body #am.audio-pair-game #agd{grid-column:2;grid-row:3;min-height:160px;padding:0 0 4px 75px}body #am.audio-pair-game #agun{left:43%;width:80px}
+}
+body .audio-pair-game .audio-pair-glyph>button.audio-listen{width:clamp(72px,12dvh,96px)!important;height:clamp(72px,12dvh,96px)!important;min-width:48px!important;min-height:48px!important}
+body .audio-pair-game .letter-pair[data-correct="1"] .audio-listen{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
