@@ -66,7 +66,7 @@ for world in range(10):
     assert (dist / f"audio/nature/world-{world}.ogg").exists(), f"Missing nature world {world}"
 pre += ["./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
 pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music", dist / "audio/nature", dist / "audio/effects") for p in sorted(folder.iterdir()) if p.is_file()]
-pre += ["./stories.js", "./stories.css", "./calendar.js", "./calendar.css", "./game-ui.css", "./images/play-sprites.png"]
+pre += ["./stories.js", "./stories.css", "./calendar.js", "./calendar.css", "./game-ui.css", "./images/play-sprites.png", "./images/game-actors.png", "./images/player-actions.png", "./images/family-cards.png"]
 versioned = re.findall(r'(?:src|href)="([^"?]+\.(?:js|css)\?v=[^"]+)"', src)
 pre += ["./" + asset for asset in versioned]
 sw = (root / "src/sw.js").read_text(encoding="utf-8").replace("__VERSION__", version)

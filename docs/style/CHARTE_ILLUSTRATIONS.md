@@ -66,3 +66,9 @@ Les vignettes de jeux suivent exactement le même style. Illustrer l’action ou
 - Contrôler chaque cellule et le sens des mots, pas seulement la planche entière.
 - Conserver les sources précédentes comme repli et les données de progression.
 - Tester l’affichage dans les jeux, en petit format et hors connexion, puis versionner.
+
+## Personnage et cartes — complément 1.45
+
+Le joueur est incarné par un enfant complet, fille ou garçon selon son profil, avec la tête de son avatar (photo personnelle comprise). Les accessoires, gestes et poses varient avec l’activité ; tenues, proportions et finition restent communes. Les planches de corps sans tête sont des sources techniques de composition, pas des illustrations à montrer seules. `playerActor` assure la composition partagée.
+
+Les personnages du jeu de la famille sont une famille illustrée distincte du joueur, présentée comme un jeu de cartes. Les images ne portent pas de texte inventé : les noms arabes sont écrits et prononcés par l’application.

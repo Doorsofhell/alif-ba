@@ -1,3 +1,15 @@
+# v1.45 — Personnage commun, fluidité et présentation (web)
+
+- Personnage complet fille/garçon avec le portrait du profil : marche, course, labyrinthe, arrosage, collecte et pêche assise. Tenues et composants partagés ; les guides et adversaires restent distincts.
+- Parcours d’accueil retiré du rendu pendant les activités : ses animations ne sont plus calculées derrière les jeux. Chutes et nage utilisent les transformations ; trajectoire des maisons échantillonnée avant animation.
+- Lettres en pièces de bois, ballons plus grands avec dérive, maisons sans cadres parasites et nouveaux dessins des poissons, bateau et accessoires.
+- Pêche : remontée du bon poisson puis dépôt dans le seau ; fuite du mauvais poisson. Le tour attend la fin de la capture.
+- Train des formes : suppression du cadre vert, pulsation lente de l’image, association mot/image fixée et prononciation du mot à chaque bonne réponse dans les trois difficultés.
+- Étoiles agrandies, titres espacés, écran de résultat commun centré avec l’illustration de la tuile et boutons légendés.
+- Famille : nouveau jeu de cartes illustrées, personnages cohérents et révélation du mot arabe après sélection, trois difficultés conservées.
+- Onglet Histoires dédié sur l’accueil, dix thèmes et progression existante conservés. Images ajoutées au cache hors connexion.
+- Publication web uniquement. APK à régénérer après contrôle et demande de Youssef.
+
 # v1.44 — Histoires, calendrier et cohérence des jeux (web)
 
 - Dix thèmes d’histoires, 100 textes originaux vocalisés et 300 niveaux, avec rébus à remplacer et étoiles volantes.

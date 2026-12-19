@@ -77,7 +77,7 @@
   function world(n){n=Number.isInteger(n)&&n>=0&&n<10?n:0;if(n===theme)return;theme=n;epoch++;stopMusic();updateMusic()}
   function homeWorld(n){n=Number.isInteger(n)&&n>=0&&n<10?n:0;if(n===homeTheme)return;homeTheme=n;stopNature();updateNature()}
   function highlight(){} // Success uses the existing shared flyStar animation.
-  const observer=new MutationObserver(records=>{let bad=false;const active=scene();for(const m of records){if(m.type==='attributes'&&m.attributeName==='class'){
+  const observer=new MutationObserver(records=>{let bad=false;const changed=records.filter(m=>m.oldValue!==m.target.getAttribute(m.attributeName));if(!changed.length)return;const active=scene();for(const m of changed){if(m.type==='attributes'&&m.attributeName==='class'){
       const e=m.target;if(e.closest('#mas,#masm,#masb,#mbar')||!active?.contains(e))continue;
       const old=new Set((m.oldValue||'').split(/\s+/));
       if((e.classList.contains('no')&&!old.has('no'))||(e.classList.contains('shk')&&!old.has('shk'))){if(performance.now()-(wrong.get(e)||-2000)>1300){wrong.set(e,performance.now());bad=true}}

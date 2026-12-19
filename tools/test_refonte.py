@@ -52,7 +52,7 @@ with sync_playwright() as pw:
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(g,width,'horizontal overflow')
    if g=='xt':assert p.locator('#xt .train-wagon .play-sprite').count()>=3
    if g=='xm':assert p.locator('#xm .mystery-search').count()==1 and p.locator('#xm .wg').count()==0
-   if g=='mm':assert p.locator('#kd .player-avatar .portrait').count()==1
+   if g=='mm':assert p.locator('#kd .player-actor .actor-head .portrait').count()==1
    if g=='bm':assert p.locator('#bsky .bl').count()>=6 and p.locator('#bsky [data-k^="digit-"]').count()>=2
    if g=='vf':
     target=p.evaluate('ABT.states.vf.t[ABT.states.vf.i].ok');image=p.locator('#vfwi').get_attribute('src');word=p.evaluate('x=>ABT.wordForImage(x).arabe',image)

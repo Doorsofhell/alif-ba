@@ -38,3 +38,7 @@ Dix créations sonores synthétiques originales, non musicales, sous CC0 1.0. G�
 des comptines traditionnelles. Catalogue : `data/stories/catalogue.txt` dans le
 dépôt. Créations originales des effets pop/vapeur : `tools/compose_game_effects.py`,
 CC0 1.0. Sprites jouables générés selon la charte illustrée validée du projet.
+
+### Illustrations de jeu et personnage — 1.45
+
+`images/game-actors.png`, `images/player-actions.png` et `images/family-cards.png` : nouvelles illustrations originales générées pour Alif-Ba avec ChatGPT, selon la charte du projet. Les portraits et photos des profils sont composés localement sur les corps ; aucune photo personnelle n’est intégrée aux planches ni transmise pour leur génération.

@@ -16,3 +16,7 @@
 - Le titre du jeu reste identifiable. Dans les dispositions avec un exemple central, utiliser la variante agrandie du composant commun, sans répéter le mot dans le titre.
 - Le personnage jouable reprend le portrait de l’enfant. Conserver les guides, adversaires et personnages de fiction quand ils ont un rôle distinct.
 - Limiter les points de pagination à cinq ; au-delà, utiliser le compteur de page commun.
+
+- Personnage jouable commun : corps complet, fille ou garçon selon le profil, tête de l’avatar personnel. Garder les mêmes tenues et proportions ; adapter les poses et accessoires à l’action (marcher, courir, attraper dans un seau, arroser, tirer, pêcher assis). Ne pas coller seulement une pastille sur un véhicule ou un animal.
+- Les résultats de niveaux réutilisent `decorateLevelEnd` et la vignette réelle du jeu. Trois étoiles de notation et boutons centrés légendés ; aucune modification des règles ou clés de progression pour une retouche visuelle.
+- Masquer le rendu du parcours derrière une activité et privilégier les transformations pour les déplacements. Mesurer les saccades avant d’attribuer une cause.
