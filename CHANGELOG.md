@@ -1,3 +1,10 @@
+# v1.57 — Voix enregistrées prioritaires (web)
+
+- Lecteur partagé : recherche exacte des enregistrements avant tout recours à la synthèse, dans les jeux, séquences, consignes et lectures.
+- 229 enregistrements ajoutés : Antura, les deux voix pédagogiques Shtooka et des compléments natifs Lingua Libre, avec originaux, attributions et licences ; cache hors connexion.
+- Couleurs, jours et famille entièrement enregistrés ; sept mois sur douze couverts ; 173 mots illustrés couverts sur 280, contre 29 auparavant. Les contenus manquants conservent la synthèse arabe de secours.
+- Aucun remplacement de l’arabe par une voix française ; voyelles distinguées, sons déjà signalés exclus, annulation des séquences lors d’un changement d’écran.
+
 # v1.56 — Panneau mystère des jeux d’écoute (web)
 
 - Maquette validée appliquée à Écoute et touche, Ballons de syllabes, Arrose la lettre, Lettres qui tombent, Maison des lettres, Loto des sons, Pêche aux lettres, Course du chameau et Sons longs.

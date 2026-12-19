@@ -65,7 +65,11 @@ def run():
         assert len(starts)==1 and starts[0]['type']=='error', ev
         assert all(e['t']>=starts[0]['t']+900 for e in ev if e.get('n')=='playing'),ev
         checks.append('Wrong answer: one error reaction, then teaching audio')
-        page.wait_for_function('AlifAudio.status.foreground===0')
+        page.wait_for_function('!ABT.audioPending && ABT.states.gm.i===1 && !ABT.states.gm.busy')
+        # Controlled recorded prompt for this mixer test; missing voices have separate coverage.
+        page.evaluate('ABT.states.gm.t[ABT.states.gm.i]=ABT.ord().find(l=>l.audio.lettre);ABT.gRound()')
+        page.wait_for_function('!ABT.audioPending')
+        target=page.evaluate('ABT.states.gm.t[ABT.states.gm.i].id')
         page.evaluate('events=[]');page.locator(f'#gch button[data-id="{target}"]').click()
         page.wait_for_timeout(150)
         assert page.locator('.answer-halo,.answer-correct').count()==0

@@ -9,6 +9,8 @@ d = json.loads((root / "data/contenu.json").read_text(encoding="utf-8"))
 keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niveau": l["niveau"], "son_enfant": l["son_enfant"], "formes": l["formes"], "se_lie_a_gauche": l["se_lie_a_gauche"],
                      "mot": l["mot"], "mots_plus": [m for m in l.get("mots_plus", []) if (root / "public" / m["image"]).exists()], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot"), "syllabes": l["audio"].get("syllabes")}} for l in d["lettres"]],
         "ordre_apprentissage": d["ordre_apprentissage"]}
+speech = json.loads((root / 'data/prononciations.json').read_text(encoding='utf-8'))
+keep['recordings'] = [{'text': e['text'], 'audio': e['audio']} for e in speech['entries']]
 keep['stories'] = json.loads((root / 'data/stories.json').read_text(encoding='utf-8'))
 assert len(keep['stories']['themes']) == 10
 assert all(len(t['items']) == 10 for t in keep['stories']['themes'])
@@ -41,10 +43,17 @@ for l in keep["lettres"]:
         pre.append("./" + f)
 for t in keep["lex"].values():
     if not t["a"]:
-        continue  # pas de fichier fiable : synthèse vocale
+        continue  # aucun fichier fiable ; le lecteur commun gère le secours explicite
     assert (dist / t["a"]).exists(), f"fichier manquant : {t['a']}"
     if "./" + t["a"] not in pre:
         pre.append("./" + t["a"])
+# Explicit speech mappings and credits remain available offline.
+for entry in speech['entries']:
+    assert (dist / entry['audio']).is_file(), 'Missing speech: ' + entry['audio']
+    if './' + entry['audio'] not in pre:
+        pre.append('./' + entry['audio'])
+(dist / 'audio/speech/credits.json').write_text(json.dumps(speech, ensure_ascii=False, indent=2), encoding='utf-8')
+pre.append('./audio/speech/credits.json')
 # Approved word-art coverage and offline assets.
 art_manifest = json.loads((root / "public/illustrations/manifest.json").read_text())
 word_images = {l["mot"]["image"] for l in keep["lettres"]} | {m["image"] for l in keep["lettres"] for m in l["mots_plus"]}
