@@ -1,18 +1,19 @@
 {
   "app": "Alif Ba",
-  "versionName": "1.37",
-  "versionCode": 13700,
+  "versionName": "1.43",
+  "versionCode": 14300,
   "applicationId": "io.github.doorsofhell.alifba",
   "minSdk": 26,
   "targetSdk": 36,
-  "file": "Alif-Ba-1.37.apk",
-  "bytes": 8339786,
-  "sha256": "b87f1bdc2246b194c503f5743a0507f8a996bc4d127b925a381abf0d4c26c347",
+  "file": "Alif-Ba-1.43.apk",
+  "bytes": 36607276,
+  "sha256": "0ac3c2fad1fc0a32045be71ee0d189be58535d56f7c53af8dedd0752d95f382c",
   "certificateSha256": "2d77e158dca7cdc87ff2c7987fa787d6a8125057fe85e1ec200c338b52ff2d6c",
   "signed": true,
   "signatureScheme": "v2",
   "debuggable": false,
   "nativeLibraries": false,
   "signingKeyPublic": false,
-  "webBaseCommit": "86167b9523a32c27a785a19e6dd9f4e46c4ac536"
+  "webBaseCommit": "58761f071c1918b66e1e77a6060937bc948d6fd7",
+  "downloadUrl": "https://doorsofhell.github.io/alif-ba/downloads/android/Alif-Ba-1.43.apk"
 }

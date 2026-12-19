@@ -11,6 +11,7 @@ self.addEventListener("fetch", e => {
   const r = e.request;
   if (r.method !== "GET") return;
   const u = new URL(r.url);
+  if (u.pathname.includes('/downloads/')) return; // APK downloads never fill the game cache.
   if (r.mode === "navigate") {
     // la page : réseau d'abord (pour recevoir les nouvelles versions), cache si hors connexion
     e.respondWith(fetch(r, { cache: "no-store" }).then(res => { const c = res.clone(); caches.open(CACHE).then(k => k.put("./index.html", c)); return res; })

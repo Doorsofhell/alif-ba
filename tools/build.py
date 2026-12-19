@@ -65,4 +65,6 @@ sw = (root / "src/sw.js").read_text(encoding="utf-8").replace("__VERSION__", ver
 sw = re.sub(r"const FILES = \[.*?\];", "const FILES = " + json.dumps(pre) + ";", sw, flags=re.S)
 (dist / "sw.js").write_text(sw, encoding="utf-8")
 (dist / ".nojekyll").write_text("")
+from assemble_android_downloads import assemble
+assemble(dist / "downloads/android")
 print(f"dist/ v{version} : index.html {len(html.encode())} octets, {len(pre)} fichiers pré-cachés")

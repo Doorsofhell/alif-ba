@@ -1,0 +1,32 @@
+{
+  "file": "Alif-Ba-1.43.apk",
+  "bytes": 36607276,
+  "sha256": "0ac3c2fad1fc0a32045be71ee0d189be58535d56f7c53af8dedd0752d95f382c",
+  "parts": [
+    {
+      "file": "part-01.bin",
+      "bytes": 8388608,
+      "sha256": "cdfd55b74043abba8132887e7df624db17af3b1338a374469142304497bf52d2"
+    },
+    {
+      "file": "part-02.bin",
+      "bytes": 8388608,
+      "sha256": "796a692de060200772bf5b31023f08fe16614858bda74fbb309fb3a919bd34a1"
+    },
+    {
+      "file": "part-03.bin",
+      "bytes": 8388608,
+      "sha256": "2b31137214c2ef4ff77f1ccf3f6072bebce1e856e19727962b093170acf8c0df"
+    },
+    {
+      "file": "part-04.bin",
+      "bytes": 8388608,
+      "sha256": "5db3831c027d5946d19da606650850ed26f0df0b865462981473c356a60e3341"
+    },
+    {
+      "file": "part-05.bin",
+      "bytes": 3052844,
+      "sha256": "027dd2a8cb6866bd64aeaf6c1515e6609d5b2a340abe44fc3476ad1c27a232ea"
+    }
+  ]
+}

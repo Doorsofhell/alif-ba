@@ -3,7 +3,7 @@
 Application Android autonome et signée, embarquant le même jeu que la version web. Fonctionne dès la première ouverture sans télécharger le site. Les sons, images, polices et musiques sont inclus.
 
 - Identifiant : `io.github.doorsofhell.alifba`
-- Version : `1.37`, code `13700`
+- Version : `1.43`, code `14300`
 - Android 8.0 minimum (API 26), cible Android 16 (API 36)
 - Aucun code natif lié à une architecture : APK universel, compatible ARM64 et x86_64, sans bibliothèque native soumise à l'alignement 16 Ko
 - Profil de diffusion : release, non débogable, signature de production

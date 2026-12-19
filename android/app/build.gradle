@@ -8,8 +8,8 @@ android {
         applicationId 'io.github.doorsofhell.alifba'
         minSdk 26
         targetSdk 36
-        versionCode 13700
-        versionName '1.37'
+        versionCode 14300
+        versionName '1.43'
     }
     signingConfigs {
         release {

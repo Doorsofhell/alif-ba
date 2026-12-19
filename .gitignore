@@ -168,3 +168,6 @@ android/local.properties
 *.keystore
 *.p12
 *.pk8
+
+# Reassembled Android download; the checked parts are versioned.
+downloads/android/Alif-Ba-1.43.apk
