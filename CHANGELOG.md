@@ -1,3 +1,9 @@
+# v1.55 — Lisibilité du mot sous l’image (web)
+
+- Mot arabe du panneau partagé en couleur de texte du thème, pour un contraste correct en mode sombre comme en mode clair.
+- Taille minimale portée à 24 px et graisse explicite de 800, sans modifier la révélation ni les choix de réponse.
+- Correction commune à Chasse aux points, Vrai ou faux et Voyelle magique en mode défi.
+
 # v1.54 — Rebond des boutons du menu (web)
 
 - Chasse aux points, Vrai ou faux et Voyelle magique en défi : panneau commun sur la largeur, lettre à droite et image floutée avec « ? » à gauche. Même mot/image/son conservé lors de la révélation après réussite ; choix stables.
