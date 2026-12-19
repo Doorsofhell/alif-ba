@@ -1555,6 +1555,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.49",d:"19 décembre 2026",n:["Pilote reconnaissance des lettres : neuf questions maximum, une étoile par bonne réponse, passage après une erreur.","Résultat détaillé et temps actif du niveau ; meilleur score et temps associés conservés séparément de la progression historique."]},
  {v:"1.48",d:"19 décembre 2026",n:["Nouvelle flèche Retour verte et courbée, dans la charte graphique Alif Ba.","Maison supérieure masquée lorsque la barre dynamique du renard est accessible, même repliée."]},
  {v:"1.47",d:"19 décembre 2026",n:["Barre dynamique : Accueil et Retour distincts, actions adaptées à l’écran ; maison haute masquée lorsque la barre est visible.","Photo personnelle conservée dans le profil ; avatar garçon ou fille par défaut dans les jeux. Suppression du cadre CSS du portrait (détourage graphique restant à faire)."]},
  {v:"1.46",d:"19 décembre 2026",n:["Navigation principale rétablie ; Histoires et comptines dans un onglet dédié de Jeux.","Une seule maison Accueil par écran, illustration existante sans cercle, y compris les résultats."]},
@@ -1918,9 +1919,13 @@ function flyStar(el,tgt="gst"){
   setTimeout(()=>s.remove(),850);
 }
 function pool(){if(ST)return ST.L;const n2=store.get("jeu_niveau",1)>=2;return order.filter(l=>l.niveau===1||n2)}
+function gPilotStars(a,n){return Array.from({length:n},(_,i)=>a[i]===true?STAR:STAR.replace("<svg",`<svg style="opacity:${a[i]===false?.45:.18};fill:none"`)).join("")}
+function gPilotClock(g){if(!g||!g.answers)return;const now=performance.now();if(g.tick!=null)g.elapsed+=now-g.tick;g.tick=null;if(!document.hidden&&!$("gm").hidden&&!g.busy)g.tick=now}
+document.addEventListener("visibilitychange",()=>{if(G?.answers){if(document.hidden){if(G.tick!=null)G.elapsed+=performance.now()-G.tick;G.tick=null}else gPilotClock(G)}});
 function gStart(){
   const cf=ST?null:lvCur("gm"),tr=cf&&lvTour(order,cf.n),p=pool();let t=rep(p,ROUNDS);
   G={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:tr&&tr.pool,i:0,stars:0,first:0,miss:false,busy:false};
+  if(!ST){G.t=G.t.slice(0,9);G.answers=[];G.elapsed=0;G.tick=null;}
   $("gm").hidden=false;$("gend").hidden=true;$("gbody").hidden=false;$("gbody2").style.display="none";gRound();
 }
 function gRound(){clearWordExample("gm");
@@ -1931,6 +1936,7 @@ function gRound(){clearWordExample("gm");
   $("gch").innerHTML=c.map((o,k)=>`<button class="gc" data-id="${o.id}" style="--c:${cols[k]}" aria-label="Lettre ${k+1}">${img&&o.mot&&o.mot.image?`<img src="${esc(mWord(o).m.image)}" alt="" draggable="false">`:""}<b class="ar" lang="ar">${esc(o.lettre)}</b></button>`).join("");
   $("gpr").innerHTML=G.t.map((_,k)=>`<i class="${k<G.i?"ok":k===G.i?"now":""}"></i>`).join("");
   $("gst").innerHTML=STAR+G.stars;
+  if(G.answers){$("gpr").innerHTML=gPilotStars(G.answers,G.t.length);gPilotClock(G)}
   gSay();
 }
 function gSay(){const l=G.t[G.i];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("gsp"))}
@@ -1939,16 +1945,18 @@ function gEnd(){
   $("gpr").innerHTML=G.t.map(()=>`<i class="ok"></i>`).join("");$("gbody").hidden=true;$("gbody2").style.display="grid";$("gend").hidden=false;
   $("gsts").innerHTML=Array.from({length:G.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
   lvEnd("gm",G.first,$("gend"));
+  if(G.answers){const g=G,c=g.cf,sec=Math.round(g.elapsed/1000),key="score9."+(PID||"x")+".gm."+c.d+"."+c.n,old=store.get(key,null);if(!old||g.first>old.score||(g.first===old.score&&sec<old.seconds))store.set(key,{score:g.first,total:g.t.length,seconds:sec});$("gsts").innerHTML=gPilotStars(g.answers,g.t.length);let p=$("gpilot-result");if(!p){p=document.createElement("p");p.id="gpilot-result";$("gsts").after(p)}p.textContent=`${g.first} / ${g.t.length} étoiles · Temps : ${Math.floor(sec/60)} min ${sec%60} s · Record : ${store.get(key,null).score}/${g.t.length}`;}
   chime();confetti($("gend"));$("gag").focus();
 }
 $("gch").addEventListener("click",e=>{
   const b=e.target.closest(".gc");if(!b||!G||G.busy||b.classList.contains("no"))return;
   const l=G.t[G.i],o=byId[+b.dataset.id];play(o.audio&&o.audio.lettre,NOMS_AR[o.id-1]);
+  if(G.answers){gPilotClock(G);if(G.tick!=null){G.elapsed+=performance.now()-G.tick;G.tick=null}G.answers.push(o.id===l.id);}
   if(o.id===l.id){
     G.busy=true;G.stars++;if(!G.miss)G.first++;trk("L"+l.id,!G.miss);b.classList.add("yes");chime();confetti(b);flyStar(b);mark(l);showLetterExample("gm",l,b.querySelector("img"));
     setTimeout(()=>{if(!G||$("gm").hidden)return;$("gst").innerHTML=STAR+G.stars;bump($("gst"))},800);
-    answerNext(()=>{if($("gm").hidden)return;G.i++;G.i<ROUNDS?gRound():gEnd()},1600);
-  }else{G.miss=true;trkE("L"+l.id,o.id);b.classList.add("no");b.disabled=true}
+    answerNext(()=>{if($("gm").hidden)return;G.i++;G.i<G.t.length?gRound():gEnd()},1600);
+  }else{G.miss=true;trkE("L"+l.id,o.id);if(G.answers){const session=G;G.busy=true;trk("L"+l.id,false);const correct=$("gch").querySelector(`[data-id="${l.id}"]`);showLetterExample("gm",l,correct?.querySelector("img"));$("gpr").innerHTML=gPilotStars(G.answers,G.t.length);answerNext(()=>{if(G!==session||$("gm").hidden)return;G.i++;G.i<G.t.length?gRound():gEnd()},1600)}else{b.classList.add("no");b.disabled=true}}
 });
 $("gsp").onclick=gSay;
 $("play").onclick=()=>lvOpen("gm");
@@ -2586,7 +2594,7 @@ function decorateLevelEnd(g,box,info=LVG[g]){
  let title=box.querySelector(':scope>.result-game');if(!title){title=document.createElement('p');title.className='result-game';art.after(title)}title.textContent=info?.t||'Ton aventure';
  box.querySelectorAll('.row button').forEach(b=>{if(!b.querySelector('.result-label')){const label=document.createElement('span');label.className='result-label';label.textContent=b.getAttribute('aria-label')||'Continuer';b.append(label)}});
 }
-function lvEnd(g,first,box){decorateLevelEnd(g,box);LVg_end=g;const o=lvGet(g),c=lvCur(g),r=first/ROUNDS,st=r>=.9?3:r>=.7?2:1,ok=true;
+function lvEnd(g,first,box){decorateLevelEnd(g,box);LVg_end=g;const o=lvGet(g),c=lvCur(g),r=first/(g==="gm"&&G?.answers?G.t.length:ROUNDS),st=r>=.9?3:r>=.7?2:1,ok=true;
   o.s[c.d][c.n-1]=Math.max(o.s[c.d][c.n-1],st);let msg;
   if(ok&&c.n<10){o.d=c.d;o.n=c.n+1;msg=`Niveau ${c.n} réussi ! Le niveau ${c.n+1} t'attend.`}
   else if(ok&&c.d<3){o.d=c.d+1;o.n=lvOpenTo(o,o.d);msg=`Niveau 10 réussi ! À toi le niveau ${LVD[c.d].t} !`}
