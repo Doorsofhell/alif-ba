@@ -80,7 +80,7 @@
   const observer=new MutationObserver(records=>{let bad=false;const changed=records.filter(m=>m.oldValue!==m.target.getAttribute(m.attributeName));if(!changed.length)return;const active=scene();for(const m of changed){if(m.type==='attributes'&&m.attributeName==='class'){
       const e=m.target;if(e.closest('#mas,#masm,#masb,#mbar')||!active?.contains(e))continue;
       const old=new Set((m.oldValue||'').split(/\s+/));
-      if((e.classList.contains('no')&&!old.has('no'))||(e.classList.contains('shk')&&!old.has('shk'))){if(performance.now()-(wrong.get(e)||-2000)>1300){wrong.set(e,performance.now());bad=true}}
+      if((e.classList.contains('no')&&!old.has('no'))||(e.classList.contains('shk')&&!old.has('shk'))||(e.classList.contains('quiz-wrong')&&!old.has('quiz-wrong'))){if(performance.now()-(wrong.get(e)||-2000)>1300){wrong.set(e,performance.now());bad=true}}
       if((e.classList.contains('yes')&&!old.has('yes'))||(e.classList.contains('ok')&&!old.has('ok')))highlight(e)}
     }scheduleSync();if(bad)react('error')});
   function init(){observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class'],attributeOldValue:true});sync();
