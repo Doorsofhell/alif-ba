@@ -1,3 +1,9 @@
+# v1.52 — Alignement du personnage (web)
+
+- Attache de la tête au col pour chaque pose : marche, course, collecte, arrosage, tir et pêche.
+- Découpe et point d’attache propres aux seize portraits ; suppression des épaules du portrait dans les jeux.
+- Composition carrée commune, proportions conservées en portrait et paysage ; photos et profils inchangés.
+
 # v1.46 — Navigation et Accueil (web)
 
 - Barre principale rétablie à Parcours, Jeux, Trésors et Parents.
