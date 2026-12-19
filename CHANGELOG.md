@@ -1,3 +1,10 @@
+# v1.42 — Illustrations des mots (web)
+
+- 280 illustrations cartoon, selon le style validé.
+- 38 vignettes de jeux et gardiens redessinées dans le même style.
+- Associations mots arabes, libellés français, sons et images conservées.
+- Images sources et SVG de repli conservés ; atlas WebP sans perte et cache hors connexion.
+
 # v1.41 — Charte graphique des étoiles et logo à bascule (web)
 
 - Fenêtre des étoiles harmonisée avec les cartes, reliefs, boutons, couleurs et étoiles illustrées de l’application.

@@ -40,6 +40,22 @@ for t in keep["lex"].values():
     assert (dist / t["a"]).exists(), f"fichier manquant : {t['a']}"
     if "./" + t["a"] not in pre:
         pre.append("./" + t["a"])
+# Approved word-art coverage and offline assets.
+art_manifest = json.loads((root / "public/illustrations/manifest.json").read_text())
+word_images = {l["mot"]["image"] for l in keep["lettres"]} | {m["image"] for l in keep["lettres"] for m in l["mots_plus"]}
+assert set(art_manifest["items"]) == word_images, "Incomplete illustration mapping"
+art_atlases = sorted({item["atlas"] for item in art_manifest["items"].values()})
+for atlas in art_atlases:
+    assert (dist / atlas).exists(), "Missing illustrated atlas: " + atlas
+pre += ["./illustrations.css", "./illustrations.js", "./illustrations/manifest.json"]
+pre += ["./" + atlas for atlas in art_atlases]
+game_art = json.loads((root / "public/game-thumbnails/manifest.json").read_text())
+assert len(game_art["items"]) == 38, "Incomplete game thumbnails"
+game_atlases = sorted({item["atlas"] for item in game_art["items"].values()})
+for atlas in game_atlases:
+    assert (dist / atlas).exists(), "Missing game atlas: " + atlas
+pre += ["./game-thumbnails.css", "./game-thumbnails.js", "./game-thumbnails/manifest.json"]
+pre += ["./" + atlas for atlas in game_atlases]
 # Ambience is bundled for offline use, including scripts, credits and ten world themes.
 pre += ["./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
 pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music") for p in sorted(folder.iterdir()) if p.is_file()]

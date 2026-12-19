@@ -6,7 +6,7 @@ Application web très simple pour apprendre les lettres de l'arabe classique (fu
 https://doorsofhell.github.io/alif-ba/ (publiée automatiquement à chaque fusion sur `main`, voir `.github/workflows/pages.yml`).
 Pour l'installer : bouton « Installer » (Chrome, Edge) ou Partager > Sur l'écran d'accueil (Safari iPhone).
 
-## Version actuelle : v1.41 (web)
+## Version actuelle : v1.42 (web)
 - Premier démarrage guidé : profils multiples, prénom ou pseudo, âge, avatar ou photo recadrée.
 - Changement d’enfant protégé par le calcul parental ; reprise du dernier profil.
 - Installable (manifeste + service worker), marche hors connexion.
@@ -26,6 +26,10 @@ Sons : enregistrements du jeu Antura (CC BY 4.0) ; ce qui manque passe par la sy
 - `tools/build.py` : injecte le contenu dans la page et produit le dossier `dist/` (même dossier pour GitHub Pages et l'artifact Claude).
 - `docs/non-regression.md` : tests à rejouer avant chaque livraison.
 - `CHANGELOG.md` : notes de version (les mêmes que la section « Nouveautés »).
+
+## Direction artistique des illustrations
+
+Toute création ou modification d’illustration doit suivre la [charte graphique validée](docs/style/CHARTE_ILLUSTRATIONS.md) et sa référence visuelle, que le travail soit réalisé depuis ChatGPT ou Claude. Le prompt commun et les critères de contrôle sont dans ce document. Son rattachement au master prompt existant attend que son emplacement soit fourni.
 
 ## Construire
 ```

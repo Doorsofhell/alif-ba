@@ -1,5 +1,7 @@
 # État de reprise
 
+v1.42 (19/12) : 280 illustrations de mots et 38 vignettes d’activités/gardiens redessinées dans le style cartoon validé. Atlas WebP sans perte dans public/illustrations/ et public/game-thumbnails/. Les attributs src, SVG de repli, libellés, sons et progressions sont conservés. Les miniatures clonées dans la carte et Mes étoiles adoptent aussi les nouveaux visuels. Voir docs/style/CHARTE_ILLUSTRATIONS.md et sa référence visuelle ; l’emplacement du master prompt reste à fournir pour y rattacher la charte. Vérifications : tools/test_illustrations.py, tools/test_audio.py, tools/test_family.py et tools/test_stars.py.
+
 v1.37 : sources Android dans android/, APK signé dans downloads/android/. Double appui renard = arabe, aucun démarrage automatique d’aide ; étoile commune flyStar depuis la bonne réponse. Icône adaptée avec texte, logo intérieur inchangé. Voir docs/android-v1.37.md et android/README.md.
 
 v1.36 (18/12) : ambiance cartoon isolée dans public/game-audio.js + CSS ; voix Renard Cartoon 7, musique originale dix univers, ducking pédagogique et halo de succès commun. Réglages alifba.audio.v1, secours ?audio=legacy. Voir docs/audio-v1.36.md pour le fonctionnement et le retour arrière.

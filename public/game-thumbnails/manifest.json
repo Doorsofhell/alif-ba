@@ -1,0 +1,195 @@
+{
+  "grid": 4,
+  "items": {
+    "lets": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 0,
+      "fr": "Mes lettres"
+    },
+    "play": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 1,
+      "fr": "Écoute et touche"
+    },
+    "play2": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 2,
+      "fr": "Ballons de syllabes"
+    },
+    "play3": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 3,
+      "fr": "Construis le mot"
+    },
+    "play4": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 4,
+      "fr": "Arrose la lettre"
+    },
+    "play5": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 5,
+      "fr": "Voyelle magique"
+    },
+    "mais": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 6,
+      "fr": "La maison des lettres"
+    },
+    "play6": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 7,
+      "fr": "Lettres qui tombent"
+    },
+    "loto": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 8,
+      "fr": "Loto des sons"
+    },
+    "memo": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 9,
+      "fr": "Memory"
+    },
+    "kpt": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 10,
+      "fr": "Chasse aux points"
+    },
+    "trace": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 11,
+      "fr": "Trace la lettre"
+    },
+    "vrai": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 12,
+      "fr": "Vrai ou faux"
+    },
+    "slt": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 13,
+      "fr": "Sons longs"
+    },
+    "xpe": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 14,
+      "fr": "Pêche aux lettres"
+    },
+    "xtr": {
+      "atlas": "game-thumbnails/atlas-01.webp",
+      "slot": 15,
+      "fr": "Train des formes"
+    },
+    "xch": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 0,
+      "fr": "Chanson de l'alphabet"
+    },
+    "xmy": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 1,
+      "fr": "Mot mystère"
+    },
+    "xcm": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 2,
+      "fr": "Course du chameau"
+    },
+    "xlb": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 3,
+      "fr": "Labyrinthe alphabet"
+    },
+    "xnb": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 4,
+      "fr": "Les chiffres"
+    },
+    "xbd": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 5,
+      "fr": "Le renard dit"
+    },
+    "xkb": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 6,
+      "fr": "Les couleurs"
+    },
+    "xjb": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 7,
+      "fr": "Les jours"
+    },
+    "xfb": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 8,
+      "fr": "La famille"
+    },
+    "xwb": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 9,
+      "fr": "Mots croisés"
+    },
+    "xub": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 10,
+      "fr": "Phrases d'usage"
+    },
+    "xhb": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 11,
+      "fr": "Histoires"
+    },
+    "bsb0": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 12,
+      "fr": "Le loup des prés"
+    },
+    "bsb1": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 13,
+      "fr": "Le crocodile de la plage"
+    },
+    "bsb2": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 14,
+      "fr": "Le lion du désert"
+    },
+    "bsb3": {
+      "atlas": "game-thumbnails/atlas-02.webp",
+      "slot": 15,
+      "fr": "Le tigre de la forêt"
+    },
+    "bsb4": {
+      "atlas": "game-thumbnails/atlas-03.webp",
+      "slot": 0,
+      "fr": "L'ours des neiges"
+    },
+    "bsb5": {
+      "atlas": "game-thumbnails/atlas-03.webp",
+      "slot": 1,
+      "fr": "Le dragon du volcan"
+    },
+    "bsb6": {
+      "atlas": "game-thumbnails/atlas-03.webp",
+      "slot": 2,
+      "fr": "Le poulpe géant des mers"
+    },
+    "bsb7": {
+      "atlas": "game-thumbnails/atlas-03.webp",
+      "slot": 3,
+      "fr": "L'aigle du ciel"
+    },
+    "bsb8": {
+      "atlas": "game-thumbnails/atlas-03.webp",
+      "slot": 4,
+      "fr": "Le requin des étoiles"
+    },
+    "bsb9": {
+      "atlas": "game-thumbnails/atlas-03.webp",
+      "slot": 5,
+      "fr": "La panthère des bonbons"
+    }
+  }
+}

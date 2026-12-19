@@ -17,6 +17,10 @@ Illustrations dessinées pour Alif Ba (SVG originaux, style « autocollant »), 
 - **Amiri** (Khaled Hosny), SIL Open Font License 1.1 : fonts/OFL-Amiri.txt
 
 
+## Illustrations des mots — v1.42
+Les nouvelles illustrations des mots de la v1.42 ont été créées pour Alif-Ba avec un outil de génération d’images, dans le style cartoon validé le 19 décembre 2026. Elles sont regroupées dans 18 atlas WebP sans perte. Les SVG précédents sont conservés comme repli.
+Les 38 vignettes des activités et gardiens suivent la même charte et sont regroupées dans trois atlas supplémentaires.
+
 ## Voix du renard — v1.36
 Six réactions : ManuelGraf, série « Despicable Me Like Minion Sounds », enregistrements de sa propre voix. Attente : dersuperanton, « Hm Mouse Squirrel Cartoon ». Licence CC BY 4.0 : https://creativecommons.org/licenses/by/4.0/
 Sources exactes : audio/fox/credits.json. Préécoutes MP3 conservées, aucune imitation générée, aucun audio Epidemic Sound inclus.

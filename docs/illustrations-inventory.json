@@ -1,0 +1,1402 @@
+[
+  {
+    "file": "img/01.svg",
+    "fr": "lapin",
+    "ar": "أَرْنَب"
+  },
+  {
+    "file": "img/01_2.svg",
+    "fr": "lion",
+    "ar": "أَسَد"
+  },
+  {
+    "file": "img/01_3.svg",
+    "fr": "nez",
+    "ar": "أَنْف"
+  },
+  {
+    "file": "img/01_4.svg",
+    "fr": "l'oreille",
+    "ar": "أُذُن"
+  },
+  {
+    "file": "img/01_5.svg",
+    "fr": "l'ananas",
+    "ar": "أَنَانَاس"
+  },
+  {
+    "file": "img/01_6.svg",
+    "fr": "l'aiguille",
+    "ar": "إِبْرَة"
+  },
+  {
+    "file": "img/01_7.svg",
+    "fr": "le doigt",
+    "ar": "إِصْبَع"
+  },
+  {
+    "file": "img/01_8.svg",
+    "fr": "la pieuvre",
+    "ar": "أَخْطَبُوط"
+  },
+  {
+    "file": "img/01_9.svg",
+    "fr": "l'oie",
+    "ar": "إِوَزَّة"
+  },
+  {
+    "file": "img/01_10.svg",
+    "fr": "le canapé",
+    "ar": "أَرِيكَة"
+  },
+  {
+    "file": "img/02.svg",
+    "fr": "canard",
+    "ar": "بَطَّة"
+  },
+  {
+    "file": "img/02_2.svg",
+    "fr": "maison",
+    "ar": "بَيْت"
+  },
+  {
+    "file": "img/02_3.svg",
+    "fr": "porte",
+    "ar": "بَاب"
+  },
+  {
+    "file": "img/02_4.svg",
+    "fr": "la vache",
+    "ar": "بَقَرَة"
+  },
+  {
+    "file": "img/02_5.svg",
+    "fr": "le ballon",
+    "ar": "بَالُون"
+  },
+  {
+    "file": "img/02_6.svg",
+    "fr": "l'orange",
+    "ar": "بُرْتُقَالَة"
+  },
+  {
+    "file": "img/02_7.svg",
+    "fr": "la pastèque",
+    "ar": "بَطِّيخَة"
+  },
+  {
+    "file": "img/02_8.svg",
+    "fr": "l'œuf",
+    "ar": "بَيْضَة"
+  },
+  {
+    "file": "img/02_9.svg",
+    "fr": "la chouette",
+    "ar": "بُومَة"
+  },
+  {
+    "file": "img/02_10.svg",
+    "fr": "le pingouin",
+    "ar": "بَطْرِيق"
+  },
+  {
+    "file": "img/03.svg",
+    "fr": "pomme",
+    "ar": "تُفَّاحَة"
+  },
+  {
+    "file": "img/03_2.svg",
+    "fr": "crocodile",
+    "ar": "تِمْسَاح"
+  },
+  {
+    "file": "img/03_3.svg",
+    "fr": "couronne",
+    "ar": "تَاج"
+  },
+  {
+    "file": "img/03_4.svg",
+    "fr": "la télévision",
+    "ar": "تِلْفَاز"
+  },
+  {
+    "file": "img/03_5.svg",
+    "fr": "les dattes",
+    "ar": "تَمْر"
+  },
+  {
+    "file": "img/03_6.svg",
+    "fr": "la figue",
+    "ar": "تِين"
+  },
+  {
+    "file": "img/03_7.svg",
+    "fr": "la mûre",
+    "ar": "تُوت"
+  },
+  {
+    "file": "img/03_8.svg",
+    "fr": "le bouc",
+    "ar": "تَيْس"
+  },
+  {
+    "file": "img/03_9.svg",
+    "fr": "le télescope",
+    "ar": "تِلِسْكُوب"
+  },
+  {
+    "file": "img/03_10.svg",
+    "fr": "le ticket",
+    "ar": "تَذْكِرَة"
+  },
+  {
+    "file": "img/04.svg",
+    "fr": "renard",
+    "ar": "ثَعْلَب"
+  },
+  {
+    "file": "img/04_2.svg",
+    "fr": "neige",
+    "ar": "ثَلْج"
+  },
+  {
+    "file": "img/04_3.svg",
+    "fr": "ail",
+    "ar": "ثُوم"
+  },
+  {
+    "file": "img/04_4.svg",
+    "fr": "le taureau",
+    "ar": "ثَوْر"
+  },
+  {
+    "file": "img/04_5.svg",
+    "fr": "le serpent",
+    "ar": "ثُعْبَان"
+  },
+  {
+    "file": "img/04_6.svg",
+    "fr": "la robe",
+    "ar": "ثَوْب"
+  },
+  {
+    "file": "img/04_7.svg",
+    "fr": "le frigo",
+    "ar": "ثَلَّاجَة"
+  },
+  {
+    "file": "img/04_8.svg",
+    "fr": "le lustre",
+    "ar": "ثُرَيَّا"
+  },
+  {
+    "file": "img/04_9.svg",
+    "fr": "le fruit",
+    "ar": "ثَمَرَة"
+  },
+  {
+    "file": "img/04_10.svg",
+    "fr": "huit",
+    "ar": "ثَمَانِيَة"
+  },
+  {
+    "file": "img/05.svg",
+    "fr": "chameau",
+    "ar": "جَمَل"
+  },
+  {
+    "file": "img/05_2.svg",
+    "fr": "carottes",
+    "ar": "جَزَر"
+  },
+  {
+    "file": "img/05_3.svg",
+    "fr": "montagne",
+    "ar": "جَبَل"
+  },
+  {
+    "file": "img/05_4.svg",
+    "fr": "la cloche",
+    "ar": "جَرَس"
+  },
+  {
+    "file": "img/05_5.svg",
+    "fr": "le pont",
+    "ar": "جِسْر"
+  },
+  {
+    "file": "img/05_6.svg",
+    "fr": "la chaussette",
+    "ar": "جَوْرَب"
+  },
+  {
+    "file": "img/05_7.svg",
+    "fr": "l'île",
+    "ar": "جَزِيرَة"
+  },
+  {
+    "file": "img/05_8.svg",
+    "fr": "le journal",
+    "ar": "جَرِيدَة"
+  },
+  {
+    "file": "img/05_9.svg",
+    "fr": "la guitare",
+    "ar": "جِيتَار"
+  },
+  {
+    "file": "img/05_10.svg",
+    "fr": "l'aile",
+    "ar": "جَنَاح"
+  },
+  {
+    "file": "img/06.svg",
+    "fr": "cheval",
+    "ar": "حِصَان"
+  },
+  {
+    "file": "img/06_2.svg",
+    "fr": "baleine",
+    "ar": "حُوت"
+  },
+  {
+    "file": "img/06_3.svg",
+    "fr": "lait",
+    "ar": "حَلِيب"
+  },
+  {
+    "file": "img/06_4.svg",
+    "fr": "le cartable",
+    "ar": "حَقِيبَة"
+  },
+  {
+    "file": "img/06_5.svg",
+    "fr": "la chaussure",
+    "ar": "حِذَاء"
+  },
+  {
+    "file": "img/06_6.svg",
+    "fr": "l'escargot",
+    "ar": "حَلَزُون"
+  },
+  {
+    "file": "img/06_7.svg",
+    "fr": "la colombe",
+    "ar": "حَمَامَة"
+  },
+  {
+    "file": "img/06_8.svg",
+    "fr": "le bonbon",
+    "ar": "حَلْوَى"
+  },
+  {
+    "file": "img/06_9.svg",
+    "fr": "l'ordinateur",
+    "ar": "حَاسُوب"
+  },
+  {
+    "file": "img/06_10.svg",
+    "fr": "le jardin",
+    "ar": "حَدِيقَة"
+  },
+  {
+    "file": "img/07.svg",
+    "fr": "mouton",
+    "ar": "خَرُوف"
+  },
+  {
+    "file": "img/07_2.svg",
+    "fr": "pain",
+    "ar": "خُبْز"
+  },
+  {
+    "file": "img/07_3.svg",
+    "fr": "tente",
+    "ar": "خَيْمَة"
+  },
+  {
+    "file": "img/07_4.svg",
+    "fr": "le concombre",
+    "ar": "خَيَار"
+  },
+  {
+    "file": "img/07_5.svg",
+    "fr": "la pêche",
+    "ar": "خَوْخ"
+  },
+  {
+    "file": "img/07_6.svg",
+    "fr": "la bague",
+    "ar": "خَاتَم"
+  },
+  {
+    "file": "img/07_7.svg",
+    "fr": "la carte",
+    "ar": "خَرِيطَة"
+  },
+  {
+    "file": "img/07_8.svg",
+    "fr": "l'armoire",
+    "ar": "خَزَانَة"
+  },
+  {
+    "file": "img/07_9.svg",
+    "fr": "le fil",
+    "ar": "خَيْط"
+  },
+  {
+    "file": "img/07_10.svg",
+    "fr": "le casque",
+    "ar": "خُوذَة"
+  },
+  {
+    "file": "img/08.svg",
+    "fr": "ours",
+    "ar": "دُبّ"
+  },
+  {
+    "file": "img/08_2.svg",
+    "fr": "poule",
+    "ar": "دَجَاجَة"
+  },
+  {
+    "file": "img/08_3.svg",
+    "fr": "vélo",
+    "ar": "دَرَّاجَة"
+  },
+  {
+    "file": "img/08_4.svg",
+    "fr": "le seau",
+    "ar": "دَلْو"
+  },
+  {
+    "file": "img/08_5.svg",
+    "fr": "le cahier",
+    "ar": "دَفْتَر"
+  },
+  {
+    "file": "img/08_6.svg",
+    "fr": "le cercle",
+    "ar": "دَائِرَة"
+  },
+  {
+    "file": "img/08_7.svg",
+    "fr": "le ver",
+    "ar": "دُودَة"
+  },
+  {
+    "file": "img/08_8.svg",
+    "fr": "le dauphin",
+    "ar": "دُلْفِين"
+  },
+  {
+    "file": "img/08_9.svg",
+    "fr": "l'escalier",
+    "ar": "دَرَج"
+  },
+  {
+    "file": "img/08_10.svg",
+    "fr": "le coq",
+    "ar": "دِيك"
+  },
+  {
+    "file": "img/09.svg",
+    "fr": "loup",
+    "ar": "ذِئْب"
+  },
+  {
+    "file": "img/09_2.svg",
+    "fr": "maïs",
+    "ar": "ذُرَة"
+  },
+  {
+    "file": "img/09_3.svg",
+    "fr": "mouche",
+    "ar": "ذُبَابَة"
+  },
+  {
+    "file": "img/09_4.svg",
+    "fr": "l'or",
+    "ar": "ذَهَب"
+  },
+  {
+    "file": "img/09_5.svg",
+    "fr": "le menton",
+    "ar": "ذَقَن"
+  },
+  {
+    "file": "img/09_6.svg",
+    "fr": "la queue",
+    "ar": "ذَيْل"
+  },
+  {
+    "file": "img/09_7.svg",
+    "fr": "le bras",
+    "ar": "ذِرَاع"
+  },
+  {
+    "file": "img/09_8.svg",
+    "fr": "la louve",
+    "ar": "ذِئْبَة"
+  },
+  {
+    "file": "img/09_9.svg",
+    "fr": "la mèche",
+    "ar": "ذُبَالَة"
+  },
+  {
+    "file": "img/09_10.svg",
+    "fr": "le cerveau",
+    "ar": "ذَاكِرَة"
+  },
+  {
+    "file": "img/10.svg",
+    "fr": "grenade",
+    "ar": "رُمَّان"
+  },
+  {
+    "file": "img/10_2.svg",
+    "fr": "plume",
+    "ar": "رِيشَة"
+  },
+  {
+    "file": "img/10_3.svg",
+    "fr": "pied",
+    "ar": "رِجْل"
+  },
+  {
+    "file": "img/10_4.svg",
+    "fr": "la radio",
+    "ar": "رَادِيُو"
+  },
+  {
+    "file": "img/10_5.svg",
+    "fr": "la lettre",
+    "ar": "رِسَالَة"
+  },
+  {
+    "file": "img/10_6.svg",
+    "fr": "le sable",
+    "ar": "رَمْل"
+  },
+  {
+    "file": "img/10_7.svg",
+    "fr": "l'homme",
+    "ar": "رَجُل"
+  },
+  {
+    "file": "img/10_8.svg",
+    "fr": "la grue",
+    "ar": "رَافِعَة"
+  },
+  {
+    "file": "img/10_9.svg",
+    "fr": "la tête",
+    "ar": "رَأْس"
+  },
+  {
+    "file": "img/10_10.svg",
+    "fr": "l'étagère",
+    "ar": "رَفّ"
+  },
+  {
+    "file": "img/11.svg",
+    "fr": "girafe",
+    "ar": "زَرَافَة"
+  },
+  {
+    "file": "img/11_2.svg",
+    "fr": "fleur",
+    "ar": "زَهْرَة"
+  },
+  {
+    "file": "img/11_3.svg",
+    "fr": "olives",
+    "ar": "زَيْتُون"
+  },
+  {
+    "file": "img/11_4.svg",
+    "fr": "la bouteille",
+    "ar": "زُجَاجَة"
+  },
+  {
+    "file": "img/11_5.svg",
+    "fr": "le bouton",
+    "ar": "زِرّ"
+  },
+  {
+    "file": "img/11_6.svg",
+    "fr": "le beurre",
+    "ar": "زَبْدَة"
+  },
+  {
+    "file": "img/11_7.svg",
+    "fr": "la barque",
+    "ar": "زَوْرَق"
+  },
+  {
+    "file": "img/11_8.svg",
+    "fr": "le traîneau",
+    "ar": "زَلَّاجَة"
+  },
+  {
+    "file": "img/11_9.svg",
+    "fr": "le lys",
+    "ar": "زَنْبَق"
+  },
+  {
+    "file": "img/11_10.svg",
+    "fr": "les raisins secs",
+    "ar": "زَبِيب"
+  },
+  {
+    "file": "img/12.svg",
+    "fr": "poisson",
+    "ar": "سَمَكَة"
+  },
+  {
+    "file": "img/12_2.svg",
+    "fr": "voiture",
+    "ar": "سَيَّارَة"
+  },
+  {
+    "file": "img/12_3.svg",
+    "fr": "tortue",
+    "ar": "سُلَحْفَاة"
+  },
+  {
+    "file": "img/12_4.svg",
+    "fr": "l'horloge",
+    "ar": "سَاعَة"
+  },
+  {
+    "file": "img/12_5.svg",
+    "fr": "le lit",
+    "ar": "سَرِير"
+  },
+  {
+    "file": "img/12_6.svg",
+    "fr": "l'échelle",
+    "ar": "سُلَّم"
+  },
+  {
+    "file": "img/12_7.svg",
+    "fr": "le bateau",
+    "ar": "سَفِينَة"
+  },
+  {
+    "file": "img/12_8.svg",
+    "fr": "le panier",
+    "ar": "سَلَّة"
+  },
+  {
+    "file": "img/12_9.svg",
+    "fr": "l'écureuil",
+    "ar": "سِنْجَاب"
+  },
+  {
+    "file": "img/12_10.svg",
+    "fr": "le couteau",
+    "ar": "سِكِّين"
+  },
+  {
+    "file": "img/13.svg",
+    "fr": "soleil",
+    "ar": "شَمْس"
+  },
+  {
+    "file": "img/13_2.svg",
+    "fr": "arbre",
+    "ar": "شَجَرَة"
+  },
+  {
+    "file": "img/13_3.svg",
+    "fr": "bougie",
+    "ar": "شَمْعَة"
+  },
+  {
+    "file": "img/13_4.svg",
+    "fr": "la fenêtre",
+    "ar": "شُبَّاك"
+  },
+  {
+    "file": "img/13_5.svg",
+    "fr": "la fourchette",
+    "ar": "شَوْكَة"
+  },
+  {
+    "file": "img/13_6.svg",
+    "fr": "le camion",
+    "ar": "شَاحِنَة"
+  },
+  {
+    "file": "img/13_7.svg",
+    "fr": "le thé",
+    "ar": "شَاي"
+  },
+  {
+    "file": "img/13_8.svg",
+    "fr": "le sandwich",
+    "ar": "شَطِيرَة"
+  },
+  {
+    "file": "img/13_9.svg",
+    "fr": "la plage",
+    "ar": "شَاطِئ"
+  },
+  {
+    "file": "img/13_10.svg",
+    "fr": "le chocolat",
+    "ar": "شَوْكُولَاتَة"
+  },
+  {
+    "file": "img/14.svg",
+    "fr": "faucon",
+    "ar": "صَقْر"
+  },
+  {
+    "file": "img/14_2.svg",
+    "fr": "fusée",
+    "ar": "صَارُوخ"
+  },
+  {
+    "file": "img/14_3.svg",
+    "fr": "assiette",
+    "ar": "صَحْن"
+  },
+  {
+    "file": "img/14_4.svg",
+    "fr": "la photo",
+    "ar": "صُورَة"
+  },
+  {
+    "file": "img/14_5.svg",
+    "fr": "le savon",
+    "ar": "صَابُون"
+  },
+  {
+    "file": "img/14_6.svg",
+    "fr": "le coffre",
+    "ar": "صُنْدُوق"
+  },
+  {
+    "file": "img/14_7.svg",
+    "fr": "le cactus",
+    "ar": "صَبَّار"
+  },
+  {
+    "file": "img/14_8.svg",
+    "fr": "le coquillage",
+    "ar": "صَدَفَة"
+  },
+  {
+    "file": "img/14_9.svg",
+    "fr": "la sandale",
+    "ar": "صَنْدَل"
+  },
+  {
+    "file": "img/14_10.svg",
+    "fr": "le sifflet",
+    "ar": "صَفَّارَة"
+  },
+  {
+    "file": "img/15.svg",
+    "fr": "grenouille",
+    "ar": "ضِفْدَع"
+  },
+  {
+    "file": "img/15_2.svg",
+    "fr": "hyène",
+    "ar": "ضَبُع"
+  },
+  {
+    "file": "img/15_3.svg",
+    "fr": "molaire",
+    "ar": "ضِرْس"
+  },
+  {
+    "file": "img/15_4.svg",
+    "fr": "la lumière",
+    "ar": "ضَوْء"
+  },
+  {
+    "file": "img/15_5.svg",
+    "fr": "le lézard",
+    "ar": "ضَبّ"
+  },
+  {
+    "file": "img/15_6.svg",
+    "fr": "la tresse",
+    "ar": "ضَفِيرَة"
+  },
+  {
+    "file": "img/15_7.svg",
+    "fr": "le brouillard",
+    "ar": "ضَبَاب"
+  },
+  {
+    "file": "img/15_8.svg",
+    "fr": "la côte",
+    "ar": "ضِلْع"
+  },
+  {
+    "file": "img/15_9.svg",
+    "fr": "le rire",
+    "ar": "ضَحْكَة"
+  },
+  {
+    "file": "img/15_10.svg",
+    "fr": "l'invité",
+    "ar": "ضَيْف"
+  },
+  {
+    "file": "img/16.svg",
+    "fr": "avion",
+    "ar": "طَائِرَة"
+  },
+  {
+    "file": "img/16_2.svg",
+    "fr": "paon",
+    "ar": "طَاوُوس"
+  },
+  {
+    "file": "img/16_3.svg",
+    "fr": "tambour",
+    "ar": "طَبْل"
+  },
+  {
+    "file": "img/16_4.svg",
+    "fr": "la table",
+    "ar": "طَاوِلَة"
+  },
+  {
+    "file": "img/16_5.svg",
+    "fr": "les tomates",
+    "ar": "طَمَاطِم"
+  },
+  {
+    "file": "img/16_6.svg",
+    "fr": "l'oiseau",
+    "ar": "طَائِر"
+  },
+  {
+    "file": "img/16_7.svg",
+    "fr": "l'enfant",
+    "ar": "طِفْل"
+  },
+  {
+    "file": "img/16_8.svg",
+    "fr": "le médecin",
+    "ar": "طَبِيب"
+  },
+  {
+    "file": "img/16_9.svg",
+    "fr": "la route",
+    "ar": "طَرِيق"
+  },
+  {
+    "file": "img/16_10.svg",
+    "fr": "le timbre",
+    "ar": "طَابِع"
+  },
+  {
+    "file": "img/17.svg",
+    "fr": "enveloppe",
+    "ar": "ظَرْف"
+  },
+  {
+    "file": "img/17_2.svg",
+    "fr": "ombre",
+    "ar": "ظِلّ"
+  },
+  {
+    "file": "img/17_3.svg",
+    "fr": "ongle",
+    "ar": "ظُفْر"
+  },
+  {
+    "file": "img/17_4.svg",
+    "fr": "la gazelle",
+    "ar": "ظَبْي"
+  },
+  {
+    "file": "img/17_5.svg",
+    "fr": "le dos",
+    "ar": "ظَهْر"
+  },
+  {
+    "file": "img/17_6.svg",
+    "fr": "midi",
+    "ar": "ظُهْر"
+  },
+  {
+    "file": "img/17_7.svg",
+    "fr": "l'obscurité",
+    "ar": "ظَلَام"
+  },
+  {
+    "file": "img/17_8.svg",
+    "fr": "l'autruche",
+    "ar": "ظَلِيم"
+  },
+  {
+    "file": "img/17_9.svg",
+    "fr": "la mouffette",
+    "ar": "ظَرِبَان"
+  },
+  {
+    "file": "img/17_10.svg",
+    "fr": "la biche",
+    "ar": "ظَبْيَة"
+  },
+  {
+    "file": "img/18.svg",
+    "fr": "œil",
+    "ar": "عَيْن"
+  },
+  {
+    "file": "img/18_2.svg",
+    "fr": "raisin",
+    "ar": "عِنَب"
+  },
+  {
+    "file": "img/18_3.svg",
+    "fr": "moineau",
+    "ar": "عُصْفُور"
+  },
+  {
+    "file": "img/18_4.svg",
+    "fr": "le drapeau",
+    "ar": "عَلَم"
+  },
+  {
+    "file": "img/18_5.svg",
+    "fr": "le miel",
+    "ar": "عَسَل"
+  },
+  {
+    "file": "img/18_6.svg",
+    "fr": "le scorpion",
+    "ar": "عَقْرَب"
+  },
+  {
+    "file": "img/18_7.svg",
+    "fr": "l'araignée",
+    "ar": "عَنْكَبُوت"
+  },
+  {
+    "file": "img/18_8.svg",
+    "fr": "le bâton",
+    "ar": "عَصَا"
+  },
+  {
+    "file": "img/18_9.svg",
+    "fr": "la roue",
+    "ar": "عَجَلَة"
+  },
+  {
+    "file": "img/18_10.svg",
+    "fr": "le nid",
+    "ar": "عُشّ"
+  },
+  {
+    "file": "img/19.svg",
+    "fr": "gazelle",
+    "ar": "غَزَال"
+  },
+  {
+    "file": "img/19_2.svg",
+    "fr": "corbeau",
+    "ar": "غُرَاب"
+  },
+  {
+    "file": "img/19_3.svg",
+    "fr": "nuage",
+    "ar": "غَيْمَة"
+  },
+  {
+    "file": "img/19_4.svg",
+    "fr": "la forêt",
+    "ar": "غَابَة"
+  },
+  {
+    "file": "img/19_5.svg",
+    "fr": "le sous-marin",
+    "ar": "غَوَّاصَة"
+  },
+  {
+    "file": "img/19_6.svg",
+    "fr": "la machine à laver",
+    "ar": "غَسَّالَة"
+  },
+  {
+    "file": "img/19_7.svg",
+    "fr": "la branche",
+    "ar": "غُصْن"
+  },
+  {
+    "file": "img/19_8.svg",
+    "fr": "le couvercle",
+    "ar": "غِطَاء"
+  },
+  {
+    "file": "img/19_9.svg",
+    "fr": "la chambre",
+    "ar": "غُرْفَة"
+  },
+  {
+    "file": "img/19_10.svg",
+    "fr": "les moutons",
+    "ar": "غَنَم"
+  },
+  {
+    "file": "img/20.svg",
+    "fr": "éléphant",
+    "ar": "فِيل"
+  },
+  {
+    "file": "img/20_2.svg",
+    "fr": "papillon",
+    "ar": "فَرَاشَة"
+  },
+  {
+    "file": "img/20_3.svg",
+    "fr": "souris",
+    "ar": "فَأْر"
+  },
+  {
+    "file": "img/20_4.svg",
+    "fr": "la fraise",
+    "ar": "فَرَاوْلَة"
+  },
+  {
+    "file": "img/20_5.svg",
+    "fr": "la brosse à dents",
+    "ar": "فُرْشَاة"
+  },
+  {
+    "file": "img/20_6.svg",
+    "fr": "le champignon",
+    "ar": "فِطْر"
+  },
+  {
+    "file": "img/20_7.svg",
+    "fr": "la lanterne",
+    "ar": "فَانُوس"
+  },
+  {
+    "file": "img/20_8.svg",
+    "fr": "la robe",
+    "ar": "فُسْتَان"
+  },
+  {
+    "file": "img/20_9.svg",
+    "fr": "la tasse",
+    "ar": "فَنْجَان"
+  },
+  {
+    "file": "img/20_10.svg",
+    "fr": "le cheval",
+    "ar": "فَرَس"
+  },
+  {
+    "file": "img/21.svg",
+    "fr": "chat",
+    "ar": "قِطّ"
+  },
+  {
+    "file": "img/21_2.svg",
+    "fr": "singe",
+    "ar": "قِرْد"
+  },
+  {
+    "file": "img/21_3.svg",
+    "fr": "crayon",
+    "ar": "قَلَم"
+  },
+  {
+    "file": "img/21_4.svg",
+    "fr": "la lune",
+    "ar": "قَمَر"
+  },
+  {
+    "file": "img/21_5.svg",
+    "fr": "le cœur",
+    "ar": "قَلْب"
+  },
+  {
+    "file": "img/21_6.svg",
+    "fr": "le canot",
+    "ar": "قَارِب"
+  },
+  {
+    "file": "img/21_7.svg",
+    "fr": "le palais",
+    "ar": "قَصْر"
+  },
+  {
+    "file": "img/21_8.svg",
+    "fr": "le chapeau",
+    "ar": "قُبَّعَة"
+  },
+  {
+    "file": "img/21_9.svg",
+    "fr": "le train",
+    "ar": "قِطَار"
+  },
+  {
+    "file": "img/21_10.svg",
+    "fr": "le requin",
+    "ar": "قِرْش"
+  },
+  {
+    "file": "img/22.svg",
+    "fr": "chien",
+    "ar": "كَلْب"
+  },
+  {
+    "file": "img/22_2.svg",
+    "fr": "ballon",
+    "ar": "كُرَة"
+  },
+  {
+    "file": "img/22_3.svg",
+    "fr": "livre",
+    "ar": "كِتَاب"
+  },
+  {
+    "file": "img/22_4.svg",
+    "fr": "la chaise",
+    "ar": "كُرْسِيّ"
+  },
+  {
+    "file": "img/22_5.svg",
+    "fr": "le gâteau",
+    "ar": "كَعْكَة"
+  },
+  {
+    "file": "img/22_6.svg",
+    "fr": "la poire",
+    "ar": "كُمَّثْرَى"
+  },
+  {
+    "file": "img/22_7.svg",
+    "fr": "le verre",
+    "ar": "كُوب"
+  },
+  {
+    "file": "img/22_8.svg",
+    "fr": "le kangourou",
+    "ar": "كَنْغَر"
+  },
+  {
+    "file": "img/22_9.svg",
+    "fr": "les cerises",
+    "ar": "كَرَز"
+  },
+  {
+    "file": "img/22_10.svg",
+    "fr": "le trésor",
+    "ar": "كَنْز"
+  },
+  {
+    "file": "img/23.svg",
+    "fr": "citron",
+    "ar": "لَيْمُون"
+  },
+  {
+    "file": "img/23_2.svg",
+    "fr": "langue",
+    "ar": "لِسَان"
+  },
+  {
+    "file": "img/23_3.svg",
+    "fr": "amandes",
+    "ar": "لَوْز"
+  },
+  {
+    "file": "img/23_4.svg",
+    "fr": "le jouet",
+    "ar": "لُعْبَة"
+  },
+  {
+    "file": "img/23_5.svg",
+    "fr": "le tableau",
+    "ar": "لَوْحَة"
+  },
+  {
+    "file": "img/23_6.svg",
+    "fr": "la viande",
+    "ar": "لَحْم"
+  },
+  {
+    "file": "img/23_7.svg",
+    "fr": "la perle",
+    "ar": "لُؤْلُؤَة"
+  },
+  {
+    "file": "img/23_8.svg",
+    "fr": "la nuit",
+    "ar": "لَيْل"
+  },
+  {
+    "file": "img/23_9.svg",
+    "fr": "la cigogne",
+    "ar": "لَقْلَق"
+  },
+  {
+    "file": "img/23_10.svg",
+    "fr": "la flamme",
+    "ar": "لَهَب"
+  },
+  {
+    "file": "img/24.svg",
+    "fr": "banane",
+    "ar": "مَوْز"
+  },
+  {
+    "file": "img/24_2.svg",
+    "fr": "clé",
+    "ar": "مِفْتَاح"
+  },
+  {
+    "file": "img/24_3.svg",
+    "fr": "parapluie",
+    "ar": "مِظَلَّة"
+  },
+  {
+    "file": "img/24_4.svg",
+    "fr": "l'eau",
+    "ar": "مَاء"
+  },
+  {
+    "file": "img/24_5.svg",
+    "fr": "la cuillère",
+    "ar": "مِلْعَقَة"
+  },
+  {
+    "file": "img/24_6.svg",
+    "fr": "les ciseaux",
+    "ar": "مِقَصّ"
+  },
+  {
+    "file": "img/24_7.svg",
+    "fr": "la mosquée",
+    "ar": "مَسْجِد"
+  },
+  {
+    "file": "img/24_8.svg",
+    "fr": "la lampe",
+    "ar": "مِصْبَاح"
+  },
+  {
+    "file": "img/24_9.svg",
+    "fr": "la pluie",
+    "ar": "مَطَر"
+  },
+  {
+    "file": "img/24_10.svg",
+    "fr": "le miroir",
+    "ar": "مِرْآة"
+  },
+  {
+    "file": "img/25.svg",
+    "fr": "abeille",
+    "ar": "نَحْلَة"
+  },
+  {
+    "file": "img/25_2.svg",
+    "fr": "tigre",
+    "ar": "نَمِر"
+  },
+  {
+    "file": "img/25_3.svg",
+    "fr": "étoile",
+    "ar": "نَجْمَة"
+  },
+  {
+    "file": "img/25_4.svg",
+    "fr": "le feu",
+    "ar": "نَار"
+  },
+  {
+    "file": "img/25_5.svg",
+    "fr": "le palmier",
+    "ar": "نَخْلَة"
+  },
+  {
+    "file": "img/25_6.svg",
+    "fr": "le fleuve",
+    "ar": "نَهْر"
+  },
+  {
+    "file": "img/25_7.svg",
+    "fr": "les lunettes",
+    "ar": "نَظَّارَة"
+  },
+  {
+    "file": "img/25_8.svg",
+    "fr": "l'autruche",
+    "ar": "نَعَامَة"
+  },
+  {
+    "file": "img/25_9.svg",
+    "fr": "la fourmi",
+    "ar": "نَمْلَة"
+  },
+  {
+    "file": "img/25_10.svg",
+    "fr": "l'aigle",
+    "ar": "نَسْر"
+  },
+  {
+    "file": "img/26.svg",
+    "fr": "croissant de lune",
+    "ar": "هِلَال"
+  },
+  {
+    "file": "img/26_2.svg",
+    "fr": "cadeau",
+    "ar": "هَدِيَّة"
+  },
+  {
+    "file": "img/26_3.svg",
+    "fr": "téléphone",
+    "ar": "هَاتِف"
+  },
+  {
+    "file": "img/26_4.svg",
+    "fr": "la pyramide",
+    "ar": "هَرَم"
+  },
+  {
+    "file": "img/26_5.svg",
+    "fr": "la huppe",
+    "ar": "هُدْهُد"
+  },
+  {
+    "file": "img/26_6.svg",
+    "fr": "la chatte",
+    "ar": "هِرَّة"
+  },
+  {
+    "file": "img/26_7.svg",
+    "fr": "l'hélicoptère",
+    "ar": "هَلِيكُوبْتَر"
+  },
+  {
+    "file": "img/26_8.svg",
+    "fr": "le squelette",
+    "ar": "هَيْكَل"
+  },
+  {
+    "file": "img/26_9.svg",
+    "fr": "le vent",
+    "ar": "هَوَاء"
+  },
+  {
+    "file": "img/26_10.svg",
+    "fr": "le hamster",
+    "ar": "هَامِسْتَر"
+  },
+  {
+    "file": "img/27.svg",
+    "fr": "rose",
+    "ar": "وَرْدَة"
+  },
+  {
+    "file": "img/27_2.svg",
+    "fr": "garçon",
+    "ar": "وَلَد"
+  },
+  {
+    "file": "img/27_3.svg",
+    "fr": "coussin",
+    "ar": "وِسَادَة"
+  },
+  {
+    "file": "img/27_4.svg",
+    "fr": "la feuille",
+    "ar": "وَرَقَة"
+  },
+  {
+    "file": "img/27_5.svg",
+    "fr": "le visage",
+    "ar": "وَجْه"
+  },
+  {
+    "file": "img/27_6.svg",
+    "fr": "le canard blanc",
+    "ar": "وَزَّة"
+  },
+  {
+    "file": "img/27_7.svg",
+    "fr": "l'écharpe",
+    "ar": "وِشَاح"
+  },
+  {
+    "file": "img/27_8.svg",
+    "fr": "le bouquetin",
+    "ar": "وَعْل"
+  },
+  {
+    "file": "img/27_9.svg",
+    "fr": "l'oasis",
+    "ar": "وَاحَة"
+  },
+  {
+    "file": "img/27_10.svg",
+    "fr": "le bol",
+    "ar": "وِعَاء"
+  },
+  {
+    "file": "img/28.svg",
+    "fr": "main",
+    "ar": "يَد"
+  },
+  {
+    "file": "img/28_2.svg",
+    "fr": "colombe",
+    "ar": "يَمَامَة"
+  },
+  {
+    "file": "img/28_3.svg",
+    "fr": "citrouille",
+    "ar": "يَقْطِين"
+  },
+  {
+    "file": "img/28_4.svg",
+    "fr": "le yacht",
+    "ar": "يَخْت"
+  },
+  {
+    "file": "img/28_5.svg",
+    "fr": "le rubis",
+    "ar": "يَاقُوت"
+  },
+  {
+    "file": "img/28_6.svg",
+    "fr": "la chenille",
+    "ar": "يَرَقَة"
+  },
+  {
+    "file": "img/28_7.svg",
+    "fr": "la source",
+    "ar": "يَنْبُوع"
+  },
+  {
+    "file": "img/28_8.svg",
+    "fr": "le jasmin",
+    "ar": "يَاسَمِين"
+  },
+  {
+    "file": "img/28_9.svg",
+    "fr": "la libellule",
+    "ar": "يَعْسُوب"
+  },
+  {
+    "file": "img/28_10.svg",
+    "fr": "le jour",
+    "ar": "يَوْم"
+  }
+]

@@ -472,3 +472,11 @@ Test automatisé : `python3 tools/build.py` puis `CHROMIUM_PATH=/chemin/chromium
 - Aucun numéro affiché à côté du logo.
 - Cliquer plusieurs fois : logo latin → version courante → logo arabe → logo latin.
 - Vérifier les touches Entrée/Espace, la réduction des animations et les trois faces hors connexion.
+
+## v1.42 — Illustrations des mots
+
+- Vérifier les 280 associations mots/images, les termes ambigus et les 18 atlas.
+- Vérifier les images dynamiques, les textes alternatifs, les logos et les photos.
+- En cas d’échec de chargement, le SVG original doit rester visible.
+- Rejouer les jeux, les profils et le rechargement hors connexion.
+- Vérifier les 28 tuiles d’activités et les 10 gardiens, ainsi que leurs miniatures dans la carte et Mes étoiles.
