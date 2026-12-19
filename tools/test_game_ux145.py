@@ -44,6 +44,9 @@ with sync_playwright() as pw:
  start('bm');assert p.locator('#bsky .bl .asset-sprite').count()==6;assert p.locator('#bsky image[href*="play-sprites"]').count()==0
  start('xf');assert p.locator('#xf .family-card .family-portrait').count()>=3;assert p.locator('#xf .family-card svg').count()==0
  leave();p.locator('#nvh').click();assert p.locator('#hl').is_visible();assert p.locator('#hl .hc').count()==10;p.locator('#hl .story-home').click();assert p.locator('#home').evaluate('e=>getComputedStyle(e).display')!='none'
+ p.evaluate("ABT.hideAll();ABT.stGo({t:'s',c:0,i:0});ABT.helpClose();ABT.lesson.a=ABT.lesson.s.a.length;ABT.lesson.ok=ABT.lesson.tot=10;ABT.finish.st()")
+ assert p.locator('#win .result-art svg').count()==1
+ assert p.locator('#win .result-game').inner_text()!='Ton aventure'
  assert not errors,errors
  print('Actors, correct catch in bucket, clean balloons/family deck and dedicated stories tab; no JS errors',flush=True)
  b.close()

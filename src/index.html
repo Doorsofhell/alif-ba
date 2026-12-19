@@ -2574,8 +2574,8 @@ function lvNxBtn(box,c,show,o){const row=box.querySelector(".row"),ag=row&&row.q
     box.addEventListener("click",e=>{if(box._rp&&e.target.closest(".again")&&!e.target.closest(".lvnx")){const r=box._rp,q=lvGet(r.g);q.d=r.d;q.n=r.n;store.set(lvKey(r.g),q)}},true)}
   b.hidden=!show;box._rp=show?{g:LVg_end,d:c.d,n:c.n}:null;if(show)setTimeout(()=>b.focus(),50)}
 function resultStars(box,count){const el=box.querySelector('.stars');if(el)el.innerHTML=[1,2,3].map(i=>i<=count?STAR:STAR.replace('<svg','<svg style="opacity:.25"')).join('')}
-function decorateLevelEnd(g,box){
- const info=LVG[g],tile=info&&$(info.ic);if(!box)return;
+function decorateLevelEnd(g,box,info=LVG[g]){
+ const tile=info&&$(info.ic);if(!box)return;
  box.classList.add('level-result');let art=box.querySelector(':scope>.result-art');
  if(!art){art=document.createElement('div');art.className='result-art';box.prepend(art)}
  art.innerHTML=tile?.querySelector('.pic')?.innerHTML||'';art.setAttribute('aria-hidden','true');
@@ -3719,7 +3719,7 @@ function stItem(intro){
 }
 $("stq").onclick=()=>{if(SQ)fr(HELP.st.l[0],()=>stSnd())};
 if(location.hostname==="localhost")window.ABT={games:LVG,chime,play,getMAS:()=>MAS,bsStart,bsWin,uniSet,get states(){return{gm:G,bm:B,am:A,mm:M,cm:C,ym:Y,lm:LO,zt:Z,pc:K,fq:T,vm:VM,vf:VF,sl:SL,st:SQ,bs:BS}},get X(){return X},xStart,xS,nAr,NPL,TB,store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z,zm:zMask,ord:()=>order,VOY,get SL(){return SL},slStart};/* recette automatique seulement */
-if(location.hostname==='localhost'){window.ABT.finish={gm:gEnd,bm:bEnd,cm:cEnd,am:aEnd,fq:tEnd,zt:zEnd,vm:vEnd,mm:mEnd,lm:lEnd,ym:yEnd,pc:kEnd,vf:vfEnd,sl:slEnd,x:xEnd};window.ABT.calendar=AlifCalendar;window.ABT.avOpen=avOpen;window.ABT.legacyWorld=legacyWorld;window.ABT.worlds=AVW;window.ABT.stories=STORIES;window.ABT.readFill=readFill;window.ABT.starsSnapshot=starsSnapshot;window.ABT.avGo=avGo;window.ABT.wordForImage=wordForImage;window.ABT.wordsFor=wordsFor}
+if(location.hostname==='localhost'){window.ABT.finish={gm:gEnd,bm:bEnd,cm:cEnd,am:aEnd,fq:tEnd,zt:zEnd,vm:vEnd,mm:mEnd,lm:lEnd,ym:yEnd,pc:kEnd,vf:vfEnd,sl:slEnd,x:xEnd,st:stWin};Object.defineProperty(window.ABT,"lesson",{get:()=>ST});window.ABT.calendar=AlifCalendar;window.ABT.avOpen=avOpen;window.ABT.legacyWorld=legacyWorld;window.ABT.worlds=AVW;window.ABT.stories=STORIES;window.ABT.readFill=readFill;window.ABT.starsSnapshot=starsSnapshot;window.ABT.avGo=avGo;window.ABT.wordForImage=wordForImage;window.ABT.wordsFor=wordsFor}
 function stSnd(){if(!SQ||$("st").hidden)return;const k=SQ.a.k,x=SQ.q[SQ.i];
   if(k==="dec"||k==="frm"){play(x.audio.lettre,NOMS_AR[x.id-1]);$("stl")&&bump($("stl"))}
   else if(k==="fat"){const a=SQ.a;play(x.audio.lettre,NOMS_AR[x.id-1]);setTimeout(()=>{if(SQ&&SQ.q[SQ.i]===x&&!$("st").hidden){play(x.audio.syllabes[a.v||"a"],x.lettre+VM_(SQ.a));bump($("sts"))}},1300)}
@@ -3751,7 +3751,7 @@ function stWin(){
   $("wpg").hidden=!pg;if(pg)$("wpg").innerHTML=`<img src="${esc(pg.img)}" alt=""><span>Nouvelle page dans ton petit livre !</span>`;
   const nx=nextAct(),na=actStep(nx);ST.nx=nx;CHI=nx.c;
   $("wnx").innerHTML=`<span>Ensuite :</span><b class="ar" lang="ar" dir="rtl">${esc(na.ic)}</b><span>${esc(na.n)}</span>`;
-  decorateLevelEnd(({ec:"gm",ar:"am",ba:"bm",ma:"mm",co:"cm",vo:"vm",lo:"lm"})[ST.s?.a?.[ST.a]?.k]||"gm",$("win").querySelector(".wb"));$("win").hidden=false;window.AlifAudio?.react("victory");if(!calm())setTimeout(()=>confetti($("wt")),100);chime();if(CA())fr("Bravo "+nm+" ! "+msg);$("wgo").focus();
+  const lastGame=ST.s.a[Math.min(ST.a,ST.s.a.length-1)]?.k;decorateLevelEnd(lastGame,$("win").querySelector(".wb"),LVG[lastGame]||{t:ST.s.n,ic:lastGame==="lis"?"play3":lastGame==="fat"?"play5":"lets"});$("win").hidden=false;window.AlifAudio?.react("victory");if(!calm())setTimeout(()=>confetti($("wt")),100);chime();if(CA())fr("Bravo "+nm+" ! "+msg);$("wgo").focus();
 }
 $("wgo").onclick=()=>{const nx=ST&&ST.nx;if(!nx)return stQuit();stGo(nx)};
 $("wre").onclick=()=>{if(ST)stGo(ST.x)};
