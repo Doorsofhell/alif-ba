@@ -156,6 +156,7 @@ header .rb{width:56px;height:56px;opacity:.6;position:relative}header .rb svg{wi
 #voice p{padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--sun) 30%,var(--card));color:var(--ink)}
 #gm{background:linear-gradient(var(--bg),color-mix(in srgb,var(--sun) 18%,var(--bg)))}
 #gpr,#bpr,#cpr,#apr{display:flex;gap:6px;align-items:center}
+#gm.pilot-score #gpr{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center;gap:clamp(2px,1vw,8px);width:100%;min-width:0;max-width:340px;margin:0 auto}#gm.pilot-score #gpr svg{display:block!important;flex:0 1 28px;width:clamp(16px,5vw,28px)!important;height:auto!important;min-width:0;aspect-ratio:1}#gm.pilot-score #gst{display:none!important}#gm.pilot-score #gsts{display:flex;flex-wrap:nowrap;justify-content:center;gap:3px}#gm.pilot-score #gsts svg{width:clamp(16px,5vw,30px);height:auto;min-width:0;flex:0 1 30px}
 #gpr i,#bpr i,#cpr i,#apr i{width:14px;height:14px;border-radius:50%;background:var(--line)}
 #gpr i.ok,#bpr i.ok,#cpr i.ok,#apr i.ok{background:var(--leaf)}#gpr i.now,#bpr i.now,#cpr i.now,#apr i.now{background:var(--sun);transform:scale(1.3)}
 #gst,#bst,#cst,#ast{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px;min-width:64px;justify-content:flex-end}
@@ -1555,6 +1556,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.50",d:"19 décembre 2026",n:["Écoute et touche : étoiles alignées horizontalement, compteur redondant supprimé et étoiles vides distinctes des questions restantes."]},
  {v:"1.49",d:"19 décembre 2026",n:["Pilote reconnaissance des lettres : neuf questions maximum, une étoile par bonne réponse, passage après une erreur.","Résultat détaillé et temps actif du niveau ; meilleur score et temps associés conservés séparément de la progression historique."]},
  {v:"1.48",d:"19 décembre 2026",n:["Nouvelle flèche Retour verte et courbée, dans la charte graphique Alif Ba.","Maison supérieure masquée lorsque la barre dynamique du renard est accessible, même repliée."]},
  {v:"1.47",d:"19 décembre 2026",n:["Barre dynamique : Accueil et Retour distincts, actions adaptées à l’écran ; maison haute masquée lorsque la barre est visible.","Photo personnelle conservée dans le profil ; avatar garçon ou fille par défaut dans les jeux. Suppression du cadre CSS du portrait (détourage graphique restant à faire)."]},
@@ -1919,12 +1921,13 @@ function flyStar(el,tgt="gst"){
   setTimeout(()=>s.remove(),850);
 }
 function pool(){if(ST)return ST.L;const n2=store.get("jeu_niveau",1)>=2;return order.filter(l=>l.niveau===1||n2)}
-function gPilotStars(a,n){return Array.from({length:n},(_,i)=>a[i]===true?STAR:STAR.replace("<svg",`<svg style="opacity:${a[i]===false?.45:.18};fill:none"`)).join("")}
+function gPilotStars(a,n){return Array.from({length:n},(_,i)=>a[i]===true?STAR:STAR.replace('fill="url(#abg-ffd84a)"','fill="none"').replace('stroke="#fff"',`stroke="${a[i]===false?"#aaa5b5":"#615b70"}"`)).join("")}
 function gPilotClock(g){if(!g||!g.answers)return;const now=performance.now();if(g.tick!=null)g.elapsed+=now-g.tick;g.tick=null;if(!document.hidden&&!$("gm").hidden&&!g.busy)g.tick=now}
 document.addEventListener("visibilitychange",()=>{if(G?.answers){if(document.hidden){if(G.tick!=null)G.elapsed+=performance.now()-G.tick;G.tick=null}else gPilotClock(G)}});
 function gStart(){
   const cf=ST?null:lvCur("gm"),tr=cf&&lvTour(order,cf.n),p=pool();let t=rep(p,ROUNDS);
   G={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:tr&&tr.pool,i:0,stars:0,first:0,miss:false,busy:false};
+  $("gm").classList.toggle("pilot-score",!ST);
   if(!ST){G.t=G.t.slice(0,9);G.answers=[];G.elapsed=0;G.tick=null;}
   $("gm").hidden=false;$("gend").hidden=true;$("gbody").hidden=false;$("gbody2").style.display="none";gRound();
 }
@@ -1953,7 +1956,7 @@ $("gch").addEventListener("click",e=>{
   const l=G.t[G.i],o=byId[+b.dataset.id];play(o.audio&&o.audio.lettre,NOMS_AR[o.id-1]);
   if(G.answers){gPilotClock(G);if(G.tick!=null){G.elapsed+=performance.now()-G.tick;G.tick=null}G.answers.push(o.id===l.id);}
   if(o.id===l.id){
-    G.busy=true;G.stars++;if(!G.miss)G.first++;trk("L"+l.id,!G.miss);b.classList.add("yes");chime();confetti(b);flyStar(b);mark(l);showLetterExample("gm",l,b.querySelector("img"));
+    G.busy=true;G.stars++;if(!G.miss)G.first++;trk("L"+l.id,!G.miss);b.classList.add("yes");chime();confetti(b);flyStar(b,G.answers?$("gpr").children[G.i]:"gst");if(G.answers)$("gpr").innerHTML=gPilotStars(G.answers,G.t.length);mark(l);showLetterExample("gm",l,b.querySelector("img"));
     setTimeout(()=>{if(!G||$("gm").hidden)return;$("gst").innerHTML=STAR+G.stars;bump($("gst"))},800);
     answerNext(()=>{if($("gm").hidden)return;G.i++;G.i<G.t.length?gRound():gEnd()},1600);
   }else{G.miss=true;trkE("L"+l.id,o.id);if(G.answers){const session=G;G.busy=true;trk("L"+l.id,false);const correct=$("gch").querySelector(`[data-id="${l.id}"]`);showLetterExample("gm",l,correct?.querySelector("img"));$("gpr").innerHTML=gPilotStars(G.answers,G.t.length);answerNext(()=>{if(G!==session||$("gm").hidden)return;G.i++;G.i<G.t.length?gRound():gEnd()},1600)}else{b.classList.add("no");b.disabled=true}}
