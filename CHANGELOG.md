@@ -1,3 +1,10 @@
+# v1.54 — Rebond des boutons du menu (web)
+
+- Chasse aux points, Vrai ou faux et Voyelle magique en défi : panneau commun sur la largeur, lettre à droite et image floutée avec « ? » à gauche. Même mot/image/son conservé lors de la révélation après réussite ; choix stables.
+- Petit écrasement, saut et balancement sur le bouton entier qui vient d’être activé, dans le menu principal et la barre contextuelle du renard.
+- Action déclenchée après le rebond pour que le bouton reste visible ; protection contre les activations multiples et prise en charge du clavier.
+- Mode mouvements réduits : léger fondu sans déplacement. Les illustrations Retour restent inchangées en attente du choix de Youssef.
+
 # v1.53 — Labyrinthe, ballons et notation adaptée (web)
 
 - Labyrinthe complet avec murs, embranchements, impasses, retour sur ses pas et sortie ; lettres à collecter dans l’ordre et résultat selon le parcours.
