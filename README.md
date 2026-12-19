@@ -6,7 +6,7 @@ Application web très simple pour apprendre les lettres de l'arabe classique (fu
 https://doorsofhell.github.io/alif-ba/ (publiée automatiquement à chaque fusion sur `main`, voir `.github/workflows/pages.yml`).
 Pour l'installer : bouton « Installer » (Chrome, Edge) ou Partager > Sur l'écran d'accueil (Safari iPhone).
 
-## Version actuelle : v1.43 (web)
+## Version actuelle : v1.44 (web)
 - Premier démarrage guidé : profils multiples, prénom ou pseudo, âge, avatar ou photo recadrée.
 - Changement d’enfant protégé par le calcul parental ; reprise du dernier profil.
 - Installable (manifeste + service worker), marche hors connexion.
@@ -39,3 +39,9 @@ Puis servir le dossier : `python3 -m http.server -d dist` et ouvrir http://local
 
 ## Versionnage
 Chaque version livrée : numéro incrémenté dans `VERSIONS` (en tête du script de `src/index.html`), entrée dans `CHANGELOG.md`, liste de non-régression rejouée.
+
+## Histoires et calendrier
+
+Dix thèmes, 100 textes courts originaux en arabe classique, 300 niveaux. Rébus, lecture accompagnée et étoiles communes ; calendrier des jours et des douze mois grégoriens. Sources éditoriales et règles : [docs/refonte-1.44.md](docs/refonte-1.44.md).
+
+APK validé 1.43 : https://doorsofhell.github.io/alif-ba/downloads/android/Alif-Ba-1.43.apk . La refonte web 1.44 est postérieure à cet APK. Le projet Android prépare la version suivante 1.44, sans modifier le téléchargement 1.43.

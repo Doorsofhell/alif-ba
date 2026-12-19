@@ -28,9 +28,9 @@ with sync_playwright() as pw:
  before=p.evaluate('JSON.stringify(Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.startsWith("alifba.niv.")||k.startsWith("alifba.p.")).map(([k,v])=>{if(k.startsWith("alifba.p.")){const data=JSON.parse(v);delete data.t;data.r=data.r||{st:[],b:[],j:[],dj:[]};v=JSON.stringify(data)}return[k,v]})))')
  p.locator('#stc').click();assert p.locator('#stars-window').is_visible();assert p.locator('#stars-total').inner_text().startswith('5 / ')
  assert p.locator('.stars-world').count()==33
- assert p.locator('.stars-world').nth(3).locator('.stars-world-score').inner_text()=='3 / 75'
+ assert p.locator('.stars-world').nth(3).locator('.stars-world-score').inner_text()=='3 / 108'
  assert p.locator('.stars-world').nth(0).locator('.stars-world-score').inner_text()=='2 / 21'
- p.locator('.stars-world').nth(3).locator('.stars-more').click();assert p.locator('.stars-world').nth(3).locator('.stars-game:visible').count()==25
+ p.locator('.stars-world').nth(3).locator('.stars-more').click();assert p.locator('.stars-world').nth(3).locator('.stars-game:visible').count()==36
  p.locator('.stars-world').nth(3).locator('.stars-more').click();assert p.locator('.stars-world').nth(3).locator('.stars-game:visible').count()==2
  p.screenshot(path='/tmp/alif-stars-140.png')
  p.locator('#stars-close').click();assert p.locator('#stars-window').is_hidden();assert p.locator('#stc').evaluate('(e)=>e===document.activeElement')

@@ -95,6 +95,7 @@ public final class MainActivity extends ComponentActivity {
     @Override protected void onResume(){super.onResume();stopped=false;if(web!=null){web.onResume();web.evaluateJavascript("window.AlifAudio&&AlifAudio.resume()",null);}}
     @Override protected void onDestroy(){if(tts!=null){tts.stop();tts.shutdown();}if(web!=null){web.removeJavascriptInterface("AlifAndroid");web.destroy();web=null;}super.onDestroy();}
     public final class SpeechBridge {
+        @JavascriptInterface public void exitApp(){runOnUiThread(()->MainActivity.this.finish());}
         @JavascriptInterface public void speak(String id,String text,String language,float rate,float volume){
             if(id==null||id.length()>80||text==null||text.length()>8000)return;
             runOnUiThread(()->{

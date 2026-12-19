@@ -31,3 +31,10 @@ Composition et synthèse instrumentale originales réalisées pour Alif Ba, dix 
 ## Nature à l’accueil (1.43)
 
 Dix créations sonores synthétiques originales, non musicales, sous CC0 1.0. Générateur : `tools/compose_nature.py`. Détail : `audio/nature/CREDITS.md`.
+
+## Histoires, dessins jouables et effets 1.44
+
+100 textes pédagogiques originaux Alif Ba en arabe classique (CC0 1.0), distincts
+des comptines traditionnelles. Catalogue : `data/stories/catalogue.txt` dans le
+dépôt. Créations originales des effets pop/vapeur : `tools/compose_game_effects.py`,
+CC0 1.0. Sprites jouables générés selon la charte illustrée validée du projet.

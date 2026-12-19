@@ -44,7 +44,8 @@ def run():
                 page.evaluate('''g=>{document.querySelector('#vcl').click();ABT.xClose();ABT.hideAll();document.querySelectorAll('.ov').forEach(e=>e.hidden=true);
                   ABT.lvOpen(g);document.querySelector('#lvp').click();ABT.helpClose()}''',game)
                 page.wait_for_timeout(70)
-                assert page.locator('#'+game).is_visible(), (game,width)
+                screen=page.evaluate('g=>ABT.games[g].screen||g',game)
+                assert page.locator('#'+screen).is_visible(), (game,width)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'), (game,width,'overflow')
             checks.append(f'{len(games)} games open at {width}x{height}, no horizontal overflow');print(checks[-1],flush=True)
         page.set_viewport_size({'width':390,'height':844})

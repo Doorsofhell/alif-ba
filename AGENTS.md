@@ -12,3 +12,7 @@
   hors connexion. Vérifier les écrans portrait et paysage concernés.
 - Versionner les modifications, mettre à jour le journal et exécuter les
   contrôles adaptés avant publication.
+
+- Le titre du jeu reste identifiable. Dans les dispositions avec un exemple central, utiliser la variante agrandie du composant commun, sans répéter le mot dans le titre.
+- Le personnage jouable reprend le portrait de l’enfant. Conserver les guides, adversaires et personnages de fiction quand ils ont un rôle distinct.
+- Limiter les points de pagination à cinq ; au-delà, utiliser le compteur de page commun.

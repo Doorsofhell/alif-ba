@@ -1,0 +1,5442 @@
+{
+  "version": 1,
+  "language": "ar",
+  "license": "CC0-1.0",
+  "themes": [
+    {
+      "id": "hs0",
+      "fr": "La maison et la famille",
+      "ar": "الْبَيْتُ وَالْعَائِلَةُ",
+      "image": "img/02_2.svg",
+      "items": [
+        {
+          "id": "hs0-1",
+          "fr": "La clé retrouvée",
+          "ar": "الْمِفْتَاحُ",
+          "kind": "histoire",
+          "help": "Sami cherche sa clé. Sa sœur l’aide à la retrouver.",
+          "rows": [
+            [
+              {
+                "text": "أَضَاعَ سَامِي "
+              },
+              {
+                "text": "مِفْتَاحَ",
+                "image": "img/24_2.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "الْبَيْتِ",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "بَحَثَتْ أُخْتُهُ قُرْبَ "
+              },
+              {
+                "text": "الْبَابِ",
+                "image": "img/02_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَجَدَتِ "
+              },
+              {
+                "text": "الْمِفْتَاحَ",
+                "image": "img/24_2.svg"
+              },
+              {
+                "text": "، فَشَكَرَهَا سَامِي."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs0-2",
+          "fr": "Le livre de grand-mère",
+          "ar": "كِتَابُ جَدَّتِي",
+          "kind": "histoire",
+          "help": "Le soir, grand-mère partage une histoire avec Lina.",
+          "rows": [
+            [
+              {
+                "text": "فَتَحَتْ جَدَّتِي "
+              },
+              {
+                "text": "كِتَابًا",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "جَلَسَتْ لِينَا عَلَى "
+              },
+              {
+                "text": "كُرْسِيٍّ",
+                "image": "img/22_4.svg"
+              },
+              {
+                "text": " قُرْبَهَا."
+              }
+            ],
+            [
+              {
+                "text": "قَرَأَتَا قِصَّةً عَنْ "
+              },
+              {
+                "text": "جَمَلٍ",
+                "image": "img/05.svg"
+              },
+              {
+                "text": " صَغِيرٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs0-3",
+          "fr": "Le coussin partagé",
+          "ar": "وِسَادَةٌ لِاثْنَيْنِ",
+          "kind": "histoire",
+          "help": "Deux enfants trouvent une place pour lire ensemble.",
+          "rows": [
+            [
+              {
+                "text": "أَخَذَ سَامِي "
+              },
+              {
+                "text": "وِسَادَةً",
+                "image": "img/27_3.svg"
+              },
+              {
+                "text": " كَبِيرَةً."
+              }
+            ],
+            [
+              {
+                "text": "جَلَسَتْ أُخْتُهُ مَعَهُ عَلَى "
+              },
+              {
+                "text": "الْأَرِيكَةِ",
+                "image": "img/01_10.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعَا "
+              },
+              {
+                "text": "الْكِتَابَ",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": " بَيْنَهُمَا وَقَرَآ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs0-4",
+          "fr": "Une fleur pour maman",
+          "ar": "زَهْرَةٌ لِأُمِّي",
+          "kind": "histoire",
+          "help": "Une fleur offerte fait plaisir à maman.",
+          "rows": [
+            [
+              {
+                "text": "رَسَمَتْ لَيْلَى "
+              },
+              {
+                "text": "زَهْرَةً",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "وَرَقَةٍ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعَتِ الرَّسْمَ قُرْبَ "
+              },
+              {
+                "text": "الْبَابِ",
+                "image": "img/02_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "رَأَتْهُ أُمُّهَا وَضَمَّتْهَا إِلَى "
+              },
+              {
+                "text": "قَلْبِهَا",
+                "image": "img/21_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs0-5",
+          "fr": "La lampe réparée",
+          "ar": "مِصْبَاحُ الْبَيْتِ",
+          "kind": "histoire",
+          "help": "La famille retrouve la lumière dans la chambre.",
+          "rows": [
+            [
+              {
+                "text": "انْطَفَأَ "
+              },
+              {
+                "text": "الْمِصْبَاحُ",
+                "image": "img/24_8.svg"
+              },
+              {
+                "text": " فِي "
+              },
+              {
+                "text": "الْغُرْفَةِ",
+                "image": "img/19_9.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَصْلَحَهُ أَبِي وَفَتَحَ "
+              },
+              {
+                "text": "النَّافِذَةَ",
+                "image": "img/13_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "عَادَ النُّورُ، فَقَرَأْتُ "
+              },
+              {
+                "text": "كِتَابِي",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs0-6",
+          "fr": "Ma petite maison",
+          "ar": "بَيْتِي الصَّغِيرُ",
+          "kind": "comptine",
+          "help": "Une comptine sur la chaleur du foyer.",
+          "rows": [
+            [
+              {
+                "text": "بَيْتِي "
+              },
+              {
+                "text": "بَيْتٌ",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": " صَغِيرٌ، فِيهِ حُبٌّ كَبِيرٌ."
+              }
+            ],
+            [
+              {
+                "text": "عِنْدَ "
+              },
+              {
+                "text": "الْبَابِ",
+                "image": "img/02_3.svg"
+              },
+              {
+                "text": " سَلَامٌ، وَفِي "
+              },
+              {
+                "text": "الْقَلْبِ",
+                "image": "img/21_5.svg"
+              },
+              {
+                "text": " سُرُورٌ."
+              }
+            ],
+            [
+              {
+                "text": "فَوْقَ "
+              },
+              {
+                "text": "وِسَادَتِي",
+                "image": "img/27_3.svg"
+              },
+              {
+                "text": " أَحْلَامٌ، وَغَدًا يَوْمٌ جَمِيلٌ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs0-7",
+          "fr": "Ouvre la fenêtre",
+          "ar": "افْتَحِي يَا نَافِذَةُ",
+          "kind": "comptine",
+          "help": "On accueille le matin avec douceur.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "نَافِذَةُ",
+                "image": "img/13_4.svg"
+              },
+              {
+                "text": " افْتَحِي، يَا "
+              },
+              {
+                "text": "شَمْسُ",
+                "image": "img/13.svg"
+              },
+              {
+                "text": " أَشْرِقِي."
+              }
+            ],
+            [
+              {
+                "text": "فَوْقَ "
+              },
+              {
+                "text": "سَرِيرِي",
+                "image": "img/12_5.svg"
+              },
+              {
+                "text": " نُورٌ، وَفِي بَيْتِي سُرُورٌ."
+              }
+            ],
+            [
+              {
+                "text": "أُرَتِّبُ "
+              },
+              {
+                "text": "وِسَادَتِي",
+                "image": "img/27_3.svg"
+              },
+              {
+                "text": "، وَأَبْدَأُ يَوْمِي بِفَرَحٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs0-8",
+          "fr": "Mes petites mains",
+          "ar": "يَدَايَ الصَّغِيرَتَانِ",
+          "kind": "comptine",
+          "help": "Les mains aident à ranger et à prendre soin de la maison.",
+          "rows": [
+            [
+              {
+                "text": "بِهَذِهِ "
+              },
+              {
+                "text": "الْيَدِ",
+                "image": "img/28.svg"
+              },
+              {
+                "text": " أَرْسُمُ، وَبِتِلْكَ أُرَتِّبُ."
+              }
+            ],
+            [
+              {
+                "text": "أَضَعُ "
+              },
+              {
+                "text": "الْكِتَابَ",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "الرَّفِّ",
+                "image": "img/10_10.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَأَسْقِي "
+              },
+              {
+                "text": "الزَّهْرَةَ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "، فَأَفْرَحُ وَأَلْعَبُ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs0-9",
+          "fr": "Un cœur joyeux",
+          "ar": "قَلْبٌ سَعِيدٌ",
+          "kind": "comptine",
+          "help": "La famille partage les petits plaisirs.",
+          "rows": [
+            [
+              {
+                "text": "فِي "
+              },
+              {
+                "text": "قَلْبِي",
+                "image": "img/21_5.svg"
+              },
+              {
+                "text": " حُبٌّ، فِي "
+              },
+              {
+                "text": "بَيْتِي",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": " نُورٌ."
+              }
+            ],
+            [
+              {
+                "text": "حَوْلَ "
+              },
+              {
+                "text": "الطَّاوِلَةِ",
+                "image": "img/16_4.svg"
+              },
+              {
+                "text": " نَجْلِسُ، وَنَحْكِي بِسُرُورٍ."
+              }
+            ],
+            [
+              {
+                "text": "نَقْتَسِمُ "
+              },
+              {
+                "text": "الْكَعْكَةَ",
+                "image": "img/22_5.svg"
+              },
+              {
+                "text": "، وَنَضْحَكُ بِحُبٍّ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs0-10",
+          "fr": "Bonne nuit",
+          "ar": "لَيْلَةٌ هَادِئَةٌ",
+          "kind": "comptine",
+          "help": "Une berceuse simple pour préparer le sommeil.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "قَمَرُ",
+                "image": "img/21_4.svg"
+              },
+              {
+                "text": " فَوْقَ الدَّارِ، أَنْتَ رَفِيقُ السَّهَرِ."
+              }
+            ],
+            [
+              {
+                "text": "أَضَعُ رَأْسِي عَلَى "
+              },
+              {
+                "text": "الْوِسَادَةِ",
+                "image": "img/27_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَأَحْلُمُ بِـ"
+              },
+              {
+                "text": "حَدِيقَةٍ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "زَهْرَةٍ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": " وَفَرَحٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    },
+    {
+      "id": "hs1",
+      "fr": "Les animaux du jardin",
+      "ar": "حَيَوَانَاتُ الْحَدِيقَةِ",
+      "image": "img/21.svg",
+      "items": [
+        {
+          "id": "hs1-1",
+          "fr": "Le chat et l’eau",
+          "ar": "الْقِطَّةُ وَالْمَاءُ",
+          "kind": "histoire",
+          "help": "Lina aide un chat qui a soif.",
+          "rows": [
+            [
+              {
+                "text": "جَلَسَتْ "
+              },
+              {
+                "text": "قِطَّةٌ",
+                "image": "img/21.svg"
+              },
+              {
+                "text": " عَطْشَى قُرْبَ "
+              },
+              {
+                "text": "شَجَرَةٍ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعَتْ لِينَا لَهَا "
+              },
+              {
+                "text": "وِعَاءً",
+                "image": "img/27_10.svg"
+              },
+              {
+                "text": " فِيهِ "
+              },
+              {
+                "text": "مَاءٌ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "شَرِبَتِ "
+              },
+              {
+                "text": "الْقِطَّةُ",
+                "image": "img/21.svg"
+              },
+              {
+                "text": " وَنَامَتْ فِي الظِّلِّ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs1-2",
+          "fr": "Le nid tombé",
+          "ar": "الْعُشُّ",
+          "kind": "histoire",
+          "help": "Les enfants observent un nid en restant à distance.",
+          "rows": [
+            [
+              {
+                "text": "رَأَى سَامِي "
+              },
+              {
+                "text": "عُشًّا",
+                "image": "img/18_10.svg"
+              },
+              {
+                "text": " تَحْتَ "
+              },
+              {
+                "text": "الشَّجَرَةِ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَقَفَ بَعِيدًا وَنَادَى أَبَاهُ."
+              }
+            ],
+            [
+              {
+                "text": "جَاءَ "
+              },
+              {
+                "text": "الطَّائِرُ",
+                "image": "img/16_6.svg"
+              },
+              {
+                "text": "، فَتَرَكَا لَهُ الْمَكَانَ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs1-3",
+          "fr": "La tortue patiente",
+          "ar": "السُّلَحْفَاةُ الصَّبُورَةُ",
+          "kind": "histoire",
+          "help": "La tortue avance doucement jusqu’à son but.",
+          "rows": [
+            [
+              {
+                "text": "أَرَادَتِ "
+              },
+              {
+                "text": "السُّلَحْفَاةُ",
+                "image": "img/12_3.svg"
+              },
+              {
+                "text": " بُلُوغَ "
+              },
+              {
+                "text": "الشَّجَرَةِ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "مَشَتْ بِبُطْءٍ وَمَرَّ "
+              },
+              {
+                "text": "أَرْنَبٌ",
+                "image": "img/01.svg"
+              },
+              {
+                "text": " بِجَانِبِهَا."
+              }
+            ],
+            [
+              {
+                "text": "وَصَلَتِ "
+              },
+              {
+                "text": "السُّلَحْفَاةُ",
+                "image": "img/12_3.svg"
+              },
+              {
+                "text": " وَاسْتَرَاحَتْ فِي الظِّلِّ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs1-4",
+          "fr": "L’abeille et la fleur",
+          "ar": "النَّحْلَةُ وَالزَّهْرَةُ",
+          "kind": "histoire",
+          "help": "Une abeille visite une fleur. On la laisse travailler.",
+          "rows": [
+            [
+              {
+                "text": "وَقَفَتْ "
+              },
+              {
+                "text": "نَحْلَةٌ",
+                "image": "img/25.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "زَهْرَةٍ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَرَادَ الطِّفْلُ أَنْ يَلْمَسَهَا، فَتَوَقَّفَ."
+              }
+            ],
+            [
+              {
+                "text": "تَرَكَ "
+              },
+              {
+                "text": "النَّحْلَةَ",
+                "image": "img/25.svg"
+              },
+              {
+                "text": " تَطِيرُ نَحْوَ "
+              },
+              {
+                "text": "الْحَدِيقَةِ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs1-5",
+          "fr": "La petite colombe",
+          "ar": "الْحَمَامَةُ",
+          "kind": "histoire",
+          "help": "Un bruit cesse pour laisser la colombe se poser.",
+          "rows": [
+            [
+              {
+                "text": "طَارَتْ "
+              },
+              {
+                "text": "حَمَامَةٌ",
+                "image": "img/28_2.svg"
+              },
+              {
+                "text": " فَوْقَ "
+              },
+              {
+                "text": "الْبَيْتِ",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَوْقَفَ سَامِي ضَرْبَ "
+              },
+              {
+                "text": "الطَّبْلِ",
+                "image": "img/16_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "هَدَأَ الْمَكَانُ، فَوَقَفَتِ "
+              },
+              {
+                "text": "الْحَمَامَةُ",
+                "image": "img/28_2.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "غُصْنٍ",
+                "image": "img/19_7.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs1-6",
+          "fr": "Petit lapin",
+          "ar": "يَا أَرْنَبُ",
+          "kind": "comptine",
+          "help": "Un petit refrain pour regarder le lapin sauter.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "أَرْنَبُ",
+                "image": "img/01.svg"
+              },
+              {
+                "text": " يَا صَغِيرُ، قَفْزُكَ لَطِيفٌ وَجَمِيلٌ."
+              }
+            ],
+            [
+              {
+                "text": "قُرْبَ "
+              },
+              {
+                "text": "الشَّجَرَةِ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": " تَقْفِزُ، وَفِي "
+              },
+              {
+                "text": "الْحَدِيقَةِ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": " تَلْعَبُ."
+              }
+            ],
+            [
+              {
+                "text": "تَأْكُلُ "
+              },
+              {
+                "text": "جَزَرَةً",
+                "image": "img/05_2.svg"
+              },
+              {
+                "text": "، ثُمَّ تَرْتَاحُ قَلِيلًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs1-7",
+          "fr": "Les ailes du papillon",
+          "ar": "جَنَاحَا الْفَرَاشَةِ",
+          "kind": "comptine",
+          "help": "On regarde le papillon sans le toucher.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "فَرَاشَةُ",
+                "image": "img/20_2.svg"
+              },
+              {
+                "text": " طِيرِي، فَوْقَ "
+              },
+              {
+                "text": "الزَّهْرَةِ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": " دُورِي."
+              }
+            ],
+            [
+              {
+                "text": "جَنَاحَاكِ لَوْنَانِ، جَمِيلَانِ خَفِيفَانِ."
+              }
+            ],
+            [
+              {
+                "text": "نَنْظُرُ فِي "
+              },
+              {
+                "text": "الْحَدِيقَةِ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": "، وَلَا نَلْمَسُ الْجَنَاحَيْنِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs1-8",
+          "fr": "Le chant du coq",
+          "ar": "صَوْتُ الدِّيكِ",
+          "kind": "comptine",
+          "help": "Le coq annonce le matin à la ferme.",
+          "rows": [
+            [
+              {
+                "text": "صَاحَ "
+              },
+              {
+                "text": "الدِّيكُ",
+                "image": "img/08_10.svg"
+              },
+              {
+                "text": " فِي الصَّبَاحِ."
+              }
+            ],
+            [
+              {
+                "text": "خَرَجَتِ "
+              },
+              {
+                "text": "الدَّجَاجَةُ",
+                "image": "img/08_2.svg"
+              },
+              {
+                "text": " نَحْوَ "
+              },
+              {
+                "text": "الشَّمْسِ",
+                "image": "img/13.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَمَشَى "
+              },
+              {
+                "text": "الْخَرُوفُ",
+                "image": "img/07.svg"
+              },
+              {
+                "text": " فِي سَلَامٍ، فَمَا أَجْمَلَ الصَّبَاحَ!"
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs1-9",
+          "fr": "La fourmi travaille",
+          "ar": "النَّمْلَةُ",
+          "kind": "comptine",
+          "help": "Une fourmi porte sa graine sans qu’on la dérange.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "نَمْلَةُ",
+                "image": "img/25_9.svg"
+              },
+              {
+                "text": " صَغِيرَةُ، تَحْمِلِينَ حَبَّةً كَبِيرَةً."
+              }
+            ],
+            [
+              {
+                "text": "مَرَرْتِ تَحْتَ "
+              },
+              {
+                "text": "الْوَرَقَةِ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": "، وَجَانِبَ "
+              },
+              {
+                "text": "الزَّهْرَةِ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَتْرُكُ لَكِ الطَّرِيقَ، يَا صَدِيقَةَ "
+              },
+              {
+                "text": "الْحَدِيقَةِ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs1-10",
+          "fr": "Le canard nage",
+          "ar": "الْبَطَّةُ",
+          "kind": "comptine",
+          "help": "Le canard avance sur l’eau.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "بَطَّةُ",
+                "image": "img/02.svg"
+              },
+              {
+                "text": " اسْبَحِي، فَوْقَ "
+              },
+              {
+                "text": "الْمَاءِ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": " افْرَحِي."
+              }
+            ],
+            [
+              {
+                "text": "قُرْبَ "
+              },
+              {
+                "text": "الزَّوْرَقِ",
+                "image": "img/11_7.svg"
+              },
+              {
+                "text": " تَمُرِّينَ، وَبِرِفْقٍ تَعُودِينَ."
+              }
+            ],
+            [
+              {
+                "text": "فِي "
+              },
+              {
+                "text": "الشَّمْسِ",
+                "image": "img/13.svg"
+              },
+              {
+                "text": " يَلْمَعُ الْمَاءُ، وَنُحِبُّ هَذَا الصَّفَاءَ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    },
+    {
+      "id": "hs2",
+      "fr": "La médina et le souk",
+      "ar": "الْمَدِينَةُ وَالسُّوقُ",
+      "image": "img/12_8.svg",
+      "items": [
+        {
+          "id": "hs2-1",
+          "fr": "Le panier du souk",
+          "ar": "سَلَّةُ السُّوقِ",
+          "kind": "histoire",
+          "help": "Au marché, on achète juste ce qu’il faut.",
+          "rows": [
+            [
+              {
+                "text": "حَمَلَتْ أُمِّي "
+              },
+              {
+                "text": "سَلَّةً",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": " إِلَى السُّوقِ."
+              }
+            ],
+            [
+              {
+                "text": "اشْتَرَيْنَا "
+              },
+              {
+                "text": "تُفَّاحًا",
+                "image": "img/03.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "شَجَرَةً",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": " صَغِيرَةً."
+              }
+            ],
+            [
+              {
+                "text": "عُدْنَا إِلَى "
+              },
+              {
+                "text": "الْبَيْتِ",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": " وَغَرَسْنَا الشَّجَرَةَ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs2-2",
+          "fr": "La porte bleue",
+          "ar": "الْبَابُ الْأَزْرَقُ",
+          "kind": "histoire",
+          "help": "Une promenade tranquille dans une ville marocaine.",
+          "rows": [
+            [
+              {
+                "text": "مَشَتْ لِينَا مَعَ أَبِيهَا فِي شَفْشَاوَنَ."
+              }
+            ],
+            [
+              {
+                "text": "رَأَتْ "
+              },
+              {
+                "text": "بَابًا",
+                "image": "img/02_3.svg"
+              },
+              {
+                "text": " أَزْرَقَ وَ"
+              },
+              {
+                "text": "نَافِذَةً",
+                "image": "img/13_4.svg"
+              },
+              {
+                "text": " صَغِيرَةً."
+              }
+            ],
+            [
+              {
+                "text": "رَسَمَتْهُمَا بِـ"
+              },
+              {
+                "text": "قَلَمٍ",
+                "image": "img/21_3.svg"
+              },
+              {
+                "text": " فِي "
+              },
+              {
+                "text": "دَفْتَرِهَا",
+                "image": "img/08_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs2-3",
+          "fr": "La pièce retrouvée",
+          "ar": "الْأَمَانَةُ",
+          "kind": "histoire",
+          "help": "On rend au marchand ce qu’il a perdu.",
+          "rows": [
+            [
+              {
+                "text": "رَأَى سَامِي قِطْعَةً نَقْدِيَّةً قُرْبَ "
+              },
+              {
+                "text": "السَّلَّةِ",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَعَادَهَا إِلَى بَائِعِ "
+              },
+              {
+                "text": "التُّفَّاحِ",
+                "image": "img/03.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "شَكَرَهُ الْبَائِعُ وَأَعْطَاهُ "
+              },
+              {
+                "text": "زَهْرَةً",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs2-4",
+          "fr": "Le potier",
+          "ar": "صَانِعُ الْفَخَّارِ",
+          "kind": "histoire",
+          "help": "Un artisan montre son travail à un enfant.",
+          "rows": [
+            [
+              {
+                "text": "صَنَعَ الْحَرَفِيُّ "
+              },
+              {
+                "text": "وِعَاءً",
+                "image": "img/27_10.svg"
+              },
+              {
+                "text": " مِنَ الطِّينِ."
+              }
+            ],
+            [
+              {
+                "text": "رَسَمَ عَلَيْهِ "
+              },
+              {
+                "text": "زَهْرَةً",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "وَرَقَةً",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعَ فِيهِ سَامِي "
+              },
+              {
+                "text": "مَاءً",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": " لِلطُّيُورِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs2-5",
+          "fr": "Le pain chaud",
+          "ar": "خُبْزُ الْفُرْنِ",
+          "kind": "histoire",
+          "help": "On attend que le pain chaud refroidisse.",
+          "rows": [
+            [
+              {
+                "text": "خَرَجَ "
+              },
+              {
+                "text": "الْخُبْزُ",
+                "image": "img/07_2.svg"
+              },
+              {
+                "text": " مِنْ فُرْنِ الْحَيِّ."
+              }
+            ],
+            [
+              {
+                "text": "حَمَلَهُ أَبِي فِي "
+              },
+              {
+                "text": "سَلَّةٍ",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "انْتَظَرْنَا قَلِيلًا، ثُمَّ أَكَلْنَاهُ مَعَ "
+              },
+              {
+                "text": "الزُّبْدَةِ",
+                "image": "img/11_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs2-6",
+          "fr": "Au marché",
+          "ar": "فِي السُّوقِ",
+          "kind": "comptine",
+          "help": "On nomme les fruits du marché.",
+          "rows": [
+            [
+              {
+                "text": "فِي السُّوقِ "
+              },
+              {
+                "text": "تُفَّاحٌ",
+                "image": "img/03.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "رُمَّانٌ",
+                "image": "img/10.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "فِي "
+              },
+              {
+                "text": "السَّلَّةِ",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "لَيْمُونٌ",
+                "image": "img/23.svg"
+              },
+              {
+                "text": " ذُو لَوْنٍ جَمِيلٍ."
+              }
+            ],
+            [
+              {
+                "text": "نَقُولُ شُكْرًا لِلْبَائِعِ، وَنَعُودُ فَرِحِينَ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs2-7",
+          "fr": "La fontaine",
+          "ar": "عَيْنُ الْمَاءِ",
+          "kind": "comptine",
+          "help": "Une petite fontaine rafraîchit la place.",
+          "rows": [
+            [
+              {
+                "text": "مِنْ "
+              },
+              {
+                "text": "الْعَيْنِ",
+                "image": "img/28_7.svg"
+              },
+              {
+                "text": " يَجْرِي "
+              },
+              {
+                "text": "الْمَاءُ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "قُرْبَ "
+              },
+              {
+                "text": "الْبَابِ",
+                "image": "img/02_3.svg"
+              },
+              {
+                "text": " نَسْمَعُهُ فِي هُدُوءٍ."
+              }
+            ],
+            [
+              {
+                "text": "نَمْلَأُ "
+              },
+              {
+                "text": "الْكَأْسَ",
+                "image": "img/22_7.svg"
+              },
+              {
+                "text": " قَلِيلًا، وَنَحْفَظُ الْمَاءَ جَمِيلًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs2-8",
+          "fr": "Le panier se remplit",
+          "ar": "سَلَّتِي",
+          "kind": "comptine",
+          "help": "Une comptine pour compter les achats.",
+          "rows": [
+            [
+              {
+                "text": "وَاحِدَةٌ "
+              },
+              {
+                "text": "تُفَّاحَةٌ",
+                "image": "img/03.svg"
+              },
+              {
+                "text": "، وَاحِدَةٌ "
+              },
+              {
+                "text": "كُمَّثْرَى",
+                "image": "img/22_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "فِي "
+              },
+              {
+                "text": "سَلَّتِي",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "بُرْتُقَالَةٌ",
+                "image": "img/02_6.svg"
+              },
+              {
+                "text": " أُخْرَى."
+              }
+            ],
+            [
+              {
+                "text": "نَعُدُّ بِرِفْقٍ وَنَمْشِي مَعًا، ثُمَّ نَعُودُ إِلَى بَيْتِنَا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs2-9",
+          "fr": "Les portes de la médina",
+          "ar": "أَبْوَابُ الْمَدِينَةِ",
+          "kind": "comptine",
+          "help": "On observe les formes pendant une promenade.",
+          "rows": [
+            [
+              {
+                "text": "بَابٌ",
+                "image": "img/02_3.svg"
+              },
+              {
+                "text": " كَبِيرٌ، وَ"
+              },
+              {
+                "text": "نَافِذَةٌ",
+                "image": "img/13_4.svg"
+              },
+              {
+                "text": " صَغِيرَةٌ."
+              }
+            ],
+            [
+              {
+                "text": "دَائِرَةٌ",
+                "image": "img/08_6.svg"
+              },
+              {
+                "text": " فَوْقَ الْبَابِ، وَخُطُوطٌ كَثِيرَةٌ."
+              }
+            ],
+            [
+              {
+                "text": "أَرْسُمُ بِـ"
+              },
+              {
+                "text": "قَلَمِي",
+                "image": "img/21_3.svg"
+              },
+              {
+                "text": "، وَأَحْفَظُهَا فِي دَفْتَرِي."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs2-10",
+          "fr": "Bonjour au voisin",
+          "ar": "سَلَامٌ فِي الْحَيِّ",
+          "kind": "comptine",
+          "help": "On salue les voisins avec respect.",
+          "rows": [
+            [
+              {
+                "text": "عِنْدَ "
+              },
+              {
+                "text": "الْبَابِ",
+                "image": "img/02_3.svg"
+              },
+              {
+                "text": " أَقُولُ سَلَامًا."
+              }
+            ],
+            [
+              {
+                "text": "أُهْدِي لِجَارِي "
+              },
+              {
+                "text": "وَرْدَةً",
+                "image": "img/27.svg"
+              },
+              {
+                "text": "، وَأَحْمِلُ "
+              },
+              {
+                "text": "السَّلَّةَ",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَمْشِي فِي الْحَيِّ بِرِفْقٍ، وَنَجْعَلُ يَوْمَنَا لَطِيفًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    },
+    {
+      "id": "hs3",
+      "fr": "La nature et les saisons",
+      "ar": "الطَّبِيعَةُ وَالْفُصُولُ",
+      "image": "img/13_2.svg",
+      "items": [
+        {
+          "id": "hs3-1",
+          "fr": "La graine",
+          "ar": "الْبَذْرَةُ",
+          "kind": "histoire",
+          "help": "Une graine pousse grâce à des soins réguliers.",
+          "rows": [
+            [
+              {
+                "text": "غَرَسَتْ لِينَا بَذْرَةً فِي "
+              },
+              {
+                "text": "الْحَدِيقَةِ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "سَقَتْهَا بِـ"
+              },
+              {
+                "text": "الْمَاءِ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": " كُلَّ صَبَاحٍ."
+              }
+            ],
+            [
+              {
+                "text": "ظَهَرَتْ "
+              },
+              {
+                "text": "وَرَقَةٌ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": " صَغِيرَةٌ تَحْتَ "
+              },
+              {
+                "text": "الشَّمْسِ",
+                "image": "img/13.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs3-2",
+          "fr": "Le parapluie",
+          "ar": "الْمِظَلَّةُ",
+          "kind": "histoire",
+          "help": "On partage un abri quand il pleut.",
+          "rows": [
+            [
+              {
+                "text": "نَزَلَ "
+              },
+              {
+                "text": "الْمَطَرُ",
+                "image": "img/24_9.svg"
+              },
+              {
+                "text": " فِي الطَّرِيقِ."
+              }
+            ],
+            [
+              {
+                "text": "فَتَحَ سَامِي "
+              },
+              {
+                "text": "الْمِظَلَّةَ",
+                "image": "img/24_3.svg"
+              },
+              {
+                "text": " لَهُ وَلِأُخْتِهِ."
+              }
+            ],
+            [
+              {
+                "text": "وَصَلَا إِلَى "
+              },
+              {
+                "text": "الْبَيْتِ",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": " وَهُمَا سَعِيدَانِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs3-3",
+          "fr": "La feuille d’automne",
+          "ar": "وَرَقَةُ الْخَرِيفِ",
+          "kind": "histoire",
+          "help": "Une feuille tombée devient un dessin.",
+          "rows": [
+            [
+              {
+                "text": "سَقَطَتْ "
+              },
+              {
+                "text": "وَرَقَةٌ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": " مِنَ "
+              },
+              {
+                "text": "الشَّجَرَةِ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعَتْهَا لِينَا عَلَى "
+              },
+              {
+                "text": "دَفْتَرِهَا",
+                "image": "img/08_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "رَسَمَتْ شَكْلَهَا بِـ"
+              },
+              {
+                "text": "قَلَمٍ",
+                "image": "img/21_3.svg"
+              },
+              {
+                "text": " أَصْفَرَ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs3-4",
+          "fr": "La neige de l’Atlas",
+          "ar": "ثَلْجُ الْأَطْلَسِ",
+          "kind": "histoire",
+          "help": "On découvre la montagne bien couvert et accompagné.",
+          "rows": [
+            [
+              {
+                "text": "زَارَ سَامِي "
+              },
+              {
+                "text": "جَبَلًا",
+                "image": "img/05_3.svg"
+              },
+              {
+                "text": " فِي الْأَطْلَسِ مَعَ أُسْرَتِهِ."
+              }
+            ],
+            [
+              {
+                "text": "رَأَى "
+              },
+              {
+                "text": "ثَلْجًا",
+                "image": "img/04_2.svg"
+              },
+              {
+                "text": " أَبْيَضَ وَلَبِسَ "
+              },
+              {
+                "text": "وِشَاحًا",
+                "image": "img/27_7.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "رَسَمَ "
+              },
+              {
+                "text": "شَمْسًا",
+                "image": "img/13.svg"
+              },
+              {
+                "text": " فَوْقَ الثَّلْجِ بِإِصْبَعِهِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs3-5",
+          "fr": "L’ombre de l’arbre",
+          "ar": "ظِلُّ الشَّجَرَةِ",
+          "kind": "histoire",
+          "help": "Une pause à l’ombre fait du bien pendant la promenade.",
+          "rows": [
+            [
+              {
+                "text": "أَشْرَقَتِ "
+              },
+              {
+                "text": "الشَّمْسُ",
+                "image": "img/13.svg"
+              },
+              {
+                "text": " فَشَعَرْنَا بِالْحَرِّ."
+              }
+            ],
+            [
+              {
+                "text": "جَلَسْنَا فِي "
+              },
+              {
+                "text": "ظِلِّ",
+                "image": "img/17_2.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "شَجَرَةٍ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "شَرِبْنَا "
+              },
+              {
+                "text": "الْمَاءَ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": " وَاسْتَرَحْنَا قَلِيلًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs3-6",
+          "fr": "La pluie",
+          "ar": "يَا مَطَرُ",
+          "kind": "comptine",
+          "help": "La pluie arrose la nature.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "مَطَرُ",
+                "image": "img/24_9.svg"
+              },
+              {
+                "text": " انْزِلْ بِرِفْقٍ، وَاسْقِ "
+              },
+              {
+                "text": "الزَّهْرَةَ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "تَحْتَ "
+              },
+              {
+                "text": "الْغَيْمَةِ",
+                "image": "img/19_3.svg"
+              },
+              {
+                "text": " أَرْضٌ، تَنْتَظِرُ الْقَطْرَةَ."
+              }
+            ],
+            [
+              {
+                "text": "ثُمَّ تَطْلُعُ "
+              },
+              {
+                "text": "الشَّمْسُ",
+                "image": "img/13.svg"
+              },
+              {
+                "text": "، فَنَفْرَحُ بِالنُّورِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs3-7",
+          "fr": "Les quatre saisons",
+          "ar": "فُصُولُ السَّنَةِ",
+          "kind": "comptine",
+          "help": "On découvre quatre images des saisons.",
+          "rows": [
+            [
+              {
+                "text": "فِي الرَّبِيعِ "
+              },
+              {
+                "text": "زَهْرَةٌ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "، وَفِي الصَّيْفِ "
+              },
+              {
+                "text": "شَمْسٌ",
+                "image": "img/13.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "فِي الْخَرِيفِ "
+              },
+              {
+                "text": "وَرَقَةٌ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": "، وَفِي الشِّتَاءِ "
+              },
+              {
+                "text": "مَطَرٌ",
+                "image": "img/24_9.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَرْبَعَةُ فُصُولٍ تَمُرُّ، وَفِي كُلِّ فَصْلٍ خَيْرٌ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs3-8",
+          "fr": "Le vent léger",
+          "ar": "الرِّيحُ اللَّطِيفَةُ",
+          "kind": "comptine",
+          "help": "Le vent fait bouger les feuilles.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "رِيحُ",
+                "image": "img/26_9.svg"
+              },
+              {
+                "text": " مُرِّي بِرِفْقٍ، بَيْنَ "
+              },
+              {
+                "text": "الشَّجَرِ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "حَرِّكِي "
+              },
+              {
+                "text": "الْوَرَقَةَ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": "، وَدَاعِبِي "
+              },
+              {
+                "text": "الزَّهْرَةَ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَسْمَعُ صَوْتَكِ هَادِئًا، وَنَرَى الْغُصْنَ يَمِيلُ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs3-9",
+          "fr": "Le soleil se lève",
+          "ar": "صَبَاحُ النُّورِ",
+          "kind": "comptine",
+          "help": "Une comptine du matin dans le jardin.",
+          "rows": [
+            [
+              {
+                "text": "طَلَعَتِ "
+              },
+              {
+                "text": "الشَّمْسُ",
+                "image": "img/13.svg"
+              },
+              {
+                "text": " فَوْقَ "
+              },
+              {
+                "text": "الشَّجَرَةِ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "غَنَّى "
+              },
+              {
+                "text": "الْعُصْفُورُ",
+                "image": "img/18_3.svg"
+              },
+              {
+                "text": " قُرْبَ "
+              },
+              {
+                "text": "الزَّهْرَةِ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَهْلًا بِصَبَاحٍ جَدِيدٍ، نَلْعَبُ فِيهِ بِفَرَحٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs3-10",
+          "fr": "La lune et les étoiles",
+          "ar": "قَمَرٌ وَنُجُومٌ",
+          "kind": "comptine",
+          "help": "On observe le ciel du soir.",
+          "rows": [
+            [
+              {
+                "text": "فِي اللَّيْلِ "
+              },
+              {
+                "text": "قَمَرٌ",
+                "image": "img/21_4.svg"
+              },
+              {
+                "text": "، وَحَوْلَهُ "
+              },
+              {
+                "text": "نَجْمَةٌ",
+                "image": "img/25_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَنْظُرُ مِنَ "
+              },
+              {
+                "text": "النَّافِذَةِ",
+                "image": "img/13_4.svg"
+              },
+              {
+                "text": "، وَنَعُدُّ فِي هُدُوءٍ."
+              }
+            ],
+            [
+              {
+                "text": "نُطْفِئُ "
+              },
+              {
+                "text": "الْمِصْبَاحَ",
+                "image": "img/24_8.svg"
+              },
+              {
+                "text": "، وَنَحْلُمُ بِالسَّمَاءِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    },
+    {
+      "id": "hs4",
+      "fr": "La mer et le rivage",
+      "ar": "الْبَحْرُ وَالشَّاطِئُ",
+      "image": "img/13_9.svg",
+      "items": [
+        {
+          "id": "hs4-1",
+          "fr": "La plage propre",
+          "ar": "شَاطِئٌ نَظِيفٌ",
+          "kind": "histoire",
+          "help": "On rapporte ses déchets pour garder la plage propre.",
+          "rows": [
+            [
+              {
+                "text": "لَعِبْنَا عَلَى "
+              },
+              {
+                "text": "الشَّاطِئِ",
+                "image": "img/13_9.svg"
+              },
+              {
+                "text": " بِـ"
+              },
+              {
+                "text": "دَلْوٍ",
+                "image": "img/08_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "جَمَعْنَا أَوْرَاقَنَا فِي "
+              },
+              {
+                "text": "سَلَّةٍ",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "بَقِيَ "
+              },
+              {
+                "text": "الرَّمْلُ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": " نَظِيفًا لِلْجَمِيعِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs4-2",
+          "fr": "Le coquillage vide",
+          "ar": "الصَّدَفَةُ",
+          "kind": "histoire",
+          "help": "On observe un coquillage avant de le laisser sur la plage.",
+          "rows": [
+            [
+              {
+                "text": "وَجَدَتْ لِينَا "
+              },
+              {
+                "text": "صَدَفَةً",
+                "image": "img/14_8.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "الرَّمْلِ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَظَرَتْ إِلَيْهَا وَرَسَمَتْهَا فِي "
+              },
+              {
+                "text": "دَفْتَرِهَا",
+                "image": "img/08_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "ثُمَّ تَرَكَتْهَا عَلَى "
+              },
+              {
+                "text": "الشَّاطِئِ",
+                "image": "img/13_9.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs4-3",
+          "fr": "La barque du pêcheur",
+          "ar": "زَوْرَقُ الصَّيَّادِ",
+          "kind": "histoire",
+          "help": "Une barque revient au port avec sa pêche.",
+          "rows": [
+            [
+              {
+                "text": "عَادَ "
+              },
+              {
+                "text": "الزَّوْرَقُ",
+                "image": "img/11_7.svg"
+              },
+              {
+                "text": " إِلَى الْمِينَاءِ."
+              }
+            ],
+            [
+              {
+                "text": "حَمَلَ الصَّيَّادُ "
+              },
+              {
+                "text": "سَمَكَةً",
+                "image": "img/12.svg"
+              },
+              {
+                "text": " فِي "
+              },
+              {
+                "text": "سَلَّةٍ",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "رَآهُ سَامِي مِنَ "
+              },
+              {
+                "text": "الشَّاطِئِ",
+                "image": "img/13_9.svg"
+              },
+              {
+                "text": " وَلَوَّحَ لَهُ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs4-4",
+          "fr": "Le dauphin aperçu",
+          "ar": "الدُّلْفِينُ",
+          "kind": "histoire",
+          "help": "Pendant un voyage accompagné, on aperçoit un dauphin.",
+          "rows": [
+            [
+              {
+                "text": "رَكِبْنَا "
+              },
+              {
+                "text": "سَفِينَةً",
+                "image": "img/12_7.svg"
+              },
+              {
+                "text": " مَعَ أُسْرَتِنَا."
+              }
+            ],
+            [
+              {
+                "text": "ظَهَرَ "
+              },
+              {
+                "text": "دُلْفِينٌ",
+                "image": "img/08_8.svg"
+              },
+              {
+                "text": " قُرْبَ "
+              },
+              {
+                "text": "الْمَاءِ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "عُدْنَا إِلَى "
+              },
+              {
+                "text": "الشَّاطِئِ",
+                "image": "img/13_9.svg"
+              },
+              {
+                "text": " وَرَسَمْنَاهُ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs4-5",
+          "fr": "Le château de sable",
+          "ar": "بَيْتٌ مِنَ الرَّمْلِ",
+          "kind": "histoire",
+          "help": "Les enfants construisent puis recommencent après une vague.",
+          "rows": [
+            [
+              {
+                "text": "بَنَى الطِّفْلَانِ "
+              },
+              {
+                "text": "بَيْتًا",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": " مِنَ "
+              },
+              {
+                "text": "الرَّمْلِ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "مَرَّتْ مَوْجَةٌ فَسَقَطَ الْبَيْتُ."
+              }
+            ],
+            [
+              {
+                "text": "أَخَذَا "
+              },
+              {
+                "text": "الدَّلْوَ",
+                "image": "img/08_4.svg"
+              },
+              {
+                "text": " وَبَنَيَا بَيْتًا بَعِيدًا عَنِ "
+              },
+              {
+                "text": "الْمَاءِ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs4-6",
+          "fr": "Petite vague",
+          "ar": "يَا مَوْجَةُ",
+          "kind": "comptine",
+          "help": "Une comptine calme au bord de l’eau.",
+          "rows": [
+            [
+              {
+                "text": "عَلَى "
+              },
+              {
+                "text": "الشَّاطِئِ",
+                "image": "img/13_9.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "رَمْلٌ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "، وَفِي الْبَحْرِ "
+              },
+              {
+                "text": "مَاءٌ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "تَأْتِي مَوْجَةٌ وَتَعُودُ، وَنَسْمَعُهَا فِي هُدُوءٍ."
+              }
+            ],
+            [
+              {
+                "text": "تَمُرُّ "
+              },
+              {
+                "text": "سَمَكَةٌ",
+                "image": "img/12.svg"
+              },
+              {
+                "text": " تَحْتَهَا، فَمَا أَجْمَلَ اللِّقَاءَ!"
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs4-7",
+          "fr": "Le poisson argenté",
+          "ar": "سَمَكَةٌ صَغِيرَةٌ",
+          "kind": "comptine",
+          "help": "Un poisson nage dans la mer.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "سَمَكَةُ",
+                "image": "img/12.svg"
+              },
+              {
+                "text": " اسْبَحِي، فِي "
+              },
+              {
+                "text": "الْمَاءِ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": " افْرَحِي."
+              }
+            ],
+            [
+              {
+                "text": "تَحْتَ "
+              },
+              {
+                "text": "الزَّوْرَقِ",
+                "image": "img/11_7.svg"
+              },
+              {
+                "text": " تَمُرِّينَ، وَإِلَى الْعُمْقِ تَعُودِينَ."
+              }
+            ],
+            [
+              {
+                "text": "نَرَاكِ مِنَ "
+              },
+              {
+                "text": "الشَّاطِئِ",
+                "image": "img/13_9.svg"
+              },
+              {
+                "text": "، فِي يَوْمٍ جَمِيلٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs4-8",
+          "fr": "Mon petit seau",
+          "ar": "دَلْوِي الصَّغِيرُ",
+          "kind": "comptine",
+          "help": "On joue dans le sable près de sa famille.",
+          "rows": [
+            [
+              {
+                "text": "فِي "
+              },
+              {
+                "text": "دَلْوِي",
+                "image": "img/08_4.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "رَمْلٌ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "، وَفِي يَدِي "
+              },
+              {
+                "text": "صَدَفَةٌ",
+                "image": "img/14_8.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَبْنِي "
+              },
+              {
+                "text": "بَيْتًا",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": " صَغِيرًا، وَأُهْدِيهِ لِأُخْتِي."
+              }
+            ],
+            [
+              {
+                "text": "نَلْعَبُ قُرْبَ أُسْرَتِنَا، وَنَعُودُ مَعًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs4-9",
+          "fr": "Les oiseaux du port",
+          "ar": "طُيُورُ الْمِينَاءِ",
+          "kind": "comptine",
+          "help": "Les oiseaux volent au-dessus des bateaux.",
+          "rows": [
+            [
+              {
+                "text": "فَوْقَ "
+              },
+              {
+                "text": "السَّفِينَةِ",
+                "image": "img/12_7.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "طَائِرٌ",
+                "image": "img/16_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "قُرْبَ "
+              },
+              {
+                "text": "الزَّوْرَقِ",
+                "image": "img/11_7.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "طَائِرٌ",
+                "image": "img/16_6.svg"
+              },
+              {
+                "text": " آخَرُ."
+              }
+            ],
+            [
+              {
+                "text": "يَطِيرَانِ فِي السَّمَاءِ، وَنَنْظُرُ فِي هُدُوءٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs4-10",
+          "fr": "Au revoir la mer",
+          "ar": "وَدَاعًا يَا بَحْرُ",
+          "kind": "comptine",
+          "help": "On quitte la plage en emportant de beaux souvenirs.",
+          "rows": [
+            [
+              {
+                "text": "وَدَاعًا يَا "
+              },
+              {
+                "text": "شَاطِئُ",
+                "image": "img/13_9.svg"
+              },
+              {
+                "text": "، وَدَاعًا يَا "
+              },
+              {
+                "text": "رَمْلُ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "حَمَلْنَا "
+              },
+              {
+                "text": "الدَّلْوَ",
+                "image": "img/08_4.svg"
+              },
+              {
+                "text": "، وَرَكِبْنَا "
+              },
+              {
+                "text": "السَّيَّارَةَ",
+                "image": "img/12_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَحْمِلُ فِي "
+              },
+              {
+                "text": "الْقَلْبِ",
+                "image": "img/21_5.svg"
+              },
+              {
+                "text": " فَرَحًا، وَنَعُودُ يَوْمًا آخَرَ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    },
+    {
+      "id": "hs5",
+      "fr": "Le désert et l’oasis",
+      "ar": "الصَّحْرَاءُ وَالْوَاحَةُ",
+      "image": "img/05.svg",
+      "items": [
+        {
+          "id": "hs5-1",
+          "fr": "L’oasis",
+          "ar": "الْوَاحَةُ",
+          "kind": "histoire",
+          "help": "Une oasis offre de l’ombre et de l’eau.",
+          "rows": [
+            [
+              {
+                "text": "سَارَ "
+              },
+              {
+                "text": "الْجَمَلُ",
+                "image": "img/05.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "الرَّمْلِ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَصَلَ إِلَى "
+              },
+              {
+                "text": "وَاحَةٍ",
+                "image": "img/27_9.svg"
+              },
+              {
+                "text": " فِيهَا "
+              },
+              {
+                "text": "نَخْلَةٌ",
+                "image": "img/25_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "شَرِبَ "
+              },
+              {
+                "text": "الْمَاءَ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": " وَاسْتَرَاحَ فِي الظِّلِّ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs5-2",
+          "fr": "La datte partagée",
+          "ar": "تَمْرَةٌ لِصَدِيقِي",
+          "kind": "histoire",
+          "help": "Deux amis partagent leurs provisions.",
+          "rows": [
+            [
+              {
+                "text": "جَلَسَ سَامِي تَحْتَ "
+              },
+              {
+                "text": "النَّخْلَةِ",
+                "image": "img/25_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَخْرَجَ "
+              },
+              {
+                "text": "تَمْرًا",
+                "image": "img/03_5.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "مَاءً",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "قَاسَمَ صَدِيقَهُ الطَّعَامَ قُرْبَ "
+              },
+              {
+                "text": "الْخَيْمَةِ",
+                "image": "img/07_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs5-3",
+          "fr": "Les traces",
+          "ar": "آثَارٌ عَلَى الرَّمْلِ",
+          "kind": "histoire",
+          "help": "Un adulte aide les enfants à observer des traces.",
+          "rows": [
+            [
+              {
+                "text": "رَأَيْنَا آثَارًا عَلَى "
+              },
+              {
+                "text": "الرَّمْلِ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "قَالَ الدَّلِيلُ إِنَّهَا آثَارُ "
+              },
+              {
+                "text": "جَمَلٍ",
+                "image": "img/05.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "رَسَمْنَاهَا فِي "
+              },
+              {
+                "text": "دَفْتَرٍ",
+                "image": "img/08_5.svg"
+              },
+              {
+                "text": " وَعُدْنَا إِلَى "
+              },
+              {
+                "text": "الْخَيْمَةِ",
+                "image": "img/07_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs5-4",
+          "fr": "La nuit sous la tente",
+          "ar": "لَيْلٌ فِي الْخَيْمَةِ",
+          "kind": "histoire",
+          "help": "Une soirée calme dans le désert.",
+          "rows": [
+            [
+              {
+                "text": "جَلَسْنَا مَعَ أُسْرَتِنَا فِي "
+              },
+              {
+                "text": "الْخَيْمَةِ",
+                "image": "img/07_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَضَاءَ "
+              },
+              {
+                "text": "الْقَمَرُ",
+                "image": "img/21_4.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "الرَّمْلَ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "عَدَدْنَا "
+              },
+              {
+                "text": "النُّجُومَ",
+                "image": "img/25_3.svg"
+              },
+              {
+                "text": "، ثُمَّ نِمْنَا بِهُدُوءٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs5-5",
+          "fr": "Le palmier protégé",
+          "ar": "نَخْلَةٌ صَغِيرَةٌ",
+          "kind": "histoire",
+          "help": "On protège une jeune pousse pour qu’elle grandisse.",
+          "rows": [
+            [
+              {
+                "text": "نَمَتْ "
+              },
+              {
+                "text": "نَخْلَةٌ",
+                "image": "img/25_5.svg"
+              },
+              {
+                "text": " صَغِيرَةٌ فِي "
+              },
+              {
+                "text": "الْوَاحَةِ",
+                "image": "img/27_9.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعَ الْبُسْتَانِيُّ حَوْلَهَا سِيَاجًا."
+              }
+            ],
+            [
+              {
+                "text": "سَقَاهَا بِـ"
+              },
+              {
+                "text": "الْمَاءِ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "، فَاخْضَرَّتْ أَوْرَاقُهَا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs5-6",
+          "fr": "Marche petit chameau",
+          "ar": "سِرْ يَا جَمَلُ",
+          "kind": "comptine",
+          "help": "Une comptine pour avancer doucement dans le désert.",
+          "rows": [
+            [
+              {
+                "text": "سِرْ يَا "
+              },
+              {
+                "text": "جَمَلُ",
+                "image": "img/05.svg"
+              },
+              {
+                "text": "، فَوْقَ "
+              },
+              {
+                "text": "الرَّمْلِ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "عِنْدَ "
+              },
+              {
+                "text": "النَّخْلَةِ",
+                "image": "img/25_5.svg"
+              },
+              {
+                "text": " ظِلٌّ، وَفِي "
+              },
+              {
+                "text": "الْوَاحَةِ",
+                "image": "img/27_9.svg"
+              },
+              {
+                "text": " أَمَلٌ."
+              }
+            ],
+            [
+              {
+                "text": "نَمْشِي مَعَ الدَّلِيلِ، فِي طَرِيقٍ جَمِيلٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs5-7",
+          "fr": "Le palmier",
+          "ar": "يَا نَخْلَةُ",
+          "kind": "comptine",
+          "help": "Le palmier offre ses dattes et son ombre.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "نَخْلَةُ",
+                "image": "img/25_5.svg"
+              },
+              {
+                "text": " عَالِيَةُ، فَوْقَ "
+              },
+              {
+                "text": "الرَّمْلِ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": " وَاقِفَةُ."
+              }
+            ],
+            [
+              {
+                "text": "فِي أَغْصَانِكِ "
+              },
+              {
+                "text": "تَمْرٌ",
+                "image": "img/03_5.svg"
+              },
+              {
+                "text": "، وَتَحْتَكِ ظِلٌّ."
+              }
+            ],
+            [
+              {
+                "text": "نَسْقِيكِ "
+              },
+              {
+                "text": "الْمَاءَ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "، وَنَفْرَحُ بِالْعَطَاءِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs5-8",
+          "fr": "Les étoiles du désert",
+          "ar": "نُجُومُ الصَّحْرَاءِ",
+          "kind": "comptine",
+          "help": "On observe le ciel avec sa famille.",
+          "rows": [
+            [
+              {
+                "text": "فَوْقَ "
+              },
+              {
+                "text": "الْخَيْمَةِ",
+                "image": "img/07_3.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "نَجْمَةٌ",
+                "image": "img/25_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "فَوْقَ "
+              },
+              {
+                "text": "النَّخْلَةِ",
+                "image": "img/25_5.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "قَمَرٌ",
+                "image": "img/21_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَنْظُرُ مَعًا فِي هُدُوءٍ، وَنَحْلُمُ بِسَفَرٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs5-9",
+          "fr": "De l’eau précieuse",
+          "ar": "قَطْرَةُ مَاءٍ",
+          "kind": "comptine",
+          "help": "Chaque petite quantité d’eau compte.",
+          "rows": [
+            [
+              {
+                "text": "فِي "
+              },
+              {
+                "text": "الْكَأْسِ",
+                "image": "img/22_7.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "مَاءٌ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "، يَرْوِي الْعَطْشَ."
+              }
+            ],
+            [
+              {
+                "text": "نَسْقِي "
+              },
+              {
+                "text": "النَّخْلَةَ",
+                "image": "img/25_5.svg"
+              },
+              {
+                "text": " بِرِفْقٍ، وَلَا نُضَيِّعُ الْمَاءَ."
+              }
+            ],
+            [
+              {
+                "text": "تَخْضَرُّ "
+              },
+              {
+                "text": "الْوَاحَةُ",
+                "image": "img/27_9.svg"
+              },
+              {
+                "text": "، وَنَفْرَحُ بِالْحَيَاةِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs5-10",
+          "fr": "Notre tente",
+          "ar": "خَيْمَتُنَا",
+          "kind": "comptine",
+          "help": "Une petite tente abrite la famille.",
+          "rows": [
+            [
+              {
+                "text": "هَذِهِ "
+              },
+              {
+                "text": "خَيْمَةٌ",
+                "image": "img/07_3.svg"
+              },
+              {
+                "text": "، قُرْبَ "
+              },
+              {
+                "text": "النَّخْلَةِ",
+                "image": "img/25_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "خَارِجَهَا "
+              },
+              {
+                "text": "رَمْلٌ",
+                "image": "img/10_6.svg"
+              },
+              {
+                "text": "، وَدَاخِلَهَا "
+              },
+              {
+                "text": "وِسَادَةٌ",
+                "image": "img/27_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَجْلِسُ فِيهَا مَعًا، وَنَحْكِي حِكَايَةً."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    },
+    {
+      "id": "hs6",
+      "fr": "Les repas et les saveurs",
+      "ar": "الطَّعَامُ وَالنَّكَهَاتُ",
+      "image": "img/07_2.svg",
+      "items": [
+        {
+          "id": "hs6-1",
+          "fr": "Le petit déjeuner",
+          "ar": "فُطُورُ الصَّبَاحِ",
+          "kind": "histoire",
+          "help": "On prépare un petit déjeuner ensemble.",
+          "rows": [
+            [
+              {
+                "text": "وَضَعَ أَبِي "
+              },
+              {
+                "text": "خُبْزًا",
+                "image": "img/07_2.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "الطَّاوِلَةِ",
+                "image": "img/16_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَضَافَتْ أُمِّي "
+              },
+              {
+                "text": "زَيْتُونًا",
+                "image": "img/11_3.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "عَسَلًا",
+                "image": "img/18_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "مَلَأْتُ "
+              },
+              {
+                "text": "كَأْسِي",
+                "image": "img/22_7.svg"
+              },
+              {
+                "text": " بِـ"
+              },
+              {
+                "text": "الْحَلِيبِ",
+                "image": "img/06_3.svg"
+              },
+              {
+                "text": "، ثُمَّ جَلَسْنَا مَعًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs6-2",
+          "fr": "La salade de fruits",
+          "ar": "سَلَطَةُ الْفَوَاكِهِ",
+          "kind": "histoire",
+          "help": "Les fruits lavés deviennent un goûter à partager.",
+          "rows": [
+            [
+              {
+                "text": "غَسَلَتْ أُمِّي "
+              },
+              {
+                "text": "تُفَّاحَةً",
+                "image": "img/03.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "كُمَّثْرَى",
+                "image": "img/22_6.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "قَطَّعَتْهُمَا وَأَضَافَتْ "
+              },
+              {
+                "text": "مَوْزَةً",
+                "image": "img/24.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعْتُ "
+              },
+              {
+                "text": "مِلْعَقَةً",
+                "image": "img/24_5.svg"
+              },
+              {
+                "text": " لِكُلِّ وَاحِدٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs6-3",
+          "fr": "Les amandes du gâteau",
+          "ar": "لَوْزُ الْكَعْكَةِ",
+          "kind": "histoire",
+          "help": "Un enfant aide un adulte à décorer un gâteau.",
+          "rows": [
+            [
+              {
+                "text": "أَعَدَّتْ جَدَّتِي "
+              },
+              {
+                "text": "كَعْكَةً",
+                "image": "img/22_5.svg"
+              },
+              {
+                "text": " صَغِيرَةً."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعْتُ عَلَيْهَا "
+              },
+              {
+                "text": "اللَّوْزَ",
+                "image": "img/23_3.svg"
+              },
+              {
+                "text": " مَعَهَا."
+              }
+            ],
+            [
+              {
+                "text": "قَدَّمْنَاهَا عَلَى "
+              },
+              {
+                "text": "صَحْنٍ",
+                "image": "img/14_3.svg"
+              },
+              {
+                "text": " لِلضُّيُوفِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs6-4",
+          "fr": "Le verre renversé",
+          "ar": "الْكَأْسُ",
+          "kind": "histoire",
+          "help": "Un accident devient l’occasion d’aider à nettoyer.",
+          "rows": [
+            [
+              {
+                "text": "انْقَلَبَ "
+              },
+              {
+                "text": "كَأْسُ",
+                "image": "img/22_7.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "الْمَاءِ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "الطَّاوِلَةِ",
+                "image": "img/16_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَحْضَرَ سَامِي قِطْعَةَ قُمَاشٍ."
+              }
+            ],
+            [
+              {
+                "text": "مَسَحَ الْمَاءَ وَأَعَادَ "
+              },
+              {
+                "text": "الْكَأْسَ",
+                "image": "img/22_7.svg"
+              },
+              {
+                "text": " إِلَى مَكَانِهِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs6-5",
+          "fr": "Le panier du pique-nique",
+          "ar": "طَعَامٌ لِلرِّحْلَةِ",
+          "kind": "histoire",
+          "help": "On prépare une sortie sans gaspiller.",
+          "rows": [
+            [
+              {
+                "text": "وَضَعْنَا "
+              },
+              {
+                "text": "خُبْزًا",
+                "image": "img/07_2.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "تُفَّاحًا",
+                "image": "img/03.svg"
+              },
+              {
+                "text": " فِي "
+              },
+              {
+                "text": "السَّلَّةِ",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "مَلَأْنَا "
+              },
+              {
+                "text": "زُجَاجَةً",
+                "image": "img/11_4.svg"
+              },
+              {
+                "text": " بِالْمَاءِ."
+              }
+            ],
+            [
+              {
+                "text": "أَكَلْنَا مَعًا فِي "
+              },
+              {
+                "text": "الْحَدِيقَةِ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": " وَجَمَعْنَا أَغْرَاضَنَا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs6-6",
+          "fr": "Les fruits colorés",
+          "ar": "فَوَاكِهُ مُلَوَّنَةٌ",
+          "kind": "comptine",
+          "help": "On nomme les couleurs et les fruits.",
+          "rows": [
+            [
+              {
+                "text": "تُفَّاحَةٌ",
+                "image": "img/03.svg"
+              },
+              {
+                "text": " حَمْرَاءُ، وَ"
+              },
+              {
+                "text": "مَوْزَةٌ",
+                "image": "img/24.svg"
+              },
+              {
+                "text": " صَفْرَاءُ."
+              }
+            ],
+            [
+              {
+                "text": "بُرْتُقَالَةٌ",
+                "image": "img/02_6.svg"
+              },
+              {
+                "text": " جَمِيلَةٌ، وَ"
+              },
+              {
+                "text": "فَرَاوِلَةٌ",
+                "image": "img/20_4.svg"
+              },
+              {
+                "text": " صَغِيرَةٌ."
+              }
+            ],
+            [
+              {
+                "text": "نَغْسِلُهَا وَنَقْتَسِمُهَا، فَهِيَ لَذِيذَةٌ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs6-7",
+          "fr": "Le pain rond",
+          "ar": "خُبْزٌ مُسْتَدِيرٌ",
+          "kind": "comptine",
+          "help": "Une comptine autour du pain partagé.",
+          "rows": [
+            [
+              {
+                "text": "هَذَا "
+              },
+              {
+                "text": "خُبْزٌ",
+                "image": "img/07_2.svg"
+              },
+              {
+                "text": " مُسْتَدِيرٌ، فَوْقَ "
+              },
+              {
+                "text": "صَحْنٍ",
+                "image": "img/14_3.svg"
+              },
+              {
+                "text": " كَبِيرٍ."
+              }
+            ],
+            [
+              {
+                "text": "نَأْكُلُهُ مَعَ "
+              },
+              {
+                "text": "الْعَسَلِ",
+                "image": "img/18_5.svg"
+              },
+              {
+                "text": "، وَنَقْسِمُهُ مَعَ الْجَمِيعِ."
+              }
+            ],
+            [
+              {
+                "text": "شُكْرًا لِمَنْ أَعَدَّهُ، فَهُوَ طَعَامٌ لَذِيذٌ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs6-8",
+          "fr": "Une cuillère pour moi",
+          "ar": "مِلْعَقَتِي",
+          "kind": "comptine",
+          "help": "On prépare les couverts pour tout le monde.",
+          "rows": [
+            [
+              {
+                "text": "هَذِهِ "
+              },
+              {
+                "text": "مِلْعَقَةٌ",
+                "image": "img/24_5.svg"
+              },
+              {
+                "text": " لِي، وَتِلْكَ لِأَخِي."
+              }
+            ],
+            [
+              {
+                "text": "هَذَا "
+              },
+              {
+                "text": "صَحْنٌ",
+                "image": "img/14_3.svg"
+              },
+              {
+                "text": " لِي، وَذَاكَ "
+              },
+              {
+                "text": "كَأْسُ",
+                "image": "img/22_7.svg"
+              },
+              {
+                "text": " أُخْتِي."
+              }
+            ],
+            [
+              {
+                "text": "نَضَعُهَا عَلَى "
+              },
+              {
+                "text": "الطَّاوِلَةِ",
+                "image": "img/16_4.svg"
+              },
+              {
+                "text": "، وَنَجْلِسُ مَعًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs6-9",
+          "fr": "Le citron",
+          "ar": "لَيْمُونٌ",
+          "kind": "comptine",
+          "help": "On prépare de l’eau parfumée au citron avec un adulte.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "لَيْمُونُ",
+                "image": "img/23.svg"
+              },
+              {
+                "text": " يَا أَصْفَرُ، لَوْنُكَ جَمِيلٌ."
+              }
+            ],
+            [
+              {
+                "text": "فِي "
+              },
+              {
+                "text": "الْكَأْسِ",
+                "image": "img/22_7.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "مَاءٌ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "، وَقِطْعَةٌ صَغِيرَةٌ مِنْكَ."
+              }
+            ],
+            [
+              {
+                "text": "نَشْرَبُ فِي هُدُوءٍ، بَعْدَ لَعِبٍ طَوِيلٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs6-10",
+          "fr": "Le lait et le miel",
+          "ar": "حَلِيبٌ وَعَسَلٌ",
+          "kind": "comptine",
+          "help": "Un petit refrain du matin.",
+          "rows": [
+            [
+              {
+                "text": "فِي "
+              },
+              {
+                "text": "كَأْسِي",
+                "image": "img/22_7.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "حَلِيبٌ",
+                "image": "img/06_3.svg"
+              },
+              {
+                "text": "، وَفِي "
+              },
+              {
+                "text": "الصَّحْنِ",
+                "image": "img/14_3.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "عَسَلٌ",
+                "image": "img/18_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَقْسِمُ "
+              },
+              {
+                "text": "الْخُبْزَ",
+                "image": "img/07_2.svg"
+              },
+              {
+                "text": " مَعَ أَخِي."
+              }
+            ],
+            [
+              {
+                "text": "نَأْكُلُ بِرِفْقٍ وَنَفْرَحُ، فَالصَّبَاحُ جَمِيلٌ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    },
+    {
+      "id": "hs7",
+      "fr": "L’école et les amis",
+      "ar": "الْمَدْرَسَةُ وَالْأَصْدِقَاءُ",
+      "image": "img/22_3.svg",
+      "items": [
+        {
+          "id": "hs7-1",
+          "fr": "Le crayon prêté",
+          "ar": "الْقَلَمُ",
+          "kind": "histoire",
+          "help": "On prête un crayon à son ami.",
+          "rows": [
+            [
+              {
+                "text": "نَسِيَ صَدِيقِي "
+              },
+              {
+                "text": "قَلَمَهُ",
+                "image": "img/21_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَعْطَيْتُهُ "
+              },
+              {
+                "text": "قَلَمًا",
+                "image": "img/21_3.svg"
+              },
+              {
+                "text": " مِنْ "
+              },
+              {
+                "text": "حَقِيبَتِي",
+                "image": "img/06_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "كَتَبَ فِي "
+              },
+              {
+                "text": "دَفْتَرِهِ",
+                "image": "img/08_5.svg"
+              },
+              {
+                "text": " وَقَالَ شُكْرًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs7-2",
+          "fr": "Le nouveau camarade",
+          "ar": "صَدِيقٌ جَدِيدٌ",
+          "kind": "histoire",
+          "help": "On invite le nouvel élève à jouer.",
+          "rows": [
+            [
+              {
+                "text": "جَاءَ طِفْلٌ جَدِيدٌ وَمَعَهُ "
+              },
+              {
+                "text": "حَقِيبَةٌ",
+                "image": "img/06_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "دَعَوْنَاهُ لِلَّعِبِ بِـ"
+              },
+              {
+                "text": "الْكُرَةِ",
+                "image": "img/22_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "ثُمَّ قَرَأْنَا "
+              },
+              {
+                "text": "كِتَابًا",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": " مَعًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs7-3",
+          "fr": "Le cahier mouillé",
+          "ar": "الدَّفْتَرُ",
+          "kind": "histoire",
+          "help": "Des amis trouvent une solution après une petite maladresse.",
+          "rows": [
+            [
+              {
+                "text": "سَقَطَ "
+              },
+              {
+                "text": "مَاءٌ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "دَفْتَرِي",
+                "image": "img/08_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "سَاعَدَنِي صَدِيقِي عَلَى تَجْفِيفِهِ."
+              }
+            ],
+            [
+              {
+                "text": "رَسَمْنَا "
+              },
+              {
+                "text": "شَمْسًا",
+                "image": "img/13.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "وَرَقَةٍ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": " جَدِيدَةٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs7-4",
+          "fr": "Le livre rendu",
+          "ar": "كِتَابُ الْمَكْتَبَةِ",
+          "kind": "histoire",
+          "help": "On rapporte le livre emprunté pour qu’un autre enfant le lise.",
+          "rows": [
+            [
+              {
+                "text": "أَخَذْتُ "
+              },
+              {
+                "text": "كِتَابًا",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": " مِنَ الْمَكْتَبَةِ."
+              }
+            ],
+            [
+              {
+                "text": "قَرَأْتُهُ عَلَى "
+              },
+              {
+                "text": "السَّرِيرِ",
+                "image": "img/12_5.svg"
+              },
+              {
+                "text": " قَبْلَ النَّوْمِ."
+              }
+            ],
+            [
+              {
+                "text": "أَعَدْتُهُ إِلَى "
+              },
+              {
+                "text": "الرَّفِّ",
+                "image": "img/10_10.svg"
+              },
+              {
+                "text": " لِيَقْرَأَهُ صَدِيقِي."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs7-5",
+          "fr": "Le jardin de la classe",
+          "ar": "حَدِيقَةُ الْقِسْمِ",
+          "kind": "histoire",
+          "help": "La classe prend soin d’une plante.",
+          "rows": [
+            [
+              {
+                "text": "غَرَسْنَا "
+              },
+              {
+                "text": "زَهْرَةً",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": " قُرْبَ "
+              },
+              {
+                "text": "النَّافِذَةِ",
+                "image": "img/13_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "كُلَّ يَوْمٍ يَسْقِيهَا طِفْلٌ بِـ"
+              },
+              {
+                "text": "الْمَاءِ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "فَتَحَتْ أَوْرَاقَهَا فَفَرِحَ الْجَمِيعُ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs7-6",
+          "fr": "Mon cartable",
+          "ar": "حَقِيبَتِي",
+          "kind": "comptine",
+          "help": "On prépare ses affaires pour l’école.",
+          "rows": [
+            [
+              {
+                "text": "فِي "
+              },
+              {
+                "text": "حَقِيبَتِي",
+                "image": "img/06_4.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "كِتَابٌ",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": "، وَ"
+              },
+              {
+                "text": "دَفْتَرٌ",
+                "image": "img/08_5.svg"
+              },
+              {
+                "text": " جَمِيلٌ."
+              }
+            ],
+            [
+              {
+                "text": "وَ"
+              },
+              {
+                "text": "قَلَمٌ",
+                "image": "img/21_3.svg"
+              },
+              {
+                "text": " يَكْتُبُ اسْمِي، وَيَرْسُمُ "
+              },
+              {
+                "text": "زَهْرَةً",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أُرَتِّبُهَا فِي الْمَسَاءِ، فَصَبَاحِي يَصِيرُ سَهْلًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs7-7",
+          "fr": "La ronde du ballon",
+          "ar": "كُرَةٌ لِلْجَمِيعِ",
+          "kind": "comptine",
+          "help": "On joue chacun son tour.",
+          "rows": [
+            [
+              {
+                "text": "تَدُورُ "
+              },
+              {
+                "text": "الْكُرَةُ",
+                "image": "img/22_2.svg"
+              },
+              {
+                "text": " فِي "
+              },
+              {
+                "text": "الْحَدِيقَةِ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "مِنْ "
+              },
+              {
+                "text": "يَدِي",
+                "image": "img/28.svg"
+              },
+              {
+                "text": " إِلَى "
+              },
+              {
+                "text": "يَدِ",
+                "image": "img/28.svg"
+              },
+              {
+                "text": " صَدِيقِي."
+              }
+            ],
+            [
+              {
+                "text": "نَنْتَظِرُ الدَّوْرَ جَمِيعًا، وَنَلْعَبُ بِرِفْقٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs7-8",
+          "fr": "La page blanche",
+          "ar": "وَرَقَةٌ بَيْضَاءُ",
+          "kind": "comptine",
+          "help": "Une page devient un dessin grâce au crayon.",
+          "rows": [
+            [
+              {
+                "text": "هَذِهِ "
+              },
+              {
+                "text": "وَرَقَةٌ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": "، وَهَذَا "
+              },
+              {
+                "text": "قَلَمٌ",
+                "image": "img/21_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَرْسُمُ "
+              },
+              {
+                "text": "بَيْتًا",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": "، ثُمَّ "
+              },
+              {
+                "text": "شَجَرَةً",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَأَكْتُبُ اسْمِي تَحْتَهَا، فَيَكْتَمِلُ الرَّسْمُ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs7-9",
+          "fr": "Ouvrons le livre",
+          "ar": "هَيَّا نَقْرَأْ",
+          "kind": "comptine",
+          "help": "Lire permet de découvrir un monde d’images.",
+          "rows": [
+            [
+              {
+                "text": "نَفْتَحُ "
+              },
+              {
+                "text": "الْكِتَابَ",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": "، نَقْرَأُ بِهُدُوءٍ."
+              }
+            ],
+            [
+              {
+                "text": "هُنَا "
+              },
+              {
+                "text": "جَمَلٌ",
+                "image": "img/05.svg"
+              },
+              {
+                "text": "، وَهُنَاكَ "
+              },
+              {
+                "text": "سَفِينَةٌ",
+                "image": "img/12_7.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَقْلِبُ "
+              },
+              {
+                "text": "الْوَرَقَةَ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": "، وَنَكْتَشِفُ قِصَّةً جَدِيدَةً."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs7-10",
+          "fr": "Mes amis",
+          "ar": "أَصْدِقَائِي",
+          "kind": "comptine",
+          "help": "Les amis se retrouvent pour jouer et lire.",
+          "rows": [
+            [
+              {
+                "text": "مَعَ صَدِيقِي أَلْعَبُ بِـ"
+              },
+              {
+                "text": "الْكُرَةِ",
+                "image": "img/22_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "مَعَ صَدِيقَتِي أَقْرَأُ "
+              },
+              {
+                "text": "الْكِتَابَ",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَنَرْسُمُ "
+              },
+              {
+                "text": "قَلْبًا",
+                "image": "img/21_5.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "زَهْرَةً",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": "، فَنَفْرَحُ مَعًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    },
+    {
+      "id": "hs8",
+      "fr": "Les voyages et le Maroc",
+      "ar": "الرِّحْلَاتُ وَالْمَغْرِبُ",
+      "image": "img/21_9.svg",
+      "items": [
+        {
+          "id": "hs8-1",
+          "fr": "Le train pour Rabat",
+          "ar": "قِطَارٌ إِلَى الرِّبَاطِ",
+          "kind": "histoire",
+          "help": "Un enfant voyage en train avec son père.",
+          "rows": [
+            [
+              {
+                "text": "رَكِبَ سَامِي "
+              },
+              {
+                "text": "الْقِطَارَ",
+                "image": "img/21_9.svg"
+              },
+              {
+                "text": " مَعَ أَبِيهِ."
+              }
+            ],
+            [
+              {
+                "text": "رَأَى "
+              },
+              {
+                "text": "شَجَرَةً",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "جِسْرًا",
+                "image": "img/05_5.svg"
+              },
+              {
+                "text": " مِنَ "
+              },
+              {
+                "text": "النَّافِذَةِ",
+                "image": "img/13_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَصَلَا إِلَى الرِّبَاطِ وَسَلَّمَا عَلَى جَدِّهِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs8-2",
+          "fr": "La carte",
+          "ar": "الْخَرِيطَةُ",
+          "kind": "histoire",
+          "help": "Une carte aide à préparer la promenade.",
+          "rows": [
+            [
+              {
+                "text": "فَتَحَ أَبِي "
+              },
+              {
+                "text": "خَرِيطَةً",
+                "image": "img/07_7.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "الطَّاوِلَةِ",
+                "image": "img/16_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَشَارَ إِلَى "
+              },
+              {
+                "text": "جَبَلٍ",
+                "image": "img/05_3.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "وَاحَةٍ",
+                "image": "img/27_9.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "اخْتَرْنَا الطَّرِيقَ وَجَهَّزْنَا "
+              },
+              {
+                "text": "الْحَقِيبَةَ",
+                "image": "img/06_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs8-3",
+          "fr": "La promenade à Fès",
+          "ar": "نُزْهَةٌ فِي فَاسَ",
+          "kind": "histoire",
+          "help": "On observe les portes et les artisans pendant une visite.",
+          "rows": [
+            [
+              {
+                "text": "زُرْنَا فَاسَ وَمَشَيْنَا مَعَ الدَّلِيلِ."
+              }
+            ],
+            [
+              {
+                "text": "رَأَيْنَا "
+              },
+              {
+                "text": "بَابًا",
+                "image": "img/02_3.svg"
+              },
+              {
+                "text": " كَبِيرًا وَ"
+              },
+              {
+                "text": "وِعَاءً",
+                "image": "img/27_10.svg"
+              },
+              {
+                "text": " مِنَ الْفَخَّارِ."
+              }
+            ],
+            [
+              {
+                "text": "رَسَمْتُهُمَا فِي "
+              },
+              {
+                "text": "دَفْتَرِي",
+                "image": "img/08_5.svg"
+              },
+              {
+                "text": " عِنْدَ الْعَوْدَةِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs8-4",
+          "fr": "Le vélo et le casque",
+          "ar": "دَرَّاجَتِي",
+          "kind": "histoire",
+          "help": "On se prépare avant une sortie à vélo accompagnée.",
+          "rows": [
+            [
+              {
+                "text": "لَبِسْتُ "
+              },
+              {
+                "text": "الْخُوذَةَ",
+                "image": "img/07_10.svg"
+              },
+              {
+                "text": " قَبْلَ رُكُوبِ "
+              },
+              {
+                "text": "الدَّرَّاجَةِ",
+                "image": "img/08_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "تَبِعْتُ أَبِي عَلَى "
+              },
+              {
+                "text": "الطَّرِيقِ",
+                "image": "img/16_9.svg"
+              },
+              {
+                "text": " الْآمِنِ."
+              }
+            ],
+            [
+              {
+                "text": "تَوَقَّفْنَا قُرْبَ "
+              },
+              {
+                "text": "الْحَدِيقَةِ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": " لِنَسْتَرِيحَ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs8-5",
+          "fr": "La lettre du voyage",
+          "ar": "رِسَالَةٌ لِجَدِّي",
+          "kind": "histoire",
+          "help": "On raconte son voyage à son grand-père.",
+          "rows": [
+            [
+              {
+                "text": "كَتَبْتُ "
+              },
+              {
+                "text": "رِسَالَةً",
+                "image": "img/10_5.svg"
+              },
+              {
+                "text": " لِجَدِّي بِـ"
+              },
+              {
+                "text": "قَلَمِي",
+                "image": "img/21_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعْتُهَا فِي "
+              },
+              {
+                "text": "ظَرْفٍ",
+                "image": "img/17.svg"
+              },
+              {
+                "text": " وَأَلْصَقْتُ "
+              },
+              {
+                "text": "طَابَعًا",
+                "image": "img/16_10.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "حَكَيْتُ لَهُ عَنْ "
+              },
+              {
+                "text": "الْقِطَارِ",
+                "image": "img/21_9.svg"
+              },
+              {
+                "text": " وَالْمَدِينَةِ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs8-6",
+          "fr": "Roule petit train",
+          "ar": "يَا قِطَارُ",
+          "kind": "comptine",
+          "help": "Une comptine sur ce qu’on aperçoit depuis le train.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "قِطَارُ",
+                "image": "img/21_9.svg"
+              },
+              {
+                "text": " سِرْ بِرِفْقٍ، فَوْقَ "
+              },
+              {
+                "text": "الْجِسْرِ",
+                "image": "img/05_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "مِنَ "
+              },
+              {
+                "text": "النَّافِذَةِ",
+                "image": "img/13_4.svg"
+              },
+              {
+                "text": " نَرَى "
+              },
+              {
+                "text": "جَبَلًا",
+                "image": "img/05_3.svg"
+              },
+              {
+                "text": " بَعِيدًا."
+              }
+            ],
+            [
+              {
+                "text": "نَلُوحُ لِمَنْ نُحِبُّ، وَنَعُودُ سَعِيدِينَ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs8-7",
+          "fr": "Les couleurs de la ville",
+          "ar": "أَلْوَانُ الْمَدِينَةِ",
+          "kind": "comptine",
+          "help": "On dessine les couleurs observées pendant le voyage.",
+          "rows": [
+            [
+              {
+                "text": "بَابٌ",
+                "image": "img/02_3.svg"
+              },
+              {
+                "text": " أَزْرَقُ، وَ"
+              },
+              {
+                "text": "زَهْرَةٌ",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": " حَمْرَاءُ."
+              }
+            ],
+            [
+              {
+                "text": "شَجَرَةٌ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": " خَضْرَاءُ، وَ"
+              },
+              {
+                "text": "شَمْسٌ",
+                "image": "img/13.svg"
+              },
+              {
+                "text": " صَفْرَاءُ."
+              }
+            ],
+            [
+              {
+                "text": "نَرْسُمُهَا فِي "
+              },
+              {
+                "text": "الدَّفْتَرِ",
+                "image": "img/08_5.svg"
+              },
+              {
+                "text": "، وَنَحْفَظُ اللِّقَاءَ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs8-8",
+          "fr": "Mon petit bateau",
+          "ar": "قَارِبِي",
+          "kind": "comptine",
+          "help": "On imagine un petit bateau pendant le récit.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "قَارِبُ",
+                "image": "img/21_6.svg"
+              },
+              {
+                "text": " سِرْ بِهُدُوءٍ، فَوْقَ "
+              },
+              {
+                "text": "الْمَاءِ",
+                "image": "img/24_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "قُرْبَ "
+              },
+              {
+                "text": "الْجَزِيرَةِ",
+                "image": "img/05_7.svg"
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "طَائِرٌ",
+                "image": "img/16_6.svg"
+              },
+              {
+                "text": " فِي السَّمَاءِ."
+              }
+            ],
+            [
+              {
+                "text": "أَحْكِي عَنْكَ لِجَدَّتِي، وَأَنَا فِي بَيْتِي."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs8-9",
+          "fr": "La route du retour",
+          "ar": "طَرِيقُ الْعَوْدَةِ",
+          "kind": "comptine",
+          "help": "Le voyage se termine par le retour à la maison.",
+          "rows": [
+            [
+              {
+                "text": "عَلَى "
+              },
+              {
+                "text": "الطَّرِيقِ",
+                "image": "img/16_9.svg"
+              },
+              {
+                "text": " تَسِيرُ "
+              },
+              {
+                "text": "السَّيَّارَةُ",
+                "image": "img/12_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَرَى "
+              },
+              {
+                "text": "الشَّجَرَةَ",
+                "image": "img/13_2.svg"
+              },
+              {
+                "text": "، ثُمَّ "
+              },
+              {
+                "text": "الْبَيْتَ",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَقُولُ سَلَامًا لِأَهْلِنَا، وَنَحْكِي مَا رَأَيْنَا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs8-10",
+          "fr": "La carte des souvenirs",
+          "ar": "خَرِيطَةُ الذِّكْرَيَاتِ",
+          "kind": "comptine",
+          "help": "On garde les souvenirs du voyage dans un dessin.",
+          "rows": [
+            [
+              {
+                "text": "عَلَى "
+              },
+              {
+                "text": "الْخَرِيطَةِ",
+                "image": "img/07_7.svg"
+              },
+              {
+                "text": " أَرْسُمُ "
+              },
+              {
+                "text": "جَبَلًا",
+                "image": "img/05_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَأَرْسُمُ "
+              },
+              {
+                "text": "وَاحَةً",
+                "image": "img/27_9.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "نَخْلَةً",
+                "image": "img/25_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "هُنَا سَافَرْنَا مَعًا، وَهُنَا فَرِحَ "
+              },
+              {
+                "text": "الْقَلْبُ",
+                "image": "img/21_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    },
+    {
+      "id": "hs9",
+      "fr": "Les fêtes et le partage",
+      "ar": "الْأَعْيَادُ وَالْمُشَارَكَةُ",
+      "image": "img/26_2.svg",
+      "items": [
+        {
+          "id": "hs9-1",
+          "fr": "Le cadeau fabriqué",
+          "ar": "هَدِيَّةٌ مِنْ صُنْعِي",
+          "kind": "histoire",
+          "help": "Un cadeau fait à la main peut faire très plaisir.",
+          "rows": [
+            [
+              {
+                "text": "رَسَمْتُ "
+              },
+              {
+                "text": "وَرْدَةً",
+                "image": "img/27.svg"
+              },
+              {
+                "text": " عَلَى "
+              },
+              {
+                "text": "وَرَقَةٍ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعْتُهَا فِي "
+              },
+              {
+                "text": "ظَرْفٍ",
+                "image": "img/17.svg"
+              },
+              {
+                "text": " لِجَدَّتِي."
+              }
+            ],
+            [
+              {
+                "text": "فَرِحَتْ بِـ"
+              },
+              {
+                "text": "الْهَدِيَّةِ",
+                "image": "img/26_2.svg"
+              },
+              {
+                "text": " وَضَمَّتْنِي."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs9-2",
+          "fr": "La visite",
+          "ar": "زِيَارَةُ الْعِيدِ",
+          "kind": "histoire",
+          "help": "Une famille rend visite à ses proches.",
+          "rows": [
+            [
+              {
+                "text": "لَبِسْتُ "
+              },
+              {
+                "text": "ثَوْبًا",
+                "image": "img/04_6.svg"
+              },
+              {
+                "text": " نَظِيفًا يَوْمَ الْعِيدِ."
+              }
+            ],
+            [
+              {
+                "text": "حَمَلْنَا "
+              },
+              {
+                "text": "كَعْكَةً",
+                "image": "img/22_5.svg"
+              },
+              {
+                "text": " فِي "
+              },
+              {
+                "text": "سَلَّةٍ",
+                "image": "img/12_8.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "زُرْنَا جَدَّتِي وَقَدَّمْنَا لَهَا "
+              },
+              {
+                "text": "هَدِيَّةً",
+                "image": "img/26_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs9-3",
+          "fr": "La lanterne",
+          "ar": "الْفَانُوسُ",
+          "kind": "histoire",
+          "help": "On prépare une décoration sans flamme avec un adulte.",
+          "rows": [
+            [
+              {
+                "text": "صَنَعْنَا "
+              },
+              {
+                "text": "فَانُوسًا",
+                "image": "img/20_7.svg"
+              },
+              {
+                "text": " مِنَ الْوَرَقِ."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعَ أَبِي دَاخِلَهُ "
+              },
+              {
+                "text": "مِصْبَاحًا",
+                "image": "img/24_8.svg"
+              },
+              {
+                "text": " صَغِيرًا."
+              }
+            ],
+            [
+              {
+                "text": "رَسَمْنَا عَلَيْهِ "
+              },
+              {
+                "text": "هِلَالًا",
+                "image": "img/26.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "نَجْمَةً",
+                "image": "img/25_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs9-4",
+          "fr": "Une place pour l’invité",
+          "ar": "مَكَانٌ لِلضَّيْفِ",
+          "kind": "histoire",
+          "help": "On prépare une place pour accueillir un invité.",
+          "rows": [
+            [
+              {
+                "text": "جَاءَ "
+              },
+              {
+                "text": "ضَيْفٌ",
+                "image": "img/15_10.svg"
+              },
+              {
+                "text": " إِلَى "
+              },
+              {
+                "text": "بَيْتِنَا",
+                "image": "img/02_2.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَحْضَرْتُ "
+              },
+              {
+                "text": "كُرْسِيًّا",
+                "image": "img/22_4.svg"
+              },
+              {
+                "text": " وَ"
+              },
+              {
+                "text": "كَأْسًا",
+                "image": "img/22_7.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "جَلَسْنَا مَعًا وَتَقَاسَمْنَا "
+              },
+              {
+                "text": "الْكَعْكَةَ",
+                "image": "img/22_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs9-5",
+          "fr": "Le bouquet partagé",
+          "ar": "بَاقَةُ الْوَرْدِ",
+          "kind": "histoire",
+          "help": "On partage un bouquet pour faire plaisir à deux personnes.",
+          "rows": [
+            [
+              {
+                "text": "قَطَفَ الْبُسْتَانِيُّ "
+              },
+              {
+                "text": "وَرْدًا",
+                "image": "img/27.svg"
+              },
+              {
+                "text": " مِنْ "
+              },
+              {
+                "text": "الْحَدِيقَةِ",
+                "image": "img/06_10.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "أَعْطَانِي "
+              },
+              {
+                "text": "زَهْرَةً",
+                "image": "img/11_2.svg"
+              },
+              {
+                "text": " لِأُمِّي وَأُخْرَى لِجَدَّتِي."
+              }
+            ],
+            [
+              {
+                "text": "وَضَعَتْهُمَا أُمِّي فِي "
+              },
+              {
+                "text": "وِعَاءٍ",
+                "image": "img/27_10.svg"
+              },
+              {
+                "text": " جَمِيلٍ."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs9-6",
+          "fr": "Bonne fête",
+          "ar": "عِيدٌ سَعِيدٌ",
+          "kind": "comptine",
+          "help": "On fête les retrouvailles et le partage.",
+          "rows": [
+            [
+              {
+                "text": "عِيدٌ سَعِيدٌ، وَ"
+              },
+              {
+                "text": "قَلْبٌ",
+                "image": "img/21_5.svg"
+              },
+              {
+                "text": " سَعِيدٌ."
+              }
+            ],
+            [
+              {
+                "text": "هَدِيَّةٌ",
+                "image": "img/26_2.svg"
+              },
+              {
+                "text": " صَغِيرَةٌ، وَ"
+              },
+              {
+                "text": "وَرْدَةٌ",
+                "image": "img/27.svg"
+              },
+              {
+                "text": " جَمِيلَةٌ."
+              }
+            ],
+            [
+              {
+                "text": "نَزُورُ مَنْ نُحِبُّ، وَنَقْتَسِمُ "
+              },
+              {
+                "text": "الْكَعْكَةَ",
+                "image": "img/22_5.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs9-7",
+          "fr": "Le croissant de lune",
+          "ar": "هِلَالٌ فِي السَّمَاءِ",
+          "kind": "comptine",
+          "help": "Une comptine pour observer le croissant de lune.",
+          "rows": [
+            [
+              {
+                "text": "يَا "
+              },
+              {
+                "text": "هِلَالُ",
+                "image": "img/26.svg"
+              },
+              {
+                "text": " فِي السَّمَاءِ، بَيْنَ "
+              },
+              {
+                "text": "النُّجُومِ",
+                "image": "img/25_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نَرَاكَ مِنَ "
+              },
+              {
+                "text": "النَّافِذَةِ",
+                "image": "img/13_4.svg"
+              },
+              {
+                "text": "، فِي سَاعَةِ الْهُدُوءِ."
+              }
+            ],
+            [
+              {
+                "text": "نَحْكِي قِصَّةً جَمِيلَةً، وَنُطْفِئُ "
+              },
+              {
+                "text": "الْمِصْبَاحَ",
+                "image": "img/24_8.svg"
+              },
+              {
+                "text": "."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs9-8",
+          "fr": "Petit cadeau",
+          "ar": "هَدِيَّةٌ صَغِيرَةٌ",
+          "kind": "comptine",
+          "help": "La valeur d’un cadeau vient aussi de l’attention offerte.",
+          "rows": [
+            [
+              {
+                "text": "هَدِيَّةٌ",
+                "image": "img/26_2.svg"
+              },
+              {
+                "text": " صَغِيرَةٌ، فِيهَا "
+              },
+              {
+                "text": "وَرْدَةٌ",
+                "image": "img/27.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "وَ"
+              },
+              {
+                "text": "وَرَقَةٌ",
+                "image": "img/27_4.svg"
+              },
+              {
+                "text": " كَتَبْتُ فِيهَا كَلِمَةً."
+              }
+            ],
+            [
+              {
+                "text": "أُهْدِيهَا بِـ"
+              },
+              {
+                "text": "قَلْبٍ",
+                "image": "img/21_5.svg"
+              },
+              {
+                "text": " مُحِبٍّ، فَتُصْبِحُ الْفَرْحَةُ كَبِيرَةً."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs9-9",
+          "fr": "Le tambour de la fête",
+          "ar": "طَبْلُ الْعِيدِ",
+          "kind": "comptine",
+          "help": "On joue doucement en respectant les autres.",
+          "rows": [
+            [
+              {
+                "text": "هَذَا "
+              },
+              {
+                "text": "طَبْلٌ",
+                "image": "img/16_3.svg"
+              },
+              {
+                "text": " صَغِيرٌ، فِي يَوْمٍ جَمِيلٍ."
+              }
+            ],
+            [
+              {
+                "text": "نَضْرِبُهُ بِـ"
+              },
+              {
+                "text": "الْيَدِ",
+                "image": "img/28.svg"
+              },
+              {
+                "text": " بِرِفْقٍ، وَنَعُدُّ وَاحِدًا اثْنَيْنِ."
+              }
+            ],
+            [
+              {
+                "text": "ثُمَّ نَضَعُهُ قُرْبَ "
+              },
+              {
+                "text": "الْكُرْسِيِّ",
+                "image": "img/22_4.svg"
+              },
+              {
+                "text": "، وَنَسْتَرِيحُ قَلِيلًا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        },
+        {
+          "id": "hs9-10",
+          "fr": "La joie du partage",
+          "ar": "فَرْحَةُ الْمُشَارَكَةِ",
+          "kind": "comptine",
+          "help": "Partager un repas ou un livre crée des moments heureux.",
+          "rows": [
+            [
+              {
+                "text": "نَقْسِمُ "
+              },
+              {
+                "text": "الْخُبْزَ",
+                "image": "img/07_2.svg"
+              },
+              {
+                "text": "، وَنَفْتَحُ "
+              },
+              {
+                "text": "الْكِتَابَ",
+                "image": "img/22_3.svg"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "نُهْدِي "
+              },
+              {
+                "text": "وَرْدَةً",
+                "image": "img/27.svg"
+              },
+              {
+                "text": "، وَنَقُولُ كَلَامًا طَيِّبًا."
+              }
+            ],
+            [
+              {
+                "text": "فِي كُلِّ "
+              },
+              {
+                "text": "قَلْبٍ",
+                "image": "img/21_5.svg"
+              },
+              {
+                "text": " فَرْحَةٌ، تَكْبُرُ حِينَ نَتَقَاسَمُهَا."
+              }
+            ]
+          ],
+          "license": "CC0-1.0",
+          "origin": "original-alif-ba"
+        }
+      ]
+    }
+  ]
+}

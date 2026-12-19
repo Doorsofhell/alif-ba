@@ -30,10 +30,10 @@ with sync_playwright() as pw:
     page.wait_for_function('!document.querySelector("#spl")')
     files = list(ITEMS)
     assert len(files) == 280
-    page.wait_for_function('document.querySelectorAll("#jx .tile .pic svg.ab-game-art").length===38', timeout=120000)
+    page.wait_for_function('document.querySelectorAll("#jx .tile:not(#xmb) .pic svg.ab-game-art").length===38', timeout=120000)
     game_items = json.loads((ROOT/'public/game-thumbnails/manifest.json').read_text())['items']
     tile_ids = page.locator('#jx .tile').evaluate_all('(nodes)=>nodes.map(n=>n.id)')
-    assert set(tile_ids) == set(game_items)
+    assert set(tile_ids) == set(game_items) | {"xmb"}
     assert page.locator('#map svg.ab-game-art').count() > 0
     page.locator('#nvj').click()
     page.screenshot(path='/tmp/alif-games-new-art.png')
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     page.wait_for_function('!document.querySelector("#spl")')
     gallery(page, files)
     page.wait_for_function('document.querySelectorAll("#art-audit img.ab-art").length===280', timeout=120000)
-    page.wait_for_function('document.querySelectorAll("#jx .tile .pic svg.ab-game-art").length===38', timeout=120000)
+    page.wait_for_function('document.querySelectorAll("#jx .tile:not(#xmb) .pic svg.ab-game-art").length===38', timeout=120000)
     assert not errors, errors
     # A missing atlas must leave its original SVG visible.
     fallback = browser.new_context(service_workers='block')

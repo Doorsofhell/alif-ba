@@ -1,3 +1,16 @@
+# v1.44 — Histoires, calendrier et cohérence des jeux (web)
+
+- Dix thèmes d’histoires, 100 textes originaux vocalisés et 300 niveaux, avec rébus à remplacer et étoiles volantes.
+- Lecture accompagnée réutilisant le remplissage des mots, aide française et difficultés progressives ; intégration au parcours, aux étoiles et au suivi parental.
+- Calendrier des jours de la semaine et activité des douze mois grégoriens, trois difficultés et dix niveaux.
+- Dessins du train et des maisons issus des vignettes ; wagons interactifs, animation de départ et effet court « tchou-tchou » ; loupe et cartes pour Mot mystère.
+- Animation syllabique partagée entre Construis le mot et Mot mystère ; Vrai/Faux prononce le mot réellement illustré.
+- Avatar du joueur dans les maisons, le labyrinthe et la course. Six ballons mêlant syllabes et chiffres, départ plus bas, mouvement ralenti et effet pop.
+- Titres Mes lettres conservés dans le détail, images centrales agrandies et compteur de page au-delà de cinq points. Progression par étoiles éclairées.
+- Confirmation de sortie et volume nature augmenté d’environ 8 dB, avec priorité conservée aux paroles.
+- Mondes déjà achevés conservés ouverts ; anciens scores et profils préservés. Fichiers JS/CSS versionnés pour éviter un mélange avec un ancien cache.
+- APK 1.43 livré séparément avant ces évolutions. Sources Android suivantes préparées en 1.44.
+
 # v1.43 — Mots illustrés et nature à l’accueil (web)
 
 - Composant existant mot arabe + vignette réutilisé dans les gardiens et le Memory, y compris en paysage et sans renard.

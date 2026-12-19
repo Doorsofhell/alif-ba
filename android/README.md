@@ -38,3 +38,7 @@ Le wrapper Gradle et les dépendances sont fixés pour permettre de reconstruire
 L'APK public et son empreinte SHA-256 sont dans `downloads/android/`. Autoriser l'installation de ce fichier depuis le navigateur lors de la demande d'Android. Il s'agit d'une distribution directe, pas d'une publication Google Play. Une mise à jour signée avec la même clé conserve les données de l'application.
 
 Les progrès web et Android restent dans des stockages distincts : une nouvelle installation de l'APK ne récupère pas automatiquement les données du navigateur. Les données existantes du site ne sont pas modifiées. Désinstaller l'APK efface ses données.
+
+## Sources suivantes
+
+Les sources préparent la version 1.44 (code 14400), notamment la confirmation de sortie. L’APK public validé reste 1.43 tant qu’une nouvelle livraison n’est pas publiée.

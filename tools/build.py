@@ -9,11 +9,16 @@ d = json.loads((root / "data/contenu.json").read_text(encoding="utf-8"))
 keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niveau": l["niveau"], "son_enfant": l["son_enfant"], "formes": l["formes"], "se_lie_a_gauche": l["se_lie_a_gauche"],
                      "mot": l["mot"], "mots_plus": [m for m in l.get("mots_plus", []) if (root / "public" / m["image"]).exists()], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot"), "syllabes": l["audio"].get("syllabes")}} for l in d["lettres"]],
         "ordre_apprentissage": d["ordre_apprentissage"]}
+keep['stories'] = json.loads((root / 'data/stories.json').read_text(encoding='utf-8'))
+assert len(keep['stories']['themes']) == 10
+assert all(len(t['items']) == 10 for t in keep['stories']['themes'])
 lex = json.loads((root / "data/lexique-audio.json").read_text(encoding="utf-8"))
 keep["lex"] = {t["id"]: {"ar": t["ar"], "fr": t["fr"], "a": t["audio"]} for t in lex["termes"]}
 src = (root / "src/index.html").read_text(encoding="utf-8")
 assert "/*DATA*/null" in src
 version = re.search(r'VERSIONS=\[\s*\{v:"([^"]+)"', src)[1]
+# Version the external code/style URLs so a network-first page never uses stale cached code.
+src = re.sub(r'(src|href)="((?:game-audio|family|stars|illustrations|game-thumbnails|stories|calendar|game-ui)\.(?:js|css))"', lambda m:f'{m[1]}="{m[2]}?v={version}"', src)
 html = src.replace("/*DATA*/null", json.dumps(keep, ensure_ascii=False).replace("</", "<\\/"))
 
 if dist.exists():
@@ -60,7 +65,10 @@ pre += ["./" + atlas for atlas in game_atlases]
 for world in range(10):
     assert (dist / f"audio/nature/world-{world}.ogg").exists(), f"Missing nature world {world}"
 pre += ["./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
-pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music", dist / "audio/nature") for p in sorted(folder.iterdir()) if p.is_file()]
+pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music", dist / "audio/nature", dist / "audio/effects") for p in sorted(folder.iterdir()) if p.is_file()]
+pre += ["./stories.js", "./stories.css", "./calendar.js", "./calendar.css", "./game-ui.css", "./images/play-sprites.png"]
+versioned = re.findall(r'(?:src|href)="([^"?]+\.(?:js|css)\?v=[^"]+)"', src)
+pre += ["./" + asset for asset in versioned]
 sw = (root / "src/sw.js").read_text(encoding="utf-8").replace("__VERSION__", version)
 sw = re.sub(r"const FILES = \[.*?\];", "const FILES = " + json.dumps(pre) + ";", sw, flags=re.S)
 (dist / "sw.js").write_text(sw, encoding="utf-8")
