@@ -1,3 +1,10 @@
+# v1.46 — Navigation et Accueil (web)
+
+- Barre principale rétablie à Parcours, Jeux, Trésors et Parents.
+- Onglet Histoires et comptines distinct dans Jeux ; retour aux jeux par la flèche et retour à l’accueil par la maison.
+- Maison Accueil illustrée commune sans cercle, une seule par écran, sans doublon dans le menu du renard ni dans les résultats.
+- APK différé après validation web.
+
 # v1.45.1 — Finalisation des résultats (web)
 
 - Illustration de l’activité réellement terminée dans le parcours guidé ; repli sur la tuile de la leçon pour les démonstrations.

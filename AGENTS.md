@@ -20,3 +20,6 @@
 - Personnage jouable commun : corps complet, fille ou garçon selon le profil, tête de l’avatar personnel. Garder les mêmes tenues et proportions ; adapter les poses et accessoires à l’action (marcher, courir, attraper dans un seau, arroser, tirer, pêcher assis). Ne pas coller seulement une pastille sur un véhicule ou un animal.
 - Les résultats de niveaux réutilisent `decorateLevelEnd` et la vignette réelle du jeu. Trois étoiles de notation et boutons centrés légendés ; aucune modification des règles ou clés de progression pour une retouche visuelle.
 - Masquer le rendu du parcours derrière une activité et privilégier les transformations pour les déplacements. Mesurer les saccades avant d’attribuer une cause.
+
+- Garder la navigation principale à quatre entrées. Histoires et comptines possède son onglet dans Jeux, sans entrée supplémentaire sur l’accueil.
+- Une seule maison Accueil par écran : illustration existante, sans cercle. Ne pas la dupliquer dans les résultats, le menu du renard ou la barre inférieure.
