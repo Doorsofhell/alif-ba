@@ -1,3 +1,11 @@
+# v1.53 — Labyrinthe, ballons et notation adaptée (web)
+
+- Labyrinthe complet avec murs, embranchements, impasses, retour sur ses pas et sortie ; lettres à collecter dans l’ordre et résultat selon le parcours.
+- Ballons mobiles dans toutes les directions, cibles maintenues dans la zone de jeu ; mauvais ballon dégonflé progressivement sans éclatement.
+- Composant neuf réponses maximum, étoiles pleines/vides et temps étendu aux quiz à choix unique ; un mauvais choix fait passer à la question suivante.
+- Notation de réalisation conservée pour les constructions, les séquences, la mémoire, le loto, le tracé et les histoires ; exploration libre préservée.
+- Progressions existantes conservées ; barres d’étoiles vérifiées en portrait et paysage. Détail : `docs/recette-1.53.md`.
+
 # v1.52 — Alignement du personnage (web)
 
 - Attache de la tête au col pour chaque pose : marche, course, collecte, arrosage, tir et pêche.
