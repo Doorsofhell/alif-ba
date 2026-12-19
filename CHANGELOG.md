@@ -1,3 +1,8 @@
+# v1.45.1 — Finalisation des résultats (web)
+
+- Illustration de l’activité réellement terminée dans le parcours guidé ; repli sur la tuile de la leçon pour les démonstrations.
+- Présentation commune sans double renard et cache actualisé pour charger les derniers ajustements.
+
 # v1.45 — Personnage commun, fluidité et présentation (web)
 
 - Personnage complet fille/garçon avec le portrait du profil : marche, course, labyrinthe, arrosage, collecte et pêche assise. Tenues et composants partagés ; les guides et adversaires restent distincts.
