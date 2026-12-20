@@ -1,3 +1,10 @@
+# v1.61 — Petits détails ludiques (web)
+
+- Pression visuelle des cartes statiques, au toucher et au clavier ; annulation au défilement ou en cas de geste interrompu, sans retarder les actions. Menu et cibles mobiles conservent leurs gestes existants.
+- Ondes sur un seul haut-parleur visible pendant la lecture réelle d’un enregistrement ou de la synthèse, arrêtées à la fin, à l’erreur, à l’interruption et à la fermeture de l’écran.
+- Transitions discrètes : locomotive qui arrive, vague qui passe et petite poussière de course. Les jeux à panneau mystère bénéficient d’un fondu de l’image floutée ; les choix restent stables.
+- Aucun nouveau son. Animations existantes, scores, progression et voix conservés ; préférence de mouvements réduits respectée et ressources précachées.
+
 # v1.60 — Accès direct aux histoires (web)
 
 - Les dix thèmes d’Histoires et comptines sont affichés directement dans leur onglet de Jeux ; la tuile principale intermédiaire est retirée de la navigation visible.

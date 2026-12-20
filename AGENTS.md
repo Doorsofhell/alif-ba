@@ -23,3 +23,5 @@
 
 - Garder la navigation principale à quatre entrées. Histoires et comptines possède son onglet dans Jeux, sans entrée supplémentaire sur l’accueil.
 - Une seule maison Accueil par écran : illustration existante, sans cercle. Ne pas la dupliquer dans les résultats, le menu du renard ou la barre inférieure.
+
+- Règle permanente d’ergonomie : tous les écrans restent aérés, jamais condensés ni surchargés. Garder des marges généreuses, une hiérarchie claire et de grandes zones tactiles. Si le contenu ne tient pas, privilégier un défilement lisible ou plusieurs étapes plutôt que réduire les cartes, illustrations et textes. Les animations restent discrètes, brèves et ne masquent jamais les choix ni les consignes. Vérifier ce principe sur petit écran et en paysage.

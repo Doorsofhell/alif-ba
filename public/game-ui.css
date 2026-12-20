@@ -262,3 +262,10 @@ body .audio-pair-game .letter-pair[data-correct="1"] .audio-listen{width:48px!im
 /* The shared flying star and translation are sufficient feedback here. */
 #xu .phrase-choice.yes{outline:0!important;box-shadow:0 5px 0 var(--line)!important;animation:none!important}
 body:has(#xu:not([hidden])) #masb.nb{display:none!important}
+
+/* Silent touch feedback: individual transforms preserve existing game animations. */
+button[data-ux-press]{scale:.97 .94;translate:0 2px}
+.ux-voice-icon path:last-child{transform-box:fill-box;transform-origin:left center;animation:uxVoiceWave .65s ease-in-out infinite}
+@keyframes uxVoiceWave{0%,100%{opacity:.4;scale:.88 1}50%{opacity:1;scale:1.04 1}}
+.ux-sand-puff{position:absolute;width:7px;height:7px;border-radius:50%;background:#c78d36;pointer-events:none;z-index:1}
+@media(prefers-reduced-motion:reduce){button.ux-tactile{transition:none!important}button[data-ux-press]{scale:none;translate:none;opacity:.85}.ux-voice-icon path:last-child{animation:none;opacity:1;stroke-width:3}.ux-sand-puff{display:none}}
