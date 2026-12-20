@@ -3117,6 +3117,118 @@
       "commons_license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "commons_description": "Audio pronunciation file from the Lingua Libre  project. "
+    },
+    {
+      "text": "صَبَاحُ الْخَيْرِ",
+      "audio": "audio/speech/phrases159/00.mp3",
+      "source": "lingua-fjmustak",
+      "id": "File:LL-Q13955 (ara)-Fjmustak-صباح الخير.wav",
+      "speaker": "Fjmustak",
+      "original_text": "صباح الخير",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a8/LL-Q13955_%28ara%29-Fjmustak-%D8%B5%D8%A8%D8%A7%D8%AD_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1.wav/LL-Q13955_%28ara%29-Fjmustak-%D8%B5%D8%A8%D8%A7%D8%AD_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/a/a8/LL-Q13955_%28ara%29-Fjmustak-%D8%B5%D8%A8%D8%A7%D8%AD_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1.wav",
+      "page": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Fjmustak-%D8%B5%D8%A8%D8%A7%D8%AD_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1.wav",
+      "commons_artist": "Speaker: Fjmustak\nRecorder: Fjmustak",
+      "commons_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_description": "Audio pronunciation file from the Lingua Libre  project. ",
+      "editorial_note": "Vocalisation éditoriale ; finale lue en pause. Aucun changement de vitesse ni de hauteur."
+    },
+    {
+      "text": "مَسَاءُ الْخَيْرِ",
+      "audio": "audio/speech/phrases159/01.mp3",
+      "source": "lingua-zinou2go",
+      "id": "File:LL-Q13955 (ara)-Zinou2go-مساء الخير.wav",
+      "speaker": "Zinou2go",
+      "original_text": "مساء الخير",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/LL-Q13955_%28ara%29-Zinou2go-%D9%85%D8%B3%D8%A7%D8%A1_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1.wav/LL-Q13955_%28ara%29-Zinou2go-%D9%85%D8%B3%D8%A7%D8%A1_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/9/9e/LL-Q13955_%28ara%29-Zinou2go-%D9%85%D8%B3%D8%A7%D8%A1_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1.wav",
+      "page": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Zinou2go-%D9%85%D8%B3%D8%A7%D8%A1_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1.wav",
+      "commons_artist": "Speaker: Zinou2go\nRecorder: Zinou2go",
+      "commons_license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "commons_description": "Audio pronunciation file from the Lingua Libre  project. ",
+      "editorial_note": "Vocalisation éditoriale ; finale lue en pause. Aucun changement de vitesse ni de hauteur."
+    },
+    {
+      "text": "مَعَ السَّلَامَةِ",
+      "audio": "audio/speech/phrases159/05.mp3",
+      "source": "lingua-fjmustak",
+      "id": "File:LL-Q13955 (ara)-Fjmustak-مع السلامة.wav",
+      "speaker": "Fjmustak",
+      "original_text": "مع السلامة",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/23/LL-Q13955_%28ara%29-Fjmustak-%D9%85%D8%B9_%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9.wav/LL-Q13955_%28ara%29-Fjmustak-%D9%85%D8%B9_%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/2/23/LL-Q13955_%28ara%29-Fjmustak-%D9%85%D8%B9_%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9.wav",
+      "page": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Fjmustak-%D9%85%D8%B9_%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9.wav",
+      "commons_artist": "Speaker: Fjmustak\nRecorder: Fjmustak",
+      "commons_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_description": "Audio pronunciation file from the Lingua Libre  project. ",
+      "editorial_note": "Vocalisation éditoriale ; finale lue en pause. Aucun changement de vitesse ni de hauteur."
+    },
+    {
+      "text": "شُكْرًا",
+      "audio": "audio/speech/phrases159/07.mp3",
+      "source": "lingua-zinou2go",
+      "id": "File:LL-Q13955 (ara)-Zinou2go-شكرا.wav",
+      "speaker": "Zinou2go",
+      "original_text": "شكرا",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d1/LL-Q13955_%28ara%29-Zinou2go-%D8%B4%D9%83%D8%B1%D8%A7.wav/LL-Q13955_%28ara%29-Zinou2go-%D8%B4%D9%83%D8%B1%D8%A7.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/d/d1/LL-Q13955_%28ara%29-Zinou2go-%D8%B4%D9%83%D8%B1%D8%A7.wav",
+      "page": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Zinou2go-%D8%B4%D9%83%D8%B1%D8%A7.wav",
+      "commons_artist": "Speaker: Zinou2go\nRecorder: Zinou2go",
+      "commons_license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "commons_description": "Audio pronunciation file from the Lingua Libre  project. ",
+      "editorial_note": "Vocalisation éditoriale ; finale lue en pause. Aucun changement de vitesse ni de hauteur."
+    },
+    {
+      "text": "إِنْ شَاءَ اللَّهُ",
+      "audio": "audio/speech/phrases159/17.mp3",
+      "source": "lingua-fjmustak",
+      "id": "File:LL-Q13955 (ara)-Fjmustak-إن شاء الله.wav",
+      "speaker": "Fjmustak",
+      "original_text": "إن شاء الله",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/LL-Q13955_%28ara%29-Fjmustak-%D8%A5%D9%86_%D8%B4%D8%A7%D8%A1_%D8%A7%D9%84%D9%84%D9%87.wav/LL-Q13955_%28ara%29-Fjmustak-%D8%A5%D9%86_%D8%B4%D8%A7%D8%A1_%D8%A7%D9%84%D9%84%D9%87.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/a/ae/LL-Q13955_%28ara%29-Fjmustak-%D8%A5%D9%86_%D8%B4%D8%A7%D8%A1_%D8%A7%D9%84%D9%84%D9%87.wav",
+      "page": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Fjmustak-%D8%A5%D9%86_%D8%B4%D8%A7%D8%A1_%D8%A7%D9%84%D9%84%D9%87.wav",
+      "commons_artist": "Speaker: Fjmustak\nRecorder: Fjmustak",
+      "commons_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_description": "Audio pronunciation file from the Lingua Libre  project. ",
+      "editorial_note": "Vocalisation éditoriale ; finale lue en pause. Aucun changement de vitesse ni de hauteur."
+    },
+    {
+      "text": "لَا",
+      "audio": "audio/speech/phrases159/43.mp3",
+      "source": "shtooka",
+      "id": "File:Ar-لا.ogg",
+      "speaker": "Nhaily Mustapha",
+      "original_text": "لا",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/Ar-%D9%84%D8%A7.ogg/Ar-%D9%84%D8%A7.ogg.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ar-%D9%84%D8%A7.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ar-%D9%84%D8%A7.ogg",
+      "commons_artist": "Nhaily Mustapha, Vion Nicolas",
+      "commons_license": "CC BY 3.0 us",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+      "commons_description": "Pronunciation of word \"لا\" in Arabic language. Male voice. Speaker from Tiznit, Morocco.",
+      "editorial_note": "Vocalisation éditoriale ; finale lue en pause. Aucun changement de vitesse ni de hauteur."
+    },
+    {
+      "text": "رُبَّمَا",
+      "audio": "audio/speech/phrases159/44.mp3",
+      "source": "shtooka-mohamed",
+      "id": "File:Ar-ربما.ogg",
+      "speaker": "Zannane Mohamed",
+      "original_text": "ربما",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/Ar-%D8%B1%D8%A8%D9%85%D8%A7.ogg/Ar-%D8%B1%D8%A8%D9%85%D8%A7.ogg.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Ar-%D8%B1%D8%A8%D9%85%D8%A7.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ar-%D8%B1%D8%A8%D9%85%D8%A7.ogg",
+      "commons_artist": "Zannane Mohamed, Heulin Frederic",
+      "commons_license": "CC BY 3.0 us",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+      "commons_description": "Pronunciation of word \"ربما\" in Arabic language. Male voice. Speaker from Rabat, Morocco.",
+      "editorial_note": "Vocalisation éditoriale ; finale lue en pause. Aucun changement de vitesse ni de hauteur."
     }
   ],
   "audit": {
@@ -3245,6 +3357,15 @@
         "بَغْل"
       ],
       "cucumber_vowel": "خِيَار"
+    },
+    "phrases159": {
+      "total": 55,
+      "recorded": 9,
+      "added": 7,
+      "excluded": [
+        "Ar-شُكْرًا.ogg : locuteur explicitement non natif",
+        "Ar-انتظر.ogg : vocalisation du verbe ambiguë sans vérification dédiée"
+      ]
     }
   }
 }

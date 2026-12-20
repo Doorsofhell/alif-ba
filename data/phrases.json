@@ -1,0 +1,718 @@
+{
+  "items": [
+    {
+      "id": 0,
+      "ar": "صَبَاحُ الْخَيْرِ",
+      "fr": "Bonjour (le matin)",
+      "caption": "Le matin",
+      "context": "Il fait jour. Tu dis bonjour à un ami.",
+      "group": "morning",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 0,
+      "audio": "audio/speech/phrases159/00.mp3"
+    },
+    {
+      "id": 1,
+      "ar": "مَسَاءُ الْخَيْرِ",
+      "fr": "Bonsoir",
+      "caption": "Le soir",
+      "context": "Le soir arrive. Tu salues ta famille.",
+      "group": "evening",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 1,
+      "audio": "audio/speech/phrases159/01.mp3"
+    },
+    {
+      "id": 2,
+      "ar": "مَرْحَبًا",
+      "fr": "Salut !",
+      "caption": "Un ami arrive",
+      "context": "Un ami arrive. Tu lui dis salut.",
+      "group": "hello",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 2,
+      "audio": "audio/speech/antura/hi.mp3"
+    },
+    {
+      "id": 3,
+      "ar": "السَّلَامُ عَلَيْكُمْ",
+      "fr": "Que la paix soit sur vous",
+      "caption": "Je salue",
+      "context": "Tu salues en souhaitant la paix.",
+      "group": "hello",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 3,
+      "audio": null
+    },
+    {
+      "id": 4,
+      "ar": "وَعَلَيْكُمُ السَّلَامُ",
+      "fr": "Et sur vous la paix",
+      "caption": "Je réponds au salut",
+      "context": "On te souhaite la paix. Tu réponds au salut.",
+      "group": "reply",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 4,
+      "audio": null
+    },
+    {
+      "id": 5,
+      "ar": "مَعَ السَّلَامَةِ",
+      "fr": "Au revoir",
+      "caption": "Je pars",
+      "context": "Tu pars. Tu dis au revoir.",
+      "group": "goodbye",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 5,
+      "audio": "audio/speech/phrases159/05.mp3"
+    },
+    {
+      "id": 6,
+      "ar": "تُصْبِحُ عَلَى خَيْرٍ",
+      "fr": "Bonne nuit",
+      "caption": "Au lit",
+      "context": "Un enfant va dormir. On lui souhaite bonne nuit.",
+      "group": "sleep",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 6,
+      "audio": null
+    },
+    {
+      "id": 7,
+      "ar": "شُكْرًا",
+      "fr": "Merci",
+      "caption": "Un cadeau reçu",
+      "context": "Tu reçois un cadeau. Tu remercies.",
+      "group": "thanks",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 7,
+      "audio": "audio/speech/phrases159/07.mp3"
+    },
+    {
+      "id": 8,
+      "ar": "عَفْوًا",
+      "fr": "De rien",
+      "caption": "Après un merci",
+      "context": "Un ami te remercie. Tu réponds de rien.",
+      "group": "welcome",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 8,
+      "audio": null
+    },
+    {
+      "id": 9,
+      "ar": "مِنْ فَضْلِكَ",
+      "fr": "S’il te plaît",
+      "caption": "Une demande polie",
+      "context": "Tu demandes poliment un biscuit à papa.",
+      "group": "please",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 9,
+      "audio": null
+    },
+    {
+      "id": 10,
+      "ar": "عُذْرًا",
+      "fr": "Excuse-moi",
+      "caption": "Une petite maladresse",
+      "context": "Tu as fait tomber le jouet d’un ami. Tu t’excuses.",
+      "group": "sorry",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 10,
+      "audio": null
+    },
+    {
+      "id": 11,
+      "ar": "لَا بَأْسَ",
+      "fr": "Ce n’est pas grave",
+      "caption": "Je rassure",
+      "context": "Un ami s’excuse. Tu lui dis que ce n’est pas grave.",
+      "group": "reassure",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 11,
+      "audio": null
+    },
+    {
+      "id": 12,
+      "ar": "تَفَضَّلْ",
+      "fr": "Tiens, je t’en prie",
+      "caption": "Je donne",
+      "context": "Tu tends un bol de fruits à un garçon.",
+      "group": "offer",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 12,
+      "audio": null
+    },
+    {
+      "id": 13,
+      "ar": "جَزَاكَ اللَّهُ خَيْرًا",
+      "fr": "Qu’Allah te récompense en bien",
+      "caption": "Merci pour ton aide",
+      "context": "Tu remercies un homme en lui souhaitant la récompense d’Allah.",
+      "group": "thanks",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 13,
+      "audio": null
+    },
+    {
+      "id": 14,
+      "ar": "بَارَكَ اللَّهُ فِيكِ",
+      "fr": "Qu’Allah te bénisse",
+      "caption": "Une bénédiction",
+      "context": "Une grand-mère souhaite la bénédiction d’Allah à une fille.",
+      "group": "blessing",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 14,
+      "audio": null
+    },
+    {
+      "id": 15,
+      "ar": "بِسْمِ اللَّهِ",
+      "fr": "Au nom d’Allah",
+      "caption": "Avant le repas",
+      "context": "Tu commences ton repas au nom d’Allah.",
+      "group": "before-meal",
+      "atlas": "phrases/atlas-1.webp",
+      "slot": 15,
+      "audio": null
+    },
+    {
+      "id": 16,
+      "ar": "الْحَمْدُ لِلَّهِ",
+      "fr": "Louange à Allah",
+      "caption": "Je remercie Allah",
+      "context": "Après le repas, tu remercies Allah.",
+      "group": "thanks",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 0,
+      "audio": null
+    },
+    {
+      "id": 17,
+      "ar": "إِنْ شَاءَ اللَّهُ",
+      "fr": "Si Allah le veut",
+      "caption": "Un projet pour demain",
+      "context": "Tu parles d’un projet pour demain, si Allah le veut.",
+      "group": "tomorrow",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 1,
+      "audio": "audio/speech/phrases159/17.mp3"
+    },
+    {
+      "id": 18,
+      "ar": "مَا شَاءَ اللَّهُ",
+      "fr": "Macha Allah !",
+      "caption": "J’admire une réussite",
+      "context": "Tu admires une belle réalisation en disant macha Allah.",
+      "group": "admiration",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 2,
+      "audio": null,
+      "note": "Expression d’admiration et de reconnaissance envers Allah."
+    },
+    {
+      "id": 19,
+      "ar": "سُبْحَانَ اللَّهِ",
+      "fr": "Gloire à Allah",
+      "caption": "Je m’émerveille",
+      "context": "Tu t’émerveilles devant la nature et glorifies Allah.",
+      "group": "wonder",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 3,
+      "audio": null
+    },
+    {
+      "id": 20,
+      "ar": "اللَّهُ أَكْبَرُ",
+      "fr": "Allah est le plus grand",
+      "caption": "Au début de la prière",
+      "context": "Au début de la prière, tu proclames la grandeur d’Allah.",
+      "group": "prayer",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 4,
+      "audio": null
+    },
+    {
+      "id": 21,
+      "ar": "يَرْحَمُكِ اللَّهُ",
+      "fr": "Qu’Allah te fasse miséricorde",
+      "caption": "Après un éternuement",
+      "context": "Une fille éternue et loue Allah. Tu lui souhaites Sa miséricorde.",
+      "group": "sneeze",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 5,
+      "audio": null
+    },
+    {
+      "id": 22,
+      "ar": "بِالْهَنَاءِ وَالشِّفَاءِ",
+      "fr": "Bon appétit",
+      "caption": "Le repas est prêt",
+      "context": "Le repas est servi. Tu souhaites bon appétit.",
+      "group": "meal",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 6,
+      "audio": null
+    },
+    {
+      "id": 23,
+      "ar": "كَيْفَ حَالُكَ؟",
+      "fr": "Comment vas-tu ?",
+      "caption": "Je prends des nouvelles",
+      "context": "Tu demandes à un garçon comment il va.",
+      "group": "how-are-you",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 7,
+      "audio": null
+    },
+    {
+      "id": 24,
+      "ar": "أَنَا بِخَيْرٍ",
+      "fr": "Je vais bien",
+      "caption": "Tout va bien",
+      "context": "Un ami te demande comment tu vas. Tu vas bien.",
+      "group": "well",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 8,
+      "audio": null
+    },
+    {
+      "id": 25,
+      "ar": "مَا اسْمُكِ؟",
+      "fr": "Comment t’appelles-tu ?",
+      "caption": "Une nouvelle amie",
+      "context": "Tu rencontres une fille et lui demandes son prénom.",
+      "group": "name-question",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 9,
+      "audio": null
+    },
+    {
+      "id": 26,
+      "ar": "اسْمِي أَمِيرٌ",
+      "fr": "Je m’appelle Amir",
+      "caption": "Amir se présente",
+      "context": "Le garçon s’appelle Amir. Il se présente.",
+      "group": "name-answer",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 10,
+      "audio": null
+    },
+    {
+      "id": 27,
+      "ar": "مَا هَذَا؟",
+      "fr": "Qu’est-ce que c’est ?",
+      "caption": "Un objet mystérieux",
+      "context": "Tu montres un objet inconnu et demandes ce que c’est.",
+      "group": "what",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 11,
+      "audio": null
+    },
+    {
+      "id": 28,
+      "ar": "كَمْ عُمْرُكِ؟",
+      "fr": "Quel âge as-tu ?",
+      "caption": "Un anniversaire",
+      "context": "Tu demandes son âge à une fille.",
+      "group": "age",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 12,
+      "audio": null
+    },
+    {
+      "id": 29,
+      "ar": "أَيْنَ أُمِّي؟",
+      "fr": "Où est maman ?",
+      "caption": "Je cherche maman",
+      "context": "Tu cherches ta maman.",
+      "group": "mother",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 13,
+      "audio": null
+    },
+    {
+      "id": 30,
+      "ar": "أَنَا جَائِعٌ",
+      "fr": "J’ai faim",
+      "caption": "Le ventre vide",
+      "context": "Tu as faim et tu le dis.",
+      "group": "hungry",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 14,
+      "audio": null
+    },
+    {
+      "id": 31,
+      "ar": "أَنَا عَطْشَى",
+      "fr": "J’ai soif",
+      "caption": "Besoin de boire",
+      "context": "La petite fille a soif. Elle le dit.",
+      "group": "thirsty",
+      "atlas": "phrases/atlas-2.webp",
+      "slot": 15,
+      "audio": null
+    },
+    {
+      "id": 32,
+      "ar": "أَنَا مُتْعَبٌ",
+      "fr": "Je suis fatigué",
+      "caption": "Après avoir joué",
+      "context": "Après avoir joué, le garçon est fatigué.",
+      "group": "tired",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 0,
+      "audio": null
+    },
+    {
+      "id": 33,
+      "ar": "أُرِيدُ أَنْ أَنَامَ",
+      "fr": "Je veux dormir",
+      "caption": "Envie de dormir",
+      "context": "Tu bâilles. Tu veux dormir.",
+      "group": "sleep",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 1,
+      "audio": null
+    },
+    {
+      "id": 34,
+      "ar": "أَنَا سَعِيدٌ",
+      "fr": "Je suis content",
+      "caption": "Un grand sourire",
+      "context": "Tu es content et tu le dis.",
+      "group": "happy",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 2,
+      "audio": null
+    },
+    {
+      "id": 35,
+      "ar": "أَنَا حَزِينٌ",
+      "fr": "Je suis triste",
+      "caption": "Un peu de tristesse",
+      "context": "Le garçon est triste et exprime son émotion.",
+      "group": "sad",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 3,
+      "audio": null
+    },
+    {
+      "id": 36,
+      "ar": "أَنَا خَائِفَةٌ",
+      "fr": "J’ai peur",
+      "caption": "Une ombre surprenante",
+      "context": "La petite fille a peur et elle le dit.",
+      "group": "fear",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 4,
+      "audio": null
+    },
+    {
+      "id": 37,
+      "ar": "أُرِيدُ مَاءً",
+      "fr": "Je voudrais de l’eau",
+      "caption": "Je demande de l’eau",
+      "context": "Tu demandes de l’eau à un adulte.",
+      "group": "thirsty",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 5,
+      "audio": null
+    },
+    {
+      "id": 38,
+      "ar": "أُرِيدُ أَنْ أَلْعَبَ",
+      "fr": "Je veux jouer",
+      "caption": "Une partie de ballon",
+      "context": "Tu proposes de jouer au ballon.",
+      "group": "play",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 6,
+      "audio": null
+    },
+    {
+      "id": 39,
+      "ar": "أُحِبُّكِ",
+      "fr": "Je t’aime",
+      "caption": "Un câlin à maman",
+      "context": "Tu dis à maman que tu l’aimes.",
+      "group": "love",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 7,
+      "audio": null
+    },
+    {
+      "id": 40,
+      "ar": "أَيْنَ الْحَمَّامُ؟",
+      "fr": "Où sont les toilettes ?",
+      "caption": "Je cherche les toilettes",
+      "context": "Tu demandes où sont les toilettes.",
+      "group": "toilet",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 8,
+      "audio": null
+    },
+    {
+      "id": 41,
+      "ar": "سَاعِدْنِي",
+      "fr": "Aide-moi",
+      "caption": "Besoin d’aide",
+      "context": "Tu n’y arrives pas seul et demandes de l’aide.",
+      "group": "help",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 9,
+      "audio": null
+    },
+    {
+      "id": 42,
+      "ar": "نَعَمْ",
+      "fr": "Oui",
+      "caption": "Je suis d’accord",
+      "context": "Tu acceptes. Tu dis oui.",
+      "group": "yes",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 10,
+      "audio": "audio/speech/antura/yes.mp3"
+    },
+    {
+      "id": 43,
+      "ar": "لَا",
+      "fr": "Non",
+      "caption": "Je refuse gentiment",
+      "context": "Tu refuses gentiment un biscuit.",
+      "group": "no",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 11,
+      "audio": "audio/speech/phrases159/43.mp3"
+    },
+    {
+      "id": 44,
+      "ar": "رُبَّمَا",
+      "fr": "Peut-être",
+      "caption": "J’hésite",
+      "context": "Tu hésites. Tu dis peut-être.",
+      "group": "maybe",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 12,
+      "audio": "audio/speech/phrases159/44.mp3"
+    },
+    {
+      "id": 45,
+      "ar": "لَا أَعْرِفُ",
+      "fr": "Je ne sais pas",
+      "caption": "Je ne sais pas encore",
+      "context": "Tu ne connais pas la réponse.",
+      "group": "dont-know",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 13,
+      "audio": null
+    },
+    {
+      "id": 46,
+      "ar": "أَنَا أَفْهَمُ",
+      "fr": "Je comprends",
+      "caption": "J’ai compris",
+      "context": "Tu as compris et tu le dis.",
+      "group": "understand",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 14,
+      "audio": null
+    },
+    {
+      "id": 47,
+      "ar": "مَرَّةً أُخْرَى",
+      "fr": "Encore une fois",
+      "caption": "Je recommence",
+      "context": "Tu demandes de recommencer encore une fois.",
+      "group": "again",
+      "atlas": "phrases/atlas-3.webp",
+      "slot": 15,
+      "audio": null
+    },
+    {
+      "id": 48,
+      "ar": "مُمْتَازٌ",
+      "fr": "Excellent !",
+      "caption": "Une belle réalisation",
+      "context": "Tu trouves une réalisation excellente.",
+      "group": "admiration",
+      "atlas": "phrases/atlas-4.webp",
+      "slot": 0,
+      "audio": null
+    },
+    {
+      "id": 49,
+      "ar": "أَحْسَنْتِ",
+      "fr": "Bravo !",
+      "caption": "Bravo pour le puzzle",
+      "context": "Tu félicites une fille qui a réussi son puzzle.",
+      "group": "admiration",
+      "atlas": "phrases/atlas-4.webp",
+      "slot": 1,
+      "audio": null
+    },
+    {
+      "id": 50,
+      "ar": "هَيَّا بِنَا",
+      "fr": "Allons-y !",
+      "caption": "On y va ensemble",
+      "context": "Tu proposes de partir ensemble.",
+      "group": "lets-go",
+      "atlas": "phrases/atlas-4.webp",
+      "slot": 2,
+      "audio": null
+    },
+    {
+      "id": 51,
+      "ar": "انْتَظِرْ",
+      "fr": "Attends",
+      "caption": "Une petite pause",
+      "context": "Tu demandes à un garçon d’attendre.",
+      "group": "wait",
+      "atlas": "phrases/atlas-4.webp",
+      "slot": 3,
+      "audio": null
+    },
+    {
+      "id": 52,
+      "ar": "انْظُرِي",
+      "fr": "Regarde",
+      "caption": "Un papillon à voir",
+      "context": "Tu demandes à une fille de regarder le papillon.",
+      "group": "look",
+      "atlas": "phrases/atlas-4.webp",
+      "slot": 4,
+      "audio": null
+    },
+    {
+      "id": 53,
+      "ar": "اسْتَمِعْ",
+      "fr": "Écoute",
+      "caption": "Une histoire à écouter",
+      "context": "Tu demandes à un garçon de bien écouter.",
+      "group": "listen",
+      "atlas": "phrases/atlas-4.webp",
+      "slot": 5,
+      "audio": null
+    },
+    {
+      "id": 54,
+      "ar": "تَعَالَ",
+      "fr": "Viens",
+      "caption": "Viens près de moi",
+      "context": "Tu invites un garçon à venir près de toi.",
+      "group": "come",
+      "atlas": "phrases/atlas-4.webp",
+      "slot": 6,
+      "audio": null
+    }
+  ],
+  "levels": [
+    {
+      "title": "Premiers échanges",
+      "ids": [
+        0,
+        1,
+        2,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "title": "Saluer et remercier",
+      "ids": [
+        3,
+        4,
+        6,
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "title": "Faire connaissance",
+      "ids": [
+        12,
+        23,
+        24,
+        25,
+        26,
+        28
+      ]
+    },
+    {
+      "title": "Dire ses besoins",
+      "ids": [
+        29,
+        30,
+        31,
+        37,
+        40,
+        41
+      ]
+    },
+    {
+      "title": "Exprimer ses émotions",
+      "ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        39
+      ]
+    },
+    {
+      "title": "Jouer et répondre",
+      "ids": [
+        27,
+        38,
+        42,
+        43,
+        44,
+        45
+      ]
+    },
+    {
+      "title": "Comprendre et encourager",
+      "ids": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "title": "Agir ensemble",
+      "ids": [
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "title": "Repas et habitudes",
+      "ids": [
+        15,
+        16,
+        17,
+        18,
+        22
+      ]
+    },
+    {
+      "title": "Expressions de foi",
+      "ids": [
+        13,
+        14,
+        19,
+        20,
+        21
+      ]
+    }
+  ],
+  "notes": "Formes adressées à une fille ou à un garçon selon la scène ; prénoms de personnages fictifs. Identifiants historiques 0–54 conservés."
+}

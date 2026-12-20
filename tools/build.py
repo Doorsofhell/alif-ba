@@ -11,6 +11,9 @@ keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niv
         "ordre_apprentissage": d["ordre_apprentissage"]}
 speech = json.loads((root / 'data/prononciations.json').read_text(encoding='utf-8'))
 keep['recordings'] = [{'text': e['text'], 'audio': e['audio']} for e in speech['entries']]
+keep['phrases'] = json.loads((root / 'data/phrases.json').read_text(encoding='utf-8'))
+assert [p['id'] for p in keep['phrases']['items']] == list(range(55))
+assert sorted(i for level in keep['phrases']['levels'] for i in level['ids']) == list(range(55))
 keep['sound_examples'] = json.loads((root / 'data/exemples-sons.json').read_text(encoding='utf-8'))['items']
 keep['stories'] = json.loads((root / 'data/stories.json').read_text(encoding='utf-8'))
 assert len(keep['stories']['themes']) == 10
@@ -51,6 +54,9 @@ for t in keep["lex"].values():
 for word in keep['sound_examples']:
     assert (dist / word['image']).is_file(), 'Missing sound illustration: ' + word['image']
     pre.append('./' + word['image'])
+for atlas in sorted({p['atlas'] for p in keep['phrases']['items']}):
+    assert (dist / atlas).is_file(), 'Missing phrase atlas: ' + atlas
+    pre.append('./' + atlas)
 # Explicit speech mappings and credits remain available offline.
 for entry in speech['entries']:
     assert (dist / entry['audio']).is_file(), 'Missing speech: ' + entry['audio']
