@@ -1,3 +1,12 @@
+# v1.62 — Quartier des lettres et réécoute des images (web)
+
+- 36 nouveaux visuels de lieux et cinq variantes de pancartes : maison, commerces, école, gare, aéroport, usine, ferme, bibliothèque… Banque couvrant les 28 initiales arabes, avec distinction entre le mot de la pancarte et le nom complet du lieu.
+- La ville des lettres (anciennement La maison des lettres) : une destination guidée aux étapes 4 et 8 en facile/moyen ; trois ou quatre choix ailleurs, parfois plusieurs bonnes destinations. Motifs des chemins inspirés des familles de lettres et personnage existant conservé.
+- Après réussite, image et nom du lieu choisi, puis courte phrase « Je vais à… » affichée et prononcée. Mêmes étoiles et progression ; bâtiments et pancartes gardent leur taille grâce au défilement.
+- Composant partagé de lieux et banque de mots réutilisés par les exemples des activités similaires. Les mots ajoutés aux jeux de voyelles restent soumis à la correspondance lettre/voyelle existante.
+- Réécoute commune des images pédagogiques au clic et au clavier, utilisable lorsque le haut-parleur est absent. Une image mystère répète la question ; les cartes de réponse et boutons de lecture existants gardent leur action.
+- Voix enregistrées existantes prioritaires, synthèse conservée pour les mots et phrases non enregistrés ; nouveaux visuels et scripts disponibles hors connexion. Aucun changement de signature Android.
+
 # v1.61 — Petits détails ludiques (web)
 
 - Pression visuelle des cartes statiques, au toucher et au clavier ; annulation au défilement ou en cas de geste interrompu, sans retarder les actions. Menu et cibles mobiles conservent leurs gestes existants.

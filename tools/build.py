@@ -11,6 +11,8 @@ keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niv
         "ordre_apprentissage": d["ordre_apprentissage"]}
 speech = json.loads((root / 'data/prononciations.json').read_text(encoding='utf-8'))
 keep['recordings'] = [{'text': e['text'], 'audio': e['audio']} for e in speech['entries']]
+keep['places'] = json.loads((root / 'data/places.json').read_text(encoding='utf-8'))
+assert {p['firstId'] for p in keep['places']['items']} == set(range(1,29))
 keep['phrases'] = json.loads((root / 'data/phrases.json').read_text(encoding='utf-8'))
 assert [p['id'] for p in keep['phrases']['items']] == list(range(55))
 assert sorted(i for level in keep['phrases']['levels'] for i in level['ids']) == list(range(55))
@@ -24,7 +26,7 @@ src = (root / "src/index.html").read_text(encoding="utf-8")
 assert "/*DATA*/null" in src
 version = re.search(r'VERSIONS=\[\s*\{v:"([^"]+)"', src)[1]
 # Version the external code/style URLs so a network-first page never uses stale cached code.
-src = re.sub(r'(src|href)="((?:game-audio|micro-ux|family|stars|illustrations|game-thumbnails|stories|calendar|game-ui)\.(?:js|css))"', lambda m:f'{m[1]}="{m[2]}?v={version}"', src)
+src = re.sub(r'(src|href)="((?:game-audio|micro-ux|places|image-replay|family|stars|illustrations|game-thumbnails|stories|calendar|game-ui)\.(?:js|css))"', lambda m:f'{m[1]}="{m[2]}?v={version}"', src)
 html = src.replace("/*DATA*/null", json.dumps(keep, ensure_ascii=False).replace("</", "<\\/"))
 
 if dist.exists():
@@ -51,7 +53,7 @@ for t in keep["lex"].values():
     assert (dist / t["a"]).exists(), f"fichier manquant : {t['a']}"
     if "./" + t["a"] not in pre:
         pre.append("./" + t["a"])
-for word in keep['sound_examples']:
+for word in keep['sound_examples'] + keep['places']['items']:
     assert (dist / word['image']).is_file(), 'Missing sound illustration: ' + word['image']
     pre.append('./' + word['image'])
 for atlas in sorted({p['atlas'] for p in keep['phrases']['items']}):
@@ -67,7 +69,7 @@ pre.append('./audio/speech/credits.json')
 # Approved word-art coverage and offline assets.
 art_manifest = json.loads((root / "public/illustrations/manifest.json").read_text())
 word_images = {l["mot"]["image"] for l in keep["lettres"]} | {m["image"] for l in keep["lettres"] for m in l["mots_plus"]}
-word_images |= {w["image"] for w in keep["sound_examples"]}
+word_images |= {w["image"] for w in keep["sound_examples"] + keep["places"]["items"]}
 assert set(art_manifest["items"]) == word_images, "Incomplete illustration mapping"
 art_atlases = sorted({item["atlas"] for item in art_manifest["items"].values()})
 for atlas in art_atlases:
@@ -84,7 +86,7 @@ pre += ["./" + atlas for atlas in game_atlases]
 # Ambience is bundled for offline use, including scripts, credits and ten world themes.
 for world in range(10):
     assert (dist / f"audio/nature/world-{world}.ogg").exists(), f"Missing nature world {world}"
-pre += ["./micro-ux.js", "./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
+pre += ["./image-replay.js", "./places.js", "./micro-ux.js", "./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
 pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music", dist / "audio/nature", dist / "audio/effects") for p in sorted(folder.iterdir()) if p.is_file()]
 pre += ["./stories.js", "./stories.css", "./calendar.js", "./calendar.css", "./game-ui.css", "./images/play-sprites.png", "./images/game-actors.png", "./images/player-actions.png", "./images/family-cards.png"]
 versioned = re.findall(r'(?:src|href)="([^"?]+\.(?:js|css)\?v=[^"]+)"', src)
