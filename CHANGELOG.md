@@ -1,3 +1,12 @@
+# v1.59 — Phrases d’usage plus claires (web)
+
+- 55 scènes illustrées cohérentes avec la charte ; grands choix espacés, textes arabes lisibles et commandes de réécoute de 48 px minimum.
+- 55 expressions et traductions revues ; accords adaptés aux personnages des scènes, présentation d’Amir explicitement fictive. Dix étapes centrées d’abord sur les échanges et besoins du quotidien.
+- Trois modes distincts : écouter et choisir une scène ; comprendre une situation et choisir l’arabe ; lire et choisir la scène. En mode situation, la réécoute ne prononce plus la réponse arabe avant le choix.
+- Traduction après réussite et lecture colorée via le lecteur partagé ; sept enregistrements Commons ajoutés, neuf expressions enregistrées au total. Synthèse arabe conservée pour les autres.
+- Identifiants des phrases, profils et progression sauvegardée conservés ; neuf questions et étoiles pleines/vides inchangées. Ressources disponibles hors connexion.
+- Publication web pour essai des nouveaux visuels.
+
 # v1.58 — Train et exemples vocalisés (web et Android)
 
 - Découpe explicite de chaque case du train, y compris dans les proportions rectangulaires : les éléments voisins de la planche ne débordent plus.
