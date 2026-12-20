@@ -1558,6 +1558,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.60",d:"20 décembre 2026",n:["Histoires et comptines : les dix thèmes sont directement accessibles dans leur onglet de Jeux, sans tuile intermédiaire. Retour des lectures vers ce même onglet et progression conservée."]},
  {v:"1.59",d:"20 décembre 2026",n:["Phrases d’usage : 55 scènes illustrées, expressions révisées et progression centrée sur le quotidien. Cartes aérées, réécoute accessible et traduction après réussite.","Trois modes clarifiés : écouter, choisir la phrase d’une situation, puis lire. Lecture colorée synchronisée avec la voix et enregistrements prioritaires."]},
  {v:"1.58",d:"20 décembre 2026",n:["Train des formes : cadrage des illustrations corrigé, sans morceaux de ballons ni de maison sous les wagons.","Voyelle magique : l’image et le mot correspondent à la lettre ET au signe vocalique demandés, en début ou à l’intérieur du mot. Même sélection dans les exercices similaires ; dix illustrations complètent les exemples manquants."]},
  {v:"1.57",d:"20 décembre 2026",n:["Prononciations : les jeux réutilisent les voix enregistrées, complétées par Antura et des voix natives de Wikimedia, en privilégiant les collections pédagogiques. Les voyelles restent distinguées, sans rapprochement approximatif.","Voix arabe de secours conservée pour les contenus manquants. Aucun recours à une voix française pour lire l’arabe. Les fichiers et crédits sont disponibles hors connexion."]},
@@ -3553,7 +3554,7 @@ function gdOpen(){const nc=nextAct().c;$("gdl").innerHTML=UNI.map(([t,c,col,ids]
 $("gdh").onclick=()=>{$("gd").hidden=true;$("prof").focus()};
 $("gdl").onclick=e=>{const b=e.target.closest("button");if(b)$(b.dataset.t).click()};
 $("jx").addEventListener("click",()=>uniSet(null),true);$("gd").addEventListener("click",()=>uniSet(null),true);
-$("nvj").onclick=()=>{bsTiles();$("jx").hidden=false;sayC(SAY_HOME);$("jxh").focus()};
+$("nvj").onclick=()=>{bsTiles();STORIES.drawLibrary();$("jx").hidden=false;sayC(SAY_HOME);$("jxh").focus()};
 $("jxh").onclick=()=>{$("jx").hidden=true;renderMap();$("nvj").focus()};
 /* v0.93 : les boss dans Jeux, catégorie « Boss » : un gardien par univers, rejouable une fois son monde débloqué (le plus difficile ouvert) */
 const bsWorld=th=>{if(UNL())return th+20;let w=-1;for(let d=0;d<3;d++){const p=th+10*d;if(legacyWorld(p)||AVW[p].g.every((_,i)=>avSt(p,i)>=1))w=p}return w};
@@ -3562,7 +3563,7 @@ const bsTiles=()=>BGN.forEach((_,k)=>{const b=$("bsb"+k);if(b)b.style.opacity=bs
 /* v0.71 jeux en onglets thématiques à faire glisser */
 (()=>{const T=[["Lettres","🔤","#20b486","lets play3 trace kpt mais"],["Sons","🔊","#2f8cff","play loto play2 slt xch"],["Action","🚀","#ff6b5b","play6 xpe xcm xlb play4"],["Malin","🧠","#8a5cf6","memo xmy vrai xtr play5 xwb"],["Monde","🌍","#e0850a","xnb xbd xkb xjb xmb xfb"],["Boss","🏆","#c9780a","bsb0 bsb1 bsb2 bsb3 bsb4 bsb5 bsb6 bsb7 bsb8 bsb9"],["Histoires et comptines","📖","#8a5cf6","xhb"],["Expressions","💬","#8a5cf6","xub"]],pg=document.createElement("div"),tb=document.createElement("div"),box=document.querySelector("#jx .tiles");
 if(!box)return;pg.id="jpg";tb.id="jtabs";tb.setAttribute("role","tablist");
-T.forEach(([n,e,c,ids],k)=>{const d=document.createElement("div");d.className="tiles";ids.split(" ").forEach(i=>{const t=$(i);if(t)d.appendChild(t)});pg.appendChild(d);
+T.forEach(([n,e,c,ids],k)=>{const d=document.createElement("div");d.className="tiles";if(ids==="xhb")STORIES.mount(d);else ids.split(" ").forEach(i=>{const t=$(i);if(t)d.appendChild(t)});pg.appendChild(d);
 const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.style.setProperty("--tc",c);b.innerHTML=`<i>${e}</i><span>${n}</span>`;b.onclick=()=>pg.scrollTo({left:k*pg.clientWidth,behavior:"smooth"});tb.appendChild(b)});
 box.replaceWith(pg);pg.before(tb);
 /* v0.96 : haut allégé, pastille « catégorie ▾ » qui ouvre un panneau de grandes cartes (les onglets restent en coulisse pour le glisser) */
@@ -3572,8 +3573,8 @@ if(ttl){ttl.replaceWith(pill);$("jx").appendChild(pan)}
 pill.onclick=()=>{pan.hidden=!pan.hidden;pill.setAttribute("aria-expanded",String(!pan.hidden))};
 $("jx").addEventListener("pointerdown",e=>{if(!pan.hidden&&!pan.contains(e.target)&&!pill.contains(e.target)){pan.hidden=true;pill.setAttribute("aria-expanded","false")}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pan.hidden){pan.hidden=true;e.preventDefault()}},true);
-const on=()=>{const k=Math.round(pg.scrollLeft/Math.max(1,pg.clientWidth));[...tb.children].forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-selected",j===k)});const t=T[k]||T[0];pill.innerHTML=`<i>${t[1]}</i><span>${t[0]}</span><b aria-hidden="true">▾</b>`;pill.style.setProperty("--tc",t[2])};
-pg.addEventListener("scroll",on,{passive:true});on();
+let currentCategory=-1;const on=()=>{const k=Math.round(pg.scrollLeft/Math.max(1,pg.clientWidth));if(k!==currentCategory){currentCategory=k;if(T[k]?.[3]==="xhb")STORIES.drawLibrary()}[...tb.children].forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-selected",j===k)});const t=T[k]||T[0];pill.innerHTML=`<i>${t[1]}</i><span>${t[0]}</span><b aria-hidden="true">▾</b>`;pill.style.setProperty("--tc",t[2])};
+pg.addEventListener("scroll",on,{passive:true});window.addEventListener("resize",()=>{pg.scrollLeft=Math.max(0,currentCategory)*pg.clientWidth;on()});on();
 document.addEventListener('alifba:games-category',e=>{const k=T.findIndex(t=>t[3].split(' ').includes(e.detail?.tile));if(k<0)return;pg.scrollLeft=k*pg.clientWidth;on()});
 /* v1.35 : glisser en boucle, de Histoires (dernière) on revient à Lettres (première) et inversement */
 let sw=null;const N=T.length,cur=()=>Math.round(pg.scrollLeft/Math.max(1,pg.clientWidth));

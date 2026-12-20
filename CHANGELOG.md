@@ -1,3 +1,9 @@
+# v1.60 — Accès direct aux histoires (web)
+
+- Les dix thèmes d’Histoires et comptines sont affichés directement dans leur onglet de Jeux ; la tuile principale intermédiaire est retirée de la navigation visible.
+- Grille existante réutilisée, scores conservés et retour du lecteur vers le même onglet ; accès aux difficultés et niveaux inchangé.
+- Cartes lisibles et défilement vertical sur les petits écrans ; catégorie sélectionnée conservée lors d’une rotation.
+
 # v1.59 — Phrases d’usage plus claires (web)
 
 - 55 scènes illustrées cohérentes avec la charte ; grands choix espacés, textes arabes lisibles et commandes de réécoute de 48 px minimum.

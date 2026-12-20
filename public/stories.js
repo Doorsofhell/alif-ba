@@ -2,21 +2,23 @@
 window.AlifStories={create(D){
  'use strict';
  const {$,data,esc,STAR,XHM,XSP,XAG,LVG,LVD,lvGet,lvCur,lvOpen,lvEnd,store,shuf,play,readFill,stop,chime,flyStar,refresh}=D;
- let state=null,serial=0;
+ let state=null,serial=0,lastTheme=0,mounted=false;
  function section(id,html){const e=document.createElement('section');e.id=id;e.className='ov xg';e.hidden=true;e.innerHTML=html;document.body.appendChild(e);return e}
  const library=section('hl',`<div class="bar"><button class="rb story-games" aria-label="Retour aux jeux">←</button><button class="rb story-home" aria-label="Accueil">${XHM}</button><h2 class="hlt ar" lang="ar" dir="rtl"><span dir="ltr">Histoires et comptines</span><small>قِصَصٌ وَأَنَاشِيدُ</small></h2></div><div class="hlg story-themes"></div>`);
  const reader=section('hr',`<div class="bar"><span class="bl2"><button class="rb story-back" aria-label="Retour aux thèmes">←</button><button class="rb story-home" aria-label="Accueil">${XHM}</button><button class="rb hlp" data-h="hr" aria-label="Aide">?</button></span><h2 id="hrt" class="hlt ar" lang="ar" dir="rtl"></h2><div id="hrst" class="xst" aria-live="polite"></div></div><div class="story-play"><div class="story-meta"></div><div class="hrb"></div><div class="hra"><button class="xsp hsp" aria-label="Écouter l’histoire">${XSP}</button><button class="rb story-help" aria-pressed="false" aria-label="Afficher l’aide en français">FR</button></div><p class="story-french" hidden></p></div><div class="hch story-choice" hidden></div><div class="xe story-end" hidden><h2>Bravo !</h2><div class="stars"></div><div class="row"><button class="rb story-themes-back" aria-label="Retour aux thèmes">←</button><button class="rb again" aria-label="Rejouer">${XAG}</button></div></div>`);
  const q=s=>reader.querySelector(s),pool=data.themes.flatMap(t=>t.items.flatMap(i=>i.rows.flat().filter(w=>w.image)));
- function drawLibrary(initial=false){library.querySelector('.hlg').innerHTML=data.themes.map((t,i)=>{const total=initial?0:[1,2,3].reduce((n,d)=>n+lvGet(t.id).s[d].reduce((a,b)=>a+b,0),0);return `<button class="hc" id="hst${i}" data-theme="${i}" style="--c:${LVD[i%3].c}" aria-label="${esc(t.fr)}"><span class="pic"><img src="${esc(t.image)}" alt="" width="56" height="56"></span><b class="ar" lang="ar" dir="rtl">${esc(t.ar)}</b><small>${esc(t.fr)}</small><span class="story-score">${total} / 90 ★</span></button>`}).join('')}
- function open(){$('jx').hidden=true;stop();serial++;state=null;reader.hidden=true;drawLibrary();library.hidden=false}
+ const themeGrid=library.querySelector('.hlg');
+ function drawLibrary(initial=false){themeGrid.innerHTML=data.themes.map((t,i)=>{const total=initial?0:[1,2,3].reduce((n,d)=>n+lvGet(t.id).s[d].reduce((a,b)=>a+b,0),0);return `<button class="hc" id="hst${i}" data-theme="${i}" style="--c:${LVD[i%3].c}" aria-label="${esc(t.fr)}"><span class="pic"><img src="${esc(t.image)}" alt="" width="56" height="56"></span><b class="ar" lang="ar" dir="rtl">${esc(t.ar)}</b><small>${esc(t.fr)}</small><span class="story-score">${total} / 90 ★</span></button>`}).join('')}
+ function open(){stop();serial++;state=null;reader.hidden=true;drawLibrary();library.hidden=mounted;if(mounted){$('jx').hidden=false;document.dispatchEvent(new CustomEvent('alifba:games-category',{detail:{tile:'xhb'}}));$('hst'+lastTheme)?.focus({preventScroll:true})}else library.hidden=false}
+ function mount(target){mounted=true;target.classList.add('story-category');target.appendChild(themeGrid);const tile=$('xhb');tile.hidden=true;library.appendChild(tile);themeGrid.addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(b){lastTheme=+b.dataset.theme;lvOpen(data.themes[lastTheme].id)}})}
  function close(){serial++;state=null;stop();library.hidden=reader.hidden=true;$('jx').hidden=true;refresh();$('nvj').focus()}
  function back(){serial++;stop();state=null;reader.hidden=true;open()}
- function start(index){serial++;stop();const theme=data.themes[index],level=lvCur(theme.id),item=theme.items[level.n-1],candidates=[];item.rows.forEach((row,r)=>row.forEach((w,c)=>{if(w.image)candidates.push({r,c})}));
+ function start(index){lastTheme=index;serial++;stop();const theme=data.themes[index],level=lvCur(theme.id),item=theme.items[level.n-1],candidates=[];item.rows.forEach((row,r)=>row.forEach((w,c)=>{if(w.image)candidates.push({r,c})}));
   const count=Math.min(candidates.length,[2,Math.max(3,Math.ceil(candidates.length*.65)),candidates.length][level.d-1]);
   // Stable slots: repeat a level without changing the pictures or answers.
   const gaps=candidates.filter((_,i)=>Math.floor(i*count/candidates.length)!==Math.floor((i-1)*count/candidates.length)).slice(0,count).map((x,i)=>({...x,id:i,solved:false,miss:false}));
   state={index,theme,item,...level,gaps,first:0,solved:0,busy:false,active:null,voice:0};
-  drawLibrary();library.hidden=true;reader.hidden=false;q('.story-play').hidden=false;q('.story-end').hidden=true;q('.hch').hidden=true;
+  drawLibrary();library.hidden=true;$('jx').hidden=true;reader.hidden=false;q('.story-play').hidden=false;q('.story-end').hidden=true;q('.hch').hidden=true;
   $('hrt').textContent=item.ar;$('hrst').innerHTML=STAR+'0';q('.story-meta').textContent=`${item.kind==='comptine'?'Comptine':'Mini-histoire'} · ${LVD[level.d-1].t} · ${level.n}/10`;
   q('.story-french').textContent=item.help;q('.story-french').hidden=level.d!==1;q('.story-help').setAttribute('aria-pressed',String(level.d===1));
   q('.hrb').innerHTML=item.rows.map((row,r)=>{let at=0;const words=row.map((w,c)=>{const start=at;at+=w.text.length;const gap=gaps.find(x=>x.r===r&&x.c===c);if(gap)return `<button class="story-rebus" data-gap="${gap.id}" aria-label="Trouver le mot de l’image ${gap.id+1}"><img src="${esc(w.image)}" alt="" width="48" height="48"></button>`;
@@ -65,5 +67,5 @@ window.AlifStories={create(D){
  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!reader.hidden){e.preventDefault();e.stopImmediatePropagation();if(!q('.hch').hidden){q('.hch').hidden=true;stop()}else back()}else if(!library.hidden){e.preventDefault();e.stopImmediatePropagation();close()}},true);
  for(const [i,t] of data.themes.entries())LVG[t.id]={t:t.fr,ic:'hst'+i,screen:'hr',go:()=>start(i)};
  drawLibrary(true);$('xhb').onclick=open;
- return{library,reader,open,close,back,listen,start,drawLibrary,get state(){return state},themeIds:data.themes.map(t=>t.id)}
+ return{library,reader,open,close,back,listen,start,drawLibrary,mount,get state(){return state},themeIds:data.themes.map(t=>t.id)}
 }};
