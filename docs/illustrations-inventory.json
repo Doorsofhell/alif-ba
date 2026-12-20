@@ -1755,5 +1755,117 @@
     "ar": "دُكَّان",
     "atlas": "illustrations/atlas-20.webp",
     "slot": 5
+  },
+  {
+    "file": "img/place-post.svg",
+    "fr": "la poste",
+    "ar": "مَكْتَبُ الْبَرِيدِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 0
+  },
+  {
+    "file": "img/place-fire-station.svg",
+    "fr": "la caserne des pompiers",
+    "ar": "مَرْكَزُ الْإِطْفَاءِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 1
+  },
+  {
+    "file": "img/place-hospital.svg",
+    "fr": "l’hôpital",
+    "ar": "مُسْتَشْفَى",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 2
+  },
+  {
+    "file": "img/place-butcher.svg",
+    "fr": "la boucherie",
+    "ar": "مَحَلُّ الْجَزَّارِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 3
+  },
+  {
+    "file": "img/place-fishmonger.svg",
+    "fr": "la poissonnerie",
+    "ar": "سُوقُ الْأَسْمَاكِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 4
+  },
+  {
+    "file": "img/place-fruit-shop.svg",
+    "fr": "le marchand de fruits",
+    "ar": "مَحَلُّ الْفَوَاكِهِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 5
+  },
+  {
+    "file": "img/place-vegetables.svg",
+    "fr": "le marchand de légumes",
+    "ar": "مَحَلُّ الْخُضَارِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 6
+  },
+  {
+    "file": "img/place-cheese-shop.svg",
+    "fr": "la fromagerie",
+    "ar": "مَحَلُّ الْأَجْبَانِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 7
+  },
+  {
+    "file": "img/place-shoe-shop.svg",
+    "fr": "le magasin de chaussures",
+    "ar": "مَحَلُّ الْأَحْذِيَةِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 8
+  },
+  {
+    "file": "img/place-barber.svg",
+    "fr": "le coiffeur",
+    "ar": "صَالُونُ الْحَلَّاقِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 9
+  },
+  {
+    "file": "img/place-pet-shop.svg",
+    "fr": "l’animalerie",
+    "ar": "مَتْجَرُ الْحَيَوَانَاتِ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 10
+  },
+  {
+    "file": "img/place-pool.svg",
+    "fr": "la piscine",
+    "ar": "مَسْبَح",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 11
+  },
+  {
+    "file": "img/place-garden.svg",
+    "fr": "le jardin public",
+    "ar": "حَدِيقَة",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 12
+  },
+  {
+    "file": "img/place-port.svg",
+    "fr": "le port",
+    "ar": "مِينَاء",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 13
+  },
+  {
+    "file": "img/place-beach.svg",
+    "fr": "la plage",
+    "ar": "شَاطِئ",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 14
+  },
+  {
+    "file": "img/place-stadium.svg",
+    "fr": "le stade",
+    "ar": "مَلْعَب",
+    "atlas": "illustrations/atlas-23.webp",
+    "slot": 15
   }
 ]

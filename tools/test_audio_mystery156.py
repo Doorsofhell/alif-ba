@@ -3,7 +3,8 @@ import ast,os,threading
 from test_audio import *
 s=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=s.serve_forever,daemon=True).start()
 SELECT=next(ast.literal_eval(n.value) for n in ast.walk(ast.parse((ROOT/'tools/test_quiz153.py').read_text())) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='SELECT' for t in n.targets))
-GAMES=['gm','bm','am','fq','mm','lm','xp','xr','sl']
+# The city uses direct signs instead of a mystery panel (test_city163.py).
+GAMES=['gm','bm','am','fq','lm','xp','xr','sl']
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844});p.emulate_media(reduced_motion='reduce',color_scheme=os.environ.get('MYSTERY_THEME','light'));errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.add_init_script(INIT+"speechSynthesis.speak=u=>setTimeout(()=>u.onend?.(),40);speechSynthesis.cancel=()=>{};")
  html=(ROOT/'dist/index.html').read_text();i=html.index('function answerNext(');j=html.index('function mark(',i);html=html[:i]+'function answerNext(fn){window.nextMysteryQuestion=fn}\n'+html[j:]

@@ -1429,6 +1429,7 @@ body.mas-ov #hsay{display:none}
   <button id="msp" aria-label="Réécouter la lettre"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div id="mwd" hidden><img alt="" id="mwi"><b class="ar" lang="ar" id="mwt"></b></div>
   <svg id="msc" aria-label="La ville et ses destinations"></svg>
+  <span class="sr city-status" id="city-status" aria-live="polite"></span>
   <div id="mend" hidden>
     <h2>Bravo !</h2>
     <div class="stars" id="msts"></div>
@@ -1563,6 +1564,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.63",d:"20 décembre 2026",n:["La ville des lettres tient sur un écran, sans ascenseur ni panneau de mot en double. Le personnage suit un voyage continu entre les étapes et les niveaux."]},
  {v:"1.62",d:"20 décembre 2026",n:["La ville des lettres devient un quartier vivant : commerces, école, gare et aéroport avec pancartes arabes. Des étapes guidées alternent avec plusieurs destinations, et les chemins s’inspirent des lettres.","Réécoute en touchant les images d’exemple, avec un comportement commun aux activités similaires ; choix de réponse et images mystères préservés."]},
  {v:"1.61",d:"20 décembre 2026",n:["Petits détails ludiques : les cartes réagissent au toucher et les ondes du haut-parleur suivent la lecture réelle. Arrivée du train, vague et petite poussière de course, sans déplacer les choix.","Animations existantes conservées ; défilement, clavier et préférence de mouvements réduits pris en charge."]},
  {v:"1.60",d:"20 décembre 2026",n:["Histoires et comptines : les dix thèmes sont directement accessibles dans leur onglet de Jeux, sans tuile intermédiaire. Retour des lectures vers ce même onglet et progression conservée."]},
@@ -2432,46 +2434,51 @@ $("play5").onclick=()=>lvOpen("vm");$("vcl").onclick=vClose;$("vhm").onclick=vCl
 /* jeu La ville des lettres : la voix dit une lettre, on touche la maison dont la porte la porte, le bonhomme y marche */
 const PLACES=window.AlifPlaces.create({data:DATA.places,esc});
 let M=null;
-const MPOS={l:{W:1000,H:620,s:[500,580],1:[[500,230]],3:[[170,260],[500,200],[830,260]],4:[[130,270],[380,200],[620,200],[870,270]]},
- p:{W:520,H:850,s:[260,800],1:[[260,350]],3:[[100,600],[420,600],[260,280]],4:[[95,620],[425,620],[140,280],[380,280]]}};
 const HCOL=["#ff6b5b","#2f8cff","#8a5cf6","#ff4f9a"];
 const KID='<g class="k1"><rect x="-9" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g><g class="k2"><rect x="2" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g><rect x="-15" y="-56" width="30" height="38" rx="12" fill="url(#abg-ffc23a)"/><circle cy="-74" r="18" fill="url(#abg-f2c29b)"/><path d="M-18 -78a18 18 0 0136 0z" fill="url(#abg-20b486)"/><circle cx="-6" cy="-72" r="2.6" fill="#2a1f3d"/><circle cx="6" cy="-72" r="2.6" fill="#2a1f3d"/><path d="M-6 -64q6 5 12 0" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/>';
 function mStart(){
   const cf=ST?null:lvCur("mm"),tr=cf&&lvTour(order,cf.n),p=ST?ST.L:tr.pool;let t=rep(p,ROUNDS);
-  M={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:p,n:ST?Math.min(4,ST.L.length):cf.d>1?4:3,n2:store.get("maisons_niveau",1)>=2,i:0,stars:0,first:0,miss:false,busy:false,c:[],no:new Set()};
+  M={travel:PLACES.journey(store.get("cityJourney."+(PID||"x")+"."+(cf?.d||1),null)),t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:p,n:ST?Math.min(4,ST.L.length):cf.d>1?4:3,n2:store.get("maisons_niveau",1)>=2,i:0,stars:0,first:0,miss:false,busy:false,c:[],no:new Set()};
   scoreInit(M,"mm",cf?.d||1,cf?.n||1);$("mm").hidden=false;$("mend").hidden=true;mRound();
 }
 function mRound(){clearWordExample("mm");
-  const l=M.t[M.i];M.miss=false;M.busy=false;M.no=new Set();$("mwd").hidden=true;
+  const l=M.t[M.i];M.miss=false;M.busy=false;M.replayPlace=null;M.no=new Set();$("mwd").hidden=true;
   const mission=PLACES.mission(l,M.pool,M.n,M.i,M.cf?.d||1);M.places=mission.places;M.c=M.places.map(p=>byId[p.firstId]);M.guided=mission.guided;M.routeVariant=mission.variant;
-  audioPairPrepare("mm",l,l.lettre,PLACES.word(mission.preview));$("mm").querySelector(".place-journey")?.remove();mDraw();$("mm").scrollTop=0;
+  const screen=$("mm");screen.dataset.wordExplicit='1';screen.classList.add('city-game');const speaker=$("msp");speaker.classList.add('audio-listen');screen.querySelector('.bar').append(speaker);screen.querySelector('.letter-pair')?.remove();screen.classList.remove('audio-pair-game','letter-pair-game');mDraw(true);
   $("mpr").innerHTML=M.t.map((_,k)=>`<i class="${k<M.i?"ok":k===M.i?"now":""}"></i>`).join("");
   scoreRound(M);$("mst").innerHTML=STAR+M.stars;mSay();
 }
-function mDraw(){
-  const P=MPOS[innerWidth>innerHeight?"l":"p"],hs=P[M.c.length],[sx,sy]=P.s;
-  const paths=hs.map(([x,y],k)=>PLACES.road([sx,sy],[x,y+30],M.c[k].lettre,M.routeVariant+k));
-  $("msc").setAttribute("viewBox",`0 0 ${P.W} ${P.H}`);
-  $("msc").innerHTML=paths.map((d,k)=>`<path id="mr${k}" class="rd" data-letter="${M.c[k].lettre}" d="${d}" fill="none" stroke-width="40" stroke-linecap="round"/>`).join("")+
-   paths.map(d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round" opacity=".7"/>`).join("")+
-   M.c.map((o,k)=>{const[x,y]=hs[k],p=M.places[k];return `<svg class="hs${M.no.has(k)?' no':''}" role="button" tabindex="0" data-k="${k}" data-place="${p.id}" aria-label="${esc(p.francais)} : ${esc(p.sign)}" x="${x-95}" y="${y-185}" width="190" height="236" viewBox="0 0 190 236"><rect width="190" height="236" fill="transparent"/>${PLACES.picture(p,{letter:o.lettre,color:HCOL[k%HCOL.length]})}</svg>`}).join('')+`<g id="kd" transform="translate(${sx} ${sy})">${playerSvg()}</g>`;
+function mDraw(animate=false){
+  const scene=$("msc"),r=scene.getBoundingClientRect();if(!r.width||!r.height||!M)return;
+  const stage=PLACES.stage(M.travel,r.width,r.height,M.c.map(l=>l.lettre),M.routeVariant,innerWidth>innerHeight);M.stage=stage;
+  const {W,H,camera,from,size,signSize}=stage;scene.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const motion=animate&&!calm()&&M.travel.steps>0&&(Math.hypot(from[0]-camera[0],from[1]-camera[1])>1),last=M.travel.last&&PLACES.items.find(p=>p.id===M.travel.last),[sx,sy]=stage.start;
+  scene.innerHTML=`<g id="city-world" transform="translate(${-camera[0]} ${-camera[1]})">`+
+   M.travel.legs.map(l=>`<path class="city-trail" d="${l.d}" fill="none" stroke-width="34" stroke-linecap="round"/>`).join('')+
+   stage.paths.map((d,k)=>`<path id="mr${k}" class="rd" d="${d}" fill="none" stroke-width="34" stroke-linecap="round"/>`).join('')+
+   stage.paths.map(d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round" opacity=".7"/>`).join('')+
+   (motion&&last?`<svg class="city-leaving" x="${sx-95*size}" y="${sy-216*size}" width="${190*size}" height="${236*size}" viewBox="0 0 190 236">${PLACES.picture(last,{signSize})}</svg>`:'')+
+   M.c.map((o,k)=>{const p=M.places[k],d=stage.destinations[k];return `<svg class="hs" role="button" tabindex="0" data-k="${k}" data-place="${p.id}" aria-label="${esc(p.francais)} : ${esc(p.sign)}" x="${d.bx}" y="${d.by}" width="${d.bw}" height="${d.bh}" viewBox="0 0 190 236"><rect width="190" height="236" fill="transparent"/>${PLACES.picture(p,{letter:o.lettre,color:HCOL[k%HCOL.length],signSize})}</svg>`}).join('')+`<g id="kd" transform="translate(${sx} ${sy})">${playerSvg()}</g></g>`;
+  M.travel.camera=camera;M.moving=motion;
+  if(motion){const game=M,world=$("city-world"),a=world.animate([{transform:`translate(${-from[0]}px,${-from[1]}px)`},{transform:`translate(${-camera[0]}px,${-camera[1]}px)`}],{duration:420,easing:'ease-in-out'});a.finished.catch(()=>{}).then(()=>{if(M===game){game.moving=false;world.querySelector('.city-leaving')?.remove()}})}
 }
+function mArrive(k){const game=M,stage=game.stage,d=stage.destinations[k];game.travel.point=[d.x,d.y];game.travel.last=game.places[k].id;game.travel.steps++;game.travel.legs.push({from:stage.start,to:[d.x,d.y],d:stage.paths[k]});game.travel.legs=game.travel.legs.slice(-12);store.set("cityJourney."+(PID||"x")+"."+(game.cf?.d||1),game.travel)}
+function mCorrectPlaces(){M.c.forEach((o,k)=>{if(o.id!==M.t[M.i].id)return;const g=$("msc").querySelector(`.hs[data-k="${k}"]`);g.insertAdjacentHTML('beforeend','<circle cx="166" cy="24" r="17" fill="#20b486" stroke="#fff6e4" stroke-width="3"/><path d="m157 24 6 6 11-13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')})}
 /* mot d'exemple : tourne entre les mots de la lettre, jamais deux fois le même d'affilée */
 const LASTW={},WBAG={};function mWord(l){const c=wordsFor(l).filter(m=>m&&m.image);let g=WBAG[l.id];if(!g||!g.length){g=shuf(c);if(g.length>1&&g[g.length-1].arabe===LASTW[l.id])g.unshift(g.pop());WBAG[l.id]=g}const m=g.pop()||l.mot;LASTW[l.id]=m.arabe;return{m,au:m.audio||(m===l.mot?l.audio.mot:null)}}
 function mSay(){const l=M.t[M.i];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("msp"))}
-async function mWalk(k,back){const session=M,node=$('kd'),p=$('mr'+k);if(!node||!p)return;const len=p.getTotalLength(),frames=Array.from({length:41},(_,i)=>{const e=back?1-i/40:i/40,pt=p.getPointAtLength(len*e*.9);return{transform:`translate(${pt.x}px,${pt.y}px) scale(${1-.25*e})`}});$('mm').classList.add('walk');const motion=node.animate(frames,{duration:calm()?1:1000,fill:'forwards',easing:'ease-in-out'});try{await motion.finished}catch{}if(M!==session)return;$('mm').classList.remove('walk')}
+async function mWalk(k,back){const session=M,node=$('kd'),p=$('mr'+k);if(!node||!p)return;const len=p.getTotalLength(),frames=Array.from({length:41},(_,i)=>{const e=back?1-i/40:i/40,pt=p.getPointAtLength(len*e);return{transform:`translate(${pt.x}px,${pt.y}px)`}});$('mm').classList.add('walk');const motion=node.animate(frames,{duration:calm()?1:1000,fill:'forwards',easing:'ease-in-out'});try{await motion.finished}catch{}if(M!==session)return;$('mm').classList.remove('walk')}
 async function mPick(k){
-  if(!M||M.busy||M.no.has(k))return;M.busy=true;const session=M;const g=$("msc").querySelector(`.hs[data-k="${k}"]`),o=M.c[k],l=M.t[M.i];
-  scoreAnswer(M,o.id===l.id);await mWalk(k);if(M!==session||$("mm").hidden)return;
+  if(!M||M.moving||M.no.has(k))return;if(M.busy){if(M.replayPlace===k){const p=M.places[k];play(p.audio,p.arabe)}return}M.busy=true;const session=M;const g=$("msc").querySelector(`.hs[data-k="${k}"]`),o=M.c[k],l=M.t[M.i];
+  scoreAnswer(M,o.id===l.id);await mWalk(k);if(M!==session||$("mm").hidden)return;if(!ST||o.id===l.id)mArrive(k);
   if(o.id===l.id){
-    scoreAnswer(M,true);letterPairCorrect("mm");M.stars++;trk("L"+l.id,!M.miss);if(!M.miss)M.first++;g.classList.add("yes");chime();confetti(g);flyStar(g,"mst");mark(l);
-    setTimeout(()=>{const kd=$("kd");if(kd)kd.style.opacity=0},450);
-    const destination=M.places[k],w={m:PLACES.word(destination),au:destination.audio};const pair=$("mm").querySelector(".letter-pair");if(pair){pair._word=w.m;pair.querySelector(".letter-hint img").src=w.m.image}$("mwi").src=w.m.image||"";$("mwi").hidden=!w.m.image;$("mwt").textContent=w.m.arabe;$("mwd").hidden=true;showWordExample("mm",{...w.m,audio:w.au,letterId:l.id});const caption=document.createElement("p");caption.className="place-journey ar";caption.lang="ar";caption.dir="rtl";caption.textContent=destination.journey;$("msc").before(caption);$("mm").scrollTo({top:0,behavior:calm()?"instant":"smooth"});
-    {const game=M,turn=M.i;setTimeout(()=>{if(M===game&&game.i===turn&&!$("mm").hidden)play(null,destination.journey)},500)}
+    scoreAnswer(M,true);M.stars++;M.replayPlace=k;trk("L"+l.id,!M.miss);if(!M.miss)M.first++;g.classList.add("yes");g.setAttribute('aria-label','Réécouter : '+M.places[k].francais);chime();confetti(g);flyStar(g,"mst");mark(l);mCorrectPlaces();
+    const destination=M.places[k],voiceToken=VXT;$("city-status").textContent=destination.journey;
+    {const game=M,turn=M.i;setTimeout(()=>{if(M===game&&game.i===turn&&!$("mm").hidden&&voiceToken===VXT)play(null,destination.journey)},500)}
     setTimeout(()=>{if(!M)return;$("mst").innerHTML=STAR+M.stars;bump($("mst"))},800);
     answerNext(()=>{if(!M||$("mm").hidden)return;M.i++;M.i<ROUNDS?mRound():mEnd()},2600);
   }else{
-    M.miss=true;trkE("L"+l.id,o.id);if(scoreReject(M,g,()=>showLetterExample("mm",l)))return;M.no.add(k);g.classList.add("shk");play(o.audio&&o.audio.lettre,NOMS_AR[o.id-1]);
+    M.miss=true;trkE("L"+l.id,o.id);if(scoreReject(M,g,()=>{mCorrectPlaces();mSay()}))return;M.no.add(k);g.classList.add("shk");play(o.audio&&o.audio.lettre,NOMS_AR[o.id-1]);
     await mWalk(k,true);if(M!==session)return;g.classList.remove("shk");g.classList.add("no");M.busy=false;setTimeout(()=>{if(M&&!M.busy)mSay()},400);
   }
 }
@@ -2484,7 +2491,7 @@ function mEnd(){
 }
 $("msc").addEventListener("click",e=>{const g=e.target.closest(".hs");if(g)mPick(+g.dataset.k)});
 $("msc").addEventListener("keydown",e=>{const g=e.target.closest(".hs");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();mPick(+g.dataset.k)}});
-new ResizeObserver(()=>{if(M&&!M.busy&&!$("mm").hidden&&$("mend").hidden)mDraw()}).observe($("msc"));
+new ResizeObserver(()=>{if(M&&!M.busy&&!M.moving&&!$("mm").hidden&&$("mend").hidden)mDraw()}).observe($("msc"));
 $("msp").onclick=()=>M&&mSay();$("mais").onclick=()=>lvOpen("mm");$("mag").onclick=mStart;
 function mClose(){if(ST)setTimeout(stQuit);$("mm").hidden=true;refresh();M=null;vxStop();$("mais").focus()}
 $("mcl").onclick=mClose;$("mhm").onclick=mClose;
@@ -2850,7 +2857,7 @@ const HELP={
  cm:{t:"Construis le mot",ic:"play3",l:["Regarde l'image et écoute le mot.","Fais glisser les lettres dans les cases.","Touche l'image pour réécouter le mot."],say:()=>cSay()},
  am:{t:"Arrose la lettre",ic:"play4",l:["Écoute bien la lettre.","Touche la fleur qui a cette lettre : le pistolet à eau l'arrose.","La bonne fleur se réveille et sourit."],say:()=>aSay()},
  vm:{t:"Voyelle magique",ic:"play5",l:["Pose une voyelle de couleur sur la lettre.","Écoute : le son change à chaque voyelle !","Touche Défi pour trouver le son que dit la voix."],say:()=>vSay()},
- mm:{t:"La ville des lettres",ic:"mais",l:["Écoute la lettre. Choisis un lieu dont la pancarte arabe commence par cette lettre.","Des fois, une seule destination te guide. D’autres fois, choisis parmi plusieurs lieux : plusieurs bonnes destinations peuvent convenir.","Le personnage suit un chemin inspiré de la lettre, puis dit où il va.","Touche l’image d’exemple pour réécouter son nom arabe.","Trois difficultés et dix niveaux ; neuf étapes par partie."],say:()=>M&&mSay()},
+ mm:{t:"La ville des lettres",ic:"mais",l:["Écoute la lettre. Choisis un lieu dont la pancarte arabe commence par cette lettre.","Des fois, une seule destination te guide. D’autres fois, choisis parmi plusieurs lieux : plusieurs bonnes destinations peuvent convenir.","Le personnage suit un chemin inspiré de la lettre, puis dit où il va.","Après une bonne réponse, touche à nouveau le bâtiment pour réécouter son nom arabe.","Le voyage continue à chaque étape et entre les niveaux.","Trois difficultés et dix niveaux ; neuf étapes par partie."],say:()=>M&&mSay()},
  lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}},
  ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()},
  pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}},
@@ -3594,7 +3601,7 @@ pg.addEventListener("touchend",e=>{if(!sw)return;const t=e.changedTouches[0],dx=
 pg.addEventListener("touchcancel",()=>{sw=null},{passive:true});})();
 
 /* v1.14 : dans tous les jeux, toucher la zone de jeu (hors boutons) rejoue la consigne, comme le gardien du boss */
-document.addEventListener("click",e=>{if(e.target.closest("button,a,input,select,textarea,canvas,label,.dlg,#mas,#hp,#bsc"))return;const sc=[...document.querySelectorAll(".ov")].filter(x=>!x.hidden&&x.id!=="hp").pop();if(!sc||!sc.contains(e.target))return;const h=sc.querySelector(".hlp");if(!h||!HELP[h.dataset.h]||HELP[h.dataset.h].say==null)return;const sp=sc.querySelector('button[aria-label*="coute"]');if(sp&&!sp.disabled)sp.click()});
+document.addEventListener("click",e=>{if(e.target.closest("button,a,input,select,textarea,canvas,label,[role=button],.dlg,#mas,#hp,#bsc"))return;const sc=[...document.querySelectorAll(".ov")].filter(x=>!x.hidden&&x.id!=="hp").pop();if(!sc||!sc.contains(e.target))return;const h=sc.querySelector(".hlp");if(!h||!HELP[h.dataset.h]||HELP[h.dataset.h].say==null)return;const sp=sc.querySelector('button[aria-label*="coute"]');if(sp&&!sp.disabled)sp.click()});
 $("nvp").onclick=()=>{CHI=nextAct().c;renderMap();sayC("Voici ton aventure. Touche Continuer !")};
 /* profils */
 function pfOpen(go){if(!PRO.length)return familyStart();$("pfl").innerHTML=PRO.map(x=>`<div class="family-choice"><button data-id="${esc(x.id)}">${avatar(x)}<span>${esc(x.nom)}</span><small>${x.age?x.age+" ans":"Âge à préciser"}</small></button><button class="family-edit" data-edit="${esc(x.id)}" aria-label="Modifier ${esc(x.nom)}">✎ Modifier</button></div>`).join("")+`<button id="family-add">＋ Ajouter un enfant</button>`;$("pf").hidden=false;$("pf").dataset.go=go?1:"";sayC("Qui joue aujourd’hui ?");$("pfl").querySelector("button")?.focus()}
@@ -3897,7 +3904,7 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
  const GM="gm vm bm cm am fq zt mm lm pc ym vf sl xp xt xc xr xl xm xn xq xk xj xf xu xh xw bs pth ov xmo".split(" ");
  /* v1.2 jeux de lettres : à chaque bonne réponse, le titre devient un mot-image qui commence par la lettre (tournée sans répétition) */
  let exI={},exLast="",exTm=0,exLt=0,exSeq=0,exActive=null;
- function exWord(el,explicit,speak=true){const s=top(),paired=s?.querySelector(".letter-pair");if(paired&&paired.dataset.correct!=="1")return;if(!s||(!explicit&&s.dataset.wordExplicit==='1')||(!explicit&&!"gm bm vm am zt lm vf sl xp xt xc xl xr xm".split(" ").includes(s.id)))return;
+ function exWord(el,explicit,speak=true){const s=top(),paired=s?.querySelector(".letter-pair");if(s?.id==='mm')return;if(paired&&paired.dataset.correct!=="1")return;if(!s||(!explicit&&s.dataset.wordExplicit==='1')||(!explicit&&!"gm bm vm am zt lm vf sl xp xt xc xl xr xm".split(" ").includes(s.id)))return;
   if(s.id==="xm"&&X&&X.t[X.i].s<X.t[X.i].h.length)return;
   const picture=el.querySelector('img[src]')||(s.id==='vf'?$("vfwi"):null),round=X&&X.g===s.id?X.t[X.i]:null,shown=paired?._word||explicit||wordForImage(picture)||(round?.m?.arabe&&round.m.image?{...round.m,audio:round.m.au}:null),t=(el.textContent||"").trim();let l=shown?byId[shown.letterId]||byCh[shown.b?.[0]]:null;
   if(shown&&!l)l=order.find(l=>wordsFor(l).some(w=>w.arabe===shown.arabe));
