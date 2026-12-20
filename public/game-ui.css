@@ -286,7 +286,7 @@ body #mm.city-game>.bar{position:static;flex:none;justify-content:center;min-hei
 #mm.city-game .bl2{position:absolute;left:12px;top:14px}#mm.city-game .bl2 .hlp{width:48px;height:48px}
 body #mm.city-game #msp{position:absolute;left:auto;right:12px;top:14px;bottom:auto;width:52px;height:52px;min-width:48px;min-height:48px;display:grid!important;place-items:center;transform:none;margin:0;box-shadow:0 4px 0 #d79b16}
 body #mm.city-game #msc{flex:1;min-height:0;width:100%;height:0;overflow:hidden}
-#mm .city-trail{stroke:#e5b653}#mm .city-leaving{pointer-events:none;animation:cityLeave .42s ease-out forwards}
+#mm .city-trail{stroke:light-dark(#d6c398,#71694f);opacity:.6}#mm .city-leaving{pointer-events:none;animation:cityLeave .42s ease-out forwards}
 @keyframes cityLeave{to{opacity:0}}
 @media(orientation:landscape){
  body #mm.city-game:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:76px minmax(0,1fr)}
@@ -308,7 +308,8 @@ body #mm.city-game #msc{flex:1;min-height:0;width:100%;height:0;overflow:hidden}
 #mm .city-landscape.town .city-hill.near{fill:light-dark(#c4dfa9,#355440)}
 #mm .city-landscape.coast .city-hill.near{fill:light-dark(#e9dea9,#605c40)}#mm .city-water{fill:light-dark(#9cdde5,#305f71)}
 #mm .city-plaza{fill:light-dark(#f5e5bf,#7e7459);stroke:light-dark(#ddc79b,#665e49);stroke-width:2}
-#mm .city-road-edge{stroke:light-dark(#d9c99f,#746849)}
+#mm .city-road-edge{stroke:light-dark(#ddceae,#746b54)}
+#mm .rd{stroke:light-dark(#f3e6cb,#94856a)}
 #mm .city-cloud{animation:cityCloudDrift 9s ease-in-out infinite alternate;pointer-events:none}#mm .city-cloud.second{animation-delay:-5s;animation-duration:12s}
 #mm .city-birds{animation:cityBirdFloat 7s ease-in-out infinite alternate;pointer-events:none}
 @keyframes cityCloudDrift{to{translate:12px 0}}@keyframes cityBirdFloat{to{translate:8px -3px;opacity:.35}}
