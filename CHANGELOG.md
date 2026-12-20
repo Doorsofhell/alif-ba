@@ -1,3 +1,12 @@
+# v1.64 — Embranchements, décor et voix enregistrées (web)
+
+- Toujours trois ou quatre nouvelles destinations : suppression des anciennes étapes guidées à choix unique. Les lieux apparaissent après la fin réelle de la prononciation ; une réécoute interrompue ne peut pas afficher les choix de la mauvaise question.
+- Tous les chemins sont courbes, y compris les lettres droites et les petites branches. Le voyage et ses sauvegardes de la version précédente restent continus.
+- Paysage plus vivant : collines, arbres, fleurs, bancs, lampadaire, petits parvis et bordures de chemin ; nuages et oiseaux aux mouvements légers. Décor partagé, cibles dégagées, préférence de mouvements réduits respectée et aucun défilement ajouté.
+- 17 enregistrements supplémentaires issus des sources déjà retenues : 8 Antura, 6 Shtooka / Nhaily Mustapha et 3 Lingua Libre / Fjmustak. 25 pancartes sur 57 couvertes par un fichier natif ; synthèse arabe conservée pour les autres.
+- À l’arrivée et lors de la réécoute, prononciation du mot effectivement écrit sur la pancarte. Les phrases générées non enregistrées ne remplacent plus automatiquement un nom de lieu enregistré.
+- Provenances, licences, crédits et cache hors connexion mis à jour ; homographes de vocalisation incompatible écartés. Les futurs jeux et l’onglet « En ville » restent à choisir.
+
 # v1.63 — Une ville sur un écran et un voyage continu (web)
 
 - Suppression du panneau central mot/image et de sa phrase séparée : les lieux et leurs pancartes restent les supports visuels. Titre, haut-parleur et neuf étoiles regroupés en haut ; aucun ascenseur sur l’écran de jeu.
