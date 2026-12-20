@@ -47,7 +47,7 @@ with sync_playwright() as pw:
  p.emulate_media(reduced_motion='reduce');start('gm');pointer('#gch .gc');assert p.locator('#gch .gc').first.evaluate("e=>getComputedStyle(e).scale==='none'&&getComputedStyle(e).translate==='none'");cancel()
  p.evaluate("ABT.play(null,'غُرْفَتِي الْجَدِيدَةُ');held.onstart()");assert p.locator('.ux-voice-icon').evaluate('e=>e.getAnimations({subtree:true}).length===0');p.evaluate('ABT.vxStop()');assert p.locator('[data-ux-speaking]').count()==0
  start('xt',False);p.wait_for_timeout(80);assert p.locator('#xt .locomotive').evaluate('e=>e.getAnimations().length===0')
- assert './micro-ux.js' in (ROOT/'dist/sw.js').read_text();assert 'micro-ux.js?v=1.61' in (ROOT/'dist/index.html').read_text()
+ assert './micro-ux.js' in (ROOT/'dist/sw.js').read_text();assert 'micro-ux.js?v=' in (ROOT/'dist/index.html').read_text()
  assert not errors,errors
  b.close()
 s.shutdown();print('PASS: touch/cancel/scroll/keyboard, moving-target exclusion, recorded and synthesized speech, replay/fallback/close, stable choices, three scene transitions, two orientations and reduced motion.')

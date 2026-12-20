@@ -1468,5 +1468,292 @@
     "ar": "ثِيَاب",
     "atlas": "illustrations/atlas-19.webp",
     "slot": 9
+  },
+  {
+    "file": "img/place-home.svg",
+    "fr": "la maison",
+    "ar": "بَيْت",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 0
+  },
+  {
+    "file": "img/place-bakery.svg",
+    "fr": "la boulangerie",
+    "ar": "مَخْبَز",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 1
+  },
+  {
+    "file": "img/place-factory.svg",
+    "fr": "l’usine",
+    "ar": "مَصْنَع",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 2
+  },
+  {
+    "file": "img/place-school.svg",
+    "fr": "l’école",
+    "ar": "مَدْرَسَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 3
+  },
+  {
+    "file": "img/place-pharmacy.svg",
+    "fr": "la pharmacie",
+    "ar": "صَيْدَلِيَّة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 4
+  },
+  {
+    "file": "img/place-grocery.svg",
+    "fr": "l’épicerie",
+    "ar": "بَقَّالَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 5
+  },
+  {
+    "file": "img/place-library.svg",
+    "fr": "la bibliothèque",
+    "ar": "مَكْتَبَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 6
+  },
+  {
+    "file": "img/place-clinic.svg",
+    "fr": "la clinique",
+    "ar": "عِيَادَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 7
+  },
+  {
+    "file": "img/place-farm.svg",
+    "fr": "la ferme",
+    "ar": "مَزْرَعَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 8
+  },
+  {
+    "file": "img/place-station.svg",
+    "fr": "la gare",
+    "ar": "مَحَطَّة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 9
+  },
+  {
+    "file": "img/place-restaurant.svg",
+    "fr": "le restaurant",
+    "ar": "مَطْعَم",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 10
+  },
+  {
+    "file": "img/place-workshop.svg",
+    "fr": "l’atelier",
+    "ar": "وَرْشَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 11
+  },
+  {
+    "file": "img/place-laundry.svg",
+    "fr": "la laverie",
+    "ar": "مَغْسَلَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 12
+  },
+  {
+    "file": "img/place-kindergarten.svg",
+    "fr": "l’école maternelle",
+    "ar": "رَوْضَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 13
+  },
+  {
+    "file": "img/place-optician.svg",
+    "fr": "le magasin de lunettes",
+    "ar": "مَحَلُّ النَّظَّارَاتِ",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 14
+  },
+  {
+    "file": "img/place-jeweller.svg",
+    "fr": "la bijouterie",
+    "ar": "مَحَلُّ الذَّهَبِ",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 15
+  },
+  {
+    "file": "img/place-furniture.svg",
+    "fr": "le magasin de meubles",
+    "ar": "مَتْجَرُ الْأَثَاثِ",
+    "atlas": "illustrations/atlas-21.webp",
+    "slot": 0
+  },
+  {
+    "file": "img/place-market.svg",
+    "fr": "le marché",
+    "ar": "سُوق",
+    "atlas": "illustrations/atlas-21.webp",
+    "slot": 1
+  },
+  {
+    "file": "img/place-cafe.svg",
+    "fr": "le café",
+    "ar": "مَقْهَى",
+    "atlas": "illustrations/atlas-21.webp",
+    "slot": 2
+  },
+  {
+    "file": "img/place-museum.svg",
+    "fr": "le musée",
+    "ar": "مَتْحَف",
+    "atlas": "illustrations/atlas-21.webp",
+    "slot": 3
+  },
+  {
+    "file": "img/place-airport.svg",
+    "fr": "l’aéroport",
+    "ar": "مَطَار",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 0
+  },
+  {
+    "file": "img/place-mosque.svg",
+    "fr": "la mosquée",
+    "ar": "جَامِع",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 1
+  },
+  {
+    "file": "img/place-tailor.svg",
+    "fr": "l’atelier de couture",
+    "ar": "وَرْشَةُ الْخِيَاطَةِ",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 2
+  },
+  {
+    "file": "img/place-florist.svg",
+    "fr": "le fleuriste",
+    "ar": "مَحَلُّ الزُّهُورِ",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 3
+  },
+  {
+    "file": "img/place-cinema.svg",
+    "fr": "le cinéma",
+    "ar": "سِينَمَا",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 4
+  },
+  {
+    "file": "img/place-police.svg",
+    "fr": "le commissariat",
+    "ar": "مَرْكَزُ الشُّرْطَةِ",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 5
+  },
+  {
+    "file": "img/place-shade.svg",
+    "fr": "le coin à l’ombre",
+    "ar": "ظِلّ",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 6
+  },
+  {
+    "file": "img/place-forest.svg",
+    "fr": "la forêt",
+    "ar": "غَابَة",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 7
+  },
+  {
+    "file": "img/place-hotel.svg",
+    "fr": "l’hôtel",
+    "ar": "فُنْدُق",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 8
+  },
+  {
+    "file": "img/place-classroom.svg",
+    "fr": "la classe",
+    "ar": "قِسْم",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 9
+  },
+  {
+    "file": "img/place-toys.svg",
+    "fr": "le magasin de jouets",
+    "ar": "مَتْجَرُ اللُّعَبِ",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 10
+  },
+  {
+    "file": "img/place-gifts.svg",
+    "fr": "le magasin de cadeaux",
+    "ar": "مَحَلُّ الْهَدَايَا",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 11
+  },
+  {
+    "file": "img/place-yacht.svg",
+    "fr": "le yacht",
+    "ar": "يَخْت",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 12
+  },
+  {
+    "file": "img/place-dates.svg",
+    "fr": "le marchand de dattes",
+    "ar": "مَتْجَرُ التَّمْرِ",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 13
+  },
+  {
+    "file": "img/place-clothes.svg",
+    "fr": "le magasin de vêtements",
+    "ar": "مَتْجَرُ الثِّيَابِ",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 14
+  },
+  {
+    "file": "img/place-wheat.svg",
+    "fr": "le champ de blé",
+    "ar": "حَقْلُ الْقَمْحِ",
+    "atlas": "illustrations/atlas-22.webp",
+    "slot": 15
+  },
+  {
+    "file": "img/place-guesthouse.svg",
+    "fr": "la maison d’hôtes",
+    "ar": "بَيْتُ الضِّيَافَةِ",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 0
+  },
+  {
+    "file": "img/place-doctor.svg",
+    "fr": "le cabinet du médecin",
+    "ar": "عِيَادَةُ الطَّبِيبِ",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 7
+  },
+  {
+    "file": "img/place-books.svg",
+    "fr": "la librairie",
+    "ar": "مَكْتَبَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 6
+  },
+  {
+    "file": "img/place-nursery.svg",
+    "fr": "la crèche",
+    "ar": "حَضَانَة",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 13
+  },
+  {
+    "file": "img/place-shop.svg",
+    "fr": "la boutique",
+    "ar": "دُكَّان",
+    "atlas": "illustrations/atlas-20.webp",
+    "slot": 5
   }
 ]

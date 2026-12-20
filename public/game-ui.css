@@ -269,3 +269,21 @@ button[data-ux-press]{scale:.97 .94;translate:0 2px}
 @keyframes uxVoiceWave{0%,100%{opacity:.4;scale:.88 1}50%{opacity:1;scale:1.04 1}}
 .ux-sand-puff{position:absolute;width:7px;height:7px;border-radius:50%;background:#c78d36;pointer-events:none;z-index:1}
 @media(prefers-reduced-motion:reduce){button.ux-tactile{transition:none!important}button[data-ux-press]{scale:none;translate:none;opacity:.85}.ux-voice-icon path:last-child{animation:none;opacity:1;stroke-width:3}.ux-sand-puff{display:none}}
+
+[data-image-replay]{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img[data-image-replay]{min-width:48px;min-height:48px}
+[data-image-replay]:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:12px}
+[data-image-replay]:active{opacity:.82}
+#mm .place-picture{overflow:visible;pointer-events:none}.place-picture .place-sign text{font-family:"Baloo Bhaijaan 2",sans-serif}
+#mm .letter-pair .word-example img{height:48%;max-width:90%;width:auto;aspect-ratio:1}
+#mm .letter-pair .word-example b{font-size:24px;line-height:1.55}
+
+/* Keep full-size destinations and Arabic signs; scroll rather than shrink the village. */
+body #mm.audio-pair-game:not([hidden]){display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding-right:0}
+body #mm.audio-pair-game>.audio-mystery{flex:none;align-self:stretch;width:calc(100% - 32px);height:var(--audio-panel-h);min-height:180px;margin:12px 16px 18px}
+body #mm.audio-pair-game #msc{flex:none;width:100%;height:auto;min-height:0;overflow:visible}
+body #mm.audio-pair-game>.bar,body #mm.audio-pair-game>.gtl{flex:none}
+
+#mm #kd{pointer-events:none}#mm .hs:focus-visible .place-sign rect{stroke:var(--sky);stroke-width:6}
+
+#mm .place-journey{flex:none;margin:0 24px 20px;text-align:center;font-size:26px;line-height:1.6;font-weight:800;color:var(--ink)}
