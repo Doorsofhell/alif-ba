@@ -1553,11 +1553,13 @@ body.mas-ov #hsay{display:none}
 <script src="illustrations.js"></script>
 <script src="game-thumbnails.js"></script>
 <script src="game-audio.js"></script>
+<script src="micro-ux.js"></script>
 <script src="stories.js"></script>
 <script src="calendar.js"></script>
 <script>
 {
 const VERSIONS=[
+ {v:"1.61",d:"20 décembre 2026",n:["Petits détails ludiques : les cartes réagissent au toucher et les ondes du haut-parleur suivent la lecture réelle. Arrivée du train, vague et petite poussière de course, sans déplacer les choix.","Animations existantes conservées ; défilement, clavier et préférence de mouvements réduits pris en charge."]},
  {v:"1.60",d:"20 décembre 2026",n:["Histoires et comptines : les dix thèmes sont directement accessibles dans leur onglet de Jeux, sans tuile intermédiaire. Retour des lectures vers ce même onglet et progression conservée."]},
  {v:"1.59",d:"20 décembre 2026",n:["Phrases d’usage : 55 scènes illustrées, expressions révisées et progression centrée sur le quotidien. Cartes aérées, réécoute accessible et traduction après réussite.","Trois modes clarifiés : écouter, choisir la phrase d’une situation, puis lire. Lecture colorée synchronisée avec la voix et enregistrements prioritaires."]},
  {v:"1.58",d:"20 décembre 2026",n:["Train des formes : cadrage des illustrations corrigé, sans morceaux de ballons ni de maison sous les wagons.","Voyelle magique : l’image et le mot correspondent à la lettre ET au signe vocalique demandés, en début ou à l’intérieur du mot. Même sélection dans les exercices similaires ; dix illustrations complètent les exemples manquants."]},
@@ -1763,7 +1765,7 @@ function pairWord(scene,letter){const word=$(scene)?.querySelector('.letter-pair
 function letterPairCorrect(scene){const pair=$(scene)?.querySelector('.letter-pair');if(pair){pair.dataset.correct='1';const text=pair.querySelector('.audio-answer');if(text)text.hidden=false}}
 function letterPairRemove(scene){const screen=$(scene),pair=screen?.querySelector('.letter-pair');if(!pair)return;const glyph=pair.lastElementChild;pair.replaceWith(glyph);screen.classList.remove('letter-pair-game')}
 function showWordExample(scene,word,speak=false){if(!word||!word.arabe||(!word.image&&!word.svg))return;const screen=$(scene),pair=screen?.querySelector(".letter-pair");if(pair){if(pair.dataset.correct!=="1")return;word=pair._word;pair.classList.add("revealed")}if(screen)screen.dataset.wordExplicit='1';document.dispatchEvent(new CustomEvent('alifba:word-example',{detail:{scene,word:{...word,audio:word.audio||word.au},speak}}))}
-function clearWordExample(scene){document.dispatchEvent(new CustomEvent('alifba:word-example-clear',{detail:{scene}}))}
+function clearWordExample(scene){window.AlifUX?.round(scene);document.dispatchEvent(new CustomEvent('alifba:word-example-clear',{detail:{scene}}))}
 function showLetterExample(scene,letter,picture){const shown=wordForImage(picture),paired=$(scene)?.querySelector(".letter-pair"),w=paired?._word||shown||(()=>{const v=mWord(letter);return{...v.m,audio:v.au,letterId:letter.id}})();showWordExample(scene,w,true)}
 let heard=new Set(store.get("entendues",[]));
 let cur=0;
@@ -1790,10 +1792,10 @@ if(hasTTS){speechSynthesis.addEventListener?.("voiceschanged",voiceInfo);setTime
 /* gestionnaire audio commun (v0.25) : un seul son à la fois. VXT = jeton : tout arrêt l'incrémente et annule la suite d'une consigne. */
 let snd=null,VXT=0,waitingLesson=0;
 const LEX=DATA.lex||{};
-function vxStop(){VXT++;waitingLesson=0;window.AlifAudio?.clearForeground();try{if(hasTTS)speechSynthesis.cancel();if(snd){const o=snd;snd=null;o.onerror=null;o.onended=null;o.pause()}}catch(e){}}
+function vxStop(){window.AlifUX?.stopVoice();VXT++;waitingLesson=0;window.AlifAudio?.clearForeground();try{if(hasTTS)speechSynthesis.cancel();if(snd){const o=snd;snd=null;o.onerror=null;o.onended=null;o.pause()}}catch(e){}}
 if(window.AlifAndroid)window.AlifNativePause=vxStop;
 function ttsU(t,l){const u=new SpeechSynthesisUtterance(t);if(l==="fr"){u.lang="fr-FR";const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=.95*VIT()}else{u.lang=ar?ar.lang:"ar-SA";if(ar)u.voice=ar;u.rate=.75*VIT()}u.volume=VOL();return u}
-function browserTTS(t,l,go,hooks={}){if(!hasTTS||!t||(l==="ar"&&(!pick()||!ar))){hooks.end?.();go?.();return}let u,finished=false,timer;const done=()=>{if(finished)return;finished=true;clearTimeout(timer);if(u)window.AlifAudio?.foreground(u,false);hooks.end?.();go?.()};try{u=ttsU(t,l);u.onend=done;u.onerror=done;u.onstart=()=>hooks.start?.();u.onboundary=e=>hooks.boundary?.(e.charIndex,e.charLength);timer=setTimeout(done,t.length*(l==="fr"?90:160)+1500);window.AlifAudio?.foreground(u,true);speechSynthesis.speak(u)}catch(e){done()}}
+function browserTTS(t,l,go,hooks={}){if(!hasTTS||!t||(l==="ar"&&(!pick()||!ar))){hooks.end?.();go?.();return}const speechToken=VXT;let u,finished=false,timer;const done=()=>{if(finished)return;finished=true;clearTimeout(timer);if(u){window.AlifAudio?.foreground(u,false);window.AlifUX?.voice(u,false)}hooks.end?.();go?.()};try{u=ttsU(t,l);u.onend=done;u.onerror=done;u.onstart=()=>{if(finished||speechToken!==VXT)return;window.AlifUX?.voice(u,true);hooks.start?.()};u.onboundary=e=>hooks.boundary?.(e.charIndex,e.charLength);timer=setTimeout(done,t.length*(l==="fr"?90:160)+1500);window.AlifAudio?.foreground(u,true);speechSynthesis.speak(u)}catch(e){done()}}
 /* Exact vocalized keys: عَلَم and عِلْم, بَ and بِ never share a recording. */
 const audioKey=t=>String(t||"").normalize('NFC').replace(/ـ/g,'').replace(/\s+/g,' ').trim();
 const recorded=new Map(),recordTags=new Map(),failedRecordings=new Set();
@@ -1836,7 +1838,7 @@ const CA=()=>false; /* règle Youssef 16/12 : consignes vocales jamais automatiq
 /* v0.29 réglages sonores + chameau guide */
 const VOLS=[["Doux",.4],["Moyen",.7],["Fort",1]],VITS=[["Lente",.8],["Normale",1],["Rapide",1.2]];
 const VOL=()=>store.get("vol",1),VIT=()=>store.get("vit",1),CAMON=()=>store.get("cam",true);
-const mkA=src=>{const a=new Audio(src);a.volume=VOL();a.playbackRate=VIT();a.addEventListener("playing",()=>window.AlifAudio?.foreground(a,true));for(const e of ["ended","error","pause"])a.addEventListener(e,()=>window.AlifAudio?.foreground(a,false));return a};
+const mkA=src=>{const a=new Audio(src);a.volume=VOL();a.playbackRate=VIT();a.addEventListener("playing",()=>{window.AlifAudio?.foreground(a,true);if(a===snd)window.AlifUX?.voice(a,true)});for(const e of ["ended","error","pause"])a.addEventListener(e,()=>{window.AlifAudio?.foreground(a,false);window.AlifUX?.voice(a,false)});return a};
 const CAMS=`<svg viewBox="0 0 80 72" aria-hidden="true"><path d="M14 30c0-9 6-16 12-9 5-8 12-3 14 6 4-1 8 0 11 3l3-14c1-4 6-3 6 1l-2 17c5 3 8 9 8 16v10H62V50H30v14h-6V50h-6v14h-6z" fill="url(#abg-e0a85a)"/><path d="M12 28c-7 0-10 4-10 8 0 3 2 4 5 4h10z" fill="url(#abg-e0a85a)"/><path d="M26 21c-2-9 6-14 12-7 3 4 3 9 1 13" fill="url(#abg-e0a85a)" stroke="#c98a3a" stroke-width="2"/><circle cx="9" cy="34" r="2.4" fill="#2a1f3d"/><path d="M4 39h6" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/><path d="M26 52h30" stroke="#c98a3a" stroke-width="3" opacity=".6"/></svg>`;
 function camSay(t){if(CAMON())sayC(t)}
 function sayC(t){if(CA())sayFr(t)}
