@@ -27,6 +27,11 @@ with sync_playwright() as pw:
    p.set_viewport_size({'width':w,'height':h});start(g)
    assert p.evaluate('g=>ABT.states[g].awaiting',g)
    assert p.locator('#'+prefix+'sc .hs:visible').count()==3
+   style='paved' if g=='nb' else 'natural'
+   assert p.locator('#'+prefix+'sc .city-road-surface.'+style).count()==1
+   assert p.locator('#'+prefix+'sc .city-paver-junction').count()==(1 if g=='nb' else 0)
+   assert p.locator('#'+prefix+'sc .city-paver:not(.city-paver-junction)').count()>(6 if g=='nb' else -1)
+   assert p.locator('#'+prefix+'sc .city-walk-path').count()==3
    assert p.locator('#'+prefix+'sc .hs').evaluate_all('es=>es.every(e=>getComputedStyle(e).pointerEvents==="none")')
    before=p.evaluate('g=>ABT.states[g].i',g);p.evaluate('ABT.mPick(0)');assert p.evaluate('g=>ABT.states[g].i',g)==before
    assert not p.evaluate('g=>ABT.states[g].busy',g)

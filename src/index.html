@@ -1586,6 +1586,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.69",d:"20 décembre 2026",n:["Les chemins choisis sont en place : sentier naturel dans La ville des lettres et pavés arrondis dans Où aller ?. Trident et voyage continu conservés."]},
  {v:"1.68",d:"20 décembre 2026",n:["Comprendre le besoin devient Où aller ?, avec une nouvelle illustration. Les bâtiments des deux jeux de ville apparaissent dès le début de la question ; images anticipées et choix activés après la prononciation."]},
  {v:"1.67",d:"20 décembre 2026",n:["Nouveau jeu Comprendre le besoin : écoute et lis une demande en arabe, puis rejoins le bon lieu. Trois difficultés, dix niveaux chacune ; mêmes personnages, décors et chemins que la ville, avec une présentation différente."]},
  {v:"1.66",d:"20 décembre 2026",n:["Les sentiers de la ville sont plus fins et légers : bordures discrètes, petits repères et courbes douces, tout en gardant le trident."]},
@@ -2491,11 +2492,9 @@ function mDraw(animate=false){
   scene.innerHTML=PLACES.backdrop(stage,M.travel.steps,M.travel.last,mUid('sky'))+`<g id="${mUid('world')}" transform="translate(${-camera[0]} ${-camera[1]})">`+
    PLACES.scenery(stage,M.travel.steps,M.travel.last)+
    stage.destinations.map(p=>`<ellipse class="city-plaza" cx="${p.x}" cy="${p.y-8}" rx="${p.bw*.56}" ry="16"/>`).join('')+
-   stage.roadPieces.map(d=>`<path class="city-road-edge" d="${d}" fill="none" stroke-width="26" stroke-linecap="round"/>`).join('')+
    M.travel.legs.map(l=>`<path class="city-trail" d="${l.d}" fill="none" stroke-width="22" stroke-linecap="round"/>`).join('')+
    stage.paths.map((d,k)=>`<path id="${M.prefix}r${k}" class="city-walk-path" d="${d}" fill="none"/>`).join('')+
-   stage.roadPieces.map(d=>`<path class="rd" d="${d}" fill="none" stroke-width="22" stroke-linecap="round"/>`).join('')+
-   stage.roadPieces.map(d=>`<path d="${d}" fill="none" stroke="#fffaf0" stroke-width="2" stroke-dasharray="1 15" stroke-linecap="round" opacity=".55"/>`).join('')+
+   PLACES.surface(stage,M.needs?'paved':'natural')+
    (motion&&last?`<svg class="city-leaving" x="${sx-95*size}" y="${sy-216*size}" width="${190*size}" height="${236*size}" viewBox="0 0 190 236">${PLACES.picture(last,{signSize})}</svg>`:'')+
    M.c.map((o,k)=>{const p=M.places[k],d=stage.destinations[k];return `<svg class="hs" role="button" tabindex="0" data-k="${k}" data-place="${p.id}" aria-label="${esc(p.francais)} : ${esc(p.sign)}" x="${d.bx}" y="${d.by}" width="${d.bw}" height="${d.bh}" viewBox="0 0 190 236"><rect width="190" height="236" fill="transparent"/>${PLACES.picture(p,{letter:M.needs?'':o.lettre,color:HCOL[k%HCOL.length],signSize,letterSize})}</svg>`}).join('')+`<g id="${M.needs?'ndkid':'kd'}" transform="translate(${sx} ${sy})"><g id="${mUid('facing')}" transform="scale(${M.travel.facing===-1?-1:1} 1)"><g class="city-avatar" transform="scale(${stage.actorScale})">${playerSvg()}</g></g></g></g>`;
   M.travel.camera=camera;M.moving=motion;

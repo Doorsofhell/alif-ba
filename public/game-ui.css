@@ -330,3 +330,13 @@ body #nb.city-game>.persistent-title{max-width:calc(100% - 144px);text-align:cen
  #nb .need-prompt>b{font-size:26px;line-height:1.65}
  body #nb.city-game #ndsc{grid-row:2;grid-column:2;width:100%;height:100%}
 }
+
+/* Validated city routes: natural sand for letters, rounded pavers for needs. */
+.city-road-surface .city-sand-edge{stroke:light-dark(#c8ac73,#786b4e)}
+.city-road-surface .city-sand-mid{stroke:light-dark(#e8cf9a,#a28c65)}
+.city-road-surface .city-sand{stroke:light-dark(#f4dfb3,#bba57d)}
+.city-road-surface .city-paving-edge{stroke:light-dark(#c9ba97,#6e6758)}
+.city-road-surface .city-paving-bed{stroke:light-dark(#ede2c6,#978d76)}
+.city-road-surface .city-paver{stroke:light-dark(#c8b88e,#6e6554)}
+.city-road-surface .city-paver.light{fill:light-dark(#f8efd8,#c0b39b)}
+.city-road-surface .city-paver.warm{fill:light-dark(#e3d4b5,#aa9a80)}
