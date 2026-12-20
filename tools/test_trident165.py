@@ -18,7 +18,7 @@ with sync_playwright() as pw:
    p.screenshot(path=f'/tmp/trident165-{w}-{n}.png')
   print(w,h,': centered fork, raised destinations and 3/4 readable choices',flush=True)
  variants=p.evaluate('''()=>{const P=ABT.places;return new Set(Array.from({length:8},(_,i)=>P.stage(P.journey(null),390,614,['ب','م','س'],i,false).paths.join('|'))).size}''');assert variants==8,variants
- p.set_viewport_size({'width':390,'height':844});start();p.wait_for_function('!ABT.states.mm.awaiting')
+ p.set_viewport_size({'width':390,'height':844});start();p.wait_for_function('!ABT.states.mm.awaiting');p.evaluate('ABT.states.mm.routeVariant=1;ABT.mDraw()')
  # Test the direction against actual adjacent points along both forward and return walks.
  checked=p.evaluate('''()=>{const s=ABT.states.mm;let count=0;for(let k=0;k<s.c.length;k++)for(const back of[false,true]){const path=document.querySelector('#mr'+k),f=ABT.places.walkFrames(path,back,1),L=path.getTotalLength();for(let i=0;i<=40;i++){const a=path.getPointAtLength(L*(back?1-Math.max(0,i-1)/40:Math.max(0,i-1)/40)),b=path.getPointAtLength(L*(back?1-Math.min(40,i+1)/40:Math.min(40,i+1)/40)),dx=b.x-a.x;if(Math.abs(dx)>.8&&f.turns[i].transform!==`scaleX(${dx<0?-1:1})`)throw Error('Backwards walk');if(f.turns[i].easing!=='steps(1,end)')throw Error('Squashing turn');count++}}return count}''');assert checked==246,checked
  left=p.evaluate('ABT.states.mm.stage.destinations.findIndex(p=>p.x<ABT.states.mm.stage.start[0]-50)');right=p.evaluate('ABT.states.mm.stage.destinations.findIndex(p=>p.x>ABT.states.mm.stage.start[0]+50)');assert left>=0 and right>=0

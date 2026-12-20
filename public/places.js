@@ -43,10 +43,17 @@ window.AlifPlaces={create({data,esc}){
   }
   const bw=190*size,bh=236*size,start=[W/2,H-26],lastY=Math.max(...points.map(p=>p[1])),forkY=Math.min(start[1]-30,Math.max(lastY+(landscape?24:44),start[1]-Math.max(45,H*.2))),forkLocal=[W/2+[-12,-5,7,14][variant%4],Math.max(lastY+18,Math.min(start[1]-24,forkY+(variant<4?-7:7)))];
   const camera=[travel.point[0]-start[0],travel.point[1]-start[1]],destinations=points.map(([x,y])=>({x:x+camera[0],y:y+camera[1],bx:x+camera[0]-bw/2,by:y+camera[1]-bh+20*size,bw,bh})),fork=[forkLocal[0]+camera[0],forkLocal[1]+camera[1]],stem=trunk(travel.point,fork,variant);
-  const branches=destinations.map((p,k)=>road(fork,[p.x,p.y],letters[k],variant+k,[camera[0]+18,camera[1]+18,camera[0]+W-18,fork[1]+8]));
+  const branches=destinations.map((p,k)=>branch(travel.point,fork,[p.x,p.y],letters[k],variant,k,[camera[0]+18,camera[1]+18,camera[0]+W-18,fork[1]-4]));
   return{W,H,size,actorScale:landscape?.72:1,camera,from:travel.camera||camera,start:[...travel.point],fork,destinations,signSize:Math.max(27,18*W/(width*size)),letterSize:Math.max(40,28*W/(width*size)),stem,branches,roadPieces:[stem,...branches],paths:branches.map(d=>stem+d.slice(d.indexOf(' C')))}
  }
  function trunk(start,end,variant){const [x,y]=start,[ex,ey]=end,dy=y-ey,bend=(variant%2?-1:1)*Math.min(18,dy*.2);return`M${x} ${y} C${x+bend} ${y-dy*.32},${ex-bend} ${ey+dy*.3},${ex} ${ey}`}
+ function branch(start,fork,end,letter,variant,index,bounds){
+  const [x,y]=fork,[ex,ey]=end,dx=ex-x,dy=ey-y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+  const rise=start[1]-y,bend=(variant%2?-1:1)*Math.min(18,rise*.2),norm=Math.hypot(bend,rise*.3),tx=bend/norm,ty=-rise*.3/norm;
+  const sway=Math.min(30,L*.09)*(.6+(letter.codePointAt(0)%5)*.1)*((variant+index)%2?-1:1),mx=Math.max(bounds[0],Math.min(bounds[2],x+dx*.52-uy*sway)),my=Math.max(bounds[1],Math.min(bounds[3],y+dy*.52+ux*sway));
+  const takeoff=Math.min(28,L*.18),middle=L*.15,arrival=Math.min(28,L*.16,Math.max(6,(y-ey)*.6));
+  return`M${x} ${y} C${x+tx*takeoff} ${y+ty*takeoff},${mx-ux*middle} ${my-uy*middle},${mx} ${my} C${mx+ux*middle} ${my+uy*middle},${ex} ${ey+arrival},${ex} ${ey}`
+ }
  function walkFrames(path,back=false,facing=1){
   const length=path.getTotalLength(),points=Array.from({length:41},(_,i)=>path.getPointAtLength(length*(back?1-i/40:i/40))),positions=[],turns=[];let direction=facing===-1?-1:1;
   points.forEach((p,i)=>{const before=points[Math.max(0,i-1)],after=points[Math.min(40,i+1)],dx=after.x-before.x;if(Math.abs(dx)>.8)direction=dx<0?-1:1;positions.push({transform:`translate(${p.x}px,${p.y}px)`,offset:i/40});turns.push({transform:`scaleX(${direction})`,offset:i/40,easing:'steps(1,end)'})});

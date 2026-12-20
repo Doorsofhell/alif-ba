@@ -1,3 +1,9 @@
+# v1.66 — Sentiers plus légers (web)
+
+- Chemins affinés, bordures discrètes, teintes plus douces et petits repères légers ; trace parcourue atténuée.
+- Branches dessinées avec deux courbes continues et une arrivée douce vers les bâtiments. Raccords lissés depuis le tronc commun, sans zigzags ni angles marqués.
+- Trident, huit variantes, emplacements des lieux, sens de marche, questions, audios et progression conservés.
+
 # v1.65 — Trident et sens de marche (web)
 
 - Départ recentré en bas, portion de chemin commune puis trois branches distinctes ; quatre branches aux difficultés à quatre choix. Destinations remontées et chemins répartis davantage dans la hauteur, sans ajouter de défilement.
