@@ -30,7 +30,7 @@ window.AlifPlaces={create({data,esc}){
   if(!value||!point(value.point))return{point:[0,0],camera:null,legs:[],steps:0,last:null,facing:1};
   return{point:[...value.point],facing:value.facing===-1?-1:1,camera:point(value.camera)?[...value.camera]:null,steps:Number.isSafeInteger(value.steps)&&value.steps>=0?value.steps:0,last:items.some(p=>p.id===value.last)?value.last:null,legs:(Array.isArray(value.legs)?value.legs:[]).filter(l=>point(l.from)&&point(l.to)&&typeof l.d==='string'&&/^M[-+\d.eE ,C]+$/.test(l.d)).slice(-12)}
  }
- function stage(travel,width,height,letters,variant,landscape){
+ function stage(travel,width,height,letters,variant,landscape,layout='letters'){
   const W=landscape?1100:520,H=W*height/width,n=letters.length,minSize=96*W/(190*width);
   let size,points;
   if(landscape){
@@ -41,10 +41,14 @@ window.AlifPlaces={create({data,esc}){
    const side=n===3?(H<720?Math.max(top+110,H*.59):Math.max(2*bh+28,H*.59)):top+bh+22;
    points=n===3?[[H<720?90:100,side],[H<720?430:420,side],[260,top]]:[[100,side],[420,side],[140,top],[380,top]];
   }
+  if(layout==='needs'){
+   size=Math.max(minSize,Math.min(1,landscape?(H-110)/236:.82));const bh=236*size;
+   points=landscape?[180,550,920].map((x,k)=>[x,4+216*size+(k===1?0:16)]):[86,260,434].map((x,k)=>[x,bh+10+(k===1?0:28)]);
+  }
   const bw=190*size,bh=236*size,start=[W/2,H-26],lastY=Math.max(...points.map(p=>p[1])),forkY=Math.min(start[1]-30,Math.max(lastY+(landscape?24:44),start[1]-Math.max(45,H*.2))),forkLocal=[W/2+[-12,-5,7,14][variant%4],Math.max(lastY+18,Math.min(start[1]-24,forkY+(variant<4?-7:7)))];
   const camera=[travel.point[0]-start[0],travel.point[1]-start[1]],destinations=points.map(([x,y])=>({x:x+camera[0],y:y+camera[1],bx:x+camera[0]-bw/2,by:y+camera[1]-bh+20*size,bw,bh})),fork=[forkLocal[0]+camera[0],forkLocal[1]+camera[1]],stem=trunk(travel.point,fork,variant);
   const branches=destinations.map((p,k)=>branch(travel.point,fork,[p.x,p.y],letters[k],variant,k,[camera[0]+18,camera[1]+18,camera[0]+W-18,fork[1]-4]));
-  return{W,H,size,actorScale:landscape?.72:1,camera,from:travel.camera||camera,start:[...travel.point],fork,destinations,signSize:Math.max(27,18*W/(width*size)),letterSize:Math.max(40,28*W/(width*size)),stem,branches,roadPieces:[stem,...branches],paths:branches.map(d=>stem+d.slice(d.indexOf(' C')))}
+  return{W,H,size,actorScale:landscape&&layout!=='needs'?.72:1,camera,from:travel.camera||camera,start:[...travel.point],fork,destinations,signSize:Math.max(27,18*W/(width*size)),letterSize:Math.max(40,28*W/(width*size)),stem,branches,roadPieces:[stem,...branches],paths:branches.map(d=>stem+d.slice(d.indexOf(' C')))}
  }
  function trunk(start,end,variant){const [x,y]=start,[ex,ey]=end,dy=y-ey,bend=(variant%2?-1:1)*Math.min(18,dy*.2);return`M${x} ${y} C${x+bend} ${y-dy*.32},${ex-bend} ${ey+dy*.3},${ex} ${ey}`}
  function branch(start,fork,end,letter,variant,index,bounds){
@@ -63,9 +67,9 @@ window.AlifPlaces={create({data,esc}){
   const id='city-decor-'+(++serial),grid=art.grid||4,cell=1280/grid,ax=art.slot%grid*cell,ay=(art.slot/grid|0)*cell;
   return `<g class="city-sprite ${cls}" aria-hidden="true"><defs><pattern id="${id}" patternUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${ax+20} ${ay+20} ${cell-40} ${cell-40}" preserveAspectRatio="xMidYMid meet"><image href="${esc(art.atlas)}" width="1280" height="1280"/></pattern></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id})"/></g>`
  }
- function backdrop({W,H},steps,last){
+ function backdrop({W,H},steps,last,skyId='city-sky'){
   const coast=['beach','port','yacht'].includes(last),theme=coast?'coast':steps%6<3?'garden':'town',h=H*.18;
-  return `<g class="city-landscape ${theme}" aria-hidden="true"><defs><linearGradient id="city-sky" x2="0" y2="1"><stop stop-color="var(--city-sky-top,#bde8ff)"/><stop offset="1" stop-color="var(--city-sky-bottom,#edfbff)"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#city-sky)"/><circle cx="${W*.84}" cy="${h*.42}" r="${Math.min(22,H*.06)}" fill="#ffe4a0" opacity=".85"/><path class="city-hill far" d="M0 ${h+22} Q${W*.23} ${h-45} ${W*.5} ${h+12} T${W} ${h+5} V${H} H0Z"/><path class="city-hill near" d="M0 ${h+48} Q${W*.35} ${h-15} ${W*.65} ${h+48} T${W} ${h+34} V${H} H0Z"/>`+
+  return `<g class="city-landscape ${theme}" aria-hidden="true"><defs><linearGradient id="${skyId}" x2="0" y2="1"><stop stop-color="var(--city-sky-top,#bde8ff)"/><stop offset="1" stop-color="var(--city-sky-bottom,#edfbff)"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${skyId})"/><circle cx="${W*.84}" cy="${h*.42}" r="${Math.min(22,H*.06)}" fill="#ffe4a0" opacity=".85"/><path class="city-hill far" d="M0 ${h+22} Q${W*.23} ${h-45} ${W*.5} ${h+12} T${W} ${h+5} V${H} H0Z"/><path class="city-hill near" d="M0 ${h+48} Q${W*.35} ${h-15} ${W*.65} ${h+48} T${W} ${h+34} V${H} H0Z"/>`+
    (theme==='coast'?`<path class="city-water" d="M0 ${h+30} Q${W*.17} ${h+65} ${W*.3} ${h+27} V${H} H0Z"/>`:'')+
    `<g class="city-cloud"><path d="M${W*.14} 28q-12-3-10-12 2-10 15-8 8-16 22-6 13-5 19 7 18 0 15 12-1 8-15 7Z" fill="#fff" opacity=".8"/></g><g class="city-cloud second" transform="translate(${W*.47} 8) scale(.7)"><path d="M30 30Q10 32 10 20q0-12 15-12 7-16 21-6 12-3 17 8 16-1 16 11 0 9-18 9Z" fill="#fff" opacity=".7"/></g><path class="city-birds" d="M${W*.64} 26q7-7 14 0 7-7 14 0m18 9q5-5 10 0 5-5 10 0" fill="none" stroke="#637c99" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g>`
  }

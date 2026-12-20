@@ -1,3 +1,12 @@
+# v1.67 — Comprendre le besoin (web)
+
+- Nouveau jeu dans Lettres et dans les trente mondes du parcours : écouter et lire un besoin en arabe, puis rejoindre le lieu approprié. Trois difficultés, dix niveaux par difficulté, neuf questions par partie ; étoiles pleines et vides, temps et résultats communs.
+- 28 besoins du quotidien. Facile : un mot ; moyen : une demande courte ; difficile : une situation simple. Trois lieux illustrés, ordre varié et distracteurs écartés s’ils constituent une autre réponse plausible.
+- Consigne courte « Trouve le bon lieu. » et texte arabe identique à la demande prononcée. Écran aéré sans défilement en portrait et paysage ; bâtiments sur un arc, consigne à gauche en paysage.
+- Réutilisation du contrôleur de ville, des illustrations, pancartes, décors, chemins en trident et personnage avec son orientation. Voyage continu et sauvegarde indépendants du jeu de lettres ; reprise entre questions et niveaux.
+- Priorité aux enregistrements exacts des sources déjà validées : 16 mots simples enregistrés sur 28. Synthèse arabe conservée pour les demandes absentes de la banque ; aucun assemblage audio approximatif.
+- Ajout du jeu en fin de chaque monde pour conserver les indices des anciennes activités. Mondes déjà terminés préservés, sans attribuer de score au nouveau jeu. Module et données intégrés au cache hors connexion.
+
 # v1.66 — Sentiers plus légers (web)
 
 - Chemins affinés, bordures discrètes, teintes plus douces et petits repères légers ; trace parcourue atténuée.
