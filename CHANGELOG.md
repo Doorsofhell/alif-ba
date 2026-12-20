@@ -1,8 +1,10 @@
-# v1.60 — Accès direct aux histoires (web)
+# v1.60 — Accès direct aux histoires (web et Android)
 
 - Les dix thèmes d’Histoires et comptines sont affichés directement dans leur onglet de Jeux ; la tuile principale intermédiaire est retirée de la navigation visible.
 - Grille existante réutilisée, scores conservés et retour du lecteur vers le même onglet ; accès aux difficultés et niveaux inchangé.
 - Cartes lisibles et défilement vertical sur les petits écrans ; catégorie sélectionnée conservée lors d’une rotation.
+
+- APK 1.60 : dernière version web embarquée, mêmes identifiant et certificat de production ; construction, lint, intégrité, alignement et comparaison des ressources vérifiés.
 
 # v1.59 — Phrases d’usage plus claires (web)
 
