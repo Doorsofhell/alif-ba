@@ -62,7 +62,7 @@ with sync_playwright() as pw:
  p.keyboard.press('Escape');assert p.locator('#nb').is_hidden()
  # The visible tile really belongs to Letters and opens the common level picker.
  p.locator('#nvj').click();p.locator('#jpill').click();p.locator('#jpan button').filter(has_text='Lettres').first.click()
- p.locator('#need').scroll_into_view_if_needed();p.locator('#need').click();assert p.locator('#lvt').inner_text()=='Comprendre le besoin';p.locator('#lvx').click()
+ p.locator('#need').scroll_into_view_if_needed();p.locator('#need').click();assert p.locator('#lvt').inner_text()=='Où aller ?';p.locator('#lvx').click()
 
  for w,h in [(320,568),(667,375),(844,390)]:
   p.set_viewport_size({'width':w,'height':h});start();p.evaluate('ABT.states.nb.first=8;ABT.states.nb.stars=8;ABT.states.nb.score9.a=Array(9).fill(true);ABT.finish.nb()');p.wait_for_timeout(80)

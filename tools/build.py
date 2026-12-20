@@ -93,7 +93,7 @@ for atlas in art_atlases:
 pre += ["./illustrations.css", "./illustrations.js", "./illustrations/manifest.json"]
 pre += ["./" + atlas for atlas in art_atlases]
 game_art = json.loads((root / "public/game-thumbnails/manifest.json").read_text())
-assert len(game_art["items"]) == 38, "Incomplete game thumbnails"
+assert len(game_art["items"]) == 39, "Incomplete game thumbnails"
 game_atlases = sorted({item["atlas"] for item in game_art["items"].values()})
 for atlas in game_atlases:
     assert (dist / atlas).exists(), "Missing game atlas: " + atlas

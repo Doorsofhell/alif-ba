@@ -299,7 +299,7 @@ body :is(#mm,#nb).city-game :is(#msc,#ndsc){flex:1;min-height:0;width:100%;heigh
 
 :is(#mm,#nb) .city-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 
-:is(#mm,#nb)[data-city-ready="0"] .hs{visibility:hidden;pointer-events:none}
+:is(#mm,#nb)[data-city-ready="0"] .hs{pointer-events:none}
 :is(#mm,#nb)[data-city-ready="1"] .hs{visibility:visible}
 
 /* Sparse shared scenery: illustrated trees/flowers, distant clouds and paved verges. */
@@ -316,8 +316,6 @@ body :is(#mm,#nb).city-game :is(#msc,#ndsc){flex:1;min-height:0;width:100%;heigh
 @media(prefers-reduced-motion:reduce){:is(#mm,#nb) .city-cloud,:is(#mm,#nb) .city-birds{animation:none}}
 
 /* Needs has a short written request; the common city keeps the whole play area visible. */
-.need-tile-mark{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sun);color:#2a1f3d;border:2px solid #fff6e4;font-size:24px;line-height:1}
-#need .pic{position:relative}
 #nb .need-prompt{flex:none;margin:2px 16px 8px;text-align:center;min-width:0}
 #nb .need-prompt>span{display:block;font-size:15px;line-height:1.4;font-weight:700;color:var(--soft)}
 #nb .need-prompt>b{display:block;font-size:clamp(25px,6vw,32px);line-height:1.55;font-weight:800;color:var(--ink);overflow-wrap:break-word;min-height:40px}
