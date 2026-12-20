@@ -25,7 +25,7 @@ if len(sys.argv)>1:
 if len(sys.argv)>1 and sys.argv[1]=='--atlas':
  print(f'Atlas {sources[0]["batch"]} packaged')
  sys.exit(0)
-manifest={item['file']:{'atlas':f'illustrations/atlas-{index//16+1:02}.webp','slot':index%16,'fr':item['fr'],'ar':item['ar']} for index,item in enumerate(ITEMS)}
+manifest={item['file']:{'atlas':item.get('atlas',f'illustrations/atlas-{index//16+1:02}.webp'),'slot':item.get('slot',index%16),'fr':item['fr'],'ar':item['ar']} for index,item in enumerate(ITEMS)}
 (OUT/'manifest.json').write_text(json.dumps({'grid':4,'items':manifest},ensure_ascii=False,indent=2))
 css=['/* New illustrations: the original img source remains the fallback. No artwork is cropped or redrawn by this stylesheet. */',
 '''img.ab-art{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3C/svg%3E");background-repeat:no-repeat;background-size:400% 400%;background-origin:content-box;background-clip:content-box}''']

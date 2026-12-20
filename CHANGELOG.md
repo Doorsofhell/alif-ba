@@ -1,3 +1,11 @@
+# v1.58 — Train et exemples vocalisés (web et Android)
+
+- Découpe explicite de chaque case du train, y compris dans les proportions rectangulaires : les éléments voisins de la planche ne débordent plus.
+- Voyelle magique, libre et défi : choix d’un mot contenant la même lettre avec le même signe vocalique, en privilégiant le début du mot. Sélection mutualisée avec les exercices de syllabes courtes du panneau commun et Vrai ou faux.
+- Dix exemples illustrés complémentaires, huit enregistrements issus des banques pédagogiques et Commons ; correction de خِيَار (concombre). Priorité aux enregistrements compatibles, synthèse arabe conservée pour les mots sans fichier.
+- Révélation uniquement après réussite en défi ; illustration et mot identiques avant/après. Titre du mode libre conservé à côté de l’exemple ; profils et règles de notation inchangés.
+- Soukoun : un mot terminé par une consonne non vocalisée peut illustrer sa lecture en pause. Aucun enregistrement modifié pour changer son son.
+
 # v1.57 — Voix enregistrées prioritaires (web)
 
 - Lecteur partagé : recherche exacte des enregistrements avant tout recours à la synthèse, dans les jeux, séquences, consignes et lectures.

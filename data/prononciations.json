@@ -67,6 +67,14 @@
         "claim": "ar-N, arabe langue maternelle"
       },
       "license": "Selon chaque fichier (voir entries)"
+    },
+    "lingua-zinou2go": {
+      "title": "Prononciations arabes Lingua Libre — Zinou2go",
+      "authors": "Zinou2go",
+      "speaker": "Zinou2go",
+      "url": "https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation_by_Zinou2go",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
   },
   "processing": "Fichiers nouveaux : silences de bord réduits avec marge, volume harmonisé -17 LUFS, plafond -1,5 dB, MP3 mono 44,1 kHz 64 kb/s. Vitesse et hauteur originales conservées.",
@@ -3017,13 +3025,105 @@
       "commons_license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "commons_description": "Audio pronunciation file from the Lingua Libre  project. "
+    },
+    {
+      "text": "خِيَار",
+      "audio": "audio/speech/examples158/cucumber.mp3",
+      "source": "antura",
+      "id": "cucumber",
+      "original_text": "خِيار",
+      "download": "https://raw.githubusercontent.com/vgwb/Antura_arabic/4bea1028f6b22b6b3e901414e089602359517168/Assets/_app/Audio/Resources/AudioArabic/Words/cucumber.wav"
+    },
+    {
+      "text": "شِتَاء",
+      "audio": "audio/speech/examples158/winter.mp3",
+      "source": "antura",
+      "id": "winter",
+      "original_text": "شِتاء",
+      "download": "https://raw.githubusercontent.com/vgwb/Antura_arabic/4bea1028f6b22b6b3e901414e089602359517168/Assets/_app/Audio/Resources/AudioArabic/Words/winter.wav"
+    },
+    {
+      "text": "الْعَصِير",
+      "audio": "audio/speech/examples158/juice.mp3",
+      "source": "antura",
+      "id": "the_juice",
+      "original_text": "اَلعَصِير",
+      "download": "https://raw.githubusercontent.com/vgwb/Antura_arabic/4bea1028f6b22b6b3e901414e089602359517168/Assets/_app/Audio/Resources/AudioArabic/Words/the_juice.wav"
+    },
+    {
+      "text": "مِشْمِش",
+      "audio": "audio/speech/examples158/apricots.mp3",
+      "source": "antura",
+      "id": "apricot",
+      "original_text": "مِشْمِش",
+      "download": "https://raw.githubusercontent.com/vgwb/Antura_arabic/4bea1028f6b22b6b3e901414e089602359517168/Assets/_app/Audio/Resources/AudioArabic/Words/apricot.wav"
+    },
+    {
+      "text": "جَيِّد",
+      "audio": "audio/speech/examples158/good.mp3",
+      "source": "shtooka",
+      "id": "File:Ar-جيد.ogg",
+      "speaker": "Nhaily Mustapha",
+      "original_text": "جيد",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d4/Ar-%D8%AC%D9%8A%D8%AF.ogg/Ar-%D8%AC%D9%8A%D8%AF.ogg.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Ar-%D8%AC%D9%8A%D8%AF.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ar-جيد.ogg",
+      "commons_artist": "Nhaily Mustapha, Vion Nicolas",
+      "commons_license": "CC BY 3.0 us",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+      "commons_description": "Pronunciation of word \"جيد\" in Arabic language. Male voice. Speaker from Tiznit, Morocco."
+    },
+    {
+      "text": "عَظْم",
+      "audio": "audio/speech/examples158/bone.mp3",
+      "source": "shtooka",
+      "id": "File:Ar-عظم.ogg",
+      "speaker": "Nhaily Mustapha",
+      "original_text": "عظم",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Ar-%D8%B9%D8%B8%D9%85.ogg/Ar-%D8%B9%D8%B8%D9%85.ogg.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Ar-%D8%B9%D8%B8%D9%85.ogg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ar-عظم.ogg",
+      "commons_artist": "Nhaily Mustapha, Vion Nicolas",
+      "commons_license": "CC BY 3.0 us",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+      "commons_description": "Pronunciation of word \"عظم\" in Arabic language. Male voice. Speaker from Tiznit, Morocco."
+    },
+    {
+      "text": "بَيْض",
+      "audio": "audio/speech/examples158/eggs.mp3",
+      "source": "lingua-zinou2go",
+      "id": "File:LL-Q13955 (ara)-Zinou2go-بَيْض.wav",
+      "speaker": "Zinou2go",
+      "original_text": "بَيْض",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/LL-Q13955_%28ara%29-Zinou2go-%D8%A8%D9%8E%D9%8A%D9%92%D8%B6.wav/LL-Q13955_%28ara%29-Zinou2go-%D8%A8%D9%8E%D9%8A%D9%92%D8%B6.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/c/c0/LL-Q13955_%28ara%29-Zinou2go-%D8%A8%D9%8E%D9%8A%D9%92%D8%B6.wav",
+      "page": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Zinou2go-بَيْض.wav",
+      "commons_artist": "Speaker: Zinou2go\nRecorder: Zinou2go",
+      "commons_license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "commons_description": "Audio pronunciation file from the Lingua Libre  project. "
+    },
+    {
+      "text": "ثِيَاب",
+      "audio": "audio/speech/examples158/clothes.mp3",
+      "source": "lingua-fjmustak",
+      "id": "File:LL-Q13955 (ara)-Fjmustak-ثياب.wav",
+      "speaker": "Fjmustak",
+      "original_text": "ثياب",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/59/LL-Q13955_%28ara%29-Fjmustak-%D8%AB%D9%8A%D8%A7%D8%A8.wav/LL-Q13955_%28ara%29-Fjmustak-%D8%AB%D9%8A%D8%A7%D8%A8.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/5/59/LL-Q13955_%28ara%29-Fjmustak-%D8%AB%D9%8A%D8%A7%D8%A8.wav",
+      "page": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Fjmustak-ثياب.wav",
+      "commons_artist": "Speaker: Fjmustak\nRecorder: Fjmustak",
+      "commons_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_description": "Audio pronunciation file from the Lingua Libre  project. "
     }
   ],
   "audit": {
     "date": "2026-12-20",
     "commons_main_files": 1859,
     "lingua_libre_arabic_files": 13806,
-    "illustrated_words_recorded": 173,
+    "illustrated_words_recorded": 174,
     "illustrated_words_total": 280,
     "selection": "Priorité aux sources pédagogiques Antura et Shtooka. Compléments Lingua Libre de locuteurs déclarant ar-N (profils référencés). Pas de phonèmes empruntés à des noms de lettres ou de mots homographes. Voyelles, tanwin et flexions ambiguës non rapprochés.",
     "missing_illustrated_words": [
@@ -3135,6 +3235,16 @@
       "يَنْبُوع",
       "يَعْسُوب"
     ],
-    "months_recorded": 7
+    "months_recorded": 7,
+    "v158_examples": {
+      "total": 10,
+      "recorded": 7,
+      "synthesis": [
+        "ضُرُوس",
+        "طُبُول",
+        "بَغْل"
+      ],
+      "cucumber_vowel": "خِيَار"
+    }
   }
 }

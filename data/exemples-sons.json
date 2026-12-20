@@ -1,0 +1,145 @@
+{
+  "items": [
+    {
+      "id": "winter",
+      "arabe": "شِتَاء",
+      "francais": "l’hiver",
+      "image": "img/son-winter.svg",
+      "audio": "audio/speech/examples158/winter.mp3",
+      "letterId": 13,
+      "sounds": [
+        {
+          "letterId": 13,
+          "vowel": "i"
+        }
+      ]
+    },
+    {
+      "id": "juice",
+      "arabe": "الْعَصِير",
+      "francais": "le jus",
+      "image": "img/son-juice.svg",
+      "audio": "audio/speech/examples158/juice.mp3",
+      "letterId": 1,
+      "sounds": [
+        {
+          "letterId": 14,
+          "vowel": "i"
+        }
+      ]
+    },
+    {
+      "id": "molars",
+      "arabe": "ضُرُوس",
+      "francais": "les molaires",
+      "image": "img/son-molars.svg",
+      "audio": null,
+      "letterId": 15,
+      "sounds": [
+        {
+          "letterId": 15,
+          "vowel": "ou"
+        }
+      ]
+    },
+    {
+      "id": "drums",
+      "arabe": "طُبُول",
+      "francais": "les tambours",
+      "image": "img/son-drums.svg",
+      "audio": null,
+      "letterId": 16,
+      "sounds": [
+        {
+          "letterId": 16,
+          "vowel": "ou"
+        }
+      ]
+    },
+    {
+      "id": "good",
+      "arabe": "جَيِّد",
+      "francais": "bien",
+      "image": "img/son-good.svg",
+      "audio": "audio/speech/examples158/good.mp3",
+      "letterId": 5,
+      "sounds": [
+        {
+          "letterId": 28,
+          "vowel": "i"
+        }
+      ]
+    },
+    {
+      "id": "apricots",
+      "arabe": "مِشْمِش",
+      "francais": "les abricots",
+      "image": "img/son-apricots.svg",
+      "audio": "audio/speech/examples158/apricots.mp3",
+      "letterId": 24,
+      "sounds": [
+        {
+          "letterId": 13,
+          "vowel": "soukoun"
+        }
+      ]
+    },
+    {
+      "id": "bone",
+      "arabe": "عَظْم",
+      "francais": "un os",
+      "image": "img/son-bone.svg",
+      "audio": "audio/speech/examples158/bone.mp3",
+      "letterId": 18,
+      "sounds": [
+        {
+          "letterId": 17,
+          "vowel": "soukoun"
+        }
+      ]
+    },
+    {
+      "id": "mule",
+      "arabe": "بَغْل",
+      "francais": "un mulet",
+      "image": "img/son-mule.svg",
+      "audio": null,
+      "letterId": 2,
+      "sounds": [
+        {
+          "letterId": 19,
+          "vowel": "soukoun"
+        }
+      ]
+    },
+    {
+      "id": "eggs",
+      "arabe": "بَيْض",
+      "francais": "les œufs",
+      "image": "img/son-eggs.svg",
+      "audio": "audio/speech/examples158/eggs.mp3",
+      "letterId": 2,
+      "sounds": [
+        {
+          "letterId": 15,
+          "vowel": "soukoun"
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "arabe": "ثِيَاب",
+      "francais": "les vêtements",
+      "image": "img/son-clothes.svg",
+      "audio": "audio/speech/examples158/clothes.mp3",
+      "letterId": 4,
+      "sounds": [
+        {
+          "letterId": 4,
+          "vowel": "i"
+        }
+      ]
+    }
+  ],
+  "policy": "Même lettre et même signe vocalique ; au soukoun, une consonne finale sans voyelle est lue en pause. Aucune modification du son pour forcer une correspondance."
+}

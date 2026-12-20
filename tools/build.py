@@ -11,6 +11,7 @@ keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niv
         "ordre_apprentissage": d["ordre_apprentissage"]}
 speech = json.loads((root / 'data/prononciations.json').read_text(encoding='utf-8'))
 keep['recordings'] = [{'text': e['text'], 'audio': e['audio']} for e in speech['entries']]
+keep['sound_examples'] = json.loads((root / 'data/exemples-sons.json').read_text(encoding='utf-8'))['items']
 keep['stories'] = json.loads((root / 'data/stories.json').read_text(encoding='utf-8'))
 assert len(keep['stories']['themes']) == 10
 assert all(len(t['items']) == 10 for t in keep['stories']['themes'])
@@ -47,6 +48,9 @@ for t in keep["lex"].values():
     assert (dist / t["a"]).exists(), f"fichier manquant : {t['a']}"
     if "./" + t["a"] not in pre:
         pre.append("./" + t["a"])
+for word in keep['sound_examples']:
+    assert (dist / word['image']).is_file(), 'Missing sound illustration: ' + word['image']
+    pre.append('./' + word['image'])
 # Explicit speech mappings and credits remain available offline.
 for entry in speech['entries']:
     assert (dist / entry['audio']).is_file(), 'Missing speech: ' + entry['audio']
@@ -57,6 +61,7 @@ pre.append('./audio/speech/credits.json')
 # Approved word-art coverage and offline assets.
 art_manifest = json.loads((root / "public/illustrations/manifest.json").read_text())
 word_images = {l["mot"]["image"] for l in keep["lettres"]} | {m["image"] for l in keep["lettres"] for m in l["mots_plus"]}
+word_images |= {w["image"] for w in keep["sound_examples"]}
 assert set(art_manifest["items"]) == word_images, "Incomplete illustration mapping"
 art_atlases = sorted({item["atlas"] for item in art_manifest["items"].values()})
 for atlas in art_atlases:

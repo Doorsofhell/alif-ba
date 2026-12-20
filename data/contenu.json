@@ -617,11 +617,11 @@
           "image": "img/07_3.svg"
         },
         {
-          "arabe": "خَيَار",
-          "translitteration": "",
+          "arabe": "خِيَار",
+          "translitteration": "khiyār",
           "francais": "le concombre",
           "image": "img/07_4.svg",
-          "audio": null
+          "audio": "audio/speech/examples158/cucumber.mp3"
         },
         {
           "arabe": "خَوْخ",
