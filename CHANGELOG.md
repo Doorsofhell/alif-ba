@@ -1,3 +1,9 @@
+# v1.69 — Chemins choisis (web)
+
+- La ville des lettres utilise le sentier naturel de la proposition 1 : sable doux, bordures soignées et courbes continues.
+- Où aller ? utilise les pavés arrondis de la proposition 2 : lit de chemin clair et pierres aux tons alternés, orientées selon les courbes ; jonction dégagée sans accumulation de pavés.
+- Finition commune `AlifPlaces.surface`, adaptée aux thèmes clair et sombre. Tracés en trident, personnage, marche, voyage, questions, scores, sauvegardes et affichage immédiat des bâtiments conservés.
+
 # v1.68 — Où aller ? et affichage de la ville (web)
 
 - Comprendre le besoin devient « Où aller ? » dans la tuile, les sélecteurs, l’aide, le jeu et les résultats. Identifiants, niveaux, scores et voyages conservés.

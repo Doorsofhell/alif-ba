@@ -52,6 +52,12 @@ window.AlifPlaces={create({data,esc}){
   const branches=destinations.map((p,k)=>branch(travel.point,fork,[p.x,p.y],letters[k],variant,k,[camera[0]+18,camera[1]+18,camera[0]+W-18,fork[1]-4]));
   return{W,H,size,actorScale:landscape&&layout!=='needs'?.72:1,camera,from:travel.camera||camera,start:[...travel.point],fork,destinations,signSize:Math.max(27,18*W/(width*size)),letterSize:Math.max(40,28*W/(width*size)),stem,branches,roadPieces:[stem,...branches],paths:branches.map(d=>stem+d.slice(d.indexOf(' C')))}
  }
+ function surface(stage,style='natural'){
+  const stroke=(cls,width)=>stage.roadPieces.map(d=>`<path class="${cls}" d="${d}" fill="none" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  if(style!=='paved')return `<g class="city-road-surface natural" aria-hidden="true" pointer-events="none">${stroke('city-sand-edge',26)+stroke('city-sand-mid',23)+stroke('city-sand',19)}</g>`;
+  let tiles='';for(const d of stage.roadPieces){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',d);const length=path.getTotalLength();for(let at=10;at<length;at+=20){const a=path.getPointAtLength(at);if(Math.hypot(a.x-stage.fork[0],a.y-stage.fork[1])<24)continue;const b=path.getPointAtLength(Math.min(length,at+1)),angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;tiles+=`<rect class="city-paver ${at%40<20?'light':'warm'}" x="-8" y="-12" width="16" height="24" rx="5" stroke-width="1.4" transform="translate(${a.x} ${a.y}) rotate(${angle})"/>`}}
+  return `<g class="city-road-surface paved" aria-hidden="true" pointer-events="none">${stroke('city-paving-edge',31)+stroke('city-paving-bed',27)}${tiles}<ellipse class="city-paver light city-paver-junction" cx="${stage.fork[0]}" cy="${stage.fork[1]}" rx="16" ry="15" stroke-width="1.4"/></g>`
+ }
  function trunk(start,end,variant){const [x,y]=start,[ex,ey]=end,dy=y-ey,bend=(variant%2?-1:1)*Math.min(18,dy*.2);return`M${x} ${y} C${x+bend} ${y-dy*.32},${ex-bend} ${ey+dy*.3},${ex} ${ey}`}
  function branch(start,fork,end,letter,variant,index,bounds){
   const [x,y]=fork,[ex,ey]=end,dx=ex-x,dy=ey-y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
@@ -91,5 +97,5 @@ window.AlifPlaces={create({data,esc}){
   for(const [nx,ny] of [[.92,.42],[.42,.3],[.03,.5]]){const x=nx*W,y=ny*H;if(free(x,y,34,78)){out.push(sprite(decor.lamp,x+camera[0],y+camera[1],34,78));break}}
   return `<g class="city-scenery" aria-hidden="true" pointer-events="none">${out.join('')}</g>`
  }
- return{items,warm,word,mission,picture,road,journey,stage,walkFrames,backdrop,scenery};
+ return{items,warm,word,mission,picture,road,journey,stage,surface,walkFrames,backdrop,scenery};
 }};
