@@ -1564,6 +1564,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.64",d:"20 décembre 2026",n:["La ville propose toujours plusieurs nouvelles destinations après la prononciation de la lettre, avec des chemins sinueux. Les noms des pancartes utilisent les enregistrements validés en priorité."]},
  {v:"1.63",d:"20 décembre 2026",n:["La ville des lettres tient sur un écran, sans ascenseur ni panneau de mot en double. Le personnage suit un voyage continu entre les étapes et les niveaux."]},
  {v:"1.62",d:"20 décembre 2026",n:["La ville des lettres devient un quartier vivant : commerces, école, gare et aéroport avec pancartes arabes. Des étapes guidées alternent avec plusieurs destinations, et les chemins s’inspirent des lettres.","Réécoute en touchant les images d’exemple, avec un comportement commun aux activités similaires ; choix de réponse et images mystères préservés."]},
  {v:"1.61",d:"20 décembre 2026",n:["Petits détails ludiques : les cartes réagissent au toucher et les ondes du haut-parleur suivent la lecture réelle. Arrivée du train, vague et petite poussière de course, sans déplacer les choix.","Animations existantes conservées ; défilement, clavier et préférence de mouvements réduits pris en charge."]},
@@ -1852,13 +1853,13 @@ function sayC(t){if(CA())sayFr(t)}
 function sayFr(t){voix(t)}
 const SAY_HOME="Choisis un jeu !",SAY_PATH="Touche une lettre. Celle qui brille est la prochaine !";
 /* Lecteur commun : fichier explicite, correspondance enregistrée exacte, puis voix arabe de secours. */
-function play(src,fallback){
-  vxStop();const token=VXT;waitingLesson=token;
+function play(src,fallback,done){
+  vxStop();const token=VXT;let finished=false;const finish=()=>{if(finished||token!==VXT)return;finished=true;done?.()};waitingLesson=token;
   const run=()=>{if(token!==VXT)return;waitingLesson=0;
-    if(!src||!recordingAllowed(src)){tts(fallback,"ar",()=>{});return}
+    if(!src||!recordingAllowed(src)){tts(fallback,"ar",finish);return}
     const a=snd=mkA(src);
-    const ko=e=>{if(snd!==a||(e&&e.name==="AbortError"))return;a.onerror=a.onended=null;a.pause();snd=null;if(e?.name==="NotAllowedError")return;failedRecordings.add(src);sonKO(src);tts(fallback,"ar",()=>{})};
-    a.onerror=()=>ko();a.play().catch(ko);
+    const ko=e=>{if(finished||snd!==a||(e&&e.name==="AbortError"))return;a.onerror=a.onended=null;a.pause();snd=null;if(e?.name==="NotAllowedError"){finish();return}failedRecordings.add(src);sonKO(src);tts(fallback,"ar",finish)};
+    a.onended=finish;a.onerror=()=>ko();a.play().catch(ko);
   };
   if(window.AlifAudio?.enabled())window.AlifAudio.beforeLesson(run,()=>token===VXT);else run();
 }
@@ -2442,7 +2443,7 @@ function mStart(){
   scoreInit(M,"mm",cf?.d||1,cf?.n||1);$("mm").hidden=false;$("mend").hidden=true;mRound();
 }
 function mRound(){clearWordExample("mm");
-  const l=M.t[M.i];M.miss=false;M.busy=false;M.replayPlace=null;M.no=new Set();$("mwd").hidden=true;
+  const l=M.t[M.i];M.miss=false;M.busy=false;M.replayPlace=null;M.awaiting=true;$("mm").dataset.cityReady="0";M.no=new Set();$("mwd").hidden=true;
   const mission=PLACES.mission(l,M.pool,M.n,M.i,M.cf?.d||1);M.places=mission.places;M.c=M.places.map(p=>byId[p.firstId]);M.guided=mission.guided;M.routeVariant=mission.variant;
   const screen=$("mm");screen.dataset.wordExplicit='1';screen.classList.add('city-game');const speaker=$("msp");speaker.classList.add('audio-listen');screen.querySelector('.bar').append(speaker);screen.querySelector('.letter-pair')?.remove();screen.classList.remove('audio-pair-game','letter-pair-game');mDraw(true);
   $("mpr").innerHTML=M.t.map((_,k)=>`<i class="${k<M.i?"ok":k===M.i?"now":""}"></i>`).join("");
@@ -2453,7 +2454,10 @@ function mDraw(animate=false){
   const stage=PLACES.stage(M.travel,r.width,r.height,M.c.map(l=>l.lettre),M.routeVariant,innerWidth>innerHeight);M.stage=stage;
   const {W,H,camera,from,size,signSize}=stage;scene.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const motion=animate&&!calm()&&M.travel.steps>0&&(Math.hypot(from[0]-camera[0],from[1]-camera[1])>1),last=M.travel.last&&PLACES.items.find(p=>p.id===M.travel.last),[sx,sy]=stage.start;
-  scene.innerHTML=`<g id="city-world" transform="translate(${-camera[0]} ${-camera[1]})">`+
+  scene.innerHTML=PLACES.backdrop(stage,M.travel.steps,M.travel.last)+`<g id="city-world" transform="translate(${-camera[0]} ${-camera[1]})">`+
+   PLACES.scenery(stage,M.travel.steps,M.travel.last)+
+   stage.destinations.map(p=>`<ellipse class="city-plaza" cx="${p.x}" cy="${p.y-8}" rx="${p.bw*.56}" ry="16"/>`).join('')+
+   stage.paths.map(d=>`<path class="city-road-edge" d="${d}" fill="none" stroke-width="48" stroke-linecap="round"/>`).join('')+
    M.travel.legs.map(l=>`<path class="city-trail" d="${l.d}" fill="none" stroke-width="34" stroke-linecap="round"/>`).join('')+
    stage.paths.map((d,k)=>`<path id="mr${k}" class="rd" d="${d}" fill="none" stroke-width="34" stroke-linecap="round"/>`).join('')+
    stage.paths.map(d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round" opacity=".7"/>`).join('')+
@@ -2466,15 +2470,16 @@ function mArrive(k){const game=M,stage=game.stage,d=stage.destinations[k];game.t
 function mCorrectPlaces(){M.c.forEach((o,k)=>{if(o.id!==M.t[M.i].id)return;const g=$("msc").querySelector(`.hs[data-k="${k}"]`);g.insertAdjacentHTML('beforeend','<circle cx="166" cy="24" r="17" fill="#20b486" stroke="#fff6e4" stroke-width="3"/><path d="m157 24 6 6 11-13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')})}
 /* mot d'exemple : tourne entre les mots de la lettre, jamais deux fois le même d'affilée */
 const LASTW={},WBAG={};function mWord(l){const c=wordsFor(l).filter(m=>m&&m.image);let g=WBAG[l.id];if(!g||!g.length){g=shuf(c);if(g.length>1&&g[g.length-1].arabe===LASTW[l.id])g.unshift(g.pop());WBAG[l.id]=g}const m=g.pop()||l.mot;LASTW[l.id]=m.arabe;return{m,au:m.audio||(m===l.mot?l.audio.mot:null)}}
-function mSay(){const l=M.t[M.i];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1]);bump($("msp"))}
+function mSay(){const game=M,turn=game.i,l=game.t[turn];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1],()=>{if(M===game&&game.i===turn&&!$("mm").hidden){game.awaiting=false;$("mm").dataset.cityReady='1'}});bump($("msp"))}
+function mPlaceSay(p){play(p.signAudio||null,p.sign)}
 async function mWalk(k,back){const session=M,node=$('kd'),p=$('mr'+k);if(!node||!p)return;const len=p.getTotalLength(),frames=Array.from({length:41},(_,i)=>{const e=back?1-i/40:i/40,pt=p.getPointAtLength(len*e);return{transform:`translate(${pt.x}px,${pt.y}px)`}});$('mm').classList.add('walk');const motion=node.animate(frames,{duration:calm()?1:1000,fill:'forwards',easing:'ease-in-out'});try{await motion.finished}catch{}if(M!==session)return;$('mm').classList.remove('walk')}
 async function mPick(k){
-  if(!M||M.moving||M.no.has(k))return;if(M.busy){if(M.replayPlace===k){const p=M.places[k];play(p.audio,p.arabe)}return}M.busy=true;const session=M;const g=$("msc").querySelector(`.hs[data-k="${k}"]`),o=M.c[k],l=M.t[M.i];
+  if(!M||M.moving||M.awaiting||M.no.has(k))return;if(M.busy){if(M.replayPlace===k){const p=M.places[k];mPlaceSay(p)}return}M.busy=true;const session=M;const g=$("msc").querySelector(`.hs[data-k="${k}"]`),o=M.c[k],l=M.t[M.i];
   scoreAnswer(M,o.id===l.id);await mWalk(k);if(M!==session||$("mm").hidden)return;if(!ST||o.id===l.id)mArrive(k);
   if(o.id===l.id){
     scoreAnswer(M,true);M.stars++;M.replayPlace=k;trk("L"+l.id,!M.miss);if(!M.miss)M.first++;g.classList.add("yes");g.setAttribute('aria-label','Réécouter : '+M.places[k].francais);chime();confetti(g);flyStar(g,"mst");mark(l);mCorrectPlaces();
-    const destination=M.places[k],voiceToken=VXT;$("city-status").textContent=destination.journey;
-    {const game=M,turn=M.i;setTimeout(()=>{if(M===game&&game.i===turn&&!$("mm").hidden&&voiceToken===VXT)play(null,destination.journey)},500)}
+    const destination=M.places[k],voiceToken=VXT;$("city-status").textContent=destination.sign;
+    {const game=M,turn=M.i;setTimeout(()=>{if(M===game&&game.i===turn&&!$("mm").hidden&&voiceToken===VXT)mPlaceSay(destination)},500)}
     setTimeout(()=>{if(!M)return;$("mst").innerHTML=STAR+M.stars;bump($("mst"))},800);
     answerNext(()=>{if(!M||$("mm").hidden)return;M.i++;M.i<ROUNDS?mRound():mEnd()},2600);
   }else{
@@ -2857,7 +2862,7 @@ const HELP={
  cm:{t:"Construis le mot",ic:"play3",l:["Regarde l'image et écoute le mot.","Fais glisser les lettres dans les cases.","Touche l'image pour réécouter le mot."],say:()=>cSay()},
  am:{t:"Arrose la lettre",ic:"play4",l:["Écoute bien la lettre.","Touche la fleur qui a cette lettre : le pistolet à eau l'arrose.","La bonne fleur se réveille et sourit."],say:()=>aSay()},
  vm:{t:"Voyelle magique",ic:"play5",l:["Pose une voyelle de couleur sur la lettre.","Écoute : le son change à chaque voyelle !","Touche Défi pour trouver le son que dit la voix."],say:()=>vSay()},
- mm:{t:"La ville des lettres",ic:"mais",l:["Écoute la lettre. Choisis un lieu dont la pancarte arabe commence par cette lettre.","Des fois, une seule destination te guide. D’autres fois, choisis parmi plusieurs lieux : plusieurs bonnes destinations peuvent convenir.","Le personnage suit un chemin inspiré de la lettre, puis dit où il va.","Après une bonne réponse, touche à nouveau le bâtiment pour réécouter son nom arabe.","Le voyage continue à chaque étape et entre les niveaux.","Trois difficultés et dix niveaux ; neuf étapes par partie."],say:()=>M&&mSay()},
+ mm:{t:"La ville des lettres",ic:"mais",l:["Écoute la lettre. Choisis un lieu dont la pancarte arabe commence par cette lettre.","Après la prononciation, choisis parmi trois ou quatre nouvelles destinations. Plusieurs bonnes destinations peuvent convenir.","Le personnage suit un chemin inspiré de la lettre, puis dit où il va.","Après une bonne réponse, touche à nouveau le bâtiment pour réécouter son nom arabe.","Le voyage continue à chaque étape et entre les niveaux.","Trois difficultés et dix niveaux ; neuf étapes par partie."],say:()=>M&&mSay()},
  lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}},
  ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()},
  pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}},

@@ -11,8 +11,9 @@
       "slot": 0,
       "firstId": 2,
       "letterId": 2,
-      "audio": null,
-      "bank": true
+      "audio": "audio/mot_02_2.mp3",
+      "bank": true,
+      "signAudio": "audio/mot_02_2.mp3"
     },
     {
       "id": "bakery",
@@ -26,7 +27,8 @@
       "firstId": 24,
       "letterId": 24,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "factory",
@@ -39,8 +41,9 @@
       "slot": 2,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/shtooka-factory.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/shtooka-factory.mp3"
     },
     {
       "id": "school",
@@ -53,8 +56,9 @@
       "slot": 3,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/antura/school.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/antura/school.mp3"
     },
     {
       "id": "pharmacy",
@@ -68,7 +72,8 @@
       "firstId": 14,
       "letterId": 14,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "grocery",
@@ -82,7 +87,8 @@
       "firstId": 2,
       "letterId": 2,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "library",
@@ -95,8 +101,9 @@
       "slot": 6,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/shtooka/055.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/shtooka/055.mp3"
     },
     {
       "id": "clinic",
@@ -110,7 +117,8 @@
       "firstId": 18,
       "letterId": 18,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "farm",
@@ -123,8 +131,9 @@
       "slot": 8,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/shtooka-farm.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/shtooka-farm.mp3"
     },
     {
       "id": "station",
@@ -137,8 +146,9 @@
       "slot": 9,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/antura-station.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/antura-station.mp3"
     },
     {
       "id": "restaurant",
@@ -151,8 +161,9 @@
       "slot": 10,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/antura-restaurant.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/antura-restaurant.mp3"
     },
     {
       "id": "workshop",
@@ -166,7 +177,8 @@
       "firstId": 27,
       "letterId": 27,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "laundry",
@@ -180,7 +192,8 @@
       "firstId": 24,
       "letterId": 24,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "kindergarten",
@@ -194,7 +207,8 @@
       "firstId": 10,
       "letterId": 10,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "optician",
@@ -208,7 +222,8 @@
       "firstId": 25,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "jeweller",
@@ -222,7 +237,8 @@
       "firstId": 9,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "furniture",
@@ -236,7 +252,8 @@
       "firstId": 1,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": "audio/speech/city164/antura-furniture.mp3"
     },
     {
       "id": "market",
@@ -249,8 +266,9 @@
       "slot": 1,
       "firstId": 12,
       "letterId": 12,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/antura-market.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/antura-market.mp3"
     },
     {
       "id": "cafe",
@@ -264,7 +282,8 @@
       "firstId": 24,
       "letterId": 24,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "museum",
@@ -277,8 +296,9 @@
       "slot": 3,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/lingua-museum.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/lingua-museum.mp3"
     },
     {
       "id": "airport",
@@ -292,7 +312,8 @@
       "firstId": 24,
       "letterId": 24,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "mosque",
@@ -305,8 +326,9 @@
       "slot": 1,
       "firstId": 5,
       "letterId": 5,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/lingua-mosque.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/lingua-mosque.mp3"
     },
     {
       "id": "tailor",
@@ -320,7 +342,8 @@
       "firstId": 7,
       "letterId": 27,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "florist",
@@ -334,7 +357,8 @@
       "firstId": 11,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "cinema",
@@ -348,7 +372,8 @@
       "firstId": 12,
       "letterId": 12,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "police",
@@ -362,7 +387,8 @@
       "firstId": 13,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": "audio/speech/city164/shtooka-police.mp3"
     },
     {
       "id": "shade",
@@ -376,7 +402,8 @@
       "firstId": 17,
       "letterId": 17,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "forest",
@@ -389,8 +416,9 @@
       "slot": 7,
       "firstId": 19,
       "letterId": 19,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/antura/forest.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/antura/forest.mp3"
     },
     {
       "id": "hotel",
@@ -403,8 +431,9 @@
       "slot": 8,
       "firstId": 20,
       "letterId": 20,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/shtooka-hotel.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/shtooka-hotel.mp3"
     },
     {
       "id": "classroom",
@@ -418,7 +447,8 @@
       "firstId": 21,
       "letterId": 21,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "toys",
@@ -432,7 +462,8 @@
       "firstId": 23,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "gifts",
@@ -446,7 +477,8 @@
       "firstId": 26,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "yacht",
@@ -460,7 +492,8 @@
       "firstId": 28,
       "letterId": 28,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "dates",
@@ -474,7 +507,8 @@
       "firstId": 3,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": "audio/speech/lingua-fjmustak/002.mp3"
     },
     {
       "id": "clothes",
@@ -488,7 +522,8 @@
       "firstId": 4,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": "audio/speech/examples158/clothes.mp3"
     },
     {
       "id": "wheat",
@@ -502,7 +537,8 @@
       "firstId": 21,
       "letterId": 6,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": "audio/speech/city164/lingua-wheat.mp3"
     },
     {
       "id": "guesthouse",
@@ -516,7 +552,8 @@
       "firstId": 15,
       "letterId": 2,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "doctor",
@@ -530,7 +567,8 @@
       "firstId": 16,
       "letterId": 18,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": "audio/speech/antura/doctor.mp3"
     },
     {
       "id": "books",
@@ -543,8 +581,9 @@
       "slot": 6,
       "firstId": 22,
       "letterId": 24,
-      "audio": null,
-      "bank": false
+      "audio": "audio/speech/shtooka/055.mp3",
+      "bank": false,
+      "signAudio": "audio/speech/city164/antura-books.mp3"
     },
     {
       "id": "nursery",
@@ -558,7 +597,8 @@
       "firstId": 6,
       "letterId": 6,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "shop",
@@ -571,8 +611,9 @@
       "slot": 5,
       "firstId": 8,
       "letterId": 8,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/antura-shop.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/antura-shop.mp3"
     },
     {
       "id": "post",
@@ -586,7 +627,8 @@
       "firstId": 2,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "fire-station",
@@ -600,7 +642,8 @@
       "firstId": 1,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "hospital",
@@ -613,8 +656,9 @@
       "slot": 2,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/antura-hospital.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/antura-hospital.mp3"
     },
     {
       "id": "butcher",
@@ -628,7 +672,8 @@
       "firstId": 5,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "fishmonger",
@@ -642,7 +687,8 @@
       "firstId": 1,
       "letterId": 12,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "fruit-shop",
@@ -656,7 +702,8 @@
       "firstId": 20,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "vegetables",
@@ -670,7 +717,8 @@
       "firstId": 7,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "cheese-shop",
@@ -684,7 +732,8 @@
       "firstId": 1,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "shoe-shop",
@@ -698,7 +747,8 @@
       "firstId": 1,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "barber",
@@ -712,7 +762,8 @@
       "firstId": 6,
       "letterId": 14,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "pet-shop",
@@ -726,7 +777,8 @@
       "firstId": 6,
       "letterId": 24,
       "audio": null,
-      "bank": false
+      "bank": false,
+      "signAudio": null
     },
     {
       "id": "pool",
@@ -739,8 +791,9 @@
       "slot": 11,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/shtooka-pool.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/shtooka-pool.mp3"
     },
     {
       "id": "garden",
@@ -754,7 +807,8 @@
       "firstId": 6,
       "letterId": 6,
       "audio": null,
-      "bank": true
+      "bank": true,
+      "signAudio": null
     },
     {
       "id": "port",
@@ -767,8 +821,9 @@
       "slot": 13,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/shtooka-port.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/shtooka-port.mp3"
     },
     {
       "id": "beach",
@@ -781,8 +836,9 @@
       "slot": 14,
       "firstId": 13,
       "letterId": 13,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/lingua-fjmustak/018.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/lingua-fjmustak/018.mp3"
     },
     {
       "id": "stadium",
@@ -795,9 +851,32 @@
       "slot": 15,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
-      "bank": true
+      "audio": "audio/speech/city164/antura-playground.mp3",
+      "bank": true,
+      "signAudio": "audio/speech/city164/antura-playground.mp3"
     }
   ],
-  "notes": "Les missions cherchent la première lettre de l’enseigne. Certaines enseignes désignent un commerce par ce qu’il vend ; le nom complet et la phrase de destination restent explicites. La banque de mots ne reçoit que les exemples figuratifs non ambigus."
+  "notes": "Les missions cherchent la première lettre de l’enseigne. Certaines enseignes désignent un commerce par ce qu’il vend ; le nom complet et la phrase de destination restent explicites. La banque de mots ne reçoit que les exemples figuratifs non ambigus.",
+  "scenery": {
+    "tree": {
+      "atlas": "illustrations/decor-town.webp",
+      "slot": 0,
+      "grid": 2
+    },
+    "flower": {
+      "atlas": "illustrations/decor-town.webp",
+      "slot": 1,
+      "grid": 2
+    },
+    "bench": {
+      "atlas": "illustrations/decor-town.webp",
+      "slot": 2,
+      "grid": 2
+    },
+    "lamp": {
+      "atlas": "illustrations/decor-town.webp",
+      "slot": 3,
+      "grid": 2
+    }
+  }
 }

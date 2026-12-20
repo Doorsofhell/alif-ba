@@ -56,6 +56,9 @@ for t in keep["lex"].values():
 for word in keep['sound_examples'] + keep['places']['items']:
     assert (dist / word['image']).is_file(), 'Missing sound illustration: ' + word['image']
     pre.append('./' + word['image'])
+for decor in keep['places'].get('scenery', {}).values():
+    assert (dist / decor['atlas']).is_file(), 'Missing city scenery: ' + decor['atlas']
+    pre.append('./' + decor['atlas'])
 for atlas in sorted({p['atlas'] for p in keep['phrases']['items']}):
     assert (dist / atlas).is_file(), 'Missing phrase atlas: ' + atlas
     pre.append('./' + atlas)
@@ -91,6 +94,7 @@ pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist 
 pre += ["./stories.js", "./stories.css", "./calendar.js", "./calendar.css", "./game-ui.css", "./images/play-sprites.png", "./images/game-actors.png", "./images/player-actions.png", "./images/family-cards.png"]
 versioned = re.findall(r'(?:src|href)="([^"?]+\.(?:js|css)\?v=[^"]+)"', src)
 pre += ["./" + asset for asset in versioned]
+pre = list(dict.fromkeys(pre))  # Shared scenery/speech must not duplicate Cache.addAll requests.
 sw = (root / "src/sw.js").read_text(encoding="utf-8").replace("__VERSION__", version)
 sw = re.sub(r"const FILES = \[.*?\];", "const FILES = " + json.dumps(pre) + ";", sw, flags=re.S)
 (dist / "sw.js").write_text(sw, encoding="utf-8")

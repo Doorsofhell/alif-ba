@@ -12,7 +12,7 @@ with sync_playwright() as pw:
   p.evaluate('''g=>{ABT.vxStop();ABT.hideAll();document.querySelectorAll('.ov,.dlg').forEach(e=>e.hidden=true);ABT.lvOpen(g);document.querySelector('#lvp').click();ABT.helpClose();ABT.getMAS().sync()}''',g);p.wait_for_timeout(120)
  report=p.evaluate('''()=>{const P=ABT.places,letters=ABT.ord(),seen=new Set();let guided=0,multiple=0;for(const l of letters){for(let r=0;r<12;r++){const m=P.mission(l,letters,4,r,1),rights=m.places.filter(p=>p.firstId===l.id);if(!rights.length)throw Error('Missing target '+l.id);if(m.guided)guided++;if(rights.length>1)multiple++;if(new Set(m.places.map(p=>p.atlas+':'+p.slot)).size!==m.places.length)throw Error('Duplicate art');for(const p of m.places){const base=p.sign.normalize('NFD').replace(/[\\u064b-\\u065f]/g,'').normalize('NFC');const normalized=base[0]==='أ'?'ا':base[0];if(normalized!==letters.find(l=>l.id===p.firstId).lettre)throw Error('Wrong initial '+p.id)}seen.add(l.id)}}const roads=letters.map(l=>P.road([260,800],[100,630],l.lettre,0));return{letters:seen.size,guided,multiple,roads:new Set(roads).size,items:P.items.length}}''')
  print('Bank checked',report,flush=True)
- assert report['letters']==28 and report['guided']>0 and report['multiple']>0 and report['roads']>=5,report
+ assert report['letters']==28 and report['guided']==0 and report['multiple']>0 and report['roads']>=5,report
  # The city now uses direct building signs and a continuous trip; see test_city163.py.
  # Mystery picture repeats only the letter prompt. Answer images stay choice buttons.
  start('gm');p.locator('#gm .letter-hint').click();p.wait_for_timeout(80);assert p.locator('#gm .letter-hint img').get_attribute('data-image-replay') is None

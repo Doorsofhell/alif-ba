@@ -37,7 +37,7 @@ with sync_playwright() as pw:
   assert rail.locator('svg').count()==9,(g,'nine stars before any choice')
   for i in range(9):
 
-   if g=='mm':p.wait_for_function('!ABT.states.mm.moving')
+   if g=='mm':p.wait_for_function('!ABT.states.mm.moving&&!ABT.states.mm.awaiting')
    p.evaluate(SELECT,[g,i%2==1]);p.locator('[data-test-answer]').click(force=True)
    p.wait_for_function('''([g,i])=>{const s=ABT.states[g]||ABT.X;return i===8?!!document.querySelector('#'+g+' .level-result:not([hidden])'):(g==='vm'?s.r:s.i)>i}''',arg=[g,i],timeout=15000)
   result=p.locator('#'+g+' .level-result:visible');stars=result.locator('.stars>svg');assert stars.count()==9,(g,stars.count())

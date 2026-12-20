@@ -6,7 +6,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844});p.emulate_media(reduced_motion='reduce');errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  html=(ROOT/'dist/index.html').read_text();i=html.index('function answerNext(');j=html.index('function mark(',i);html=html[:i]+'function answerNext(fn){window.nextCity=fn}\n'+html[j:]
  p.route('**/index.html',lambda r:r.fulfill(body=html,content_type='text/html'))
- p.add_init_script(INIT+"window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};speechSynthesis.getVoices=()=>[{lang:'ar-SA',name:'Arabic'}];speechSynthesis.speak=u=>{window.held=u};speechSynthesis.cancel=()=>{};localStorage.setItem('alifba.audio.v1',JSON.stringify({enabled:false}));")
+ p.add_init_script(INIT+"window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};speechSynthesis.getVoices=()=>[{lang:'ar-SA',name:'Arabic'}];speechSynthesis.speak=u=>{window.held=u;setTimeout(()=>u.onend?.(),40)};speechSynthesis.cancel=()=>{};localStorage.setItem('alifba.audio.v1',JSON.stringify({enabled:false}));")
  p.goto(f'http://localhost:{s.server_port}/index.html');p.wait_for_function('window.ABT && !document.querySelector("#spl")')
  def start(d=1,n=1):
   p.evaluate('''([d,n])=>{ABT.vxStop();ABT.hideAll();document.querySelectorAll('.ov,.dlg').forEach(e=>e.hidden=true);ABT.store.set('niv.amir.mm',{d,n,s:{1:Array(10).fill(3),2:Array(10).fill(3),3:Array(10).fill(3)}});ABT.lvOpen('mm');document.querySelector('#lvd [data-d="'+d+'"]').click();document.querySelector('#lvg [data-n="'+n+'"]').click();document.querySelector('#lvp').click();ABT.helpClose();ABT.getMAS().sync()}''',[d,n]);p.wait_for_timeout(100)
@@ -25,11 +25,13 @@ with sync_playwright() as pw:
   assert p.locator('#msc .place-sign text').evaluate_all('es=>es.every(e=>e.getBoundingClientRect().height>=22)')
  for w,h in [(320,568),(360,640),(390,844),(667,375),(844,390),(1024,768)]:
   p.set_viewport_size({'width':w,'height':h});start()
-  for count in [1,2,3,4]:
+  for count in [3,4]:
    p.evaluate('''n=>{const s=ABT.states.mm;s.pool=ABT.ord();s.n=n;s.i=n===1?3:0;ABT.mRound()}''',count);p.wait_for_timeout(50);check_layout()
-  print('Layout',w,h,'1/2/3/4 choices fit, no scroll',flush=True)
+  print('Layout',w,h,'3/4 choices fit, no scroll',flush=True)
  p.set_viewport_size({'width':390,'height':844});start();previous=[0,0]
  for r in range(9):
+  p.wait_for_function('!ABT.states.mm.awaiting')
+  assert p.evaluate('ABT.states.mm.c.length')>=3
   assert p.evaluate('ABT.states.mm.i')==r
   assert p.evaluate('ABT.states.mm.stage.start')==previous
   good=r!=0
@@ -43,7 +45,7 @@ with sync_playwright() as pw:
   assert p.evaluate('ABT.store.get("cityJourney.amir.1").point')==end
   check_layout()
   if good:
-   expected=p.evaluate('k=>ABT.states.mm.places[k].arabe',k);p.evaluate('ABT.vxStop();window.held=null;window.events=[]');p.locator(f'#msc .hs[data-k="{k}"]').click();p.wait_for_timeout(120)
+   expected=p.evaluate('k=>ABT.states.mm.places[k].sign',k);p.evaluate('ABT.vxStop();window.held=null;window.events=[]');p.locator(f'#msc .hs[data-k="{k}"]').click();p.wait_for_timeout(120)
    assert p.evaluate('held?.text')==expected or p.evaluate("events.some(e=>e.n==='playing')"),(expected,p.evaluate('held?.text'))
   previous=end;p.evaluate('const fn=nextCity;nextCity=null;fn()')
  assert '8/9' in p.locator('#mm .level-result:visible').inner_text()
