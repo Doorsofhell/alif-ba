@@ -27,7 +27,7 @@ with sync_playwright() as pw:
  # A stored score remains visible on the moved card.
  p.evaluate("ABT.store.set('niv.amir.hs0',{d:1,n:1,s:{1:[3,0,0,0,0,0,0,0,0,0],2:Array(10).fill(0),3:Array(10).fill(0)}});ABT.stories.drawLibrary()")
  assert '3 / 90' in p.locator('#hst0 .story-score').inner_text()
- p.locator('#jxh').click();assert p.locator('#home').evaluate("e=>getComputedStyle(e).display!=='none'")
+ p.locator('#mas').evaluate('e=>e.click()');p.wait_for_selector('#mbar:not([hidden])');p.locator('#mbar [aria-label="Accueil"]').click();p.wait_for_selector('#jx[hidden]',state='attached');assert p.locator('#home').evaluate("e=>getComputedStyle(e).display!=='none'")
  assert not errors,errors
  b.close()
 s.shutdown();print('PASS: ten direct themes, all level pickers at three sizes, rotation, reader return/Escape, legacy links, scores and four-entry navigation.')
