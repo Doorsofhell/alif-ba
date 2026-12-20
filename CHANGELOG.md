@@ -1,3 +1,10 @@
+# v1.68 — Où aller ? et affichage de la ville (web)
+
+- Comprendre le besoin devient « Où aller ? » dans la tuile, les sélecteurs, l’aide, le jeu et les résultats. Identifiants, niveaux, scores et voyages conservés.
+- Nouvelle vignette dédiée : enfant pensant à du pain et boulangerie, selon la charte existante. Suppression de la maison dupliquée et du point d’interrogation qui débordait. Image transparente optimisée, disponible hors connexion.
+- Les bâtiments sont visibles dès le rendu de chaque question dans les deux jeux de ville. L’attente invisible de la fin audio est supprimée pour l’affichage ; le choix reste verrouillé jusqu’à la fin de la voix. Les atlas des lieux et du décor sont chargés et décodés en avance, sans bloquer l’interface ni les audios.
+- Aucun changement des chemins dans cette version : les alternatives visuelles seront choisies séparément.
+
 # v1.67 — Comprendre le besoin (web)
 
 - Nouveau jeu dans Lettres et dans les trente mondes du parcours : écouter et lire un besoin en arabe, puis rejoindre le lieu approprié. Trois difficultés, dix niveaux par difficulté, neuf questions par partie ; étoiles pleines et vides, temps et résultats communs.

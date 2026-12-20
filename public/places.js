@@ -2,6 +2,8 @@
 window.AlifPlaces={create({data,esc}){
  const items=data.items,last=new Map();let serial=0,recent=new Set();
  const shuffle=a=>{const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[out[i],out[j]]=[out[j],out[i]]}return out};
+ let warming=null;const warmImages=[];
+ function warm(){if(warming)return warming;const assets=[...new Set([...items.map(p=>p.atlas),...Object.values(data.scenery||{}).map(p=>p.atlas)])];warming=Promise.all(assets.map(src=>new Promise(resolve=>{const img=new Image();warmImages.push(img);img.onload=()=>{if(img.decode)img.decode().catch(()=>{}).then(resolve);else resolve()};img.onerror=()=>{warming=null;resolve()};img.src=src})));return warming}
  const key=p=>p.atlas+':'+p.slot;
  function word(p){return{...p,placeId:p.id}}
  function mission(letter,pool,count,round,difficulty){
@@ -89,5 +91,5 @@ window.AlifPlaces={create({data,esc}){
   for(const [nx,ny] of [[.92,.42],[.42,.3],[.03,.5]]){const x=nx*W,y=ny*H;if(free(x,y,34,78)){out.push(sprite(decor.lamp,x+camera[0],y+camera[1],34,78));break}}
   return `<g class="city-scenery" aria-hidden="true" pointer-events="none">${out.join('')}</g>`
  }
- return{items,word,mission,picture,road,journey,stage,walkFrames,backdrop,scenery};
+ return{items,warm,word,mission,picture,road,journey,stage,walkFrames,backdrop,scenery};
 }};

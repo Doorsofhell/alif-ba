@@ -1,4 +1,4 @@
-"""Native city words, delayed choices and winding roads using the shared components."""
+"""Native city words, immediate scenery and delayed selection and winding roads using the shared components."""
 import os,threading
 from test_audio import *
 s=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=s.serve_forever,daemon=True).start()
@@ -6,12 +6,12 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required']);p=b.new_page(viewport={'width':390,'height':844});p.emulate_media(reduced_motion='reduce');errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  p.add_init_script(INIT+"const trackedAudio=window.Audio;window.Audio=function(...args){const a=new trackedAudio(...args);window.lastAudio164=a;return a};window.spoken=[];window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};speechSynthesis.getVoices=()=>[{lang:'ar-SA',name:'Arabic'}];speechSynthesis.speak=u=>{spoken.push(u.text);setTimeout(()=>u.onend?.(),30)};speechSynthesis.cancel=()=>{};localStorage.setItem('alifba.audio.v1',JSON.stringify({enabled:false}));")
  p.goto(f'http://localhost:{s.server_port}/');p.wait_for_function('window.ABT && !document.querySelector("#spl")')
- initial=p.evaluate("()=>{ABT.hideAll();ABT.lvOpen('mm');document.querySelector('#lvp').click();ABT.helpClose();ABT.getMAS().sync();ABT.states.mm.t[0]=ABT.ord().find(l=>l.id===2);ABT.mRound();return{awaiting:ABT.states.mm.awaiting,hidden:[...document.querySelectorAll('#msc .hs')].every(e=>getComputedStyle(e).visibility==='hidden')}}")
- assert initial['awaiting'] and initial['hidden'],initial
+ initial=p.evaluate("()=>{ABT.hideAll();ABT.lvOpen('mm');document.querySelector('#lvp').click();ABT.helpClose();ABT.getMAS().sync();ABT.states.mm.t[0]=ABT.ord().find(l=>l.id===2);ABT.mRound();return{awaiting:ABT.states.mm.awaiting,visible:[...document.querySelectorAll('#msc .hs')].every(e=>getComputedStyle(e).visibility!=='hidden'),blocked:[...document.querySelectorAll('#msc .hs')].every(e=>getComputedStyle(e).pointerEvents==='none')}}")
+ assert initial['awaiting'] and initial['visible'] and initial['blocked'],initial
  p.wait_for_function('!ABT.states.mm.awaiting');assert p.locator('#msc .hs:visible').count()==3
  assert p.evaluate("events.some(e=>e.n==='ended'&&e.src.includes('lettre_'))")
  # Retry while the question is playing: the cancelled first callback cannot unlock choices.
- assert p.evaluate('()=>{ABT.mRound();document.querySelector("#msp").click();return [...document.querySelectorAll("#msc .hs")].every(e=>getComputedStyle(e).visibility==="hidden")}')
+ assert p.evaluate('()=>{ABT.mRound();document.querySelector("#msp").click();return [...document.querySelectorAll("#msc .hs")].every(e=>getComputedStyle(e).pointerEvents==="none")}')
  p.wait_for_function('!ABT.states.mm.awaiting')
  # Every family/difficulty/round has several distinct choices, including formerly guided rounds.
  report=p.evaluate('''()=>{let rounds=0;const P=ABT.places,L=ABT.ord();for(const d of[1,2,3])for(const l of L)for(let r=0;r<9;r++){const m=P.mission(l,L,d===1?3:4,r,d);if(m.guided||m.places.length!==(d===1?3:4)||!m.places.some(p=>p.firstId===l.id))throw Error('Bad mission');if(new Set(m.places.map(p=>p.atlas+':'+p.slot)).size!==m.places.length)throw Error('Repeated image');rounds++}return rounds}''');assert report==756

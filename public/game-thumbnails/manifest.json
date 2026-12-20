@@ -190,6 +190,12 @@
       "atlas": "game-thumbnails/atlas-03.webp",
       "slot": 5,
       "fr": "La panthère des bonbons"
+    },
+    "need": {
+      "atlas": "game-thumbnails/need.webp",
+      "slot": 0,
+      "fr": "Où aller ?",
+      "grid": 1
     }
   }
 }
