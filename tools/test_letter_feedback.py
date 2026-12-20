@@ -14,7 +14,6 @@ selectors={
  'vm':'`#vtr [data-k="${s.t[s.r].v.k}"]`',
  'lm':'`#lgr [data-k="${s.t[s.i].k}"]`',
  'fq':'`#tz [data-id="${s.t[s.i].id}"]`',
- 'mm':'`#msc [data-k="${s.c.findIndex(l=>l.id===s.t[s.i].id)}"]`',
  'pc':'`#kch [data-c="${s.t[s.i].x}"]`',
  'vf':'s.t[s.i].ok?"#vfv":"#vff"',
  'sl':'"#slo [data-o="+JSON.stringify(s.t[s.i].ans)+"]"',

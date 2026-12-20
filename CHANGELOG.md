@@ -1,3 +1,12 @@
+# v1.63 — Une ville sur un écran et un voyage continu (web)
+
+- Suppression du panneau central mot/image et de sa phrase séparée : les lieux et leurs pancartes restent les supports visuels. Titre, haut-parleur et neuf étoiles regroupés en haut ; aucun ascenseur sur l’écran de jeu.
+- Quartier ajusté à la surface disponible en portrait et paysage, avec 1 à 4 destinations, pancartes lisibles et zones de choix sans chevauchement.
+- Le personnage marche jusqu’au point exact du lieu choisi. Le segment parcouru reste relié au suivant ; déplacement du décor à chaque nouvelle étape. Reprise du même voyage au niveau suivant et après fermeture, séparément par enfant et difficulté.
+- Réécoute du bâtiment atteint après une bonne réponse ; le clic sur un bouton SVG ne déclenche plus en doublon la réécoute de la question. Contrôle des réponses, étoiles et progression existants conservés.
+- 16 lieux supplémentaires : poste, pompiers, hôpital, boucherie, poissonnerie, fruits, légumes, fromagerie, chaussures, coiffeur, animalerie, piscine, jardin, port, plage et stade. Total : 52 illustrations de lieux et 57 pancartes.
+- Voix enregistrées prioritaires et synthèse conservée pour les textes non enregistrés ; ressources ajoutées au cache hors connexion. Pas de nouveau jeu ni d’onglet publié avant le choix de son principe.
+
 # v1.62 — Quartier des lettres et réécoute des images (web)
 
 - 36 nouveaux visuels de lieux et cinq variantes de pancartes : maison, commerces, école, gare, aéroport, usine, ferme, bibliothèque… Banque couvrant les 28 initiales arabes, avec distinction entre le mot de la pancarte et le nom complet du lieu.
