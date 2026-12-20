@@ -3,7 +3,7 @@
 Application Android autonome et signée, embarquant le même jeu que la version web. Fonctionne dès la première ouverture sans télécharger le site. Les sons, images, polices et musiques sont inclus.
 
 - Identifiant : `io.github.doorsofhell.alifba`
-- Version des sources : `1.58`, code `15800`
+- Version des sources : `1.60`, code `16000`
 - Android 8.0 minimum (API 26), cible Android 16 (API 36)
 - Aucun code natif lié à une architecture : APK universel, compatible ARM64 et x86_64, sans bibliothèque native soumise à l'alignement 16 Ko
 - Profil de diffusion : release, non débogable, signature de production
@@ -41,4 +41,4 @@ Les progrès web et Android restent dans des stockages distincts : une nouvelle 
 
 ## Dernière génération
 
-L’APK 1.58 embarque la version web 1.58 : cadrage du train, exemples correspondant aux voyelles et huit enregistrements supplémentaires. Même certificat de production que les versions précédentes ; mise à jour sans désinstallation. Recette et empreinte : `docs/android-v1.58.md`. Les téléchargements historiques publics restent conservés ; cette génération est livrée sous la forme d’un fichier APK unique.
+L’APK 1.60 embarque la version web 1.60 : les phrases d’usage revues et illustrées, sept audios supplémentaires et l’accès direct aux dix thèmes des histoires dans Jeux. Même certificat de production que les versions précédentes ; mise à jour sans désinstallation. Recette et empreinte : `docs/android-v1.60.md`. Les téléchargements historiques publics restent conservés ; cette génération est livrée sous la forme d’un fichier APK unique.
