@@ -18,6 +18,7 @@ with sync_playwright() as pw:
  assert card.evaluate("e=>getComputedStyle(e).scale!=='none'")
  assert p.evaluate('!ABT.states.gm.busy'), 'press must not answer before click'
  cancel();p.wait_for_timeout(120);after=card.bounding_box();assert abs(original['x']-after['x'])<1 and abs(original['width']-after['width'])<1
+ r=card.bounding_box();p.mouse.move(r['x']+r['width']/2,r['y']+r['height']/2);p.mouse.down();assert card.evaluate("e=>getComputedStyle(e).transform==='none'"), 'legacy active movement stacked with the new press';p.mouse.move(2,2);p.mouse.up()
  pointer('#gch .gc');pointer('#gch .gc','pointermove',clientX=125);assert card.get_attribute('data-ux-press') is None
  pointer('#gch .gc');p.evaluate("window.dispatchEvent(new Event('blur'))");assert card.get_attribute('data-ux-press') is None
  card.evaluate('e=>e.disabled=true');pointer('#gch .gc');assert card.get_attribute('data-ux-press') is None;card.evaluate('e=>e.disabled=false')
