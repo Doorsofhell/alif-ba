@@ -383,7 +383,7 @@
       "atlas": "illustrations/atlas-04.webp",
       "slot": 15,
       "fr": "le concombre",
-      "ar": "خَيَار"
+      "ar": "خِيَار"
     },
     "img/07_5.svg": {
       "atlas": "illustrations/atlas-05.webp",
@@ -1680,6 +1680,66 @@
       "slot": 7,
       "fr": "le jour",
       "ar": "يَوْم"
+    },
+    "img/son-winter.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 0,
+      "fr": "l’hiver",
+      "ar": "شِتَاء"
+    },
+    "img/son-juice.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 1,
+      "fr": "le jus",
+      "ar": "الْعَصِير"
+    },
+    "img/son-molars.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 2,
+      "fr": "les molaires",
+      "ar": "ضُرُوس"
+    },
+    "img/son-drums.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 3,
+      "fr": "les tambours",
+      "ar": "طُبُول"
+    },
+    "img/son-good.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 4,
+      "fr": "bien",
+      "ar": "جَيِّد"
+    },
+    "img/son-apricots.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 5,
+      "fr": "les abricots",
+      "ar": "مِشْمِش"
+    },
+    "img/son-bone.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 6,
+      "fr": "un os",
+      "ar": "عَظْم"
+    },
+    "img/son-mule.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 7,
+      "fr": "un mulet",
+      "ar": "بَغْل"
+    },
+    "img/son-eggs.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 8,
+      "fr": "les œufs",
+      "ar": "بَيْض"
+    },
+    "img/son-clothes.svg": {
+      "atlas": "illustrations/atlas-19.webp",
+      "slot": 9,
+      "fr": "les vêtements",
+      "ar": "ثِيَاب"
     }
   }
 }

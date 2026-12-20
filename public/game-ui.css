@@ -222,3 +222,12 @@ body .audio-pair-game .letter-pair[data-correct="1"] .audio-listen{width:48px;he
 }
 body .audio-pair-game .audio-pair-glyph>button.audio-listen{width:clamp(72px,12dvh,96px)!important;height:clamp(72px,12dvh,96px)!important;min-width:48px!important;min-height:48px!important}
 body .audio-pair-game .letter-pair[data-correct="1"] .audio-listen{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+
+/* Free vowels: keep the title visible, with the matched example beside the letter. */
+#vm.libre #vstg:has(.word-example.ex){display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;width:100%;max-width:760px;align-self:center;direction:ltr}
+#vm.libre #vstg>.word-example.ex{position:relative;inset:auto;transform:none;display:flex;flex-direction:column;border:0;border-radius:0;box-shadow:none;background:transparent;order:0;max-width:100%;width:100%;max-height:100%;margin:0;padding:0;min-width:0}
+#vm.libre #vstg>.word-example.ex img{width:min(100%,25dvh);height:auto;max-height:25dvh;aspect-ratio:1;object-fit:contain}
+#vm.libre #vstg:has(.word-example.ex) #vbd{width:min(100%,30.4dvh);height:auto;justify-self:center;max-height:40dvh;aspect-ratio:.76}
+#vm.libre #vstg>.word-example.ex b{font-size:clamp(24px,4vw,32px);line-height:1.6;color:var(--ink)}
+
+#vm.libre #vstg:has(.word-example.ex) .varw{width:44px;height:44px}
