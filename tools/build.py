@@ -11,8 +11,21 @@ keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niv
         "ordre_apprentissage": d["ordre_apprentissage"]}
 speech = json.loads((root / 'data/prononciations.json').read_text(encoding='utf-8'))
 keep['recordings'] = [{'text': e['text'], 'audio': e['audio']} for e in speech['entries']]
+keep['needs'] = json.loads((root / 'data/needs.json').read_text(encoding='utf-8'))
+needs = keep['needs']
+need_ids = {q['id'] for q in needs['items']}
+assert len(needs['levels']) == 10 and len(need_ids) == len(needs['items'])
+assert all(l['ids'] and set(l['ids']) <= need_ids for l in needs['levels'])
 keep['places'] = json.loads((root / 'data/places.json').read_text(encoding='utf-8'))
 assert {p['firstId'] for p in keep['places']['items']} == set(range(1,29))
+place_ids = {p['id'] for p in keep['places']['items']}
+for q in needs['items']:
+    assert len(q['texts']) == len(q['audios']) == 3 and all(q['texts'])
+    assert q['answers'] and set(q['answers'] + q['avoid']) <= place_ids, q['id']
+    assert not set(q['answers']) & set(q['avoid']), q['id']
+    for text, audio in zip(q['texts'], q['audios']):
+        assert not audio or any(e['text'] == text and e['audio'] == audio for e in speech['entries']), (q['id'], text, audio)
+
 keep['phrases'] = json.loads((root / 'data/phrases.json').read_text(encoding='utf-8'))
 assert [p['id'] for p in keep['phrases']['items']] == list(range(55))
 assert sorted(i for level in keep['phrases']['levels'] for i in level['ids']) == list(range(55))
@@ -26,7 +39,7 @@ src = (root / "src/index.html").read_text(encoding="utf-8")
 assert "/*DATA*/null" in src
 version = re.search(r'VERSIONS=\[\s*\{v:"([^"]+)"', src)[1]
 # Version the external code/style URLs so a network-first page never uses stale cached code.
-src = re.sub(r'(src|href)="((?:game-audio|micro-ux|places|image-replay|family|stars|illustrations|game-thumbnails|stories|calendar|game-ui)\.(?:js|css))"', lambda m:f'{m[1]}="{m[2]}?v={version}"', src)
+src = re.sub(r'(src|href)="((?:game-audio|micro-ux|places|needs|image-replay|family|stars|illustrations|game-thumbnails|stories|calendar|game-ui)\.(?:js|css))"', lambda m:f'{m[1]}="{m[2]}?v={version}"', src)
 html = src.replace("/*DATA*/null", json.dumps(keep, ensure_ascii=False).replace("</", "<\\/"))
 
 if dist.exists():
@@ -89,7 +102,7 @@ pre += ["./" + atlas for atlas in game_atlases]
 # Ambience is bundled for offline use, including scripts, credits and ten world themes.
 for world in range(10):
     assert (dist / f"audio/nature/world-{world}.ogg").exists(), f"Missing nature world {world}"
-pre += ["./image-replay.js", "./places.js", "./micro-ux.js", "./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
+pre += ["./needs.js", "./image-replay.js", "./places.js", "./micro-ux.js", "./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
 pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music", dist / "audio/nature", dist / "audio/effects") for p in sorted(folder.iterdir()) if p.is_file()]
 pre += ["./stories.js", "./stories.css", "./calendar.js", "./calendar.css", "./game-ui.css", "./images/play-sprites.png", "./images/game-actors.png", "./images/player-actions.png", "./images/family-cards.png"]
 versioned = re.findall(r'(?:src|href)="([^"?]+\.(?:js|css)\?v=[^"]+)"', src)

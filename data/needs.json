@@ -1,0 +1,792 @@
+{
+  "items": [
+    {
+      "id": "bread",
+      "texts": [
+        "خُبْز",
+        "أُرِيدُ خُبْزًا",
+        "لَا يُوجَدُ خُبْزٌ"
+      ],
+      "audios": [
+        "audio/mot_07_2.mp3",
+        null,
+        null
+      ],
+      "fr": "du pain",
+      "group": "food",
+      "answers": [
+        "bakery"
+      ],
+      "avoid": [
+        "restaurant",
+        "grocery",
+        "market",
+        "shop"
+      ]
+    },
+    {
+      "id": "milk",
+      "texts": [
+        "حَلِيب",
+        "أُرِيدُ حَلِيبًا",
+        "أُرِيدُ أَنْ أَشْرَبَ الْحَلِيبَ"
+      ],
+      "audios": [
+        "audio/speech/shtooka/012.mp3",
+        null,
+        null
+      ],
+      "fr": "du lait",
+      "group": "food",
+      "answers": [
+        "grocery",
+        "shop",
+        "market"
+      ],
+      "avoid": [
+        "cafe",
+        "restaurant",
+        "cheese-shop"
+      ]
+    },
+    {
+      "id": "apple",
+      "texts": [
+        "تُفَّاحَة",
+        "أُرِيدُ تُفَّاحَةً",
+        "أُرِيدُ أَكْلَ تُفَّاحَةٍ"
+      ],
+      "audios": [
+        "audio/speech/shtooka/005.mp3",
+        null,
+        null
+      ],
+      "fr": "une pomme",
+      "group": "food",
+      "answers": [
+        "fruit-shop",
+        "grocery",
+        "market",
+        "shop"
+      ],
+      "avoid": [
+        "garden",
+        "farm"
+      ]
+    },
+    {
+      "id": "fish",
+      "texts": [
+        "سَمَك",
+        "أُرِيدُ سَمَكًا",
+        "أُرِيدُ شِرَاءَ السَّمَكِ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "du poisson",
+      "group": "food",
+      "answers": [
+        "fishmonger",
+        "market"
+      ],
+      "avoid": [
+        "restaurant",
+        "port",
+        "grocery",
+        "shop"
+      ]
+    },
+    {
+      "id": "meat",
+      "texts": [
+        "لَحْم",
+        "أُرِيدُ لَحْمًا",
+        "أُرِيدُ شِرَاءَ اللَّحْمِ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "de la viande",
+      "group": "food",
+      "answers": [
+        "butcher",
+        "market"
+      ],
+      "avoid": [
+        "restaurant",
+        "grocery",
+        "shop"
+      ]
+    },
+    {
+      "id": "cheese",
+      "texts": [
+        "جُبْن",
+        "أُرِيدُ جُبْنًا",
+        "أُرِيدُ شِرَاءَ الْجُبْنِ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "du fromage",
+      "group": "food",
+      "answers": [
+        "cheese-shop",
+        "grocery",
+        "market",
+        "shop"
+      ],
+      "avoid": [
+        "restaurant",
+        "cafe"
+      ]
+    },
+    {
+      "id": "book",
+      "texts": [
+        "كِتَاب",
+        "أُرِيدُ كِتَابًا",
+        "أُرِيدُ أَنْ أَقْرَأَ"
+      ],
+      "audios": [
+        "audio/mot_22_3.mp3",
+        null,
+        null
+      ],
+      "fr": "un livre",
+      "group": "learning",
+      "answers": [
+        "library",
+        "books"
+      ],
+      "avoid": [
+        "school",
+        "classroom",
+        "shop",
+        "market"
+      ]
+    },
+    {
+      "id": "pen",
+      "texts": [
+        "قَلَم",
+        "أَحْتَاجُ قَلَمًا",
+        "أَحْتَاجُ قَلَمًا لِلدَّرْسِ"
+      ],
+      "audios": [
+        "audio/mot_21_3.mp3",
+        null,
+        null
+      ],
+      "fr": "un crayon",
+      "group": "learning",
+      "answers": [
+        "classroom",
+        "school",
+        "library",
+        "books"
+      ],
+      "avoid": [
+        "shop",
+        "market"
+      ]
+    },
+    {
+      "id": "clothes",
+      "texts": [
+        "ثَوْب",
+        "أُرِيدُ ثَوْبًا",
+        "أَحْتَاجُ ثِيَابًا جَدِيدَةً"
+      ],
+      "audios": [
+        "audio/speech/shtooka/006.mp3",
+        null,
+        null
+      ],
+      "fr": "des vêtements",
+      "group": "shopping",
+      "answers": [
+        "clothes"
+      ],
+      "avoid": [
+        "tailor",
+        "laundry",
+        "shop",
+        "market"
+      ]
+    },
+    {
+      "id": "shoes",
+      "texts": [
+        "حِذَاء",
+        "أُرِيدُ حِذَاءً",
+        "حِذَائِي صَغِيرٌ"
+      ],
+      "audios": [
+        "audio/speech/antura/shoe.mp3",
+        null,
+        null
+      ],
+      "fr": "des chaussures",
+      "group": "shopping",
+      "answers": [
+        "shoe-shop"
+      ],
+      "avoid": [
+        "shop",
+        "market",
+        "clothes"
+      ]
+    },
+    {
+      "id": "gift",
+      "texts": [
+        "هَدِيَّة",
+        "أُرِيدُ هَدِيَّةً",
+        "أَحْتَاجُ هَدِيَّةً لِصَدِيقِي"
+      ],
+      "audios": [
+        "audio/speech/shtooka/063.mp3",
+        null,
+        null
+      ],
+      "fr": "un cadeau",
+      "group": "shopping",
+      "answers": [
+        "gifts",
+        "toys",
+        "florist"
+      ],
+      "avoid": [
+        "jeweller",
+        "clothes",
+        "shop",
+        "market",
+        "furniture",
+        "books",
+        "library"
+      ]
+    },
+    {
+      "id": "toy",
+      "texts": [
+        "لُعْبَة",
+        "أُرِيدُ لُعْبَةً",
+        "أُرِيدُ لُعْبَةً جَدِيدَةً"
+      ],
+      "audios": [
+        "audio/speech/shtooka/054.mp3",
+        null,
+        null
+      ],
+      "fr": "un jouet",
+      "group": "leisure",
+      "answers": [
+        "toys",
+        "gifts"
+      ],
+      "avoid": [
+        "shop",
+        "market",
+        "garden",
+        "kindergarten",
+        "nursery"
+      ]
+    },
+    {
+      "id": "flower",
+      "texts": [
+        "زَهْرَة",
+        "أُرِيدُ زَهْرَةً",
+        "أُرِيدُ شِرَاءَ زَهْرَةٍ"
+      ],
+      "audios": [
+        "audio/speech/shtooka/028.mp3",
+        null,
+        null
+      ],
+      "fr": "une fleur",
+      "group": "shopping",
+      "answers": [
+        "florist"
+      ],
+      "avoid": [
+        "garden",
+        "gifts",
+        "farm",
+        "market",
+        "shop"
+      ]
+    },
+    {
+      "id": "swim",
+      "texts": [
+        "سِبَاحَة",
+        "أُرِيدُ السِّبَاحَةَ",
+        "أُرِيدُ أَنْ أَسْبَحَ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "nager",
+      "group": "leisure",
+      "answers": [
+        "pool",
+        "beach"
+      ],
+      "avoid": [
+        "port",
+        "yacht"
+      ]
+    },
+    {
+      "id": "football",
+      "texts": [
+        "كُرَة",
+        "أُرِيدُ لَعِبَ الْكُرَةِ",
+        "أُرِيدُ أَنْ أَلْعَبَ بِالْكُرَةِ"
+      ],
+      "audios": [
+        "audio/mot_22_2.mp3",
+        null,
+        null
+      ],
+      "fr": "jouer au ballon",
+      "group": "leisure",
+      "answers": [
+        "stadium",
+        "garden"
+      ],
+      "avoid": [
+        "toys",
+        "gifts",
+        "school",
+        "classroom"
+      ]
+    },
+    {
+      "id": "walk",
+      "texts": [
+        "نُزْهَة",
+        "أُرِيدُ نُزْهَةً",
+        "أُرِيدُ نُزْهَةً بَيْنَ الْأَشْجَارِ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "une promenade",
+      "group": "leisure",
+      "answers": [
+        "garden",
+        "forest"
+      ],
+      "avoid": [
+        "farm",
+        "shade",
+        "beach"
+      ]
+    },
+    {
+      "id": "haircut",
+      "texts": [
+        "حِلَاقَة",
+        "أُرِيدُ حِلَاقَةً",
+        "شَعْرِي طَوِيلٌ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "une coupe de cheveux",
+      "group": "services",
+      "answers": [
+        "barber"
+      ],
+      "avoid": []
+    },
+    {
+      "id": "medicine",
+      "texts": [
+        "دَوَاء",
+        "أُرِيدُ دَوَاءً",
+        "أَحْتَاجُ إِلَى دَوَاءٍ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "un médicament",
+      "group": "health",
+      "answers": [
+        "pharmacy",
+        "clinic",
+        "hospital",
+        "doctor"
+      ],
+      "avoid": [
+        "optician"
+      ]
+    },
+    {
+      "id": "mail",
+      "texts": [
+        "رِسَالَة",
+        "أُرِيدُ إِرْسَالَ رِسَالَةٍ",
+        "رِسَالَتِي جَاهِزَةٌ لِلْإِرْسَالِ"
+      ],
+      "audios": [
+        "audio/speech/shtooka/026.mp3",
+        null,
+        null
+      ],
+      "fr": "envoyer une lettre",
+      "group": "services",
+      "answers": [
+        "post"
+      ],
+      "avoid": [
+        "school",
+        "classroom",
+        "library",
+        "books"
+      ]
+    },
+    {
+      "id": "glasses",
+      "texts": [
+        "نَظَّارَة",
+        "أُرِيدُ نَظَّارَةً",
+        "أَحْتَاجُ إِلَى نَظَّارَةٍ"
+      ],
+      "audios": [
+        "audio/speech/lingua-fjmustak/033.mp3",
+        null,
+        null
+      ],
+      "fr": "des lunettes",
+      "group": "health",
+      "answers": [
+        "optician"
+      ],
+      "avoid": [
+        "clinic",
+        "doctor",
+        "hospital",
+        "pharmacy",
+        "market",
+        "shop"
+      ]
+    },
+    {
+      "id": "sleep",
+      "texts": [
+        "نَوْم",
+        "أُرِيدُ أَنْ أَنَامَ",
+        "أَنَا مُتْعَبٌ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "dormir",
+      "group": "services",
+      "answers": [
+        "home",
+        "hotel",
+        "guesthouse"
+      ],
+      "avoid": [
+        "shade",
+        "garden",
+        "forest",
+        "nursery",
+        "kindergarten"
+      ]
+    },
+    {
+      "id": "train",
+      "texts": [
+        "قِطَار",
+        "أُرِيدُ رُكُوبَ الْقِطَارِ",
+        "تَذْكِرَتِي لِلْقِطَارِ"
+      ],
+      "audios": [
+        "audio/speech/shtooka/051.mp3",
+        null,
+        null
+      ],
+      "fr": "prendre le train",
+      "group": "travel",
+      "answers": [
+        "station"
+      ],
+      "avoid": [
+        "toys",
+        "museum",
+        "gifts"
+      ]
+    },
+    {
+      "id": "plane",
+      "texts": [
+        "طَائِرَة",
+        "أُرِيدُ رُكُوبَ الطَّائِرَةِ",
+        "تَذْكِرَتِي لِلطَّائِرَةِ"
+      ],
+      "audios": [
+        "audio/speech/shtooka/041.mp3",
+        null,
+        null
+      ],
+      "fr": "prendre l’avion",
+      "group": "travel",
+      "answers": [
+        "airport"
+      ],
+      "avoid": [
+        "toys",
+        "museum",
+        "gifts"
+      ]
+    },
+    {
+      "id": "boat",
+      "texts": [
+        "سَفِينَة",
+        "أُرِيدُ رُكُوبَ السَّفِينَةِ",
+        "سَأُسَافِرُ بِالسَّفِينَةِ"
+      ],
+      "audios": [
+        "audio/speech/shtooka/031.mp3",
+        null,
+        null
+      ],
+      "fr": "prendre le bateau",
+      "group": "travel",
+      "answers": [
+        "port",
+        "yacht"
+      ],
+      "avoid": [
+        "toys",
+        "beach",
+        "museum",
+        "gifts"
+      ]
+    },
+    {
+      "id": "learn",
+      "texts": [
+        "دَرْس",
+        "أُرِيدُ أَنْ أَتَعَلَّمَ",
+        "حَانَ وَقْتُ الدَّرْسِ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "apprendre",
+      "group": "learning",
+      "answers": [
+        "school",
+        "classroom"
+      ],
+      "avoid": [
+        "library",
+        "books",
+        "museum",
+        "nursery",
+        "kindergarten"
+      ]
+    },
+    {
+      "id": "cat",
+      "texts": [
+        "قِطَّة",
+        "أُرِيدُ طَعَامًا لِلْقِطَّةِ",
+        "أُرِيدُ طَعَامًا لِقِطَّتِي"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "m’occuper du chat",
+      "group": "shopping",
+      "answers": [
+        "pet-shop"
+      ],
+      "avoid": [
+        "grocery",
+        "market",
+        "shop",
+        "garden",
+        "home",
+        "farm",
+        "forest",
+        "butcher"
+      ]
+    },
+    {
+      "id": "coffee",
+      "texts": [
+        "قَهْوَة",
+        "أُرِيدُ فِنْجَانَ قَهْوَةٍ",
+        "أُرِيدُ شُرْبَ الْقَهْوَةِ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "prendre un café",
+      "group": "food",
+      "answers": [
+        "cafe",
+        "restaurant"
+      ],
+      "avoid": [
+        "grocery",
+        "market",
+        "shop",
+        "home",
+        "hotel"
+      ]
+    },
+    {
+      "id": "meal",
+      "texts": [
+        "طَعَام",
+        "أُرِيدُ أَنْ آكُلَ",
+        "أَنَا جَائِعٌ"
+      ],
+      "audios": [
+        null,
+        null,
+        null
+      ],
+      "fr": "manger",
+      "group": "food",
+      "answers": [
+        "restaurant",
+        "bakery",
+        "grocery",
+        "fruit-shop",
+        "market",
+        "shop"
+      ],
+      "avoid": [
+        "home",
+        "cafe",
+        "butcher",
+        "fishmonger",
+        "cheese-shop",
+        "farm",
+        "gifts"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "title": "Au goûter",
+      "ids": [
+        "bread",
+        "milk",
+        "apple"
+      ]
+    },
+    {
+      "title": "Les courses",
+      "ids": [
+        "fish",
+        "meat",
+        "cheese"
+      ]
+    },
+    {
+      "title": "Pour apprendre",
+      "ids": [
+        "book",
+        "pen",
+        "learn"
+      ]
+    },
+    {
+      "title": "Je m’habille",
+      "ids": [
+        "clothes",
+        "shoes",
+        "gift"
+      ]
+    },
+    {
+      "title": "Je m’amuse",
+      "ids": [
+        "toy",
+        "flower",
+        "swim"
+      ]
+    },
+    {
+      "title": "Au grand air",
+      "ids": [
+        "football",
+        "walk",
+        "cat"
+      ]
+    },
+    {
+      "title": "Les petits services",
+      "ids": [
+        "haircut",
+        "medicine",
+        "mail"
+      ]
+    },
+    {
+      "title": "À la maison",
+      "ids": [
+        "glasses",
+        "sleep",
+        "meal"
+      ]
+    },
+    {
+      "title": "On part en voyage",
+      "ids": [
+        "train",
+        "plane",
+        "boat"
+      ]
+    },
+    {
+      "title": "Une journée en ville",
+      "ids": [
+        "coffee",
+        "bread",
+        "book",
+        "toy",
+        "medicine",
+        "train",
+        "plane",
+        "walk",
+        "gift"
+      ]
+    }
+  ]
+}
