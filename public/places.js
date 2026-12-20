@@ -14,8 +14,8 @@ window.AlifPlaces={create({data,esc}){
   for(const p of distractors){if(places.length>=count)break;add(p)}
   recent=new Set(places.map(key));return{places:shuffle(places),preview:first,guided:false,variant:Math.random()*8|0}
  }
- function picture(p,{sign=true,letter='',color='#20b486',signSize=27}={}){const x=p.slot%4*320,y=(p.slot/4|0)*320,id='place-clip-'+(++serial);
-  return `<svg class="place-picture" width="190" height="236" viewBox="0 -36 200 250" aria-hidden="true"><defs><pattern id="${id}" patternUnits="userSpaceOnUse" x="0" y="4" width="200" height="194" viewBox="${x+4} ${y+4} 312 312" preserveAspectRatio="xMidYMid meet"><image href="${esc(p.atlas)}" width="1280" height="1280"/></pattern></defs><rect x="0" y="4" width="200" height="194" fill="url(#${id})"/>${sign?`<g class="place-sign"><rect x="10" y="-30" width="180" height="43" rx="10" fill="#fff0c8" stroke="#9c6834" stroke-width="3"/><text x="100" y="0" text-anchor="middle" class="ar" direction="rtl" font-size="${signSize}" font-weight="800" fill="#2a1f3d">${esc(p.sign)}</text></g>`:''}${letter?`<circle cx="100" cy="183" r="26" fill="${color}" stroke="#fff6e4" stroke-width="4"/><text x="100" y="195" text-anchor="middle" class="ar house-letter" font-size="40" font-weight="800" fill="#fff">${esc(letter)}</text>`:''}</svg>`
+ function picture(p,{sign=true,letter='',color='#20b486',signSize=27,letterSize=40}={}){const x=p.slot%4*320,y=(p.slot/4|0)*320,id='place-clip-'+(++serial);
+  return `<svg class="place-picture" width="190" height="236" viewBox="0 -36 200 250" aria-hidden="true"><defs><pattern id="${id}" patternUnits="userSpaceOnUse" x="0" y="4" width="200" height="194" viewBox="${x+4} ${y+4} 312 312" preserveAspectRatio="xMidYMid meet"><image href="${esc(p.atlas)}" width="1280" height="1280"/></pattern></defs><rect x="0" y="4" width="200" height="194" fill="url(#${id})"/>${sign?`<g class="place-sign"><rect x="10" y="-30" width="180" height="43" rx="10" fill="#fff0c8" stroke="#9c6834" stroke-width="3"/><text x="100" y="0" text-anchor="middle" class="ar" direction="rtl" font-size="${signSize}" font-weight="800" fill="#2a1f3d">${esc(p.sign)}</text></g>`:''}${letter?`<circle cx="100" cy="183" r="26" fill="${color}" stroke="#fff6e4" stroke-width="4"/><text x="100" y="195" text-anchor="middle" class="ar house-letter" font-size="${letterSize}" font-weight="800" fill="#fff">${esc(letter)}</text>`:''}</svg>`
  }
  function road(start,end,letter,variant=0,bounds=null){
   const [sx,sy]=start,[ex,ey]=end,dx=ex-sx,dy=ey-sy,length=Math.hypot(dx,dy),nx=-dy/length,ny=dx/length,A=Math.min(58,Math.max(28,length*.14))*(variant%2?-1:1);
@@ -27,16 +27,30 @@ window.AlifPlaces={create({data,esc}){
  }
  function journey(value){
   const point=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite);
-  if(!value||!point(value.point))return{point:[0,0],camera:null,legs:[],steps:0,last:null};
-  return{point:[...value.point],camera:point(value.camera)?[...value.camera]:null,steps:Number.isSafeInteger(value.steps)&&value.steps>=0?value.steps:0,last:items.some(p=>p.id===value.last)?value.last:null,legs:(Array.isArray(value.legs)?value.legs:[]).filter(l=>point(l.from)&&point(l.to)&&typeof l.d==='string'&&/^M[-+\d.eE ,C]+$/.test(l.d)).slice(-12)}
+  if(!value||!point(value.point))return{point:[0,0],camera:null,legs:[],steps:0,last:null,facing:1};
+  return{point:[...value.point],facing:value.facing===-1?-1:1,camera:point(value.camera)?[...value.camera]:null,steps:Number.isSafeInteger(value.steps)&&value.steps>=0?value.steps:0,last:items.some(p=>p.id===value.last)?value.last:null,legs:(Array.isArray(value.legs)?value.legs:[]).filter(l=>point(l.from)&&point(l.to)&&typeof l.d==='string'&&/^M[-+\d.eE ,C]+$/.test(l.d)).slice(-12)}
  }
  function stage(travel,width,height,letters,variant,landscape){
-  const W=landscape?1100:520,H=W*height/width,size=Math.min(1,Math.max(.5,landscape?(H-28)/236:(H-54)/507)),bw=190*size,bh=236*size;
-  const start=landscape?[60,H-24]:[260,H-26],n=letters.length;let points;
-  if(landscape){const y=14+bh-20*size;points=(n===1?[650]:n===2?[380,780]:n===3?[260,590,920]:[250,490,730,970]).map(x=>[x,y])}
-  else{const top=bh+12,bottom=H-40;points=n===1?[[260,Math.max(top,H*.42)]]:n===2?[[140,Math.max(top,H*.45)],[380,Math.max(top,H*.45)]]:n===3?[[100,bottom],[420,bottom],[260,top]]:[[100,bottom],[420,bottom],[140,top],[380,top]]}
-  const camera=[travel.point[0]-start[0],travel.point[1]-start[1]],destinations=points.map(([x,y])=>({x:x+camera[0],y:y+camera[1],bx:x+camera[0]-bw/2,by:y+camera[1]-bh+20*size,bw,bh}));
-  return{W,H,size,camera,from:travel.camera||camera,start:[...travel.point],destinations,signSize:Math.max(27,18*W/(width*size)),paths:destinations.map((p,k)=>road(travel.point,[p.x,p.y],letters[k],variant+k,[camera[0]+18,camera[1]+18,camera[0]+W-18,camera[1]+H-18]))}
+  const W=landscape?1100:520,H=W*height/width,n=letters.length,minSize=96*W/(190*width);
+  let size,points;
+  if(landscape){
+   size=Math.min(1,Math.max(minSize,(H-110)/236));const y=4+216*size;
+   points=(n===3?[180,550,920]:[150,410,690,950]).slice(0,n).map((x,k)=>[x,y+(n===3&&k===1?0:10)]);
+  }else{
+   size=Math.min(1,n===3?(H<720?.86:1):Math.max(minSize,(H-160)/500));const bh=236*size,top=bh+12;
+   const side=n===3?(H<720?Math.max(top+110,H*.59):Math.max(2*bh+28,H*.59)):top+bh+22;
+   points=n===3?[[H<720?90:100,side],[H<720?430:420,side],[260,top]]:[[100,side],[420,side],[140,top],[380,top]];
+  }
+  const bw=190*size,bh=236*size,start=[W/2,H-26],lastY=Math.max(...points.map(p=>p[1])),forkY=Math.min(start[1]-30,Math.max(lastY+(landscape?24:44),start[1]-Math.max(45,H*.2))),forkLocal=[W/2+[-12,-5,7,14][variant%4],Math.max(lastY+18,Math.min(start[1]-24,forkY+(variant<4?-7:7)))];
+  const camera=[travel.point[0]-start[0],travel.point[1]-start[1]],destinations=points.map(([x,y])=>({x:x+camera[0],y:y+camera[1],bx:x+camera[0]-bw/2,by:y+camera[1]-bh+20*size,bw,bh})),fork=[forkLocal[0]+camera[0],forkLocal[1]+camera[1]],stem=trunk(travel.point,fork,variant);
+  const branches=destinations.map((p,k)=>road(fork,[p.x,p.y],letters[k],variant+k,[camera[0]+18,camera[1]+18,camera[0]+W-18,fork[1]+8]));
+  return{W,H,size,actorScale:landscape?.72:1,camera,from:travel.camera||camera,start:[...travel.point],fork,destinations,signSize:Math.max(27,18*W/(width*size)),letterSize:Math.max(40,28*W/(width*size)),stem,branches,roadPieces:[stem,...branches],paths:branches.map(d=>stem+d.slice(d.indexOf(' C')))}
+ }
+ function trunk(start,end,variant){const [x,y]=start,[ex,ey]=end,dy=y-ey,bend=(variant%2?-1:1)*Math.min(18,dy*.2);return`M${x} ${y} C${x+bend} ${y-dy*.32},${ex-bend} ${ey+dy*.3},${ex} ${ey}`}
+ function walkFrames(path,back=false,facing=1){
+  const length=path.getTotalLength(),points=Array.from({length:41},(_,i)=>path.getPointAtLength(length*(back?1-i/40:i/40))),positions=[],turns=[];let direction=facing===-1?-1:1;
+  points.forEach((p,i)=>{const before=points[Math.max(0,i-1)],after=points[Math.min(40,i+1)],dx=after.x-before.x;if(Math.abs(dx)>.8)direction=dx<0?-1:1;positions.push({transform:`translate(${p.x}px,${p.y}px)`,offset:i/40});turns.push({transform:`scaleX(${direction})`,offset:i/40,easing:'steps(1,end)'})});
+  return{positions,turns,facing:direction}
  }
  function sprite(art,x,y,w,h,cls=''){
   const id='city-decor-'+(++serial),grid=art.grid||4,cell=1280/grid,ax=art.slot%grid*cell,ay=(art.slot/grid|0)*cell;
@@ -52,8 +66,9 @@ window.AlifPlaces={create({data,esc}){
   if(!data.scenery)return'';const {W,H,camera,destinations}=stage,decor=data.scenery,out=[],boxes=destinations.map(p=>[p.bx-camera[0]-18,p.by-camera[1]-18,p.bx-camera[0]+p.bw+18,p.by-camera[1]+p.bh+18]);boxes.push([stage.start[0]-camera[0]-60,stage.start[1]-camera[1]-115,stage.start[0]-camera[0]+60,stage.start[1]-camera[1]+25]);
   const coast=['beach','port','yacht'].includes(last),free=(x,y,w,h)=>{
    if(x<10||y<10||x+w>W-10||y+h>H-10||(coast&&x<W*.31)||boxes.some(b=>x<b[2]&&x+w>b[0]&&y<b[3]&&y+h>b[1]))return false;
-   const px=x+w/2,py=y+h*.75,ax=stage.start[0]-camera[0],ay=stage.start[1]-camera[1];
-   return destinations.every(p=>{const dx=p.x-camera[0]-ax,dy=p.y-camera[1]-ay,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(px-ax-dx*t,py-ay-dy*t)>w/2+44})
+   const px=x+w/2,py=y+h*.75,root=[stage.start[0]-camera[0],stage.start[1]-camera[1]],fork=stage.fork?[stage.fork[0]-camera[0],stage.fork[1]-camera[1]]:root;
+   const segments=[[root,fork],...destinations.map(p=>[fork,[p.x-camera[0],p.y-camera[1]]])];
+   return segments.every(([a,b])=>{const dx=b[0]-a[0],dy=b[1]-a[1],den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/den)):0;return Math.hypot(px-a[0]-dx*t,py-a[1]-dy*t)>w/2+44})
   };
   const candidates=[[.04,.35],[.88,.34],[.02,.69],[.85,.71],[.43,.52],[.62,.16]],scale=Math.min(1,W/520),tw=68*scale,th=86*scale;
   let trees=0,flowers=0;
@@ -63,5 +78,5 @@ window.AlifPlaces={create({data,esc}){
   for(const [nx,ny] of [[.92,.42],[.42,.3],[.03,.5]]){const x=nx*W,y=ny*H;if(free(x,y,34,78)){out.push(sprite(decor.lamp,x+camera[0],y+camera[1],34,78));break}}
   return `<g class="city-scenery" aria-hidden="true" pointer-events="none">${out.join('')}</g>`
  }
- return{items,word,mission,picture,road,journey,stage,backdrop,scenery};
+ return{items,word,mission,picture,road,journey,stage,walkFrames,backdrop,scenery};
 }};

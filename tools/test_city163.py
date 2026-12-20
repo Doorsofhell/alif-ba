@@ -43,6 +43,7 @@ with sync_playwright() as pw:
   assert p.evaluate('ABT.states.mm.travel.legs.at(-1).from')==previous
   assert p.evaluate('ABT.states.mm.travel.legs.at(-1).to')==end
   assert p.evaluate('ABT.store.get("cityJourney.amir.1").point')==end
+  assert p.evaluate('ABT.store.get("cityJourney.amir.1").facing===ABT.states.mm.travel.facing')
   check_layout()
   if good:
    expected=p.evaluate('k=>ABT.states.mm.places[k].sign',k);p.evaluate('ABT.vxStop();window.held=null;window.events=[]');p.locator(f'#msc .hs[data-k="{k}"]').click();p.wait_for_timeout(120)
