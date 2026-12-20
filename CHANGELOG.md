@@ -1,3 +1,10 @@
+# v1.65 — Trident et sens de marche (web)
+
+- Départ recentré en bas, portion de chemin commune puis trois branches distinctes ; quatre branches aux difficultés à quatre choix. Destinations remontées et chemins répartis davantage dans la hauteur, sans ajouter de défilement.
+- Huit variantes de tracé conservent le trident ; les accessoires restent à l’écart du chemin commun et des branches. Le chemin commun n’est dessiné qu’une fois.
+- Le personnage se tourne selon le mouvement réel vers la gauche ou la droite, y compris au retour. Tête et corps pivotent ensemble, sans aplatissement pendant le changement de sens ; orientation conservée avec le voyage.
+- Affichage adapté au paysage pour dégager les bâtiments ; grandes cibles et pancartes lisibles conservées. Questions après prononciation, scores, progression, audios et mode hors connexion inchangés.
+
 # v1.64 — Embranchements, décor et voix enregistrées (web)
 
 - Toujours trois ou quatre nouvelles destinations : suppression des anciennes étapes guidées à choix unique. Les lieux apparaissent après la fin réelle de la prononciation ; une réécoute interrompue ne peut pas afficher les choix de la mauvaise question.

@@ -1564,6 +1564,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.65",d:"20 décembre 2026",n:["Les chemins retrouvent une forme de trident, avec un départ centré et des embranchements plus hauts dans le décor. Le personnage se tourne dans le sens de sa marche."]},
  {v:"1.64",d:"20 décembre 2026",n:["La ville propose toujours plusieurs nouvelles destinations après la prononciation de la lettre, avec des chemins sinueux. Les noms des pancartes utilisent les enregistrements validés en priorité."]},
  {v:"1.63",d:"20 décembre 2026",n:["La ville des lettres tient sur un écran, sans ascenseur ni panneau de mot en double. Le personnage suit un voyage continu entre les étapes et les niveaux."]},
  {v:"1.62",d:"20 décembre 2026",n:["La ville des lettres devient un quartier vivant : commerces, école, gare et aéroport avec pancartes arabes. Des étapes guidées alternent avec plusieurs destinations, et les chemins s’inspirent des lettres.","Réécoute en touchant les images d’exemple, avec un comportement commun aux activités similaires ; choix de réponse et images mystères préservés."]},
@@ -2452,17 +2453,18 @@ function mRound(){clearWordExample("mm");
 function mDraw(animate=false){
   const scene=$("msc"),r=scene.getBoundingClientRect();if(!r.width||!r.height||!M)return;
   const stage=PLACES.stage(M.travel,r.width,r.height,M.c.map(l=>l.lettre),M.routeVariant,innerWidth>innerHeight);M.stage=stage;
-  const {W,H,camera,from,size,signSize}=stage;scene.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const {W,H,camera,from,size,signSize,letterSize}=stage;scene.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const motion=animate&&!calm()&&M.travel.steps>0&&(Math.hypot(from[0]-camera[0],from[1]-camera[1])>1),last=M.travel.last&&PLACES.items.find(p=>p.id===M.travel.last),[sx,sy]=stage.start;
   scene.innerHTML=PLACES.backdrop(stage,M.travel.steps,M.travel.last)+`<g id="city-world" transform="translate(${-camera[0]} ${-camera[1]})">`+
    PLACES.scenery(stage,M.travel.steps,M.travel.last)+
    stage.destinations.map(p=>`<ellipse class="city-plaza" cx="${p.x}" cy="${p.y-8}" rx="${p.bw*.56}" ry="16"/>`).join('')+
-   stage.paths.map(d=>`<path class="city-road-edge" d="${d}" fill="none" stroke-width="48" stroke-linecap="round"/>`).join('')+
+   stage.roadPieces.map(d=>`<path class="city-road-edge" d="${d}" fill="none" stroke-width="48" stroke-linecap="round"/>`).join('')+
    M.travel.legs.map(l=>`<path class="city-trail" d="${l.d}" fill="none" stroke-width="34" stroke-linecap="round"/>`).join('')+
-   stage.paths.map((d,k)=>`<path id="mr${k}" class="rd" d="${d}" fill="none" stroke-width="34" stroke-linecap="round"/>`).join('')+
-   stage.paths.map(d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round" opacity=".7"/>`).join('')+
+   stage.paths.map((d,k)=>`<path id="mr${k}" class="city-walk-path" d="${d}" fill="none"/>`).join('')+
+   stage.roadPieces.map(d=>`<path class="rd" d="${d}" fill="none" stroke-width="34" stroke-linecap="round"/>`).join('')+
+   stage.roadPieces.map(d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round" opacity=".7"/>`).join('')+
    (motion&&last?`<svg class="city-leaving" x="${sx-95*size}" y="${sy-216*size}" width="${190*size}" height="${236*size}" viewBox="0 0 190 236">${PLACES.picture(last,{signSize})}</svg>`:'')+
-   M.c.map((o,k)=>{const p=M.places[k],d=stage.destinations[k];return `<svg class="hs" role="button" tabindex="0" data-k="${k}" data-place="${p.id}" aria-label="${esc(p.francais)} : ${esc(p.sign)}" x="${d.bx}" y="${d.by}" width="${d.bw}" height="${d.bh}" viewBox="0 0 190 236"><rect width="190" height="236" fill="transparent"/>${PLACES.picture(p,{letter:o.lettre,color:HCOL[k%HCOL.length],signSize})}</svg>`}).join('')+`<g id="kd" transform="translate(${sx} ${sy})">${playerSvg()}</g></g>`;
+   M.c.map((o,k)=>{const p=M.places[k],d=stage.destinations[k];return `<svg class="hs" role="button" tabindex="0" data-k="${k}" data-place="${p.id}" aria-label="${esc(p.francais)} : ${esc(p.sign)}" x="${d.bx}" y="${d.by}" width="${d.bw}" height="${d.bh}" viewBox="0 0 190 236"><rect width="190" height="236" fill="transparent"/>${PLACES.picture(p,{letter:o.lettre,color:HCOL[k%HCOL.length],signSize,letterSize})}</svg>`}).join('')+`<g id="kd" transform="translate(${sx} ${sy})"><g id="city-facing" transform="scale(${M.travel.facing===-1?-1:1} 1)"><g class="city-avatar" transform="scale(${stage.actorScale})">${playerSvg()}</g></g></g></g>`;
   M.travel.camera=camera;M.moving=motion;
   if(motion){const game=M,world=$("city-world"),a=world.animate([{transform:`translate(${-from[0]}px,${-from[1]}px)`},{transform:`translate(${-camera[0]}px,${-camera[1]}px)`}],{duration:420,easing:'ease-in-out'});a.finished.catch(()=>{}).then(()=>{if(M===game){game.moving=false;world.querySelector('.city-leaving')?.remove()}})}
 }
@@ -2472,7 +2474,13 @@ function mCorrectPlaces(){M.c.forEach((o,k)=>{if(o.id!==M.t[M.i].id)return;const
 const LASTW={},WBAG={};function mWord(l){const c=wordsFor(l).filter(m=>m&&m.image);let g=WBAG[l.id];if(!g||!g.length){g=shuf(c);if(g.length>1&&g[g.length-1].arabe===LASTW[l.id])g.unshift(g.pop());WBAG[l.id]=g}const m=g.pop()||l.mot;LASTW[l.id]=m.arabe;return{m,au:m.audio||(m===l.mot?l.audio.mot:null)}}
 function mSay(){const game=M,turn=game.i,l=game.t[turn];play(l.audio&&l.audio.lettre,NOMS_AR[l.id-1],()=>{if(M===game&&game.i===turn&&!$("mm").hidden){game.awaiting=false;$("mm").dataset.cityReady='1'}});bump($("msp"))}
 function mPlaceSay(p){play(p.signAudio||null,p.sign)}
-async function mWalk(k,back){const session=M,node=$('kd'),p=$('mr'+k);if(!node||!p)return;const len=p.getTotalLength(),frames=Array.from({length:41},(_,i)=>{const e=back?1-i/40:i/40,pt=p.getPointAtLength(len*e);return{transform:`translate(${pt.x}px,${pt.y}px)`}});$('mm').classList.add('walk');const motion=node.animate(frames,{duration:calm()?1:1000,fill:'forwards',easing:'ease-in-out'});try{await motion.finished}catch{}if(M!==session)return;$('mm').classList.remove('walk')}
+async function mWalk(k,back){
+ const session=M,node=$('kd'),face=$('city-facing'),p=$('mr'+k);if(!node||!face||!p)return;
+ const frames=PLACES.walkFrames(p,back,session.travel.facing),timing={duration:calm()?1:1000,fill:'forwards',easing:'ease-in-out'};
+ $('mm').classList.add('walk');const motion=node.animate(frames.positions,timing),turn=face.animate(frames.turns,timing);
+ try{await motion.finished}catch{}if(M!==session)return;
+ session.travel.facing=frames.facing;face.setAttribute('transform',`scale(${frames.facing} 1)`);turn.cancel();$('mm').classList.remove('walk');
+}
 async function mPick(k){
   if(!M||M.moving||M.awaiting||M.no.has(k))return;if(M.busy){if(M.replayPlace===k){const p=M.places[k];mPlaceSay(p)}return}M.busy=true;const session=M;const g=$("msc").querySelector(`.hs[data-k="${k}"]`),o=M.c[k],l=M.t[M.i];
   scoreAnswer(M,o.id===l.id);await mWalk(k);if(M!==session||$("mm").hidden)return;if(!ST||o.id===l.id)mArrive(k);
@@ -3787,7 +3795,7 @@ function stItem(intro){
 }
 $("stq").onclick=()=>{if(SQ)fr(HELP.st.l[0],()=>stSnd())};
 window.AlifImageReplay.create({wordForImage,play,recordingSources,question:id=>HELP[id]?.say?.()});
-if(location.hostname==="localhost")window.ABT={places:PLACES,mDraw,mPick,mRound,games:LVG,chime,play,getMAS:()=>MAS,bsStart,bsWin,uniSet,get states(){return{gm:G,bm:B,am:A,mm:M,cm:C,ym:Y,lm:LO,zt:Z,pc:K,fq:T,vm:VM,vf:VF,sl:SL,st:SQ,bs:BS}},get X(){return X},xStart,xS,nAr,NPL,TB,store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z,zm:zMask,ord:()=>order,VOY,get SL(){return SL},slStart};/* recette automatique seulement */
+if(location.hostname==="localhost")window.ABT={places:PLACES,mDraw,mPick,mRound,mWalk,games:LVG,chime,play,getMAS:()=>MAS,bsStart,bsWin,uniSet,get states(){return{gm:G,bm:B,am:A,mm:M,cm:C,ym:Y,lm:LO,zt:Z,pc:K,fq:T,vm:VM,vf:VF,sl:SL,st:SQ,bs:BS}},get X(){return X},xStart,xS,nAr,NPL,TB,store,lvOpen,lvDraw,get LVs(){return LVs},xClose,fr,FR,hideAll,stGo,helpClose,stQuit,snOpen,voix,ppOpen,ppFill,ppTab,VOL,VIT,CAMON,zz:()=>Z,zm:zMask,ord:()=>order,VOY,get SL(){return SL},slStart};/* recette automatique seulement */
 if(location.hostname==='localhost'){window.ABT.finish={gm:gEnd,bm:bEnd,cm:cEnd,am:aEnd,fq:tEnd,zt:zEnd,vm:vEnd,mm:mEnd,lm:lEnd,ym:yEnd,pc:kEnd,vf:vfEnd,sl:slEnd,x:xEnd,st:stWin};Object.defineProperty(window.ABT,"lesson",{get:()=>ST});window.ABT.calendar=AlifCalendar;window.ABT.avOpen=avOpen;window.ABT.legacyWorld=legacyWorld;window.ABT.worlds=AVW;window.ABT.stories=STORIES;window.ABT.readFill=readFill;window.ABT.gRound=gRound;Object.defineProperty(window.ABT,"audioPending",{get:()=>!!(waitingLesson||(snd&&!snd.ended&&!snd.paused)||(hasTTS&&speechSynthesis.speaking))});window.ABT.recordingSources=recordingSources;window.ABT.say=say;window.ABT.seqSay=seqSay;window.ABT.CK=CK;window.ABT.JD=JD;window.ABT.FM=FM;window.ABT.vxStop=vxStop;window.ABT.starsSnapshot=starsSnapshot;window.ABT.avGo=avGo;window.ABT.wordForImage=wordForImage;window.ABT.phrases=PHRASES;window.ABT.xuBuild=xuBuild;window.ABT.phraseDraw=()=>XR.xu.draw(X.t[X.i],xS());window.ABT.places=PLACES;window.ABT.mDraw=mDraw;window.ABT.mPick=mPick;window.ABT.soundWord=soundWord;window.ABT.wordSoundPosition=wordSoundPosition;window.ABT.playSprite=playSprite;window.ABT.vRound=vRound;window.ABT.vOpen=vOpen;window.ABT.vPut=vPut;window.ABT.wordsFor=wordsFor}
 function stSnd(){if(!SQ||$("st").hidden)return;const k=SQ.a.k,x=SQ.q[SQ.i];
   if(k==="dec"||k==="frm"){play(x.audio.lettre,NOMS_AR[x.id-1]);$("stl")&&bump($("stl"))}
