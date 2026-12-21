@@ -48,3 +48,5 @@
 - Images pédagogiques interactives : inventorier le nom arabe exact et son enregistrement avec `tools/audit_image_audio.py`. Conserver les voyelles et la chadda ; ne jamais déduire une correspondance audio des seules consonnes en lecture. La ville prononce le nom de la pancarte à l’arrivée et en réécoute, sans couper le son par la question suivante.
 
 - Compléments des noms illustrés : utiliser les enregistrements libres existants de Wikimedia Commons, Lingua Libre et du Wiktionnaire. La génération payante de ces noms a été refusée. Vérifier le sens et la vocalisation des homographes avant toute association explicite.
+
+- La voix des noms illustrés peut différer des voix déjà intégrées. Choisir une diction intelligible, un mot isolé et un niveau sonore homogène ; la continuité du timbre et l’identité du locuteur ne sont pas des critères d’exclusion. Garder les associations vocales existantes qui fonctionnent.

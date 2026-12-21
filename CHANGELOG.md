@@ -1,3 +1,9 @@
+## 1.76 — 21 décembre 2026
+
+- Sélection élargie aux différentes voix de Wikimedia : palmier, huppe, maïs et ongle ; fichiers locaux, crédits et mode hors connexion.
+- Volume harmonisé, vitesse et hauteur conservées. Aucune modification des mécaniques, scores ni sons déjà fonctionnels.
+- Couverture : 265 images sur 347. Les 81 noms de 82 images restants demeurent inventoriés.
+
 ## 1.75 — 21 décembre 2026
 
 - Recherche complémentaire dans les titres arabes de Wikimedia Commons et les entrées des Wiktionnaires anglais/français.

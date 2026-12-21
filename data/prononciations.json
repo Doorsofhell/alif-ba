@@ -97,6 +97,14 @@
       "url": "https://en.wiktionary.org/wiki/User:Al-jahba%E1%B8%8F",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "lingua-shahjina": {
+      "title": "Prononciations arabes — Lingua Libre / Shahjina",
+      "authors": "Shahjina",
+      "speaker": "Shahjina",
+      "url": "https://commons.wikimedia.org/wiki/User:Shahjina",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   },
   "processing": "Fichiers nouveaux : silences de bord réduits avec marge, volume harmonisé -17 LUFS, plafond -1,5 dB, MP3 mono 44,1 kHz 64 kb/s. Vitesse et hauteur originales conservées.",
@@ -4197,6 +4205,62 @@
         "url": "https://en.wiktionary.org/wiki/%D8%B8%D8%A8%D9%8A",
         "note": "Fichier rattaché à ظَبْي, avec transcription IPA explicite /ðˤɑbj/ et indication régionale Iraq."
       }
+    },
+    {
+      "text": "نَخْلَة",
+      "audio": "audio/speech/wiki176/palm.mp3",
+      "source": "lingua-shahjina",
+      "speaker": "Shahjina",
+      "original_text": "نخلة",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/LL-Q13955_%28ara%29-Shahjina-%D9%86%D8%AE%D9%84%D8%A9.wav/LL-Q13955_%28ara%29-Shahjina-%D9%86%D8%AE%D9%84%D8%A9.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/b/be/LL-Q13955_%28ara%29-Shahjina-%D9%86%D8%AE%D9%84%D8%A9.wav",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Shahjina-%D9%86%D8%AE%D9%84%D8%A9.wav",
+      "commons_artist": "Speaker: Shahjina\nRecorder: Shahjina",
+      "commons_license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "selection_note": "Voix différente admise par la demande ; mot isolé, volume harmonisé, vitesse et hauteur conservées. Métadonnées lexicales et contrôle technique conservés."
+    },
+    {
+      "text": "هُدْهُد",
+      "audio": "audio/speech/wiki176/hoopoe.mp3",
+      "source": "lingua-shahjina",
+      "speaker": "Shahjina",
+      "original_text": "هدهد",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b1/LL-Q13955_%28ara%29-Shahjina-%D9%87%D8%AF%D9%87%D8%AF.wav/LL-Q13955_%28ara%29-Shahjina-%D9%87%D8%AF%D9%87%D8%AF.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/b/b1/LL-Q13955_%28ara%29-Shahjina-%D9%87%D8%AF%D9%87%D8%AF.wav",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Shahjina-%D9%87%D8%AF%D9%87%D8%AF.wav",
+      "commons_artist": "Speaker: Shahjina\nRecorder: Shahjina",
+      "commons_license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "selection_note": "Voix différente admise par la demande ; mot isolé, volume harmonisé, vitesse et hauteur conservées. Métadonnées lexicales et contrôle technique conservés."
+    },
+    {
+      "text": "ذُرَة",
+      "audio": "audio/speech/wiki176/maize.mp3",
+      "source": "lingua-rashed-aljahdali",
+      "speaker": "Rashed Aljahdali",
+      "original_text": "ذرة",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9f/LL-Q13955_%28ara%29-Rashed_Aljahdali-%D8%B0%D8%B1%D8%A9.wav/LL-Q13955_%28ara%29-Rashed_Aljahdali-%D8%B0%D8%B1%D8%A9.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/9/9f/LL-Q13955_%28ara%29-Rashed_Aljahdali-%D8%B0%D8%B1%D8%A9.wav",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Rashed_Aljahdali-%D8%B0%D8%B1%D8%A9.wav",
+      "commons_artist": "Speaker: Rashed Aljahdali\nRecorder: Rashed Aljahdali",
+      "commons_license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "selection_note": "Nom du maïs ذُرَة : recoupement phonétique automatique indicatif ZURA, distinct du candidat de Zinou2go donnant ZARAB. La reconnaissance automatique ne vaut pas certification phonétique humaine."
+    },
+    {
+      "text": "ظُفْر",
+      "audio": "audio/speech/wiki176/nail.mp3",
+      "source": "shtooka",
+      "speaker": "Nhaily Mustapha",
+      "original_text": "ظفر",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e0/Ar-%D8%B8%D9%81%D8%B1.ogg/Ar-%D8%B8%D9%81%D8%B1.ogg.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Ar-%D8%B8%D9%81%D8%B1.ogg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ar-%D8%B8%D9%81%D8%B1.ogg",
+      "commons_artist": "Nhaily Mustapha, Vion Nicolas",
+      "commons_license": "CC BY 3.0 us",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+      "selection_note": "Nom ظُفْر : métadonnées Shtooka arb/ظفر/Nhaily Mustapha ; recoupement phonétique automatique indicatif ZOOFAR. La reconnaissance automatique ne vaut pas certification phonétique humaine."
     }
   ],
   "audit": {
@@ -4352,6 +4416,13 @@
       "missing_names": 85,
       "policy": "Compléments issus des enregistrements Wikimedia existants ; aucune génération payante.",
       "lexical_evidence": "Wiktionnaire : sens nominal explicite et lien vers le fichier retenu, détaillés dans chaque nouvelle entrée."
+    },
+    "images176": {
+      "new_bank_files": 4,
+      "recorded_images": 265,
+      "missing_images": 82,
+      "missing_names": 81,
+      "policy": "Voix différentes admises : mots isolés, signal propre et volume harmonisé ; fichiers Wikimedia libres existants. Recoupement automatique indicatif, sans certification phonétique humaine."
     }
   }
 }

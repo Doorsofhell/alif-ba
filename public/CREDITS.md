@@ -54,3 +54,7 @@ Enregistrements Shtooka/Alis (Nhaily Mustapha et Vion Nicolas, CC BY 3.0 US) et 
 ### Compléments Wiktionnaire / Wikimedia — 1.75
 
 Or et échelle : Nhaily Mustapha et Vion Nicolas, Shtooka/Alis, CC BY 3.0 US. Gazelle : Al-jahbaḏ, Lingua Libre, CC BY 4.0. Les fiches Commons, originaux, dérivés et entrées lexicales correspondantes figurent dans [le catalogue audio](audio/speech/credits.json). Conversion mono MP3 avec harmonisation du volume ; vitesse et hauteur conservées.
+
+### Voix de vocabulaire complémentaires — 1.76
+
+Palmier et huppe : Shahjina, Lingua Libre, CC0. Maïs : Rashed Aljahdali, Lingua Libre, CC BY 4.0. Ongle : Nhaily Mustapha et Vion Nicolas, Shtooka/Alis, CC BY 3.0 US. Fiches, originaux et dérivés détaillés dans [le catalogue audio](audio/speech/credits.json). Silences de bord réduits et volume harmonisé ; vitesse et hauteur conservées.

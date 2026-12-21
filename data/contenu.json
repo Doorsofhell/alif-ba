@@ -797,7 +797,8 @@
           "arabe": "ذُرَة",
           "translitteration": "dhura",
           "francais": "maïs",
-          "image": "img/09_2.svg"
+          "image": "img/09_2.svg",
+          "audio": "audio/speech/wiki176/maize.mp3"
         },
         {
           "arabe": "ذُبَابَة",
@@ -1559,7 +1560,8 @@
           "arabe": "ظُفْر",
           "translitteration": "ẓufr",
           "francais": "ongle",
-          "image": "img/17_3.svg"
+          "image": "img/17_3.svg",
+          "audio": "audio/speech/wiki176/nail.mp3"
         },
         {
           "arabe": "ظَبْي",
@@ -2334,7 +2336,7 @@
           "translitteration": "",
           "francais": "le palmier",
           "image": "img/25_5.svg",
-          "audio": null
+          "audio": "audio/speech/wiki176/palm.mp3"
         },
         {
           "arabe": "نَهْر",
@@ -2429,7 +2431,7 @@
           "translitteration": "",
           "francais": "la huppe",
           "image": "img/26_5.svg",
-          "audio": null
+          "audio": "audio/speech/wiki176/hoopoe.mp3"
         },
         {
           "arabe": "هِرَّة",

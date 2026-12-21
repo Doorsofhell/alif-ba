@@ -1,0 +1,576 @@
+[
+  {
+    "image": "img/01_9.svg",
+    "text": "إِوَزَّة",
+    "french": "l'oie",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/02_7.svg",
+    "text": "بَطِّيخَة",
+    "french": "la pastèque",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/02_10.svg",
+    "text": "بَطْرِيق",
+    "french": "le pingouin",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/03_3.svg",
+    "text": "تَاج",
+    "french": "couronne",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/03_8.svg",
+    "text": "تَيْس",
+    "french": "le bouc",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/03_9.svg",
+    "text": "تِلِسْكُوب",
+    "french": "le télescope",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/04.svg",
+    "text": "ثَعْلَب",
+    "french": "renard",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/04_8.svg",
+    "text": "ثُرَيَّا",
+    "french": "le lustre",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/04_9.svg",
+    "text": "ثَمَرَة",
+    "french": "le fruit",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/05_9.svg",
+    "text": "جِيتَار",
+    "french": "la guitare",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/07_10.svg",
+    "text": "خُوذَة",
+    "french": "le casque",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/09_8.svg",
+    "text": "ذِئْبَة",
+    "french": "la louve",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/09_9.svg",
+    "text": "ذُبَالَة",
+    "french": "la mèche",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/10_4.svg",
+    "text": "رَادِيُو",
+    "french": "la radio",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/10_8.svg",
+    "text": "رَافِعَة",
+    "french": "la grue",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/11_8.svg",
+    "text": "زَلَّاجَة",
+    "french": "le traîneau",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/13_8.svg",
+    "text": "شَطِيرَة",
+    "french": "le sandwich",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/14_2.svg",
+    "text": "صَارُوخ",
+    "french": "fusée",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/14_7.svg",
+    "text": "صَبَّار",
+    "french": "le cactus",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/14_8.svg",
+    "text": "صَدَفَة",
+    "french": "le coquillage",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/15_3.svg",
+    "text": "ضِرْس",
+    "french": "molaire",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/15_6.svg",
+    "text": "ضَفِيرَة",
+    "french": "la tresse",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/15_8.svg",
+    "text": "ضِلْع",
+    "french": "la côte",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/15_9.svg",
+    "text": "ضَحْكَة",
+    "french": "le rire",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/16_10.svg",
+    "text": "طَابِع",
+    "french": "le timbre",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/17_5.svg",
+    "text": "ظَهْر",
+    "french": "le dos",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/17_6.svg",
+    "text": "ظُهْر",
+    "french": "midi",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/17_7.svg",
+    "text": "ظَلَام",
+    "french": "l'obscurité",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/17_8.svg",
+    "text": "ظَلِيم",
+    "french": "l'autruche",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/17_9.svg",
+    "text": "ظَرِبَان",
+    "french": "la mouffette",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/17_10.svg",
+    "text": "ظَبْيَة",
+    "french": "la biche",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/19_5.svg",
+    "text": "غَوَّاصَة",
+    "french": "le sous-marin",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/19_7.svg",
+    "text": "غُصْن",
+    "french": "la branche",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/19_10.svg",
+    "text": "غَنَم",
+    "french": "les moutons",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/20_6.svg",
+    "text": "فِطْر",
+    "french": "le champignon",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/22_10.svg",
+    "text": "كَنْز",
+    "french": "le trésor",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/23_5.svg",
+    "text": "لَوْحَة",
+    "french": "le tableau",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/23_7.svg",
+    "text": "لُؤْلُؤَة",
+    "french": "la perle",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/26.svg",
+    "text": "هِلَال",
+    "french": "croissant de lune",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/26_4.svg",
+    "text": "هَرَم",
+    "french": "la pyramide",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/26_6.svg",
+    "text": "هِرَّة",
+    "french": "la chatte",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/26_7.svg",
+    "text": "هَلِيكُوبْتَر",
+    "french": "l'hélicoptère",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/26_8.svg",
+    "text": "هَيْكَل",
+    "french": "le squelette",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/26_10.svg",
+    "text": "هَامِسْتَر",
+    "french": "le hamster",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/27_6.svg",
+    "text": "وَزَّة",
+    "french": "le canard blanc",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/27_7.svg",
+    "text": "وِشَاح",
+    "french": "l'écharpe",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/27_8.svg",
+    "text": "وَعْل",
+    "french": "le bouquetin",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/28_2.svg",
+    "text": "يَمَامَة",
+    "french": "colombe",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/28_3.svg",
+    "text": "يَقْطِين",
+    "french": "citrouille",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/28_4.svg",
+    "text": "يَخْت",
+    "french": "le yacht",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/28_6.svg",
+    "text": "يَرَقَة",
+    "french": "la chenille",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/28_7.svg",
+    "text": "يَنْبُوع",
+    "french": "la source",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/28_9.svg",
+    "text": "يَعْسُوب",
+    "french": "la libellule",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/son-molars.svg",
+    "text": "ضُرُوس",
+    "french": "les molaires",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/son-drums.svg",
+    "text": "طُبُول",
+    "french": "les tambours",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/son-mule.svg",
+    "text": "بَغْل",
+    "french": "un mulet",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-bakery.svg",
+    "text": "مَخْبَز",
+    "french": "la boulangerie",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-pharmacy.svg",
+    "text": "صَيْدَلِيَّة",
+    "french": "la pharmacie",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-grocery.svg",
+    "text": "بَقَّالَة",
+    "french": "l’épicerie",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-clinic.svg",
+    "text": "عِيَادَة",
+    "french": "la clinique",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-workshop.svg",
+    "text": "وَرْشَة",
+    "french": "l’atelier",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-laundry.svg",
+    "text": "مَغْسَلَة",
+    "french": "la laverie",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-kindergarten.svg",
+    "text": "رَوْضَة",
+    "french": "l’école maternelle",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-optician.svg",
+    "text": "نَظَّارَات",
+    "french": "le magasin de lunettes",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-cafe.svg",
+    "text": "مَقْهَى",
+    "french": "le café",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-tailor.svg",
+    "text": "خِيَاطَة",
+    "french": "l’atelier de couture",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-florist.svg",
+    "text": "زُهُور",
+    "french": "le fleuriste",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-cinema.svg",
+    "text": "سِينَمَا",
+    "french": "le cinéma",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-toys.svg",
+    "text": "لُعَب",
+    "french": "le magasin de jouets",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-gifts.svg",
+    "text": "هَدَايَا",
+    "french": "le magasin de cadeaux",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-yacht.svg",
+    "text": "يَخْت",
+    "french": "le yacht",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-guesthouse.svg",
+    "text": "ضِيَافَة",
+    "french": "la maison d’hôtes",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-nursery.svg",
+    "text": "حَضَانَة",
+    "french": "la crèche",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-fire-station.svg",
+    "text": "إِطْفَاء",
+    "french": "la caserne des pompiers",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-butcher.svg",
+    "text": "جَزَّار",
+    "french": "la boucherie",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-fishmonger.svg",
+    "text": "أَسْمَاك",
+    "french": "la poissonnerie",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-fruit-shop.svg",
+    "text": "فَوَاكِه",
+    "french": "le marchand de fruits",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-vegetables.svg",
+    "text": "خُضَار",
+    "french": "le marchand de légumes",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-cheese-shop.svg",
+    "text": "أَجْبَان",
+    "french": "la fromagerie",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-shoe-shop.svg",
+    "text": "أَحْذِيَة",
+    "french": "le magasin de chaussures",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-barber.svg",
+    "text": "حَلَّاق",
+    "french": "le coiffeur",
+    "audio": null,
+    "available": false
+  },
+  {
+    "image": "img/place-pet-shop.svg",
+    "text": "حَيَوَانَات",
+    "french": "l’animalerie",
+    "audio": null,
+    "available": false
+  }
+]
