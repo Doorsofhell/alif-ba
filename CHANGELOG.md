@@ -1,3 +1,10 @@
+## 1.71 — 21 décembre 2026
+
+- Notation commune : contour renforcé et contrasté de l’étoile vide après une réponse incorrecte ; questions restantes plus discrètes.
+- États explicites pour les étoiles pleines, vides après échec et en attente, partagés entre la barre de jeu et le bilan final. Couleurs adaptées au mode sombre.
+- Nombre de questions de quiz centralisé dans `QUIZ_ROUNDS` : neuf questions et neuf étoiles pour toutes les configurations comparables ; règle pérennisée dans AGENTS.md.
+- Score, nombre de questions, progression et enchaînement conservés ; contrôle des échecs suivis de réussites dans les familles de quiz.
+
 ## 1.70 — 21 décembre 2026
 
 - Direction graphique validée : parcours au sentier naturel plus fin, îlots avec les illustrations existantes, arbres du même atlas que la ville et repères de niveaux adoucis.

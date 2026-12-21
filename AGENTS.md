@@ -18,7 +18,7 @@
 - Limiter les points de pagination à cinq ; au-delà, utiliser le compteur de page commun.
 
 - Personnage jouable commun : corps complet, fille ou garçon selon le profil, tête de l’avatar personnel. Garder les mêmes tenues et proportions ; adapter les poses et accessoires à l’action (marcher, courir, attraper dans un seau, arroser, tirer, pêcher assis). Ne pas coller seulement une pastille sur un véhicule ou un animal.
-- Les résultats de niveaux réutilisent `decorateLevelEnd` et la vignette réelle du jeu. Trois étoiles de notation et boutons centrés légendés ; aucune modification des règles ou clés de progression pour une retouche visuelle.
+- Les résultats de niveaux réutilisent `decorateLevelEnd` et la vignette réelle du jeu. Boutons centrés légendés ; aucune modification des règles ou clés de progression pour une retouche visuelle. À configuration identique, conserver toujours le même nombre d’étoiles dans tous les jeux : les quiz utilisent les neuf questions de `QUIZ_ROUNDS` et neuf étoiles, en partie comme dans le bilan. Une étoile pleine par réussite, une étoile vide bien visible par échec ; les activités de configuration différente gardent leur notation propre. Réutiliser `gPilotStars` pour tous les quiz.
 - Masquer le rendu du parcours derrière une activité et privilégier les transformations pour les déplacements. Mesurer les saccades avant d’attribuer une cause.
 
 - Garder la navigation principale à quatre entrées. Histoires et comptines possède son onglet dans Jeux, sans entrée supplémentaire sur l’accueil.

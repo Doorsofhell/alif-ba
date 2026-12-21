@@ -340,3 +340,9 @@ body #nb.city-game>.persistent-title{max-width:calc(100% - 144px);text-align:cen
 .city-road-surface .city-paver{stroke:light-dark(#c8b88e,#6e6554)}
 .city-road-surface .city-paver.light{fill:light-dark(#f8efd8,#c0b39b)}
 .city-road-surface .city-paver.warm{fill:light-dark(#e3d4b5,#aa9a80)}
+
+/* Completed misses stay hollow and readable; pending questions are quieter. */
+.quiz-star[data-answer="incorrect"]{color:light-dark(#61516e,#e0d4ed);opacity:1}
+.quiz-star[data-answer="incorrect"]>path{fill:none;stroke:currentColor;stroke-width:2;opacity:1}
+.quiz-star[data-answer="pending"]{color:light-dark(#b6aabf,#867992)}
+.quiz-star[data-answer="pending"]>path{fill:none;stroke:currentColor;stroke-width:1.25}

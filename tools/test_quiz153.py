@@ -40,9 +40,18 @@ with sync_playwright() as pw:
    if g=='mm':p.wait_for_function('!ABT.states.mm.moving&&!ABT.states.mm.awaiting')
    p.evaluate(SELECT,[g,i%2==1]);p.locator('[data-test-answer]').click(force=True)
    p.wait_for_function('''([g,i])=>{const s=ABT.states[g]||ABT.X;return i===8?!!document.querySelector('#'+g+' .level-result:not([hidden])'):(g==='vm'?s.r:s.i)>i}''',arg=[g,i],timeout=15000)
+   if i<8:
+    assert rail.locator('svg').evaluate_all('es=>es.map(e=>e.dataset.answer)')==['correct' if j%2 else 'incorrect' for j in range(i+1)]+['pending']*(8-i),(g,i,'answer history')
+
   result=p.locator('#'+g+' .level-result:visible');stars=result.locator('.stars>svg');assert stars.count()==9,(g,stars.count())
   filled=stars.evaluate_all('es=>es.filter(e=>e.querySelector("path").getAttribute("fill")!=="none").length')
   assert filled==4,(g,filled)
+  # Failures must remain visibly hollow even after later correct answers.
+  assert stars.evaluate_all('es=>es.map(e=>e.dataset.answer)')==['incorrect','correct']*4+['incorrect'],g
+  empty=stars.filter(has=p.locator('path[fill="none"]'))
+  assert empty.count()==5,(g,'five visible empty stars')
+  assert empty.evaluate_all("es=>es.every(e=>getComputedStyle(e).opacity==='1'&&getComputedStyle(e.querySelector('path')).fill==='none'&&parseFloat(getComputedStyle(e.querySelector('path')).strokeWidth)>=2)"),(g,'empty star contrast')
+
   text=result.inner_text();assert '4/9' in text or '4 / 9' in text,(g,text)
   assert 'Temps :' in text,(g,text)
   print(g,': nine selections, five failures skipped, four full stars, time and result passed',flush=True)

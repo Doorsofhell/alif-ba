@@ -1587,6 +1587,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.71",d:"21 décembre 2026",n:["Notation : neuf étoiles dans tous les quiz de même configuration, avec une étoile pleine par réussite et une étoile vide bien visible par échec, conservée dans le résultat."]},
  {v:"1.70",d:"21 décembre 2026",n:["Direction graphique harmonisée : îlots illustrés, sentier naturel du parcours, cartes et boutons aux reliefs doux.","Sélecteur Jeux / Histoires et comptines, catégories de jeux conservées et accès direct aux dix thèmes.","Consignes courtes avant chaque niveau, demande de lieu mieux lisible, réactions visuelles du personnage et récompenses discrètes. Progressions et sons conservés."]},
  {v:"1.69",d:"20 décembre 2026",n:["Les chemins choisis sont en place : sentier naturel dans La ville des lettres et pavés arrondis dans Où aller ?. Trident et voyage continu conservés."]},
  {v:"1.68",d:"20 décembre 2026",n:["Comprendre le besoin devient Où aller ?, avec une nouvelle illustration. Les bâtiments des deux jeux de ville apparaissent dès le début de la question ; images anticipées et choix activés après la prononciation."]},
@@ -2019,7 +2020,8 @@ function rep(p,n,mem){let t=shuf(p);while(t.length<n){const q=shuf(p);if(p.lengt
 function mixT(pool,nw){const t=shuf(nw.length?nw:pool).slice(0,ROUNDS/2);for(const x of shuf(pool.filter(x=>!t.includes(x)))){if(t.length>=ROUNDS)break;t.push(x)}
  while(t.length<ROUNDS){const q=shuf(pool);if(pool.length>1&&kk(q[0])===kk(t[t.length-1]))q.push(q.shift());t.push(...q)}return dedup(t.slice(0,ROUNDS),"lv")}
 
-let ROUNDS=9;
+const QUIZ_ROUNDS=9;
+let ROUNDS=QUIZ_ROUNDS;
 let G=null,actx=null;
 function lightRoundStar(){const scene=[...document.querySelectorAll('.ov:not([hidden])')].at(-1);const star=scene?.querySelector('.xpr i.now,[id$="pr"] i.now');if(star)star.classList.add('ok')}
 function chime(){lightRoundStar();window.AlifUX?.react("success");window.AlifAudio?.feedback();if(window.AlifAudio?.enabled()){window.AlifAudio.react("success");return}try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[523,659,784,1047].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.08);g.gain.linearRampToValueAtTime(.18,t+i*.08+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.08+.35);o.connect(g).connect(actx.destination);o.start(t+i*.08);o.stop(t+i*.08+.4)})}catch(e){}}
@@ -2047,7 +2049,7 @@ function pool(){if(ST)return ST.L;const n2=store.get("jeu_niveau",1)>=2;return o
 const SCORE_ACTIVE=new Map(),SCORE_BARS={bm:'bpr',vf:'vfpr',am:'apr',fq:'tpr',vm:'vpr',mm:'mpr',nb:'ndpr',pc:'kpr',sl:'slpr'};
 const QUIZ_X=new Set(['xp','xt','xr','xn','xq','xk','xj','xmo','xf','xu']);
 function scoreInit(g,id,d,n){SCORE_ACTIVE.delete(id);$(id).classList.toggle('score-nine',!ST);if(ST)return;
- g.score9={id,d,n,a:[],ms:0,t:null};g.t=g.t.slice(0,9);SCORE_ACTIVE.set(id,g);
+ g.score9={id,d,n,a:[],ms:0,t:null};g.t=g.t.slice(0,QUIZ_ROUNDS);SCORE_ACTIVE.set(id,g);
  const bar=scoreBar(g);bar?.setAttribute('role','img');bar?.removeAttribute('aria-hidden')}
 function scoreBar(g){return $(g.score9.id).querySelector(SCORE_BARS[g.score9.id]?'#'+SCORE_BARS[g.score9.id]:'.xpr')}
 function scoreIndex(g){return g.score9.id==='vm'?g.r:g.i}
@@ -2061,14 +2063,18 @@ function scoreNext(g){const q=g.score9;if(SCORE_ACTIVE.get(q.id)!==g||$(q.id).hi
 function scoreReject(g,b,explain){if(!g?.score9)return false;scoreAnswer(g,false);g.busy=true;window.AlifUX?.react("error");b?.classList.add('quiz-wrong');explain?.();answerNext(()=>scoreNext(g),1700);return true}
 function scoreFinish(g,box){const q=g?.score9;if(!q)return;scorePause(g);const score=q.a.filter(Boolean).length,total=g.t.length,seconds=Math.round(q.ms/1000),key='score9.'+(PID||'x')+'.'+q.id+'.'+q.d+'.'+q.n,old=store.get(key,null);if(!old||old.total!==total||score>old.score||(score===old.score&&seconds<old.seconds))store.set(key,{score,total,seconds});const el=box.querySelector('.stars');el.innerHTML=gPilotStars(q.a,total);let p=box.querySelector('.score-nine-result');if(!p){p=document.createElement('p');p.className='score-nine-result';el.after(p)}p.textContent=`${score}/${total} étoiles · Temps : ${Math.floor(seconds/60)} min ${seconds%60} s · Record : ${store.get(key,null).score}/${total}`;}
 document.addEventListener('visibilitychange',()=>{for(const g of SCORE_ACTIVE.values()){if(document.hidden)scorePause(g);else if(!$(g.score9.id).hidden&&!g.busy)g.score9.t=performance.now()}});
-function gPilotStars(a,n){return Array.from({length:n},(_,i)=>a[i]===true?STAR:STAR.replace('fill="url(#abg-ffd84a)"','fill="none"').replace('stroke="#fff"',`stroke="${a[i]===false?"#aaa5b5":"#615b70"}"`)).join("")}
+function gPilotStars(a,n){return Array.from({length:n},(_,i)=>{
+ const state=a[i]===true?'correct':a[i]===false?'incorrect':'pending';
+ const icon=state==='correct'?STAR:STAR.replace('fill="url(#abg-ffd84a)"','fill="none"').replace('stroke="#fff"','stroke="currentColor"');
+ return icon.replace('<svg',`<svg class="quiz-star" data-answer="${state}"`)
+}).join("")}
 function gPilotClock(g){if(!g||!g.answers)return;const now=performance.now();if(g.tick!=null)g.elapsed+=now-g.tick;g.tick=null;if(!document.hidden&&!$("gm").hidden&&!g.busy)g.tick=now}
 document.addEventListener("visibilitychange",()=>{if(G?.answers){if(document.hidden){if(G.tick!=null)G.elapsed+=performance.now()-G.tick;G.tick=null}else gPilotClock(G)}});
 function gStart(){
   const cf=ST?null:lvCur("gm"),tr=cf&&lvTour(order,cf.n),p=pool();let t=rep(p,ROUNDS);
   G={t:tr?tr.t:t.slice(0,ROUNDS),cf,pool:tr&&tr.pool,i:0,stars:0,first:0,miss:false,busy:false};
   $("gm").classList.toggle("pilot-score",!ST);
-  if(!ST){G.t=G.t.slice(0,9);G.answers=[];G.elapsed=0;G.tick=null;}
+  if(!ST){G.t=G.t.slice(0,QUIZ_ROUNDS);G.answers=[];G.elapsed=0;G.tick=null;}
   $("gm").hidden=false;$("gend").hidden=true;$("gbody").hidden=false;$("gbody2").style.display="none";gRound();
 }
 function gRound(){clearWordExample("gm");
@@ -3839,7 +3845,7 @@ function stNext(X){
   if(!ST)return;if(X){ST.ok+=X.first;ST.tot+=X.t.length}
   ST.a++;if(ST.a<ST.s.a.length)stRun();else stWin();
 }
-function stQuit(){if(!ST&&$("st").hidden&&$("win").hidden)return;ST=null;SQ=null;ROUNDS=9;hideAll();renderMap();$("cont").focus()}
+function stQuit(){if(!ST&&$("st").hidden&&$("win").hidden)return;ST=null;SQ=null;ROUNDS=QUIZ_ROUNDS;hideAll();renderMap();$("cont").focus()}
 /* écran « Une petite étape » : démonstrations et lecture */
 const FR={dec:"Écoute le nom de cette lettre. Touche-la pour l'entendre encore.",fat:"Voici le petit trait [[fatha]]. Il fait chanter la lettre avec le son « a ».",i:"Voici [[kasra]], le petit trait sous la lettre. Il fait le son « i ».",ou:"Voici [[damma]], le petit rond au-dessus. Il fait le son « ou ».",soukoun:"Voici [[soukoun]], le petit rond qui se tait : la lettre s'arrête, sans voyelle.",frm:"C'est toujours la même lettre ! Quand elle donne la main à ses voisines, elle change un peu de forme.",lis:"Lis le mot, puis touche le bon dessin."};
 function fr(t,fn){voix(t,fn)}
