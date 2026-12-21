@@ -54,3 +54,5 @@
 - Tant qu’un contenu n’a pas d’enregistrement, conserver systématiquement la synthèse vocale arabe commune, également après échec d’un fichier. Une liste de voix vide ou incomplète ne doit pas empêcher la demande de lecture avec `lang="ar-SA"` ; ne jamais lui affecter explicitement une voix française.
 
 - Deux villes : afficher sous les lieux la traduction française exacte de la pancarte (`signFr`), distincte du nom du commerce. Où aller ? présente le besoin illustré, traduit et réécoutable ; sa consigne vocale explique la recherche et le déplacement. Après une réussite, réutiliser `showWordExample` pour un mot illustré commençant par l’initiale du lieu, sans couper sa prononciation ni modifier le score.
+
+- Villes : aucun rejeu de consigne sur le décor. Une seule demande active par question ; une réécoute explicite annule la précédente et répète l’arabe. Borner l’attente audio et invalider les rappels d’une ancienne question. Ne jamais réintroduire les fichiers de `rejected_recordings`, dont le dauphin Fjmustak signalé.

@@ -2352,21 +2352,6 @@
       "commons_description": "Audio pronunciation file from the Lingua Libre  project. "
     },
     {
-      "text": "دُلْفِين",
-      "audio": "audio/speech/lingua-fjmustak/008.mp3",
-      "source": "lingua-fjmustak",
-      "id": "File:LL-Q13955 (ara)-Fjmustak-دلفين.wav",
-      "speaker": "Fjmustak",
-      "original_text": "دلفين",
-      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/LL-Q13955_%28ara%29-Fjmustak-%D8%AF%D9%84%D9%81%D9%8A%D9%86.wav/LL-Q13955_%28ara%29-Fjmustak-%D8%AF%D9%84%D9%81%D9%8A%D9%86.wav.mp3",
-      "original_download": "https://upload.wikimedia.org/wikipedia/commons/c/cf/LL-Q13955_%28ara%29-Fjmustak-%D8%AF%D9%84%D9%81%D9%8A%D9%86.wav",
-      "page": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Fjmustak-دلفين.wav",
-      "commons_artist": "Speaker: Fjmustak\nRecorder: Fjmustak",
-      "commons_license": "CC BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "commons_description": "Audio pronunciation file from the Lingua Libre  project. "
-    },
-    {
       "text": "دِيك",
       "audio": "audio/speech/lingua-fjmustak/009.mp3",
       "source": "lingua-fjmustak",
@@ -4424,5 +4409,24 @@
       "missing_names": 81,
       "policy": "Voix différentes admises : mots isolés, signal propre et volume harmonisé ; fichiers Wikimedia libres existants. Recoupement automatique indicatif, sans certification phonétique humaine."
     }
-  }
+  },
+  "rejected_recordings": [
+    {
+      "text": "دُلْفِين",
+      "audio": "audio/speech/lingua-fjmustak/008.mp3",
+      "source": "lingua-fjmustak",
+      "id": "File:LL-Q13955 (ara)-Fjmustak-دلفين.wav",
+      "speaker": "Fjmustak",
+      "original_text": "دلفين",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/LL-Q13955_%28ara%29-Fjmustak-%D8%AF%D9%84%D9%81%D9%8A%D9%86.wav/LL-Q13955_%28ara%29-Fjmustak-%D8%AF%D9%84%D9%81%D9%8A%D9%86.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/c/cf/LL-Q13955_%28ara%29-Fjmustak-%D8%AF%D9%84%D9%81%D9%8A%D9%86.wav",
+      "page": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Fjmustak-دلفين.wav",
+      "commons_artist": "Speaker: Fjmustak\nRecorder: Fjmustak",
+      "commons_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_description": "Audio pronunciation file from the Lingua Libre  project. ",
+      "reason": "Enregistrement écarté à la demande de Youssef : voix inadaptée. Synthèse arabe en attendant une autre voix libre validée.",
+      "retired": "2026-12-22"
+    }
+  ]
 }

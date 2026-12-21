@@ -10,6 +10,8 @@ keep = {"lettres": [{"id": l["id"], "lettre": l["lettre"], "nom": l["nom"], "niv
                      "mot": l["mot"], "mots_plus": [m for m in l.get("mots_plus", []) if (root / "public" / m["image"]).exists()], "audio": {"lettre": l["audio"].get("lettre"), "mot": l["audio"].get("mot"), "syllabes": l["audio"].get("syllabes")}} for l in d["lettres"]],
         "ordre_apprentissage": d["ordre_apprentissage"]}
 speech = json.loads((root / 'data/prononciations.json').read_text(encoding='utf-8'))
+keep['rejectedAudio'] = [e['audio'] for e in speech.get('rejected_recordings', [])]
+assert not set(keep['rejectedAudio']) & {e['audio'] for e in speech['entries']}
 keep['recordings'] = [{'text': e['text'], 'audio': e['audio']} for e in speech['entries']]
 keep['needs'] = json.loads((root / 'data/needs.json').read_text(encoding='utf-8'))
 needs = keep['needs']

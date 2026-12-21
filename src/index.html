@@ -1589,6 +1589,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.79",d:"22 décembre 2026",n:["Villes : toucher le décor ne relance plus la consigne ; protection contre les répétitions et les lectures bloquées.","Les commandes de réécoute répètent le contenu arabe sans reprendre l’explication française.","Dauphin : enregistrement signalé écarté ; synthèse vocale arabe conservée en attendant une autre voix libre validée."]},
  {v:"1.78",d:"22 décembre 2026",n:["Deux villes bilingues : mots français sous les lieux, titres et haut-parleurs harmonisés.","Où aller ? : besoin illustré, consigne vocale explicite et mots réécoutables au toucher.","Après une réussite, un mot illustré commençant par l’initiale du lieu enrichit l’association lettre-image."]},
  {v:"1.77",d:"21 décembre 2026",n:["Synthèse vocale arabe conservée pour tous les contenus sans enregistrement et les fichiers en échec.","Correction du silence lorsque la liste des voix est vide ou incomplète ; les enregistrements existants restent prioritaires."]},
  {v:"1.76",d:"21 décembre 2026",n:["Quatre noms illustrés supplémentaires : palmier, huppe, maïs et ongle, avec différentes voix issues de Wikimedia.","Volume harmonisé sans changer la vitesse ni la hauteur ; enregistrements disponibles hors connexion."]},
@@ -1849,11 +1850,11 @@ function browserTTS(t,l,go,hooks={}){if(l==="ar")pick();if(!hasTTS||!t){hooks.en
 /* Exact vocalized keys: عَلَم and عِلْم, بَ and بِ never share a recording. */
 const audioKey=t=>String(t||"").normalize('NFC').replace(/ـ/g,'').replace(/\s+/g,' ').trim();
 const recorded=new Map(),recordTags=new Map(),failedRecordings=new Set();
-function addRecording(text,src,key){if(!src||!text)return;const t=audioKey(text),list=recorded.get(t)||[];if(!list.includes(src))list.push(src);recorded.set(t,list);if(key){const tags=recordTags.get(src)||[];if(!tags.includes(key))tags.push(key);recordTags.set(src,tags)}}
+function addRecording(text,src,key){if(!src||!text||(DATA.rejectedAudio||[]).includes(src))return;const t=audioKey(text),list=recorded.get(t)||[];if(!list.includes(src))list.push(src);recorded.set(t,list);if(key){const tags=recordTags.get(src)||[];if(!tags.includes(key))tags.push(key);recordTags.set(src,tags)}}
 DATA.lettres.forEach(l=>{addRecording(NOMS_AR[l.id-1],l.audio.lettre,'TL'+l.id);addRecording(l.mot.arabe,l.audio.mot);(l.mots_plus||[]).forEach(w=>addRecording(w.arabe,w.audio));Object.entries(l.audio.syllabes||{}).forEach(([v,src])=>addRecording(l.lettre+({a:'َ',i:'ِ',ou:'ُ',soukoun:'ْ'}[v]||''),src,l.id+v))});
 Object.entries(LEX).forEach(([k,e])=>addRecording(e.ar,e.a,'T'+k));
 (DATA.recordings||[]).forEach(e=>addRecording(e.text,e.audio));
-function recordingAllowed(src){const ko=store.get('sons_ko',[]);return!failedRecordings.has(src)&&!(recordTags.get(src)||[]).some(k=>ko.includes(k))}
+function recordingAllowed(src){const ko=store.get('sons_ko',[]);return!(DATA.rejectedAudio||[]).includes(src)&&!failedRecordings.has(src)&&!(recordTags.get(src)||[]).some(k=>ko.includes(k))}
 function recordingSources(text){return(recorded.get(audioKey(text))||[]).filter(recordingAllowed)}
 function recordedSpeak(text,go,hooks={},skip=new Set()){
  const token=VXT,src=recordingSources(text).find(s=>!skip.has(s));if(!src)return browserTTS(text,'ar',go,hooks);
@@ -2508,13 +2509,13 @@ const HCOL=["#ff6b5b","#2f8cff","#8a5cf6","#ff4f9a"];
 const KID='<g class="k1"><rect x="-9" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g><g class="k2"><rect x="2" y="-22" width="7" height="22" rx="3" fill="#2a1f3d"/></g><rect x="-15" y="-56" width="30" height="38" rx="12" fill="url(#abg-ffc23a)"/><circle cy="-74" r="18" fill="url(#abg-f2c29b)"/><path d="M-18 -78a18 18 0 0136 0z" fill="url(#abg-20b486)"/><circle cx="-6" cy="-72" r="2.6" fill="#2a1f3d"/><circle cx="6" cy="-72" r="2.6" fill="#2a1f3d"/><path d="M-6 -64q6 5 12 0" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/>';
 function mStart(mode='letters'){
   PLACES.warm();const needs=mode==='needs',id=needs?'nb':'mm',prefix=needs?'nd':'m',tile=needs?'need':'mais';if(needs&&ST)stQuit();
-  if(M){scorePause(M);mScreen().hidden=true}
+  if(M){clearTimeout(M.promptTimer);scorePause(M);mScreen().hidden=true}
   const cf=ST?null:lvCur(id),tr=!needs&&cf?lvTour(order,cf.n):null,p=ST?ST.L:tr?.pool||order,t=needs?NEEDS.rounds(cf.d,cf.n):tr?tr.t:rep(p,ROUNDS).slice(0,ROUNDS);
   M={id,prefix,tile,needs,travel:PLACES.journey(store.get(mJourneyKey(id,cf?.d||1),null)),t,cf,pool:p,n:needs?3:ST?Math.min(4,ST.L.length):cf.d>1?4:3,i:0,stars:0,first:0,miss:false,busy:false,c:[],no:new Set()};
   scoreInit(M,id,cf?.d||1,cf?.n||1);mScreen().hidden=false;mEl('end').hidden=true;mRound();
 }
 function mRound(){clearWordExample(M.id);
-  const l=M.t[M.i];M.miss=false;M.busy=false;M.replayPlace=null;M.awaiting=true;mScreen().dataset.cityReady="0";M.no=new Set();mEl('wd').hidden=true;
+  const l=M.t[M.i];M.miss=false;M.busy=false;M.replayPlace=null;M.promptTurn=null;M.awaiting=true;mScreen().dataset.cityReady="0";M.no=new Set();mEl('wd').hidden=true;
   const mission=M.needs?NEEDS.mission(l,M.cf.d):PLACES.mission(l,M.pool,M.n,M.i,M.cf?.d||1);M.places=mission.places;M.c=M.places.map(p=>byId[p.firstId]);M.guided=!!mission.guided;M.routeVariant=mission.variant;
   if(M.needs){mEl('q').textContent=l.ar;$('ndfr').textContent=l.fr;$('ndcue').innerHTML=l.image?`<img src="${esc(l.image)}" alt="" draggable="false">`:`<span class="need-symbol">${esc(l.icon||'')}</span>`;$('ndword').setAttribute('aria-label','Réécouter : '+l.fr)}
   const screen=mScreen();screen.dataset.wordExplicit='1';screen.classList.add('city-game');const speaker=mEl('sp');speaker.classList.add('audio-listen');screen.querySelector('.bar').append(speaker);screen.querySelector('.letter-pair')?.remove();screen.classList.remove('audio-pair-game','letter-pair-game');mDraw(true);
@@ -2541,10 +2542,16 @@ function mArrive(k){const game=M,stage=game.stage,d=stage.destinations[k];game.t
 function mCorrectPlaces(){M.c.forEach((o,k)=>{if(!mIsRight(k))return;const g=mEl('sc').querySelector(`.hs[data-k="${k}"]`);g.insertAdjacentHTML('beforeend','<circle cx="166" cy="24" r="17" fill="#20b486" stroke="#fff6e4" stroke-width="3"/><path d="m157 24 6 6 11-13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')})}
 /* mot d'exemple : tourne entre les mots de la lettre, jamais deux fois le même d'affilée */
 const LASTW={},WBAG={};function mWord(l){const c=wordsFor(l).filter(m=>m&&m.image);let g=WBAG[l.id];if(!g||!g.length){g=shuf(c);if(g.length>1&&g[g.length-1].arabe===LASTW[l.id])g.unshift(g.pop());WBAG[l.id]=g}const m=g.pop()||l.mot;LASTW[l.id]=m.arabe;return{m,au:m.audio||(m===l.mot?l.audio.mot:null)}}
-function mSay(wordOnly=false){if(!M)return;const game=M,turn=game.i,l=game.t[turn],valid=()=>M===game&&game.i===turn&&!mScreen().hidden;
- game.awaiting=true;mScreen().dataset.cityReady='0';const read=()=>{if(!valid())return;play(game.needs?l.audio:l.audio&&l.audio.lettre,game.needs?l.ar:NOMS_AR[l.id-1],()=>{if(valid()){game.awaiting=false;mScreen().dataset.cityReady='1'}})};
- if(game.needs&&!wordOnly)voix('Tu cherches '+l.fr+'. Choisis le lieu où ton personnage doit aller.',read);else read();bump(mEl('sp'))}
-$('ndword').onclick=()=>M?.id==='nb'&&mSay(true);
+function mSay(wordOnly=false,restart=false){if(!M)return;const game=M,turn=game.i,l=game.t[turn];if(!l)return;
+ if(game.awaiting&&game.promptTurn===turn&&!restart)return;
+ clearTimeout(game.promptTimer);const serial=game.promptVersion=(game.promptVersion||0)+1;game.promptTurn=turn;
+ const valid=()=>M===game&&game.i===turn&&game.promptVersion===serial&&!mScreen().hidden;
+ const ready=()=>{if(!valid())return;clearTimeout(game.promptTimer);game.awaiting=false;mScreen().dataset.cityReady='1'};
+ game.awaiting=true;mScreen().dataset.cityReady='0';
+ game.promptTimer=setTimeout(()=>{if(!valid())return;ready();game.promptVersion++;if(VXT===game.promptToken)vxStop()},20000);
+ const read=()=>{if(!valid())return;play(game.needs?l.audio:l.audio&&l.audio.lettre,game.needs?l.ar:NOMS_AR[l.id-1],ready);game.promptToken=VXT};
+ if(game.needs&&!wordOnly){voix('Tu cherches '+l.fr+'. Choisis le lieu où ton personnage doit aller.',read);game.promptToken=VXT}else read();bump(mEl('sp'))}
+$('ndword').onclick=()=>M?.id==='nb'&&mSay(true,true);
 function mPlaceSay(p,done){play(p.signAudio||recordingSources(p.sign)[0]||(p.arabe===p.sign?p.audio:null)||null,p.sign,done)}
 async function mWalk(k,back){
  if(!M)return;const session=M,node=$(M.needs?'ndkid':'kd'),face=$(mUid('facing')),p=mEl('r'+k);if(!node||!face||!p)return;
@@ -2563,8 +2570,8 @@ async function mPick(k){
     setTimeout(()=>{if(M!==session)return;mEl('st').innerHTML=STAR+M.stars;bump(mEl('st'))},800);
     answerNext(()=>{if(M!==session||mScreen().hidden)return;M.i++;M.i<ROUNDS?mRound():mEnd()},2600);
   }else{
-    M.miss=true;if(!M.needs)trkE("L"+l.id,o.id);if(scoreReject(M,g,()=>{mCorrectPlaces();const turn=session.i;mPlaceSay(session.places[k],()=>{if(M===session&&session.i===turn&&!mScreen().hidden)mSay()})}))return;M.no.add(k);g.classList.add("shk");mPlaceSay(session.places[k]);
-    await mWalk(k,true);if(M!==session)return;g.classList.remove("shk");g.classList.add("no");answerNext(()=>{if(M===session&&!mScreen().hidden){M.busy=false;mSay()}},400);
+    M.miss=true;if(!M.needs)trkE("L"+l.id,o.id);if(scoreReject(M,g,()=>{mCorrectPlaces();const turn=session.i;mPlaceSay(session.places[k],()=>{if(M===session&&session.i===turn&&!mScreen().hidden)mSay(true)})}))return;M.no.add(k);g.classList.add("shk");mPlaceSay(session.places[k]);
+    await mWalk(k,true);if(M!==session)return;g.classList.remove("shk");g.classList.add("no");answerNext(()=>{if(M===session&&!mScreen().hidden){M.busy=false;mSay(true)}},400);
   }
 }
 function mEnd(){
@@ -2578,9 +2585,9 @@ for(const [id,prefix,tile] of [['mm','m','mais'],['nb','nd','need']]){
  const scene=$(prefix+'sc');scene.addEventListener('click',e=>{const g=e.target.closest('.hs');if(g&&M?.id===id){if(e.target.closest('.place-sign,.place-french')){if(!M.awaiting&&!M.moving)mPlaceSay(M.places[+g.dataset.k]);return}mPick(+g.dataset.k)}});
  scene.addEventListener('keydown',e=>{const g=e.target.closest('.hs');if(g&&M?.id===id&&['Enter',' '].includes(e.key)){e.preventDefault();mPick(+g.dataset.k)}});
  new ResizeObserver(()=>{if(M?.id===id&&!M.busy&&!M.moving&&!$(id).hidden&&$(prefix+'end').hidden)mDraw()}).observe(scene);
- $(prefix+'sp').onclick=()=>M?.id===id&&mSay();$(tile).onclick=()=>lvOpen(id);$(prefix+'ag').onclick=()=>mStart(id==='nb'?'needs':'letters');$(prefix+'cl').onclick=mClose;$(prefix+'hm').onclick=mClose;
+ $(prefix+'sp').onclick=()=>M?.id===id&&mSay(true,true);$(tile).onclick=()=>lvOpen(id);$(prefix+'ag').onclick=()=>mStart(id==='nb'?'needs':'letters');$(prefix+'cl').onclick=mClose;$(prefix+'hm').onclick=mClose;
 }
-function mClose(){if(!M)return;if(ST)setTimeout(stQuit);const tile=M.tile;mScreen().hidden=true;scorePause(M);refresh();M=null;vxStop();$(tile).focus()}
+function mClose(){if(!M)return;if(ST)setTimeout(stQuit);clearTimeout(M.promptTimer);const tile=M.tile;mScreen().hidden=true;scorePause(M);refresh();M=null;vxStop();$(tile).focus()}
 /* v0.16 : jeu Loto des sons — un carton de 9 cases, la voix tire un son, on pose un jeton */
 let LO=null;function lState(){return LO}
 function lSnd(q){return q.v?q.l.audio.syllabes[q.v.k]:q.l.audio&&q.l.audio.lettre}
@@ -2949,8 +2956,8 @@ const HELP={
  cm:{t:"Construis le mot",ic:"play3",l:["Regarde l'image et écoute le mot.","Fais glisser les lettres dans les cases.","Touche l'image pour réécouter le mot."],say:()=>cSay()},
  am:{t:"Arrose la lettre",ic:"play4",l:["Écoute bien la lettre.","Touche la fleur qui a cette lettre : le pistolet à eau l'arrose.","La bonne fleur se réveille et sourit."],say:()=>aSay()},
  vm:{t:"Voyelle magique",ic:"play5",l:["Pose une voyelle de couleur sur la lettre.","Écoute : le son change à chaque voyelle !","Touche Défi pour trouver le son que dit la voix."],say:()=>vSay()},
- mm:{t:"La ville des lettres",ic:"mais",l:["Écoute la lettre. Choisis un lieu dont la pancarte arabe commence par cette lettre.","Après la prononciation, choisis parmi trois ou quatre nouvelles destinations. Plusieurs bonnes destinations peuvent convenir.","Le personnage suit un chemin inspiré de la lettre, puis dit où il va.","Après une bonne réponse, touche à nouveau le bâtiment pour réécouter son nom arabe.","Le voyage continue à chaque étape et entre les niveaux.","Trois difficultés et dix niveaux ; neuf étapes par partie."],say:()=>M&&mSay()},
- nb:{t:"Où aller ?",ic:"need",l:["Écoute et lis le besoin en arabe. Trouve le bon lieu.","Facile : un mot. Moyen : une demande courte. Difficile : une petite situation.","Après la lecture, choisis parmi trois lieux. Ton personnage y marche.","Après une bonne réponse, touche le bâtiment pour réécouter son nom.","Trois difficultés, dix niveaux chacune, neuf besoins par partie."],say:()=>M?.id==='nb'&&mSay()},
+ mm:{t:"La ville des lettres",ic:"mais",l:["Écoute la lettre. Choisis un lieu dont la pancarte arabe commence par cette lettre.","Après la prononciation, choisis parmi trois ou quatre nouvelles destinations. Plusieurs bonnes destinations peuvent convenir.","Le personnage suit un chemin inspiré de la lettre, puis dit où il va.","Après une bonne réponse, touche à nouveau le bâtiment pour réécouter son nom arabe.","Le voyage continue à chaque étape et entre les niveaux.","Trois difficultés et dix niveaux ; neuf étapes par partie."],say:()=>M&&mSay(true,true)},
+ nb:{t:"Où aller ?",ic:"need",l:["Écoute et lis le besoin en arabe. Trouve le bon lieu.","Facile : un mot. Moyen : une demande courte. Difficile : une petite situation.","Après la lecture, choisis parmi trois lieux. Ton personnage y marche.","Après une bonne réponse, touche le bâtiment pour réécouter son nom.","Trois difficultés, dix niveaux chacune, neuf besoins par partie."],say:()=>M?.id==='nb'&&mSay(true,true)},
  lm:{t:"Loto des sons",ic:"loto",l:["Écoute le son que dit la boule jaune.","Trouve-le sur ton carton et touche-le : un jeton s'y pose.","Remplis tout le carton pour crier Loto !","Choisis Facile, Moyen ou Difficile, puis un niveau de 1 à 10."],say:()=>{LO?lSay():sayFr("Choisis un niveau.")}},
  ym:{t:"Memory des lettres",ic:"memo",l:["Choisis Facile, Moyen ou Difficile.","Touche une carte : elle se retourne et parle.","Trouve la lettre et l'image du mot qui commence par cette lettre.","Le haut-parleur jaune répète la dernière carte."],say:()=>ySay()},
  pc:{t:"Chasse aux points",ic:"kpt",l:["Ces lettres se ressemblent : seuls les points changent.","Écoute la lettre, puis touche celle qui a les bons points.","Les points se posent sur la grande lettre !","Choisis Facile, Moyen ou Difficile : 10 niveaux chacun."],say:()=>{K?kSay():sayFr("Choisis un niveau.")}},
@@ -3729,7 +3736,7 @@ pg.addEventListener("touchend",e=>{if(!sw)return;const t=e.changedTouches[0],dx=
 pg.addEventListener("touchcancel",()=>{sw=null},{passive:true});})();
 
 /* v1.14 : dans tous les jeux, toucher la zone de jeu (hors boutons) rejoue la consigne, comme le gardien du boss */
-document.addEventListener("click",e=>{if(e.target.closest("button,a,input,select,textarea,canvas,label,[role=button],.dlg,#mas,#hp,#bsc"))return;const sc=[...document.querySelectorAll(".ov")].filter(x=>!x.hidden&&x.id!=="hp").pop();if(!sc||!sc.contains(e.target))return;const h=sc.querySelector(".hlp");if(!h||!HELP[h.dataset.h]||HELP[h.dataset.h].say==null)return;const sp=sc.querySelector('button[aria-label*="coute"]');if(sp&&!sp.disabled)sp.click()});
+document.addEventListener("click",e=>{if(e.target.closest("button,a,input,select,textarea,canvas,label,[role=button],.dlg,#mas,#hp,#bsc"))return;const sc=[...document.querySelectorAll(".ov")].filter(x=>!x.hidden&&x.id!=="hp").pop();if(!sc||!sc.contains(e.target)||["mm","nb"].includes(sc.id))return;const h=sc.querySelector(".hlp");if(!h||!HELP[h.dataset.h]||HELP[h.dataset.h].say==null)return;const sp=sc.querySelector('button[aria-label*="coute"]');if(sp&&!sp.disabled)sp.click()});
 $("nvp").onclick=()=>{CHI=nextAct().c;renderMap();sayC("Voici ton aventure. Touche Continuer !")};
 /* profils */
 function pfOpen(go){if(!PRO.length)return familyStart();$("pfl").innerHTML=PRO.map(x=>`<div class="family-choice"><button data-id="${esc(x.id)}">${avatar(x)}<span>${esc(x.nom)}</span><small>${x.age?x.age+" ans":"Âge à préciser"}</small></button><button class="family-edit" data-edit="${esc(x.id)}" aria-label="Modifier ${esc(x.nom)}">✎ Modifier</button></div>`).join("")+`<button id="family-add">＋ Ajouter un enfant</button>`;$("pf").hidden=false;$("pf").dataset.go=go?1:"";sayC("Qui joue aujourd’hui ?");$("pfl").querySelector("button")?.focus()}

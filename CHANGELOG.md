@@ -1,3 +1,9 @@
+## 1.79 — 22 décembre 2026
+
+- Suppression de la réécoute implicite au toucher du décor dans les deux villes ; prévention des lectures concurrentes. Haut-parleur et besoin répètent seulement le contenu arabe.
+- Verrou de lecture borné : reprise des choix après incident audio, avec invalidation des anciens rappels ; scores et parcours conservés.
+- Enregistrement du dauphin écarté et bloqué dans le lecteur commun, avec traçabilité et crédits ; synthèse arabe utilisée provisoirement.
+
 ## 1.78 — 22 décembre 2026
 
 - Deux villes : traduction exacte de la pancarte sous chaque illustration ; titres lisibles et haut-parleurs jaunes harmonisés.
