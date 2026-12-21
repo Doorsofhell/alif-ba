@@ -7,8 +7,8 @@ window.AlifImageReplay={create({wordForImage,play,recordingSources,question}){
   if(el.parentElement?.closest('button,a,[role="button"]'))return null;
   if(el.matches('.letter-hint')){const scene=el.closest('.ov');return scene?{label:'Réécouter le son à trouver',run:()=>question(scene.id)}:null}
   if(el.closest('.letter-hint'))return null;
-  const box=el.closest('[data-word-ar]'),word=wordForImage(el),text=box?.dataset.wordAr||word?.arabe;
-  if(!text)return null;const audio=word?.arabe===text?word.audio:recordingSources(text)[0];
+  const box=el.closest('[data-word-ar]'),word=wordForImage(el),text=box?.dataset.wordAr||word?.sign||word?.arabe;
+  if(!text)return null;const audio=(word?.sign===text?word.signAudio:word?.arabe===text?word.audio:null)||recordingSources(text)[0];
   return{label:'Réécouter : '+(word?.francais||'le mot arabe'),run:()=>play(audio||null,text)}
  }
  function restore(el){const old=saved.get(el);if(!old)return;for(const [k,v] of Object.entries(old)){if(v===null)el.removeAttribute(k);else el.setAttribute(k,v)}el.removeAttribute('data-image-replay');saved.delete(el)}

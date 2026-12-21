@@ -46,3 +46,7 @@ CC0 1.0. Sprites jouables générés selon la charte illustrée validée du proj
 ### Compléments de prononciation (21 décembre 2026)
 
 Les noms de ت et ث utilisent deux fichiers générés avec ElevenLabs, voix arabe standard « Yousef — Calm, Deep and Natural ». Identifiants et provenance dans `audio/speech/credits.json`. Les anciens fichiers Antura écartés ne sont pas réactivés.
+
+### Compléments de noms illustrés — 1.74
+
+Enregistrements Shtooka/Alis (Nhaily Mustapha et Vion Nicolas, CC BY 3.0 US) et Lingua Libre (Fenakhay, Fjmustak, Rashed Aljahdali et Zinou2go). Licence, auteur, fichier original, dérivé officiel et texte associé détaillés pour chaque fichier dans [le catalogue audio](audio/speech/credits.json). Conversion mono MP3 et harmonisation du volume ; vitesse et hauteur conservées.

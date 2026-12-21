@@ -26,7 +26,7 @@
       },
       "audio": {
         "lettre": "audio/lettre_01.mp3",
-        "mot": null,
+        "mot": "audio/speech/images174/bank-001.mp3",
         "syllabes": {
           "a": "audio/syllabe_01_a.mp3",
           "i": "audio/syllabe_01_i.mp3",
@@ -61,7 +61,7 @@
           "translitteration": "",
           "francais": "l'ananas",
           "image": "img/01_5.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-002.mp3"
         },
         {
           "arabe": "إِبْرَة",
@@ -82,7 +82,7 @@
           "translitteration": "",
           "francais": "la pieuvre",
           "image": "img/01_8.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-003.mp3"
         },
         {
           "arabe": "إِوَزَّة",
@@ -96,7 +96,7 @@
           "translitteration": "",
           "francais": "le canapé",
           "image": "img/01_10.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-004.mp3"
         }
       ]
     },
@@ -122,7 +122,7 @@
       },
       "audio": {
         "lettre": "audio/lettre_02.mp3",
-        "mot": null,
+        "mot": "audio/speech/images174/bank-005.mp3",
         "syllabes": {
           "a": "audio/syllabe_02_a.mp3",
           "i": "audio/syllabe_02_i.mp3",
@@ -164,7 +164,7 @@
           "translitteration": "",
           "francais": "l'orange",
           "image": "img/02_6.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-006.mp3"
         },
         {
           "arabe": "بَطِّيخَة",
@@ -185,7 +185,7 @@
           "translitteration": "",
           "francais": "la chouette",
           "image": "img/02_9.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-007.mp3"
         },
         {
           "arabe": "بَطْرِيق",
@@ -335,14 +335,14 @@
           "translitteration": "",
           "francais": "le taureau",
           "image": "img/04_4.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-008.mp3"
         },
         {
           "arabe": "ثُعْبَان",
           "translitteration": "",
           "francais": "le serpent",
           "image": "img/04_5.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-009.mp3"
         },
         {
           "arabe": "ثَوْب",
@@ -459,7 +459,7 @@
           "translitteration": "",
           "francais": "le journal",
           "image": "img/05_8.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-010.mp3"
         },
         {
           "arabe": "جِيتَار",
@@ -540,7 +540,7 @@
           "translitteration": "",
           "francais": "l'escargot",
           "image": "img/06_6.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-011.mp3"
         },
         {
           "arabe": "حَمَامَة",
@@ -568,7 +568,7 @@
           "translitteration": "",
           "francais": "le jardin",
           "image": "img/06_10.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-012.mp3"
         }
       ]
     },
@@ -614,7 +614,8 @@
           "arabe": "خَيْمَة",
           "translitteration": "khayma",
           "francais": "tente",
-          "image": "img/07_3.svg"
+          "image": "img/07_3.svg",
+          "audio": "audio/speech/images174/bank-013.mp3"
         },
         {
           "arabe": "خِيَار",
@@ -750,7 +751,7 @@
           "translitteration": "",
           "francais": "l'escalier",
           "image": "img/08_9.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-014.mp3"
         },
         {
           "arabe": "دِيك",
@@ -851,7 +852,7 @@
           "translitteration": "",
           "francais": "le cerveau",
           "image": "img/09_10.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-015.mp3"
         }
       ]
     },
@@ -972,7 +973,7 @@
       },
       "audio": {
         "lettre": "audio/lettre_11.mp3",
-        "mot": null,
+        "mot": "audio/speech/images174/bank-016.mp3",
         "syllabes": {
           "a": "audio/syllabe_11_a.mp3",
           "i": "audio/syllabe_11_i.mp3",
@@ -991,7 +992,8 @@
           "arabe": "زَيْتُون",
           "translitteration": "zaytūn",
           "francais": "olives",
-          "image": "img/11_3.svg"
+          "image": "img/11_3.svg",
+          "audio": "audio/speech/images174/bank-017.mp3"
         },
         {
           "arabe": "زُجَاجَة",
@@ -1066,7 +1068,7 @@
       },
       "audio": {
         "lettre": "audio/lettre_12.mp3",
-        "mot": null,
+        "mot": "audio/speech/images174/bank-018.mp3",
         "syllabes": {
           "a": "audio/syllabe_12_a.mp3",
           "i": "audio/syllabe_12_i.mp3",
@@ -1127,7 +1129,7 @@
           "translitteration": "",
           "francais": "l'écureuil",
           "image": "img/12_9.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-019.mp3"
         },
         {
           "arabe": "سِكِّين",
@@ -1179,7 +1181,8 @@
           "arabe": "شَمْعَة",
           "translitteration": "shamʿa",
           "francais": "bougie",
-          "image": "img/13_3.svg"
+          "image": "img/13_3.svg",
+          "audio": "audio/speech/images174/bank-020.mp3"
         },
         {
           "arabe": "شُبَّاك",
@@ -1254,7 +1257,7 @@
       },
       "audio": {
         "lettre": "audio/lettre_14.mp3",
-        "mot": null,
+        "mot": "audio/speech/images174/bank-021.mp3",
         "syllabes": {
           "a": "audio/syllabe_14_a.mp3",
           "i": "audio/syllabe_14_i.mp3",
@@ -1315,7 +1318,7 @@
           "translitteration": "",
           "francais": "la sandale",
           "image": "img/14_9.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-022.mp3"
         },
         {
           "arabe": "صَفَّارَة",
@@ -1348,7 +1351,7 @@
       },
       "audio": {
         "lettre": "audio/lettre_15.mp3",
-        "mot": null,
+        "mot": "audio/speech/images174/bank-023.mp3",
         "syllabes": {
           "a": "audio/syllabe_15_a.mp3",
           "i": "audio/syllabe_15_i.mp3",
@@ -1381,7 +1384,7 @@
           "translitteration": "",
           "francais": "le lézard",
           "image": "img/15_5.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-024.mp3"
         },
         {
           "arabe": "ضَفِيرَة",
@@ -1475,21 +1478,21 @@
           "translitteration": "",
           "francais": "les tomates",
           "image": "img/16_5.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-025.mp3"
         },
         {
           "arabe": "طَائِر",
           "translitteration": "",
           "francais": "l'oiseau",
           "image": "img/16_6.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-026.mp3"
         },
         {
           "arabe": "طِفْل",
           "translitteration": "",
           "francais": "l'enfant",
           "image": "img/16_7.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-027.mp3"
         },
         {
           "arabe": "طَبِيب",
@@ -1536,7 +1539,7 @@
       },
       "audio": {
         "lettre": "audio/lettre_17.mp3",
-        "mot": null,
+        "mot": "audio/speech/images174/bank-028.mp3",
         "syllabes": {
           "a": "audio/syllabe_17_a.mp3",
           "i": "audio/syllabe_17_i.mp3",
@@ -1549,7 +1552,8 @@
           "arabe": "ظِلّ",
           "translitteration": "ẓill",
           "francais": "ombre",
-          "image": "img/17_2.svg"
+          "image": "img/17_2.svg",
+          "audio": "audio/speech/images174/bank-029.mp3"
         },
         {
           "arabe": "ظُفْر",
@@ -1672,21 +1676,21 @@
           "translitteration": "",
           "francais": "le scorpion",
           "image": "img/18_6.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-030.mp3"
         },
         {
           "arabe": "عَنْكَبُوت",
           "translitteration": "",
           "francais": "l'araignée",
           "image": "img/18_7.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-031.mp3"
         },
         {
           "arabe": "عَصَا",
           "translitteration": "",
           "francais": "le bâton",
           "image": "img/18_8.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-032.mp3"
         },
         {
           "arabe": "عَجَلَة",
@@ -1848,7 +1852,7 @@
           "translitteration": "",
           "francais": "la fraise",
           "image": "img/20_4.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-033.mp3"
         },
         {
           "arabe": "فُرْشَاة",
@@ -1869,7 +1873,7 @@
           "translitteration": "",
           "francais": "la lanterne",
           "image": "img/20_7.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-034.mp3"
         },
         {
           "arabe": "فُسْتَان",
@@ -2060,14 +2064,14 @@
           "translitteration": "",
           "francais": "le verre",
           "image": "img/22_7.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-035.mp3"
         },
         {
           "arabe": "كَنْغَر",
           "translitteration": "",
           "francais": "le kangourou",
           "image": "img/22_8.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-036.mp3"
         },
         {
           "arabe": "كَرَز",
@@ -2107,7 +2111,7 @@
       },
       "audio": {
         "lettre": "audio/lettre_23.mp3",
-        "mot": null,
+        "mot": "audio/speech/images174/bank-037.mp3",
         "syllabes": {
           "a": "audio/syllabe_23_a.mp3",
           "i": "audio/syllabe_23_i.mp3",
@@ -2148,7 +2152,7 @@
           "translitteration": "",
           "francais": "la viande",
           "image": "img/23_6.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-038.mp3"
         },
         {
           "arabe": "لُؤْلُؤَة",
@@ -2176,7 +2180,7 @@
           "translitteration": "",
           "francais": "la flamme",
           "image": "img/23_10.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-039.mp3"
         }
       ]
     },
@@ -2249,7 +2253,7 @@
           "translitteration": "",
           "francais": "la mosquée",
           "image": "img/24_7.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-040.mp3"
         },
         {
           "arabe": "مِصْبَاح",
@@ -2270,7 +2274,7 @@
           "translitteration": "",
           "francais": "le miroir",
           "image": "img/24_10.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-041.mp3"
         }
       ]
     },
@@ -2309,7 +2313,8 @@
           "arabe": "نَمِر",
           "translitteration": "namir",
           "francais": "tigre",
-          "image": "img/25_2.svg"
+          "image": "img/25_2.svg",
+          "audio": "audio/speech/images174/bank-042.mp3"
         },
         {
           "arabe": "نَجْمَة",
@@ -2409,7 +2414,8 @@
           "arabe": "هَاتِف",
           "translitteration": "hātif",
           "francais": "téléphone",
-          "image": "img/26_3.svg"
+          "image": "img/26_3.svg",
+          "audio": "audio/speech/images174/bank-043.mp3"
         },
         {
           "arabe": "هَرَم",
@@ -2484,7 +2490,7 @@
       },
       "audio": {
         "lettre": "audio/lettre_27.mp3",
-        "mot": null,
+        "mot": "audio/speech/images174/bank-044.mp3",
         "syllabes": {
           "a": "audio/syllabe_27_a.mp3",
           "i": "audio/syllabe_27_i.mp3",
@@ -2511,7 +2517,7 @@
           "translitteration": "",
           "francais": "la feuille",
           "image": "img/27_4.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-045.mp3"
         },
         {
           "arabe": "وَجْه",
@@ -2546,7 +2552,7 @@
           "translitteration": "",
           "francais": "l'oasis",
           "image": "img/27_9.svg",
-          "audio": null
+          "audio": "audio/speech/images174/bank-046.mp3"
         },
         {
           "arabe": "وِعَاء",

@@ -1,3 +1,10 @@
+## 1.74 — 21 décembre 2026
+
+- 49 noms illustrés supplémentaires issus des banques Shtooka et Lingua Libre, avec fichiers locaux, correspondances explicites et crédits.
+- Réécoute des illustrations de lieux : le nom de la pancarte et son fichier sont réutilisés, y compris si le nom complet du commerce est différent.
+- La ville prononce aussi le lieu effectivement visité après une erreur, puis répète la question ; notation, choix et trajet conservés.
+- Inventaire de couverture des 347 images pédagogiques et contrôle de leurs fichiers vocaux, des clics, de l’arrivée et de la réécoute.
+
 ## 1.73 — 21 décembre 2026
 
 - Enrichissement du parcours existant, dérivé des meilleurs résultats par enfant : fleurs, arbres et petits éléments illustrés. Pas de cumul en rejouant et pas de scène supplémentaire dans les activités ou les bilans. Chemins et niveaux inchangés.

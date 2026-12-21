@@ -11,6 +11,7 @@ with sync_playwright() as pw:
  def start(d=1,n=1):
   p.evaluate('''([d,n])=>{ABT.vxStop();ABT.hideAll();document.querySelectorAll('.ov,.dlg').forEach(e=>e.hidden=true);ABT.store.set('niv.amir.mm',{d,n,s:{1:Array(10).fill(3),2:Array(10).fill(3),3:Array(10).fill(3)}});ABT.lvOpen('mm');document.querySelector('#lvd [data-d="'+d+'"]').click();document.querySelector('#lvg [data-n="'+n+'"]').click();document.querySelector('#lvp').click();ABT.helpClose();ABT.getMAS().sync()}''',[d,n]);p.wait_for_timeout(100)
  def check_layout():
+  p.wait_for_function("document.querySelectorAll('#msc .hs').length>0 && [...document.querySelectorAll('#msc .hs')].every(e=>e.getBoundingClientRect().width>0)")
   assert p.locator('#mm').evaluate('e=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1'),p.locator('#mm').evaluate('e=>[e.scrollHeight,e.clientHeight]')
   assert p.locator('#mm .letter-pair,#mm .word-example,#mm .place-journey').count()==0
   assert p.locator('#msp').is_visible()

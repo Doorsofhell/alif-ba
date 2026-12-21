@@ -311,9 +311,9 @@
       "slot": 0,
       "firstId": 24,
       "letterId": 24,
-      "audio": null,
+      "audio": "audio/speech/images174/bank-047.mp3",
       "bank": true,
-      "signAudio": null
+      "signAudio": "audio/speech/images174/bank-047.mp3"
     },
     {
       "id": "mosque",
@@ -401,9 +401,9 @@
       "slot": 6,
       "firstId": 17,
       "letterId": 17,
-      "audio": null,
+      "audio": "audio/speech/images174/bank-029.mp3",
       "bank": true,
-      "signAudio": null
+      "signAudio": "audio/speech/images174/bank-029.mp3"
     },
     {
       "id": "forest",
@@ -446,9 +446,9 @@
       "slot": 9,
       "firstId": 21,
       "letterId": 21,
-      "audio": null,
+      "audio": "audio/speech/images174/bank-048.mp3",
       "bank": true,
-      "signAudio": null
+      "signAudio": "audio/speech/images174/bank-048.mp3"
     },
     {
       "id": "toys",
@@ -628,7 +628,7 @@
       "letterId": 24,
       "audio": null,
       "bank": false,
-      "signAudio": null
+      "signAudio": "audio/speech/images174/bank-049.mp3"
     },
     {
       "id": "fire-station",
@@ -806,9 +806,9 @@
       "slot": 12,
       "firstId": 6,
       "letterId": 6,
-      "audio": null,
+      "audio": "audio/speech/images174/bank-012.mp3",
       "bank": true,
-      "signAudio": null
+      "signAudio": "audio/speech/images174/bank-012.mp3"
     },
     {
       "id": "port",

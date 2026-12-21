@@ -44,3 +44,5 @@
 
 - Enrichir uniquement le parcours existant avec `AlifMapRewards`, à partir des meilleurs résultats sauvegardés par enfant. Aucun cumul par rejeu, aucune scène de jardin ajoutée dans un jeu ni dans le bilan. Chemins, positions des niveaux et actions inchangés ; décors non interactifs et surprises brèves hors des contrôles.
 - Tous les exercices à réponse évaluée utilisent le moteur commun `scoreInit` / `scoreAnswer` / `scoreReject` / `scoreFinish` : neuf questions, étoile pleine par réponse juste, étoile vide par réponse fausse, puis question suivante. Écoute et touche ne possède plus de notation parallèle. Vérifier la première prononciation et le haut-parleur de chaque jeu ; ne jamais réactiver les anciens fichiers écartés.
+
+- Images pédagogiques interactives : inventorier le nom arabe exact et son enregistrement avec `tools/audit_image_audio.py`. Conserver les voyelles et la chadda ; ne jamais déduire une correspondance audio des seules consonnes en lecture. La ville prononce le nom de la pancarte à l’arrivée et en réécoute, sans couper le son par la question suivante.
