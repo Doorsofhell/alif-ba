@@ -1,3 +1,9 @@
+## 1.77 — 21 décembre 2026
+
+- Correction du secours vocal commun : les contenus non enregistrés demandent une synthèse arabe même si la liste des voix de l’appareil est vide ou incomplète. Aucune voix française explicitement affectée au texte arabe.
+- Enregistrements exacts conservés en priorité ; secours maintenu après échec d’un fichier. Le message de voix indisponible suit une erreur réelle de langue plutôt qu’une liste de voix non chargée.
+- Notation, parcours, profils et progression inchangés.
+
 ## 1.76 — 21 décembre 2026
 
 - Sélection élargie aux différentes voix de Wikimedia : palmier, huppe, maïs et ongle ; fichiers locaux, crédits et mode hors connexion.

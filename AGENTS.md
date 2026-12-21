@@ -50,3 +50,5 @@
 - Compléments des noms illustrés : utiliser les enregistrements libres existants de Wikimedia Commons, Lingua Libre et du Wiktionnaire. La génération payante de ces noms a été refusée. Vérifier le sens et la vocalisation des homographes avant toute association explicite.
 
 - La voix des noms illustrés peut différer des voix déjà intégrées. Choisir une diction intelligible, un mot isolé et un niveau sonore homogène ; la continuité du timbre et l’identité du locuteur ne sont pas des critères d’exclusion. Garder les associations vocales existantes qui fonctionnent.
+
+- Tant qu’un contenu n’a pas d’enregistrement, conserver systématiquement la synthèse vocale arabe commune, également après échec d’un fichier. Une liste de voix vide ou incomplète ne doit pas empêcher la demande de lecture avec `lang="ar-SA"` ; ne jamais lui affecter explicitement une voix française.

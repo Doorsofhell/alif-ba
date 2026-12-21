@@ -1589,6 +1589,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.77",d:"21 décembre 2026",n:["Synthèse vocale arabe conservée pour tous les contenus sans enregistrement et les fichiers en échec.","Correction du silence lorsque la liste des voix est vide ou incomplète ; les enregistrements existants restent prioritaires."]},
  {v:"1.76",d:"21 décembre 2026",n:["Quatre noms illustrés supplémentaires : palmier, huppe, maïs et ongle, avec différentes voix issues de Wikimedia.","Volume harmonisé sans changer la vitesse ni la hauteur ; enregistrements disponibles hors connexion."]},
  {v:"1.75",d:"21 décembre 2026",n:["Trois noms illustrés supplémentaires issus de Wikimedia Commons et du Wiktionnaire : or, échelle et gazelle.","Enregistrements gratuits réutilisés avec leurs crédits et disponibles hors connexion. Les sons déjà présents sont conservés."]},
  {v:"1.74",d:"21 décembre 2026",n:["Nouveaux noms illustrés enregistrés dans la bibliothèque audio et disponibles hors connexion.","Dans les jeux de ville, le lieu visité est aussi prononcé après un choix incorrect, avant de répéter la question."]},
@@ -1831,16 +1832,19 @@ refresh();
 /* voix */
 let ar=null;
 const hasTTS="speechSynthesis" in window;
+let arabicTTSUnavailable=!hasTTS;
 function pick(){const vs=hasTTS?speechSynthesis.getVoices():[];ar=vs.find(v=>/^ar[-_]SA/i.test(v.lang))||vs.find(v=>/^ar(?:[-_]|$)/i.test(v.lang))||null;return vs.length}
-function voiceInfo(){pick();$("voice").hidden=!!ar}
-if(hasTTS){speechSynthesis.addEventListener?.("voiceschanged",voiceInfo);setTimeout(voiceInfo,1500)}
+function voiceInfo(){pick();if(ar)arabicTTSUnavailable=false;$("voice").hidden=!arabicTTSUnavailable}
+if(hasTTS){speechSynthesis.addEventListener?.("voiceschanged",voiceInfo);setTimeout(voiceInfo,1500)}else voiceInfo()
 /* gestionnaire audio commun (v0.25) : un seul son à la fois. VXT = jeton : tout arrêt l'incrémente et annule la suite d'une consigne. */
 let snd=null,VXT=0,waitingLesson=0;
 const LEX=DATA.lex||{};
 function vxStop(){window.AlifUX?.stopVoice();VXT++;waitingLesson=0;window.AlifAudio?.clearForeground();try{if(hasTTS)speechSynthesis.cancel();if(snd){const o=snd;snd=null;o.onerror=null;o.onended=null;o.pause()}}catch(e){}}
 if(window.AlifAndroid)window.AlifNativePause=vxStop;
 function ttsU(t,l){const u=new SpeechSynthesisUtterance(t);if(l==="fr"){u.lang="fr-FR";const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=.95*VIT()}else{u.lang=ar?ar.lang:"ar-SA";if(ar)u.voice=ar;u.rate=.75*VIT()}u.volume=VOL();return u}
-function browserTTS(t,l,go,hooks={}){if(!hasTTS||!t||(l==="ar"&&(!pick()||!ar))){hooks.end?.();go?.();return}const speechToken=VXT;let u,finished=false,timer;const done=()=>{if(finished)return;finished=true;clearTimeout(timer);if(u){window.AlifAudio?.foreground(u,false);window.AlifUX?.voice(u,false)}hooks.end?.();go?.()};try{u=ttsU(t,l);u.onend=done;u.onerror=done;u.onstart=()=>{if(finished||speechToken!==VXT)return;window.AlifUX?.voice(u,true);hooks.start?.()};u.onboundary=e=>hooks.boundary?.(e.charIndex,e.charLength);timer=setTimeout(done,t.length*(l==="fr"?90:160)+1500);window.AlifAudio?.foreground(u,true);speechSynthesis.speak(u)}catch(e){done()}}
+/* Voice enumeration may be empty or incomplete, especially at startup.
+   Request Arabic by language even then; never assign a French voice to it. */
+function browserTTS(t,l,go,hooks={}){if(l==="ar")pick();if(!hasTTS||!t){hooks.end?.();go?.();return}const speechToken=VXT;let u,finished=false,timer;const done=()=>{if(finished)return;finished=true;clearTimeout(timer);if(u){window.AlifAudio?.foreground(u,false);window.AlifUX?.voice(u,false)}hooks.end?.();go?.()};try{u=ttsU(t,l);u.onend=done;u.onerror=e=>{if(!finished&&speechToken===VXT&&l==="ar"&&["language-unavailable","voice-unavailable","synthesis-unavailable"].includes(e?.error)){arabicTTSUnavailable=true;$("voice").hidden=false}done()};u.onstart=()=>{if(finished||speechToken!==VXT)return;if(l==="ar"){arabicTTSUnavailable=false;$("voice").hidden=true}window.AlifUX?.voice(u,true);hooks.start?.()};u.onboundary=e=>hooks.boundary?.(e.charIndex,e.charLength);timer=setTimeout(done,t.length*(l==="fr"?90:160)+1500);window.AlifAudio?.foreground(u,true);speechSynthesis.speak(u)}catch(e){done()}}
 /* Exact vocalized keys: عَلَم and عِلْم, بَ and بِ never share a recording. */
 const audioKey=t=>String(t||"").normalize('NFC').replace(/ـ/g,'').replace(/\s+/g,' ').trim();
 const recorded=new Map(),recordTags=new Map(),failedRecordings=new Set();

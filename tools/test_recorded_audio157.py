@@ -56,7 +56,7 @@ def run():
   page.evaluate('spoken=[];ABT.say("نَصّ غَيْر مُسَجَّل")');page.wait_for_function('spoken.length===1 && spoken[0].lang==="ar-SA"')
   page.evaluate('ABT.say("أَحْمَر");events=[]');page.wait_for_function('events.some(e=>e.n==="playing")',timeout=10000)
   page.evaluate('ABT.voix("Bonjour")');page.wait_for_function('spoken.some(u=>u.lang==="fr-FR")')
-  page.evaluate('testVoices=[{lang:"fr-FR",name:"French only"}];spoken=[];ABT.say("نَصّ غَيْر مُسَجَّل")');page.wait_for_timeout(200);assert page.evaluate('spoken.length===0')
+  page.evaluate('testVoices=[{lang:"fr-FR",name:"French only"}];spoken=[];ABT.say("نَصّ غَيْر مُسَجَّل")');page.wait_for_function('spoken.length===1 && spoken[0].lang==="ar-SA"')
   # Cancel during first item: second item can never start later.
   page.evaluate('ABT.seqSay(["أَحْمَر","أَزْرَق"]);events=[]');page.wait_for_function('events.some(e=>e.n==="playing")');page.evaluate('ABT.vxStop();events=[]');page.wait_for_timeout(2500);assert page.evaluate('!events.some(e=>e.n==="playing")')
   # Parent information remains responsive and does not change children/progress.
