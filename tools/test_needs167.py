@@ -25,7 +25,7 @@ with sync_playwright() as pw:
   prompt=p.locator('#nb .need-prompt').bounding_box()
   assert prompt['y']+prompt['height']<=area['y']+1 or prompt['x']+prompt['width']<=area['x']+1,(w,h,'prompt obscures scene')
   assert p.locator('#ndq').inner_text()==p.evaluate('ABT.states.nb.t[ABT.states.nb.i].ar')
-  assert p.locator('#ndsc .house-letter,#nb .letter-pair,#nb .word-example').count()==0
+  assert p.locator('#ndsc .house-letter,#nb .letter-pair').count()==0
  for w,h in [(320,568),(360,640),(390,844),(667,375),(844,390),(1024,768)]:
   p.set_viewport_size({'width':w,'height':h});start(3,9);layout();p.screenshot(path=f'/tmp/needs-{w}.png');p.evaluate('''()=>{const q=ABT.states.nb.t[0];q.ar="أُرِيدُ أَنْ أَشْرَبَ الْحَلِيبَ";document.querySelector('#ndq').textContent=q.ar;ABT.mDraw()}''');layout();print('Layout',w,h,'written prompt and three choices fit',flush=True)
  p.set_viewport_size({'width':390,'height':844})

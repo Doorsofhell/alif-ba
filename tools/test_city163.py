@@ -13,7 +13,7 @@ with sync_playwright() as pw:
  def check_layout():
   p.wait_for_function("document.querySelectorAll('#msc .hs').length>0 && [...document.querySelectorAll('#msc .hs')].every(e=>e.getBoundingClientRect().width>0)")
   assert p.locator('#mm').evaluate('e=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1'),p.locator('#mm').evaluate('e=>[e.scrollHeight,e.clientHeight]')
-  assert p.locator('#mm .letter-pair,#mm .word-example,#mm .place-journey').count()==0
+  assert p.locator('#mm .letter-pair,#mm .place-journey').count()==0
   assert p.locator('#msp').is_visible()
   area=p.locator('#msc').bounding_box();w=p.viewport_size['width'];h=p.viewport_size['height']
   assert area['y']>=0 and area['y']+area['height']<=h-75,(w,h,area)

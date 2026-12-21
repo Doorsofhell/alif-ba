@@ -16,8 +16,8 @@ window.AlifPlaces={create({data,esc}){
   for(const p of distractors){if(places.length>=count)break;add(p)}
   recent=new Set(places.map(key));return{places:shuffle(places),preview:first,guided:false,variant:Math.random()*8|0}
  }
- function picture(p,{sign=true,letter='',color='#20b486',signSize=27,letterSize=40}={}){const x=p.slot%4*320,y=(p.slot/4|0)*320,id='place-clip-'+(++serial);
-  return `<svg class="place-picture" width="190" height="236" viewBox="0 -36 200 250" aria-hidden="true"><defs><pattern id="${id}" patternUnits="userSpaceOnUse" x="0" y="4" width="200" height="194" viewBox="${x+4} ${y+4} 312 312" preserveAspectRatio="xMidYMid meet"><image href="${esc(p.atlas)}" width="1280" height="1280"/></pattern></defs><rect x="0" y="4" width="200" height="194" fill="url(#${id})"/>${sign?`<g class="place-sign"><rect x="10" y="-30" width="180" height="43" rx="10" fill="#fff0c8" stroke="#9c6834" stroke-width="3"/><text x="100" y="0" text-anchor="middle" class="ar" direction="rtl" font-size="${signSize}" font-weight="800" fill="#2a1f3d">${esc(p.sign)}</text></g>`:''}${letter?`<circle cx="100" cy="183" r="26" fill="${color}" stroke="#fff6e4" stroke-width="4"/><text x="100" y="195" text-anchor="middle" class="ar house-letter" font-size="${letterSize}" font-weight="800" fill="#fff">${esc(letter)}</text>`:''}</svg>`
+ function picture(p,{sign=true,letter='',color='#20b486',signSize=27,letterSize=40,french=false,frenchSize=18}={}){const x=p.slot%4*320,y=(p.slot/4|0)*320,id='place-clip-'+(++serial);
+  return `<svg class="place-picture" width="190" height="${french?270:236}" viewBox="0 -36 200 ${french?284:250}" aria-hidden="true"><defs><pattern id="${id}" patternUnits="userSpaceOnUse" x="0" y="4" width="200" height="194" viewBox="${x+4} ${y+4} 312 312" preserveAspectRatio="xMidYMid meet"><image href="${esc(p.atlas)}" width="1280" height="1280"/></pattern></defs><rect x="0" y="4" width="200" height="194" fill="url(#${id})"/>${sign?`<g class="place-sign"><rect x="10" y="-30" width="180" height="43" rx="10" fill="#fff0c8" stroke="#9c6834" stroke-width="3"/><text x="100" y="0" text-anchor="middle" class="ar" direction="rtl" font-size="${signSize}" font-weight="800" fill="#2a1f3d">${esc(p.sign)}</text></g>`:''}${letter?`<circle cx="100" cy="183" r="26" fill="${color}" stroke="#fff6e4" stroke-width="4"/><text x="100" y="195" text-anchor="middle" class="ar house-letter" font-size="${letterSize}" font-weight="800" fill="#fff">${esc(letter)}</text>`:''}${french?`<foreignObject class="place-french" x="2" y="212" width="196" height="36"><div xmlns="http://www.w3.org/1999/xhtml" lang="fr" style="font-size:${frenchSize}px">${esc(p.signFr||p.francais)}</div></foreignObject>`:''}</svg>`
  }
  function road(start,end,letter,variant=0,bounds=null){
   const [sx,sy]=start,[ex,ey]=end,dx=ex-sx,dy=ey-sy,length=Math.hypot(dx,dy),nx=-dy/length,ny=dx/length,A=Math.min(58,Math.max(28,length*.14))*(variant%2?-1:1);
@@ -36,21 +36,21 @@ window.AlifPlaces={create({data,esc}){
   const W=landscape?1100:520,H=W*height/width,n=letters.length,minSize=96*W/(190*width);
   let size,points;
   if(landscape){
-   size=Math.min(1,Math.max(minSize,(H-110)/236));const y=4+216*size;
+   size=Math.min(1,Math.max(minSize,(H-110)/270));const y=12+250*size;
    points=(n===3?[180,550,920]:[150,410,690,950]).slice(0,n).map((x,k)=>[x,y+(n===3&&k===1?0:10)]);
   }else{
-   size=Math.min(1,n===3?(H<720?.86:1):Math.max(minSize,(H-160)/500));const bh=236*size,top=bh+12;
+   size=Math.min(1,n===3?(H<720?.86:1):Math.max(minSize,(H-160)/500));const bh=270*size,top=bh+12;
    const side=n===3?(H<720?Math.max(top+110,H*.59):Math.max(2*bh+28,H*.59)):top+bh+22;
    points=n===3?[[H<720?90:100,side],[H<720?430:420,side],[260,top]]:[[100,side],[420,side],[140,top],[380,top]];
   }
   if(layout==='needs'){
-   size=Math.max(minSize,Math.min(1,landscape?(H-110)/236:.82));const bh=236*size;
-   points=landscape?[180,550,920].map((x,k)=>[x,4+216*size+(k===1?0:16)]):[86,260,434].map((x,k)=>[x,bh+10+(k===1?0:28)]);
+   size=Math.max(minSize,Math.min(1,landscape?(H-110)/270:.82));const bh=270*size;
+   points=landscape?[180,550,920].map((x,k)=>[x,12+250*size+(k===1?0:16)]):[86,260,434].map((x,k)=>[x,bh+10+(k===1?0:28)]);
   }
-  const bw=190*size,bh=236*size,start=[W/2,H-26],lastY=Math.max(...points.map(p=>p[1])),forkY=Math.min(start[1]-30,Math.max(lastY+(landscape?24:44),start[1]-Math.max(45,H*.2))),forkLocal=[W/2+[-12,-5,7,14][variant%4],Math.max(lastY+18,Math.min(start[1]-24,forkY+(variant<4?-7:7)))];
+  const bw=190*size,bh=270*size,start=[W/2,H-26],lastY=Math.max(...points.map(p=>p[1])),forkY=Math.min(start[1]-30,Math.max(lastY+(landscape?24:44),start[1]-Math.max(45,H*.2))),forkLocal=[W/2+[-12,-5,7,14][variant%4],Math.max(lastY+18,Math.min(start[1]-24,forkY+(variant<4?-7:7)))];
   const camera=[travel.point[0]-start[0],travel.point[1]-start[1]],destinations=points.map(([x,y])=>({x:x+camera[0],y:y+camera[1],bx:x+camera[0]-bw/2,by:y+camera[1]-bh+20*size,bw,bh})),fork=[forkLocal[0]+camera[0],forkLocal[1]+camera[1]],stem=trunk(travel.point,fork,variant);
   const branches=destinations.map((p,k)=>branch(travel.point,fork,[p.x,p.y],letters[k],variant,k,[camera[0]+18,camera[1]+18,camera[0]+W-18,fork[1]-4]));
-  return{W,H,size,actorScale:landscape&&layout!=='needs'?.72:1,camera,from:travel.camera||camera,start:[...travel.point],fork,destinations,signSize:Math.max(27,18*W/(width*size)),letterSize:Math.max(40,28*W/(width*size)),stem,branches,roadPieces:[stem,...branches],paths:branches.map(d=>stem+d.slice(d.indexOf(' C')))}
+  return{W,H,size,actorScale:landscape&&layout!=='needs'?.72:1,camera,from:travel.camera||camera,start:[...travel.point],fork,destinations,signSize:Math.max(27,18*W/(width*size)),letterSize:Math.max(40,28*W/(width*size)),frenchSize:Math.max(18,14*W/(width*size)),stem,branches,roadPieces:[stem,...branches],paths:branches.map(d=>stem+d.slice(d.indexOf(' C')))}
  }
  function surface(stage,style='natural'){
   const stroke=(cls,width)=>stage.roadPieces.map(d=>`<path class="${cls}" d="${d}" fill="none" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');

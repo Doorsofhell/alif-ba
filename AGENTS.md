@@ -52,3 +52,5 @@
 - La voix des noms illustrés peut différer des voix déjà intégrées. Choisir une diction intelligible, un mot isolé et un niveau sonore homogène ; la continuité du timbre et l’identité du locuteur ne sont pas des critères d’exclusion. Garder les associations vocales existantes qui fonctionnent.
 
 - Tant qu’un contenu n’a pas d’enregistrement, conserver systématiquement la synthèse vocale arabe commune, également après échec d’un fichier. Une liste de voix vide ou incomplète ne doit pas empêcher la demande de lecture avec `lang="ar-SA"` ; ne jamais lui affecter explicitement une voix française.
+
+- Deux villes : afficher sous les lieux la traduction française exacte de la pancarte (`signFr`), distincte du nom du commerce. Où aller ? présente le besoin illustré, traduit et réécoutable ; sa consigne vocale explique la recherche et le déplacement. Après une réussite, réutiliser `showWordExample` pour un mot illustré commençant par l’initiale du lieu, sans couper sa prononciation ni modifier le score.

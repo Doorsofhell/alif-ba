@@ -1,3 +1,9 @@
+## 1.78 — 22 décembre 2026
+
+- Deux villes : traduction exacte de la pancarte sous chaque illustration ; titres lisibles et haut-parleurs jaunes harmonisés.
+- Où aller ? : besoin illustré et traduit, consigne vocale française explicite suivie du besoin arabe ; toucher le besoin ou une pancarte pour le réécouter.
+- Bonne réponse : nom du lieu puis exemple illustré et prononcé commençant par son initiale, avec le composant pédagogique commun. Trajets et notation conservés.
+
 ## 1.77 — 21 décembre 2026
 
 - Correction du secours vocal commun : les contenus non enregistrés demandent une synthèse arabe même si la liste des voix de l’appareil est vide ou incomplète. Aucune voix française explicitement affectée au texte arabe.

@@ -1429,7 +1429,7 @@ body.mas-ov #hsay{display:none}
     <div id="mpr" aria-hidden="true"></div>
     <div id="mst" aria-live="polite"></div>
   </div>
-  <button id="msp" aria-label="Réécouter la lettre"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="audio-listen" id="msp" aria-label="Réécouter la lettre"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div id="mwd" hidden><img alt="" id="mwi"><b class="ar" lang="ar" id="mwt"></b></div>
   <svg id="msc" aria-label="La ville et ses destinations"></svg>
   <span class="sr city-status" id="city-status" aria-live="polite"></span>
@@ -1448,9 +1448,9 @@ body.mas-ov #hsay{display:none}
     <div id="ndpr" aria-hidden="true"></div>
     <div id="ndst" aria-live="polite"></div>
   </div>
-  <button id="ndsp" aria-label="Réécouter le besoin"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="audio-listen" id="ndsp" aria-label="Réécouter le besoin"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1f3d"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#2a1f3d" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div id="ndwd" hidden><img alt="" id="ndwi"><b class="ar" lang="ar" id="ndwt"></b></div>
-  <div class="need-prompt"><span>Trouve le bon lieu.</span><b class="ar" id="ndq" lang="ar" dir="rtl"></b></div>
+  <div class="need-prompt"><span>Trouve le bon lieu.</span><button class="need-word audio-listen" id="ndword" aria-label="Réécouter le besoin"><span id="ndcue" aria-hidden="true"></span><b class="ar" id="ndq" lang="ar" dir="rtl"></b></button><small id="ndfr" lang="fr"></small></div>
   <svg id="ndsc" aria-label="La ville et ses destinations"></svg>
   <span class="sr city-status" id="nb-city-status" aria-live="polite"></span>
   <div id="ndend" hidden>
@@ -1589,6 +1589,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.78",d:"22 décembre 2026",n:["Deux villes bilingues : mots français sous les lieux, titres et haut-parleurs harmonisés.","Où aller ? : besoin illustré, consigne vocale explicite et mots réécoutables au toucher.","Après une réussite, un mot illustré commençant par l’initiale du lieu enrichit l’association lettre-image."]},
  {v:"1.77",d:"21 décembre 2026",n:["Synthèse vocale arabe conservée pour tous les contenus sans enregistrement et les fichiers en échec.","Correction du silence lorsque la liste des voix est vide ou incomplète ; les enregistrements existants restent prioritaires."]},
  {v:"1.76",d:"21 décembre 2026",n:["Quatre noms illustrés supplémentaires : palmier, huppe, maïs et ongle, avec différentes voix issues de Wikimedia.","Volume harmonisé sans changer la vitesse ni la hauteur ; enregistrements disponibles hors connexion."]},
  {v:"1.75",d:"21 décembre 2026",n:["Trois noms illustrés supplémentaires issus de Wikimedia Commons et du Wiktionnaire : or, échelle et gazelle.","Enregistrements gratuits réutilisés avec leurs crédits et disponibles hors connexion. Les sons déjà présents sont conservés."]},
@@ -2515,7 +2516,7 @@ function mStart(mode='letters'){
 function mRound(){clearWordExample(M.id);
   const l=M.t[M.i];M.miss=false;M.busy=false;M.replayPlace=null;M.awaiting=true;mScreen().dataset.cityReady="0";M.no=new Set();mEl('wd').hidden=true;
   const mission=M.needs?NEEDS.mission(l,M.cf.d):PLACES.mission(l,M.pool,M.n,M.i,M.cf?.d||1);M.places=mission.places;M.c=M.places.map(p=>byId[p.firstId]);M.guided=!!mission.guided;M.routeVariant=mission.variant;
-  if(M.needs)mEl('q').textContent=l.ar;
+  if(M.needs){mEl('q').textContent=l.ar;$('ndfr').textContent=l.fr;$('ndcue').innerHTML=l.image?`<img src="${esc(l.image)}" alt="" draggable="false">`:`<span class="need-symbol">${esc(l.icon||'')}</span>`;$('ndword').setAttribute('aria-label','Réécouter : '+l.fr)}
   const screen=mScreen();screen.dataset.wordExplicit='1';screen.classList.add('city-game');const speaker=mEl('sp');speaker.classList.add('audio-listen');screen.querySelector('.bar').append(speaker);screen.querySelector('.letter-pair')?.remove();screen.classList.remove('audio-pair-game','letter-pair-game');mDraw(true);
   mEl('pr').innerHTML=M.t.map((_,k)=>`<i class="${k<M.i?"ok":k===M.i?"now":""}"></i>`).join("");
   scoreRound(M);mEl('st').innerHTML=STAR+M.stars;mSay();
@@ -2523,7 +2524,7 @@ function mRound(){clearWordExample(M.id);
 function mDraw(animate=false){
   const scene=mEl('sc'),r=scene.getBoundingClientRect();if(!r.width||!r.height||!M)return;
   const stage=PLACES.stage(M.travel,r.width,r.height,M.c.map(l=>l.lettre),M.routeVariant,innerWidth>innerHeight,M.needs?'needs':'letters');M.stage=stage;
-  const {W,H,camera,from,size,signSize,letterSize}=stage;scene.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const {W,H,camera,from,size,signSize,letterSize,frenchSize}=stage;scene.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const motion=animate&&!calm()&&M.travel.steps>0&&(Math.hypot(from[0]-camera[0],from[1]-camera[1])>1),last=M.travel.last&&PLACES.items.find(p=>p.id===M.travel.last),[sx,sy]=stage.start;
   scene.innerHTML=PLACES.backdrop(stage,M.travel.steps,M.travel.last,mUid('sky'))+`<g id="${mUid('world')}" transform="translate(${-camera[0]} ${-camera[1]})">`+
    PLACES.scenery(stage,M.travel.steps,M.travel.last)+
@@ -2532,7 +2533,7 @@ function mDraw(animate=false){
    stage.paths.map((d,k)=>`<path id="${M.prefix}r${k}" class="city-walk-path" d="${d}" fill="none"/>`).join('')+
    PLACES.surface(stage,M.needs?'paved':'natural')+
    (motion&&last?`<svg class="city-leaving" x="${sx-95*size}" y="${sy-216*size}" width="${190*size}" height="${236*size}" viewBox="0 0 190 236">${PLACES.picture(last,{signSize})}</svg>`:'')+
-   M.c.map((o,k)=>{const p=M.places[k],d=stage.destinations[k];return `<svg class="hs" role="button" tabindex="0" data-k="${k}" data-place="${p.id}" aria-label="${esc(p.francais)} : ${esc(p.sign)}" x="${d.bx}" y="${d.by}" width="${d.bw}" height="${d.bh}" viewBox="0 0 190 236"><rect width="190" height="236" fill="transparent"/>${PLACES.picture(p,{letter:M.needs?'':o.lettre,color:HCOL[k%HCOL.length],signSize,letterSize})}</svg>`}).join('')+`<g id="${M.needs?'ndkid':'kd'}" transform="translate(${sx} ${sy})"><g id="${mUid('facing')}" transform="scale(${M.travel.facing===-1?-1:1} 1)"><g class="city-avatar" transform="scale(${stage.actorScale})">${playerSvg()}</g></g></g></g>`;
+   M.c.map((o,k)=>{const p=M.places[k],d=stage.destinations[k];return `<svg class="hs" role="button" tabindex="0" data-k="${k}" data-place="${p.id}" aria-label="${esc(p.francais)} : ${esc(p.sign)}" x="${d.bx}" y="${d.by}" width="${d.bw}" height="${d.bh}" viewBox="0 0 190 270"><rect width="190" height="270" fill="transparent"/>${PLACES.picture(p,{french:true,frenchSize,letter:M.needs?'':o.lettre,color:HCOL[k%HCOL.length],signSize,letterSize})}</svg>`}).join('')+`<g id="${M.needs?'ndkid':'kd'}" transform="translate(${sx} ${sy})"><g id="${mUid('facing')}" transform="scale(${M.travel.facing===-1?-1:1} 1)"><g class="city-avatar" transform="scale(${stage.actorScale})">${playerSvg()}</g></g></g></g>`;
   M.travel.camera=camera;M.moving=motion;
   if(motion){const game=M,world=$(mUid('world')),a=world.animate([{transform:`translate(${-from[0]}px,${-from[1]}px)`},{transform:`translate(${-camera[0]}px,${-camera[1]}px)`}],{duration:420,easing:'ease-in-out'});a.finished.catch(()=>{}).then(()=>{if(M===game){game.moving=false;world.querySelector('.city-leaving')?.remove()}})}
 }
@@ -2540,7 +2541,10 @@ function mArrive(k){const game=M,stage=game.stage,d=stage.destinations[k];game.t
 function mCorrectPlaces(){M.c.forEach((o,k)=>{if(!mIsRight(k))return;const g=mEl('sc').querySelector(`.hs[data-k="${k}"]`);g.insertAdjacentHTML('beforeend','<circle cx="166" cy="24" r="17" fill="#20b486" stroke="#fff6e4" stroke-width="3"/><path d="m157 24 6 6 11-13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')})}
 /* mot d'exemple : tourne entre les mots de la lettre, jamais deux fois le même d'affilée */
 const LASTW={},WBAG={};function mWord(l){const c=wordsFor(l).filter(m=>m&&m.image);let g=WBAG[l.id];if(!g||!g.length){g=shuf(c);if(g.length>1&&g[g.length-1].arabe===LASTW[l.id])g.unshift(g.pop());WBAG[l.id]=g}const m=g.pop()||l.mot;LASTW[l.id]=m.arabe;return{m,au:m.audio||(m===l.mot?l.audio.mot:null)}}
-function mSay(){const game=M,turn=game.i,l=game.t[turn];play(game.needs?l.audio:l.audio&&l.audio.lettre,game.needs?l.ar:NOMS_AR[l.id-1],()=>{if(M===game&&game.i===turn&&!mScreen().hidden){game.awaiting=false;mScreen().dataset.cityReady='1'}});bump(mEl('sp'))}
+function mSay(wordOnly=false){if(!M)return;const game=M,turn=game.i,l=game.t[turn],valid=()=>M===game&&game.i===turn&&!mScreen().hidden;
+ game.awaiting=true;mScreen().dataset.cityReady='0';const read=()=>{if(!valid())return;play(game.needs?l.audio:l.audio&&l.audio.lettre,game.needs?l.ar:NOMS_AR[l.id-1],()=>{if(valid()){game.awaiting=false;mScreen().dataset.cityReady='1'}})};
+ if(game.needs&&!wordOnly)voix('Tu cherches '+l.fr+'. Choisis le lieu où ton personnage doit aller.',read);else read();bump(mEl('sp'))}
+$('ndword').onclick=()=>M?.id==='nb'&&mSay(true);
 function mPlaceSay(p,done){play(p.signAudio||recordingSources(p.sign)[0]||(p.arabe===p.sign?p.audio:null)||null,p.sign,done)}
 async function mWalk(k,back){
  if(!M)return;const session=M,node=$(M.needs?'ndkid':'kd'),face=$(mUid('facing')),p=mEl('r'+k);if(!node||!face||!p)return;
@@ -2555,7 +2559,7 @@ async function mPick(k){
   if(mIsRight(k)){
     scoreAnswer(M,true);M.stars++;M.replayPlace=k;if(!M.needs)trk("L"+l.id,!M.miss);if(!M.miss)M.first++;g.classList.add("yes");g.setAttribute('aria-label','Réécouter : '+M.places[k].francais);chime();confetti(g);flyStar(g,mEl("st"));if(!M.needs)mark(l);mCorrectPlaces();
     const destination=M.places[k],voiceToken=VXT;$(mUid('status')).textContent=destination.sign;
-    {const game=M,turn=M.i;setTimeout(()=>{if(M===game&&game.i===turn&&!mScreen().hidden&&voiceToken===VXT)mPlaceSay(destination)},500)}
+    {const game=M,turn=M.i;setTimeout(()=>{if(M===game&&game.i===turn&&!mScreen().hidden&&voiceToken===VXT)mPlaceSay(destination,()=>{if(M!==game||game.i!==turn||mScreen().hidden||VXT!==voiceToken+1)return;const {m,au}=mWord(byId[destination.firstId]);const word={...m,audio:au,letterId:destination.firstId};showWordExample(game.id,word,false);play(au,word.arabe)})},500)}
     setTimeout(()=>{if(M!==session)return;mEl('st').innerHTML=STAR+M.stars;bump(mEl('st'))},800);
     answerNext(()=>{if(M!==session||mScreen().hidden)return;M.i++;M.i<ROUNDS?mRound():mEnd()},2600);
   }else{
@@ -2571,7 +2575,7 @@ function mEnd(){
   chime();confetti(mEl('end'));mEl('ag').focus();
 }
 for(const [id,prefix,tile] of [['mm','m','mais'],['nb','nd','need']]){
- const scene=$(prefix+'sc');scene.addEventListener('click',e=>{const g=e.target.closest('.hs');if(g&&M?.id===id)mPick(+g.dataset.k)});
+ const scene=$(prefix+'sc');scene.addEventListener('click',e=>{const g=e.target.closest('.hs');if(g&&M?.id===id){if(e.target.closest('.place-sign,.place-french')){if(!M.awaiting&&!M.moving)mPlaceSay(M.places[+g.dataset.k]);return}mPick(+g.dataset.k)}});
  scene.addEventListener('keydown',e=>{const g=e.target.closest('.hs');if(g&&M?.id===id&&['Enter',' '].includes(e.key)){e.preventDefault();mPick(+g.dataset.k)}});
  new ResizeObserver(()=>{if(M?.id===id&&!M.busy&&!M.moving&&!$(id).hidden&&$(prefix+'end').hidden)mDraw()}).observe(scene);
  $(prefix+'sp').onclick=()=>M?.id===id&&mSay();$(tile).onclick=()=>lvOpen(id);$(prefix+'ag').onclick=()=>mStart(id==='nb'?'needs':'letters');$(prefix+'cl').onclick=mClose;$(prefix+'hm').onclick=mClose;
@@ -4029,18 +4033,18 @@ const MAS=(()=>{const d=document.createElement("button");d.id="mas";d.type="butt
  const GM="gm vm bm cm am fq zt mm nb lm pc ym vf sl xp xt xc xr xl xm xn xq xk xj xf xu xh xw bs pth ov xmo".split(" ");
  /* v1.2 jeux de lettres : à chaque bonne réponse, le titre devient un mot-image qui commence par la lettre (tournée sans répétition) */
  let exI={},exLast="",exTm=0,exLt=0,exSeq=0,exActive=null;
- function exWord(el,explicit,speak=true){const s=top(),paired=s?.querySelector(".letter-pair");if(['mm','nb'].includes(s?.id))return;if(paired&&paired.dataset.correct!=="1")return;if(!s||(!explicit&&s.dataset.wordExplicit==='1')||(!explicit&&!"gm bm vm am zt lm vf sl xp xt xc xl xr xm".split(" ").includes(s.id)))return;
+ function exWord(el,explicit,speak=true){const s=top(),paired=s?.querySelector(".letter-pair");if(['mm','nb'].includes(s?.id)&&!explicit)return;if(paired&&paired.dataset.correct!=="1")return;if(!s||(!explicit&&s.dataset.wordExplicit==='1')||(!explicit&&!"gm bm vm am zt lm vf sl xp xt xc xl xr xm".split(" ").includes(s.id)))return;
   if(s.id==="xm"&&X&&X.t[X.i].s<X.t[X.i].h.length)return;
   const picture=el.querySelector('img[src]')||(s.id==='vf'?$("vfwi"):null),round=X&&X.g===s.id?X.t[X.i]:null,shown=paired?._word||explicit||wordForImage(picture)||(round?.m?.arabe&&round.m.image?{...round.m,audio:round.m.au}:null),t=(el.textContent||"").trim();let l=shown?byId[shown.letterId]||byCh[shown.b?.[0]]:null;
   if(shown&&!l)l=order.find(l=>wordsFor(l).some(w=>w.arabe===shown.arabe));
   if(!l&&!t&&el.closest("#zpr,#apr")){const q=s.id==="zt"?Z:s.id==="am"?A:null;if(q&&q.t&&q.i>0)l=q.t[q.i-1]}
   else if(!l){if(!t||t.length>8)return;const c0=[...t.replace(HAR,"").replace(/[ـ\s]/g,"")].find(c=>/[\u0621-\u064A]/.test(c));if(!c0)return;const ch="أإآٱ".includes(c0)?"ا":c0;l=Object.values(byId).find(x=>x.lettre===ch)}
-  if(!l)return;gTitle();let g=s.querySelector(":scope>.gtl");const large=!!paired||['sl','xc','xm','cm','vf','xt','vm'].includes(s.id);if(large){g=s.querySelector('.word-example');if(!g){g=document.createElement('div');g.className='gtl word-example';g.hidden=true;if(s.id==='vm')$('vbd').before(g);else(s.querySelector('.xz')||s.querySelector('#slz')||s).appendChild(g)}}const ws=wordsFor(l).filter(w=>w.image||w.svg);if(!g||!ws.length)return;
+  if(!l)return;gTitle();let g=s.querySelector(":scope>.gtl");const large=!!paired||['sl','xc','xm','cm','vf','xt','vm','mm','nb'].includes(s.id);if(large){g=s.querySelector('.word-example');if(!g){g=document.createElement('div');g.className='gtl word-example';g.hidden=true;if(s.id==='vm')$('vbd').before(g);else(s.querySelector('.xz')||s.querySelector('#slz')||s).appendChild(g)}}const ws=wordsFor(l).filter(w=>w.image||w.svg);if(!g||!ws.length)return;
   const k=exI[l.id]||0,w=shown||ws[k%ws.length],key=s.id+':'+(w.image||w.arabe);if(!explicit&&exLast===key)return;if(!shown)exI[l.id]=k+1;
   exLast=key;clearTimeout(exLt);exLt=setTimeout(()=>{exLast=""},6000);clearTimeout(exTm);
   if(exActive&&exActive!==g&&exActive.dataset.o){exActive.innerHTML=exActive.dataset.o;exActive.classList.remove('ex');if(exActive.classList.contains("word-example"))exActive.hidden=true}
   exActive=g;if(paired)paired.classList.add("revealed");g.hidden=false;if(g.dataset.o===undefined)g.dataset.o=g.innerHTML;const serial=++exSeq,voiceToken=VXT,started=performance.now();
-  g.innerHTML=(w.image?`<img src="${esc(w.image)}" alt="${esc(w.francais||'')}">`:w.svg)+`<b class="ar" lang="ar" dir="rtl">${esc(w.arabe)}</b>`;g.dataset.wordImage=w.image||'';g.dataset.wordAr=w.arabe;g.classList.add("ex");g.removeAttribute('aria-hidden');g.setAttribute('role','status');bump(g);
+  g.innerHTML=(w.image?`<img src="${esc(w.image)}" alt="${esc(w.francais||'')}">`:w.svg)+`<b class="ar" lang="ar" dir="rtl">${esc(w.arabe)}</b>`+(["mm","nb"].includes(s.id)?`<small lang="fr">${esc(w.francais||'')}</small>`:'');g.dataset.wordImage=w.image||'';g.dataset.wordAr=w.arabe;g.classList.add("ex");g.removeAttribute('aria-hidden');g.setAttribute('role','status');bump(g);
   const valid=()=>serial===exSeq&&!s.hidden&&g.classList.contains('ex')&&g.dataset.wordAr===w.arabe;
   const run=()=>{if(valid()&&voiceToken===VXT)play(w.audio,w.arabe)};
   if(large&&["vf","xt","xm","cm"].includes(s.id)){g.classList.add("image-only")}if(speak)setTimeout(()=>{if(!valid()||voiceToken!==VXT)return;if(snd&&!snd.ended&&!snd.paused)snd.addEventListener('ended',run,{once:true});else run()},900);

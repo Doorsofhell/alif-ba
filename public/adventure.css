@@ -45,7 +45,7 @@
 
 /* Short instructions live in the existing level picker, before starting play. */
 #lv .level-instruction{max-width:38ch;text-align:center;text-wrap:balance;color:var(--ink);font-size:18px;line-height:1.4;margin:0 auto 6px;padding:8px 14px;border:1px solid var(--ab-edge);border-radius:18px;background:var(--ab-paper)}
-body .gtl.persistent-title{border-width:2px;background:var(--ab-paper);box-shadow:0 3px 0 var(--ab-edge);text-shadow:none}
+body .gtl.persistent-title{border-width:2px;background:#fffcf5;color:#2a1f3d;box-shadow:0 3px 0 var(--ab-edge);text-shadow:none}
 body :is(.gc,.ko,.lc,.xb,.phrase-choice,.story-rebus):not(.no):not(.quiz-wrong){border-radius:22px}
 body :is(.gc,.ko,.lc,.xb,.phrase-choice){box-shadow:0 4px 0 var(--ab-edge),0 7px 12px var(--ab-shadow)}
 body :is(.rb,.say,.xsp,.hsp):not(.home-control):not(.mas-back){transition:scale .12s,opacity .12s}

@@ -22,7 +22,8 @@
         "grocery",
         "market",
         "shop"
-      ]
+      ],
+      "image": "img/07_2.svg"
     },
     {
       "id": "milk",
@@ -47,7 +48,8 @@
         "cafe",
         "restaurant",
         "cheese-shop"
-      ]
+      ],
+      "image": "img/06_3.svg"
     },
     {
       "id": "apple",
@@ -72,7 +74,8 @@
       "avoid": [
         "garden",
         "farm"
-      ]
+      ],
+      "image": "img/03.svg"
     },
     {
       "id": "fish",
@@ -97,7 +100,8 @@
         "port",
         "grocery",
         "shop"
-      ]
+      ],
+      "image": "img/12.svg"
     },
     {
       "id": "meat",
@@ -121,7 +125,8 @@
         "restaurant",
         "grocery",
         "shop"
-      ]
+      ],
+      "image": "img/23_6.svg"
     },
     {
       "id": "cheese",
@@ -146,7 +151,8 @@
       "avoid": [
         "restaurant",
         "cafe"
-      ]
+      ],
+      "icon": "🧀"
     },
     {
       "id": "book",
@@ -171,7 +177,8 @@
         "classroom",
         "shop",
         "market"
-      ]
+      ],
+      "image": "img/22_3.svg"
     },
     {
       "id": "pen",
@@ -196,7 +203,8 @@
       "avoid": [
         "shop",
         "market"
-      ]
+      ],
+      "image": "img/21_3.svg"
     },
     {
       "id": "clothes",
@@ -220,7 +228,8 @@
         "laundry",
         "shop",
         "market"
-      ]
+      ],
+      "image": "img/04_6.svg"
     },
     {
       "id": "shoes",
@@ -243,7 +252,8 @@
         "shop",
         "market",
         "clothes"
-      ]
+      ],
+      "image": "img/06_5.svg"
     },
     {
       "id": "gift",
@@ -272,7 +282,8 @@
         "furniture",
         "books",
         "library"
-      ]
+      ],
+      "image": "img/26_2.svg"
     },
     {
       "id": "toy",
@@ -298,7 +309,8 @@
         "garden",
         "kindergarten",
         "nursery"
-      ]
+      ],
+      "image": "img/23_4.svg"
     },
     {
       "id": "flower",
@@ -323,7 +335,8 @@
         "farm",
         "market",
         "shop"
-      ]
+      ],
+      "image": "img/11_2.svg"
     },
     {
       "id": "swim",
@@ -346,7 +359,8 @@
       "avoid": [
         "port",
         "yacht"
-      ]
+      ],
+      "icon": "🏊"
     },
     {
       "id": "football",
@@ -371,7 +385,8 @@
         "gifts",
         "school",
         "classroom"
-      ]
+      ],
+      "image": "img/22_2.svg"
     },
     {
       "id": "walk",
@@ -395,7 +410,8 @@
         "farm",
         "shade",
         "beach"
-      ]
+      ],
+      "icon": "🚶"
     },
     {
       "id": "haircut",
@@ -414,7 +430,8 @@
       "answers": [
         "barber"
       ],
-      "avoid": []
+      "avoid": [],
+      "image": "img/24_6.svg"
     },
     {
       "id": "medicine",
@@ -438,7 +455,8 @@
       ],
       "avoid": [
         "optician"
-      ]
+      ],
+      "icon": "💊"
     },
     {
       "id": "mail",
@@ -462,7 +480,8 @@
         "classroom",
         "library",
         "books"
-      ]
+      ],
+      "image": "img/10_5.svg"
     },
     {
       "id": "glasses",
@@ -488,7 +507,8 @@
         "pharmacy",
         "market",
         "shop"
-      ]
+      ],
+      "image": "img/25_7.svg"
     },
     {
       "id": "sleep",
@@ -515,7 +535,8 @@
         "forest",
         "nursery",
         "kindergarten"
-      ]
+      ],
+      "image": "img/12_5.svg"
     },
     {
       "id": "train",
@@ -538,7 +559,8 @@
         "toys",
         "museum",
         "gifts"
-      ]
+      ],
+      "image": "img/21_9.svg"
     },
     {
       "id": "plane",
@@ -561,7 +583,8 @@
         "toys",
         "museum",
         "gifts"
-      ]
+      ],
+      "image": "img/16.svg"
     },
     {
       "id": "boat",
@@ -586,7 +609,8 @@
         "beach",
         "museum",
         "gifts"
-      ]
+      ],
+      "image": "img/12_7.svg"
     },
     {
       "id": "learn",
@@ -612,7 +636,8 @@
         "museum",
         "nursery",
         "kindergarten"
-      ]
+      ],
+      "image": "img/08_5.svg"
     },
     {
       "id": "cat",
@@ -640,7 +665,8 @@
         "farm",
         "forest",
         "butcher"
-      ]
+      ],
+      "image": "img/21.svg"
     },
     {
       "id": "coffee",
@@ -666,7 +692,8 @@
         "shop",
         "home",
         "hotel"
-      ]
+      ],
+      "icon": "☕"
     },
     {
       "id": "meal",
@@ -698,7 +725,8 @@
         "cheese-shop",
         "farm",
         "gifts"
-      ]
+      ],
+      "icon": "🍽️"
     }
   ],
   "levels": [
