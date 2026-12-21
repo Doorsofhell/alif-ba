@@ -42,3 +42,7 @@ CC0 1.0. Sprites jouables générés selon la charte illustrée validée du proj
 ### Illustrations de jeu et personnage — 1.45
 
 `images/game-actors.png`, `images/player-actions.png` et `images/family-cards.png` : nouvelles illustrations originales générées pour Alif-Ba avec ChatGPT, selon la charte du projet. Les portraits et photos des profils sont composés localement sur les corps ; aucune photo personnelle n’est intégrée aux planches ni transmise pour leur génération.
+
+### Compléments de prononciation (21 décembre 2026)
+
+Les noms de ت et ث utilisent deux fichiers générés avec ElevenLabs, voix arabe standard « Yousef — Calm, Deep and Natural ». Identifiants et provenance dans `audio/speech/credits.json`. Les anciens fichiers Antura écartés ne sont pas réactivés.

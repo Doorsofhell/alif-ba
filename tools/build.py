@@ -39,7 +39,7 @@ src = (root / "src/index.html").read_text(encoding="utf-8")
 assert "/*DATA*/null" in src
 version = re.search(r'VERSIONS=\[\s*\{v:"([^"]+)"', src)[1]
 # Version the external code/style URLs so a network-first page never uses stale cached code.
-src = re.sub(r'(src|href)="((?:game-audio|micro-ux|places|needs|image-replay|family|stars|illustrations|game-thumbnails|stories|calendar|game-ui|adventure)\.(?:js|css))"', lambda m:f'{m[1]}="{m[2]}?v={version}"', src)
+src = re.sub(r'(src|href)="((?:game-audio|micro-ux|places|needs|image-replay|family|stars|illustrations|game-thumbnails|stories|calendar|game-ui|adventure|map-rewards)\.(?:js|css))"', lambda m:f'{m[1]}="{m[2]}?v={version}"', src)
 html = src.replace("/*DATA*/null", json.dumps(keep, ensure_ascii=False).replace("</", "<\\/"))
 
 if dist.exists():
@@ -102,7 +102,7 @@ pre += ["./" + atlas for atlas in game_atlases]
 # Ambience is bundled for offline use, including scripts, credits and ten world themes.
 for world in range(10):
     assert (dist / f"audio/nature/world-{world}.ogg").exists(), f"Missing nature world {world}"
-pre += ["./adventure.css", "./needs.js", "./image-replay.js", "./places.js", "./micro-ux.js", "./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
+pre += ["./map-rewards.js", "./map-rewards.css", "./adventure.css", "./needs.js", "./image-replay.js", "./places.js", "./micro-ux.js", "./game-audio.js", "./game-audio.css", "./family.css", "./images/family-avatars.png", "./stars.css", "./images/alif-ba-logo.png", "./images/alif-ba-logo-ar.png"]
 pre += ["./" + str(p.relative_to(dist)) for folder in (dist / "audio/fox", dist / "audio/music", dist / "audio/nature", dist / "audio/effects") for p in sorted(folder.iterdir()) if p.is_file()]
 pre += ["./stories.js", "./stories.css", "./calendar.js", "./calendar.css", "./game-ui.css", "./images/play-sprites.png", "./images/game-actors.png", "./images/player-actions.png", "./images/family-cards.png"]
 versioned = re.findall(r'(?:src|href)="([^"?]+\.(?:js|css)\?v=[^"]+)"', src)

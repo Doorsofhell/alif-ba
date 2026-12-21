@@ -17,6 +17,8 @@ with sync_playwright() as pw:
  # Use each game's real answer controls, including calendar, family and fishing.
  SELECT='''([g,good])=>{const state=ABT.states[g]||ABT.X,r=state.t[g==='vm'?state.r:state.i],root=document.querySelector('#'+g);let all,ok;
  if(g==='gm'){all=[...root.querySelectorAll('.gc')];ok=b=>+b.dataset.id===r.id}
+ else if(g==='lm'){all=[...root.querySelectorAll('.lc:not(.on)')];ok=b=>state.c[+b.dataset.k]===r}
+ else if(g==='xc'||g==='xm'){all=[...root.querySelectorAll('.xa [data-id]')];ok=b=>+b.dataset.id===(g==='xc'?r.t:r.L[r.h[r.s]].id)}
  else if(g==='bm'){all=[...root.querySelectorAll('.bl')];const k=state.mx?r.l.id+r.v.k:r.v.k;ok=b=>b.dataset.k===k}
  else if(g==='am'||g==='fq'||g==='xp'){all=[...root.querySelectorAll(g==='am'?'.fl':g==='fq'?'.tf':'.fish')];ok=b=>+b.dataset.id===(r.l||r).id}
  else if(g==='vm'){all=[...root.querySelectorAll('.vv')];ok=b=>b.dataset.k===r.v.k}
@@ -29,11 +31,11 @@ with sync_playwright() as pw:
  else if(g==='xn'){all=[...root.querySelectorAll('[data-v]')];ok=b=>+b.dataset.v===r.v}
  else {all=[...root.querySelectorAll('.xa [data-k]:not(:disabled)')];ok=b=>+b.dataset.k===(g==='xj'||g==='xmo'?r.ans:r.k)}
  const target=all.find(b=>ok(b)===good);if(!target)throw Error('Missing answer '+g);document.querySelectorAll('[data-test-answer]').forEach(e=>e.removeAttribute('data-test-answer'));target.setAttribute('data-test-answer','');return true}'''
- quizzes=[] if os.environ.get('QUIZ_PART')=='movement' else ['gm','bm','am','fq','vm','mm','pc','vf','sl','xp','xt','xr','xn','xq','xk','xj','xmo','xf','xu']
+ quizzes=[] if os.environ.get('QUIZ_PART')=='movement' else ['gm','lm','xc','xm','bm','am','fq','vm','mm','pc','vf','sl','xp','xt','xr','xn','xq','xk','xj','xmo','xf','xu']
  if os.environ.get('QUIZ_ONLY'):quizzes=[g for g in quizzes if g in os.environ['QUIZ_ONLY'].split(',')]
  for g in quizzes:
   start(g);assert p.evaluate('g=>(ABT.states[g]||ABT.X).t.length',g)==9,g
-  rail=p.locator('#'+g+' :is(.xpr,#gpr,#bpr,#apr,#tpr,#vpr,#mpr,#kpr,#vfpr,#slpr)')
+  rail=p.locator('#'+g+' :is(.xpr,#gpr,#lpr,#bpr,#apr,#tpr,#vpr,#mpr,#kpr,#vfpr,#slpr)')
   assert rail.locator('svg').count()==9,(g,'nine stars before any choice')
   for i in range(9):
 
@@ -60,10 +62,10 @@ with sync_playwright() as pw:
   assert not errors,errors
   b.close();s.shutdown();raise SystemExit(0)
  # Adapted activities are not converted into nine single-answer questions.
- for g in ['cm','ym','lm','zt','xc','xm','xw']:
+ for g in ['ym','xw']:
   start(g);assert not p.locator('#'+g).evaluate("e=>e.classList.contains('score-nine')||e.classList.contains('pilot-score')"),g
  for g,d,n in [('xq',3,6),('xk',3,6),('xf',3,6)]:
-  start(g,d,n);assert not p.locator('#'+g).evaluate("e=>e.classList.contains('score-nine')"),g
+  start(g,d,n);assert p.locator('#'+g).evaluate("e=>e.classList.contains('score-nine')"),g
  # A real maze: connected spanning tree, blocked walls, backtracking and exit.
  for d in [1,2,3]:
   start('xl',d);assert p.locator('#xl .maze-walls').count()==1

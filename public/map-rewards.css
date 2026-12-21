@@ -1,0 +1,14 @@
+/* Enrichment lives on the existing route map, behind its unchanged level controls. */
+.map-earned-rewards{position:absolute;inset:0;z-index:1;pointer-events:none;user-select:none;overflow:hidden}
+.map-earned-rewards *{pointer-events:none!important}
+.map-earned-reward{position:absolute;width:72px;height:68px;translate:-50% -50%;isolation:isolate}
+.map-earned-reward::before{content:'';position:absolute;left:2px;right:2px;bottom:0;height:12px;border-radius:50%;background:#c5dc9899;z-index:-1}
+.map-reward-main{position:absolute;bottom:5px;left:6px;overflow:hidden}
+.map-reward-flower{position:absolute;bottom:0;right:0;overflow:hidden}
+.map-earned-reward[data-tier="1"] .map-reward-flower{right:17px}
+.map-reward-new{animation:mapRewardArrive .5s ease-out}
+@keyframes mapRewardArrive{from{opacity:0;scale:.85;transform:translateY(7px)}to{opacity:1;scale:1;transform:translateY(0)}}
+.map-visitor{position:absolute;left:21px;bottom:37px;width:32px;height:32px;animation:mapVisitorPeek 1.7s ease-in-out both;z-index:2}
+.map-visitor img{display:block;width:100%;height:100%;object-fit:contain}
+@keyframes mapVisitorPeek{0%,100%{opacity:0;transform:translateY(12px)}25%,75%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.map-reward-new,.map-visitor{animation:none!important}.map-visitor{display:none}}

@@ -3422,6 +3422,22 @@
       "commons_description": "<span class=\"plainlinks\">Audio pronunciation file from the <b><a rel=\"nofollow\" class=\"external text\" href=\"https://lingualibre.org\">Lingua Libre</a></b> <span typeof=\"mw:File\"><a href=\"https://lingualibre.org\" rel=\"nofollow\"><img alt=\"Lingua Libre\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Lingualibre-logo-no-text.svg/40px-Lingualibre-logo-no-text.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"22\" height=\"22\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Lingualibre-logo-no-text.svg/60px-Lingualibre-logo-no-text.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"185\" data-file-height=\"185\"></a></span> project. </span>",
       "commons_license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "text": "تَاء",
+      "audio": "audio/speech/letter-ta.mp3",
+      "source": "ElevenLabs — voix arabe standard Yousef",
+      "voice_id": "ZCXYdzd5Evtsll2EdoCi",
+      "model_id": "eleven_v4",
+      "generation_id": "Mor9P3hFQiXgwD8kWRiF"
+    },
+    {
+      "text": "ثَاء",
+      "audio": "audio/speech/letter-tha.mp3",
+      "source": "ElevenLabs — voix arabe standard Yousef",
+      "voice_id": "ZCXYdzd5Evtsll2EdoCi",
+      "model_id": "eleven_v4",
+      "generation_id": "xiL2SDeEGRRBHCkhAAsu"
     }
   ],
   "audit": {

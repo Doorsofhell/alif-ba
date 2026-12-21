@@ -217,7 +217,7 @@
         "image": "img/03.svg"
       },
       "audio": {
-        "lettre": null,
+        "lettre": "audio/speech/letter-ta.mp3",
         "mot": null,
         "syllabes": {
           "a": "audio/syllabe_03_a.mp3",
@@ -311,7 +311,7 @@
         "image": "img/04.svg"
       },
       "audio": {
-        "lettre": null,
+        "lettre": "audio/speech/letter-tha.mp3",
         "mot": null,
         "syllabes": null
       },

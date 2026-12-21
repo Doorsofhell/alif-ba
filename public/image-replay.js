@@ -3,6 +3,7 @@ window.AlifImageReplay={create({wordForImage,play,recordingSources,question}){
  const selector='img,.word-example>svg,.gtl.ex>svg,.letter-hint',saved=new WeakMap();
  const visible=e=>e.isConnected&&!e.closest('[hidden]')&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
  function info(el){
+  if(el.closest('.map-earned-rewards'))return null;
   if(el.parentElement?.closest('button,a,[role="button"]'))return null;
   if(el.matches('.letter-hint')){const scene=el.closest('.ov');return scene?{label:'Réécouter le son à trouver',run:()=>question(scene.id)}:null}
   if(el.closest('.letter-hint'))return null;

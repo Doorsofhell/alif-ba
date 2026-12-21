@@ -101,9 +101,9 @@ body .ov>.bar:has(.home-control){z-index:9!important}
 body .ov .home-control{position:relative;z-index:10}
 
 /* Shared quiz rail. The nine answers stay in the header and the total is not repeated. */
-.score-nine :is(.xpr,#bpr,#vfpr,#apr,#tpr,#vpr,:is(#mpr,#ndpr),#kpr,#slpr){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;justify-content:center;flex:1;gap:clamp(1px,.5vw,5px);min-width:0;width:100%;max-width:340px;margin:0 auto}
-.score-nine :is(.xpr,#bpr,#vfpr,#apr,#tpr,#vpr,:is(#mpr,#ndpr),#kpr,#slpr)>svg{display:block!important;flex:0 1 28px;width:clamp(14px,4.6vw,28px)!important;height:auto!important;min-width:0;aspect-ratio:1}
-.score-nine :is(.xst,#bst,#vfst,#ast,#tst,#vst,:is(#mst,#ndst),#kst,#slst){display:none!important}
+.score-nine :is(.xpr,#gpr,#cpr,#zpr,#lpr,#bpr,#vfpr,#apr,#tpr,#vpr,:is(#mpr,#ndpr),#kpr,#slpr){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;justify-content:center;flex:1;gap:clamp(1px,.5vw,5px);min-width:0;width:100%;max-width:340px;margin:0 auto}
+.score-nine :is(.xpr,#gpr,#cpr,#zpr,#lpr,#bpr,#vfpr,#apr,#tpr,#vpr,:is(#mpr,#ndpr),#kpr,#slpr)>svg{display:block!important;flex:0 1 28px;width:clamp(14px,4.6vw,28px)!important;height:auto!important;min-width:0;aspect-ratio:1}
+.score-nine :is(.xst,#gst,#cst,#zst,#lst,#bst,#vfst,#ast,#tst,#vst,:is(#mst,#ndst),#kst,#slst){display:none!important}
 .score-nine .level-result .stars{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:3px;max-width:340px;width:100%}
 .score-nine .level-result .stars>svg{width:clamp(16px,5vw,28px)!important;height:auto!important;min-width:0;flex:0 1 28px;aspect-ratio:1}
 .score-nine-result{font-size:clamp(15px,4vw,20px);line-height:1.5;margin:6px 0}.quiz-wrong{opacity:.6}
@@ -124,7 +124,7 @@ body .ov .home-control{position:relative;z-index:10}
 #xl .xpr{font-size:15px;white-space:nowrap}#xl .xst{font-size:15px;white-space:nowrap}#xl .xq{gap:5px}#xl .xqc{font-size:clamp(16px,4.4vw,22px)}#xl .mbl{font-size:1.4em}
 #xl .xm{font-size:14px;min-height:1.4em}.maze-result{font-size:17px;line-height:1.5;margin:4px 0}
 @media(orientation:landscape) and (max-height:560px){#xl .xz{flex-direction:row;gap:12px;padding:4px 10px}#xl .xq{width:160px;flex:none;flex-direction:column}#xl .xa{flex:0 1 auto;width:auto}#xl .mz,body.mas-ov #xl .mz{--mcs:min(calc((100vw - 280px)/var(--C)),calc((100dvh - 158px)/var(--R)),70px)}#xl .xm{display:none}}
-.score-nine :is(.xpr,#bpr,#vfpr,#apr,#tpr,#vpr,:is(#mpr,#ndpr),#kpr,#slpr){transform:none!important;background:none!important;border-radius:0;height:auto!important}
+.score-nine :is(.xpr,#gpr,#cpr,#zpr,#lpr,#bpr,#vfpr,#apr,#tpr,#vpr,:is(#mpr,#ndpr),#kpr,#slpr){transform:none!important;background:none!important;border-radius:0;height:auto!important}
 #bsky .balloon-art{background:none;overflow:visible}#bsky .balloon-art svg{display:block;width:100%;height:100%}#bsky .bl b{top:37%;font-size:clamp(28px,8vw,42px);line-height:1.2}
 #bsky .bl b{font-size:clamp(23px,6.6vw,32px)}
 @media(orientation:landscape) and (max-height:560px){#bsky .bl b{font-size:24px}}
@@ -355,3 +355,6 @@ body #nb.city-game>.persistent-title{max-width:calc(100% - 144px);text-align:cen
 .result-summary>span{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 6px;border-radius:16px;background:color-mix(in srgb,var(--sun) 12%,var(--card));border:1px solid var(--line);min-width:0}
 .result-summary small{font-size:13px;font-weight:700;color:var(--soft)}.result-summary b{font-size:clamp(15px,4vw,21px);line-height:1.3;color:var(--ink)}
 @media(orientation:landscape) and (max-height:560px){.level-result .result-encouragement{font-size:15px}.level-result .result-summary{max-width:380px;gap:6px}.result-summary>span{padding:5px}.result-summary b{font-size:16px}.result-summary small{font-size:12px}}
+
+body #gm.score-nine #gpr{gap:clamp(1px,.5vw,5px);max-width:340px}
+body #gm.score-nine #gpr>svg{width:clamp(14px,4.6vw,28px)!important}

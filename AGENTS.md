@@ -41,3 +41,6 @@
 - Chemins validés 1.69 : sentier naturel (proposition 1) pour La ville des lettres ; pavés arrondis (proposition 2) pour Où aller ?. Utiliser `AlifPlaces.surface` pour leur finition ; garder les trajectoires de marche distinctes du décor visuel et dégager la jonction des pavés superposés.
 
 - Fin des quiz : réutiliser l’écran de résultat et les actions existantes. Afficher le prénom, un encouragement ou des félicitations adaptés au score, la synthèse étoiles/temps/record et Rejouer/Suivant selon les disponibilités existantes. Ne pas modifier le calcul des scores ni les règles de progression pour une amélioration visuelle.
+
+- Enrichir uniquement le parcours existant avec `AlifMapRewards`, à partir des meilleurs résultats sauvegardés par enfant. Aucun cumul par rejeu, aucune scène de jardin ajoutée dans un jeu ni dans le bilan. Chemins, positions des niveaux et actions inchangés ; décors non interactifs et surprises brèves hors des contrôles.
+- Tous les exercices à réponse évaluée utilisent le moteur commun `scoreInit` / `scoreAnswer` / `scoreReject` / `scoreFinish` : neuf questions, étoile pleine par réponse juste, étoile vide par réponse fausse, puis question suivante. Écoute et touche ne possède plus de notation parallèle. Vérifier la première prononciation et le haut-parleur de chaque jeu ; ne jamais réactiver les anciens fichiers écartés.

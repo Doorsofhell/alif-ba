@@ -8,16 +8,6 @@
    "id": "tanwin",
    "ar": "تَنْوِين",
    "raison": "aucun enregistrement du mot seul dans Antura (seulement « fatḥah tanwin », etc.) ; pas utilisé dans les consignes actuelles"
-  },
-  {
-   "id": "L3",
-   "ar": "تَاء",
-   "raison": "15/12/2026 : l'enregistrement Antura de tâ' s'entend « kâf » (signalé par Youssef à l'écoute, confirmé par comparaison MFCC) ; synthèse vocale arabe en attendant un nouvel enregistrement"
-  },
-  {
-   "id": "L4",
-   "ar": "ثَاء",
-   "raison": "15/12/2026 : Youssef entend « k » sur ث (précisé après un premier signalement attribué à ت) ; synthèse vocale arabe en attendant un nouvel enregistrement"
   }
  ],
  "termes": [
@@ -44,18 +34,16 @@
    "type": "lettre",
    "ar": "تَاء",
    "fr": "tâ'",
-   "audio": null,
-   "antura": "teh__lettername.wav",
-   "correlation": 0.98
+   "audio": "audio/speech/letter-ta.mp3",
+   "source": "ElevenLabs — voix arabe standard Yousef, 21/12/2026"
   },
   {
    "id": "L4",
    "type": "lettre",
    "ar": "ثَاء",
    "fr": "thâ'",
-   "audio": null,
-   "antura": "theh__lettername.wav",
-   "correlation": 0.96
+   "audio": "audio/speech/letter-tha.mp3",
+   "source": "ElevenLabs — voix arabe standard Yousef, 21/12/2026"
   },
   {
    "id": "L5",

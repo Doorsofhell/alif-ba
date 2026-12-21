@@ -1,3 +1,10 @@
+## 1.73 — 21 décembre 2026
+
+- Enrichissement du parcours existant, dérivé des meilleurs résultats par enfant : fleurs, arbres et petits éléments illustrés. Pas de cumul en rejouant et pas de scène supplémentaire dans les activités ou les bilans. Chemins et niveaux inchangés.
+- Surprises brèves directement sur la carte lors d’une nouvelle réussite visible ; annulation à la sortie et respect des animations réduites.
+- Écoute et touche rejoint le moteur commun de notation. Même système étendu au Loto, à la Chanson de l’alphabet, au Mot mystère, à la construction et au tracé ; séquences avancées évaluées par le même mécanisme.
+- Noms de ت et ث enregistrés pour supprimer la dépendance à la voix système ; anciens enregistrements rejetés conservés hors des associations actives. Ressources et provenance incluses hors connexion.
+
 ## 1.72 — 21 décembre 2026
 
 - Complément ciblé des écrans de fin des quiz existants : prénom de l’enfant, encouragement ou félicitations selon le score, bilan étoiles/temps/record lisible.

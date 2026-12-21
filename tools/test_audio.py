@@ -38,7 +38,7 @@ def run():
         page.goto(url);page.wait_for_function('window.ABT && !document.querySelector("#spl")')
         page.keyboard.press('Shift')
         games=page.evaluate('Object.keys(ABT.games)')
-        for width,height in [(360,640),(390,844),(844,390),(1200,800)]:
+        for width,height in ([] if os.environ.get('AUDIO_MIXER_ONLY') else [(360,640),(390,844),(844,390),(1200,800)]):
             page.set_viewport_size({'width':width,'height':height})
             for game in games:
                 page.evaluate('''g=>{document.querySelector('#vcl').click();ABT.xClose();ABT.hideAll();document.querySelectorAll('.ov').forEach(e=>e.hidden=true);
@@ -70,10 +70,10 @@ def run():
         page.evaluate('ABT.states.gm.t[ABT.states.gm.i]=ABT.ord().find(l=>l.audio.lettre);ABT.gRound()')
         page.wait_for_function('!ABT.audioPending')
         target=page.evaluate('ABT.states.gm.t[ABT.states.gm.i].id')
-        page.evaluate('events=[]');page.locator(f'#gch button[data-id="{target}"]').click()
+        page.evaluate("events=[];window.flights=0;new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.classList?.contains('fly'))flights++}))).observe(document.body,{childList:true})");page.locator(f'#gch button[data-id="{target}"]').click()
         page.wait_for_timeout(150)
         assert page.locator('.answer-halo,.answer-correct').count()==0
-        assert page.locator('.fly').count()==1
+        assert page.evaluate('flights')==1
         assert page.evaluate('document.querySelector("#mas").classList.contains("voice-active")')
         page.screenshot(path=str(ROOT.parent/'alif-ba-success.png'))
         page.wait_for_timeout(3300)
@@ -117,6 +117,6 @@ def run():
         checks.append('No browser JavaScript errors')
         browser.close()
     server.shutdown()
-    print(json.dumps({'checks':checks,'game_openings':len(games)*4,'errors':errors},indent=2))
+    print(json.dumps({'checks':checks,'game_openings':0 if os.environ.get('AUDIO_MIXER_ONLY') else len(games)*4,'errors':errors},indent=2))
 
 if __name__=='__main__': run()

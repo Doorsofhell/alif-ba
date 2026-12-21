@@ -29,12 +29,16 @@ with sync_playwright() as pw:
    assert empty.bounding_box()['width']>=14
    print('PASS: hollow failure after success,',theme,w,h,flush=True)
  # The same nine-question configuration has nine stars, at all difficulties.
- quizzes=['gm','bm','am','fq','vm','mm','nb','pc','vf','sl','xp','xt','xr','xn','xq','xk','xj','xmo','xf','xu']
+ quizzes=['gm','cm','lm','zt','xc','xm','bm','am','fq','vm','mm','nb','pc','vf','sl','xp','xt','xr','xn','xq','xk','xj','xmo','xf','xu']
  checked=0
  for d in [1,2,3]:
   for n in [1,5,10]:
    for g in quizzes:
-    info=p.evaluate('''([g,d,n])=>{if(ABT.X)ABT.xClose();ABT.stQuit();ABT.hideAll();document.querySelectorAll('.ov,.dlg').forEach(e=>e.hidden=true);ABT.store.set('niv.amir.'+g,{d,n,s:{1:Array(10).fill(3),2:Array(10).fill(3),3:Array(10).fill(3)}});ABT.lvOpen(g);document.querySelector('#lvd [data-d="'+d+'"]').click();document.querySelector('#lvg [data-n="'+n+'"]').click();document.querySelector('#lvp').click();ABT.helpClose();const sc=document.getElementById(g),state=ABT.states[g]||ABT.X,quiz=sc.classList.contains('score-nine')||sc.classList.contains('pilot-score');return{quiz,rounds:state.t.length,stars:sc.querySelectorAll('.xpr>svg,#gpr>svg,#bpr>svg,#apr>svg,#tpr>svg,#vpr>svg,#mpr>svg,#ndpr>svg,#kpr>svg,#vfpr>svg,#slpr>svg').length}}''',[g,d,n])
+    p.wait_for_timeout(20)
+    info=p.evaluate('''([g,d,n])=>{if(ABT.X)ABT.xClose();ABT.stQuit();ABT.hideAll();document.querySelectorAll('.ov,.dlg').forEach(e=>e.hidden=true);ABT.store.set('niv.amir.'+g,{d,n,s:{1:Array(10).fill(3),2:Array(10).fill(3),3:Array(10).fill(3)}});ABT.lvOpen(g);document.querySelector('#lvd [data-d="'+d+'"]').click();document.querySelector('#lvg [data-n="'+n+'"]').click();document.querySelector('#lvp').click();ABT.helpClose();const sc=document.getElementById(g),state=ABT.states[g]||ABT.X,quiz=sc.classList.contains('score-nine')||sc.classList.contains('pilot-score');return{quiz,rounds:state.t.length,stars:sc.querySelectorAll('.xpr>svg,#gpr>svg,#cpr>svg,#lpr>svg,#zpr>svg,#bpr>svg,#apr>svg,#tpr>svg,#vpr>svg,#mpr>svg,#ndpr>svg,#kpr>svg,#vfpr>svg,#slpr>svg').length}}''',[g,d,n])
+    if g=='zt':
+     p.wait_for_function("document.querySelectorAll('#zpr>svg').length===9")
+     info['stars']=p.locator('#zpr>svg').count()
     if info['quiz']:
      assert info['rounds']==info['stars']==9,(g,d,n,info);checked+=1
  print('PASS:',checked,'quiz configurations each have nine questions and nine stars',flush=True)

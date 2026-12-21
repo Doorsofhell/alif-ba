@@ -28,7 +28,7 @@ def run():
   coverage=page.evaluate('''()=>Object.fromEntries(['CK','JD','FM','TB'].map(k=>[k,ABT[k].map(x=>({text:x[0],recorded:ABT.recordingSources(x[0]).length>0}))]))''')
   for key in ['CK','JD','FM']:assert all(x['recorded'] for x in coverage[key]),(key,coverage[key])
   assert page.evaluate('ABT.recordingSources("عَلَم").length>0 && ABT.recordingSources("عِلْم").length===0 && ABT.recordingSources("بَنْ").length===0 && ABT.recordingSources("بَابًا").length===0')
-  assert page.evaluate('ABT.recordingSources("بَ")[0]!==ABT.recordingSources("بِ")[0] && ABT.recordingSources("ثَ").length===0 && ABT.recordingSources("ثَاء").length===0 && ABT.recordingSources("تَاء").length===0')
+  assert page.evaluate('ABT.recordingSources("بَ")[0]!==ABT.recordingSources("بِ")[0] && ABT.recordingSources("ثَ").length===0 && ABT.recordingSources("ثَاء").length>0 && ABT.recordingSources("تَاء").length>0')
   # Actual media events: same colors/days used by all games; no synthesizer called.
   for word in ['أَحْمَر','الإِثْنَيْن','أَب','بَقَرَة','أُذُن','ثَلَاثَةَ عَشَر','شَجَرَة','بَالُون','حَمَامَة','أَبِي']:
    page.evaluate('w=>{ABT.say(w);events=[];spoken=[]}',word)
