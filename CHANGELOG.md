@@ -1,3 +1,12 @@
+## 1.70 — 21 décembre 2026
+
+- Direction graphique validée : parcours au sentier naturel plus fin, îlots avec les illustrations existantes, arbres du même atlas que la ville et repères de niveaux adoucis.
+- Sélecteur Jeux / Histoires et comptines. Retour à la dernière catégorie de jeux, dix thèmes directs et navigation principale à quatre entrées conservés.
+- Cartes de jeux et de thèmes sur fond ivoire, contrastes et reliefs harmonisés ; grandes cibles tactiles et défilement lisible sur petits écrans.
+- Consigne courte dans le choix de niveau pour tous les jeux ; demande écrite de Où aller ? sur une carte aérée.
+- Réactions visuelles du joueur et du renard même sans ambiance sonore, célébrations plus courtes et étoiles de résultats animées. Respect de la réduction des animations.
+- Ressources versionnées et préchargées pour le mode hors connexion. Aucun changement de clés de progression, de règles de score ni d’association image/mot/son.
+
 # v1.69 — Chemins choisis (web)
 
 - La ville des lettres utilise le sentier naturel de la proposition 1 : sable doux, bordures soignées et courbes continues.

@@ -13,7 +13,7 @@ with sync_playwright() as pw:
  assets={x['atlas'] for x in json.loads((ROOT/'data/places.json').read_text())['items']}
  loaded=p.evaluate('''()=>performance.getEntriesByType('resource').map(e=>e.name)''')
  assert all(any(name.endswith(asset) for name in loaded) for asset in assets)
- p.evaluate(r'''window.preloadedCount=performance.getEntriesByType('resource').filter(e=>/illustrations\/atlas-2[0-3]\.webp$/.test(e.name)).length''')
+ p.evaluate(r'''window.preloadedBytes=performance.getEntriesByType('resource').filter(e=>/illustrations\/atlas-2[0-3]\.webp$/.test(e.name)).reduce((n,e)=>n+e.transferSize,0)''')
  p.locator('#nvj').click();p.locator('#jpill').click();p.locator('#jpan button').filter(has_text='Lettres').first.click();p.locator('#need').scroll_into_view_if_needed()
  p.wait_for_function('document.querySelector("#need .pic svg").classList.contains("ab-game-art")')
  assert p.locator('#need>span').last.inner_text()=='Où aller ?'
@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     assert p.locator('#nb .persistent-title').inner_text().strip()=='Où aller ?'
     p.screenshot(path=f'/tmp/where-game168-{w}.png')
    print(g,w,h,': buildings visible while speech pending, choices safely gated, two frames',round(timing),'ms',flush=True)
- assert p.evaluate(r'''performance.getEntriesByType('resource').filter(e=>/illustrations\/atlas-2[0-3]\.webp$/.test(e.name)).length===preloadedCount''')
+ assert p.evaluate(r'''performance.getEntriesByType('resource').filter(e=>/illustrations\/atlas-2[0-3]\.webp$/.test(e.name)).reduce((n,e)=>n+e.transferSize,0)===preloadedBytes''')
  sw=(ROOT/'dist/sw.js').read_text();assert './game-thumbnails/need.webp' in sw
  assert not errors,errors
  b.close()

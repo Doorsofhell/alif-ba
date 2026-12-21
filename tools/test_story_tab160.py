@@ -5,7 +5,7 @@ s=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'dist')))
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox']);p=b.new_page(viewport={'width':390,'height':844});p.emulate_media(reduced_motion='reduce');errors=[];p.on('pageerror',lambda e:errors.append(e.stack));p.add_init_script(INIT+"localStorage.setItem('alifba.audio.v1',JSON.stringify({enabled:false}));")
  p.goto(f'http://localhost:{s.server_port}/');p.wait_for_function('window.ABT && !document.querySelector("#spl")');p.locator('#nvj').click();p.wait_for_selector('#jx:not([hidden])')
- p.locator('#jpill').click();p.locator('#jpan button').filter(has_text='Histoires et comptines').click();p.wait_for_function("document.querySelector('#jpill').textContent.includes('Histoires et comptines')")
+ p.locator('#jmode-stories').click();p.wait_for_function("document.querySelector('#jpill').textContent.includes('Histoires et comptines')")
  assert p.locator('#jpg .story-category [data-theme]').count()==10
  assert p.locator('#xhb').is_hidden() and p.locator('#hl').is_hidden()
  assert p.locator('#nav>button').count()==4

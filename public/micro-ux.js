@@ -47,5 +47,16 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden){release();stopVoice();[...rounds.keys()].forEach(cancelRound)}});
   new MutationObserver(()=>{if(press&&!visible(press.el))release();if(voice&&!visible(voice.el))stopVoice();for(const id of rounds.keys())if(!visible(document.getElementById(id)))cancelRound(id)}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
   const motion=matchMedia('(prefers-reduced-motion: reduce)');motion.addEventListener('change',()=>{if(motion.matches)[...rounds.keys()].forEach(cancelRound)});
-  window.AlifUX={voice:voiceState,stopVoice,round};
+  const reactions=new Map();
+  function react(kind){
+    const root=top();if(!root||document.hidden)return;
+    document.dispatchEvent(new CustomEvent('alifba:visual-reaction',{detail:{kind}}));
+    if(reduced())return;
+    root.querySelectorAll('.player-actor .actor-rig').forEach(el=>{
+      clearTimeout(reactions.get(el));el.removeAttribute('data-ux-reaction');void el.getBoundingClientRect();el.setAttribute('data-ux-reaction',kind);
+      reactions.set(el,setTimeout(()=>{el.removeAttribute('data-ux-reaction');reactions.delete(el)},550))
+    })
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const [el,timer] of reactions){clearTimeout(timer);el.removeAttribute('data-ux-reaction');reactions.delete(el)}});
+  window.AlifUX={voice:voiceState,stopVoice,round,react};
 })();
