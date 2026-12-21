@@ -89,6 +89,14 @@
       "speaker": "Rashed Aljahdali",
       "url": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Rashed_Aljahdali-%D8%A3%D8%B1%D9%8A%D9%83%D8%A9.wav",
       "license": "Selon chaque fichier (voir entries)"
+    },
+    "lingua-al-jahbadh": {
+      "title": "Prononciations arabes Lingua Libre — Al-jahbaḏ",
+      "authors": "Al-jahbaḏ",
+      "speaker": "Al-jahbaḏ",
+      "url": "https://en.wiktionary.org/wiki/User:Al-jahba%E1%B8%8F",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   },
   "processing": "Fichiers nouveaux : silences de bord réduits avec marge, volume harmonisé -17 LUFS, plafond -1,5 dB, MP3 mono 44,1 kHz 64 kb/s. Vitesse et hauteur originales conservées.",
@@ -4138,6 +4146,57 @@
       "commons_license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0",
       "match_note": "Association explicite du nom illustré ; vocalisation complétée dans Alif-Ba. Aucun rapprochement automatique en lecture."
+    },
+    {
+      "text": "ذَهَب",
+      "audio": "audio/speech/wiki175/gold.mp3",
+      "source": "shtooka",
+      "speaker": "Nhaily Mustapha",
+      "original_text": "ذهب",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/08/Ar-%D8%B0%D9%87%D8%A8.ogg/Ar-%D8%B0%D9%87%D8%A8.ogg.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/0/08/Ar-%D8%B0%D9%87%D8%A8.ogg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ar-%D8%B0%D9%87%D8%A8.ogg",
+      "commons_artist": "Nhaily Mustapha, Vion Nicolas",
+      "commons_license": "CC BY 3.0 us",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+      "lexical_evidence": {
+        "url": "https://en.wiktionary.org/wiki/%D8%B0%D9%87%D8%A8#Etymology_3",
+        "note": "Fichier explicitement rattaché au nom ذَهَب (gold), distinct du verbe ذَهَبَ."
+      }
+    },
+    {
+      "text": "سُلَّم",
+      "audio": "audio/speech/wiki175/ladder.mp3",
+      "source": "shtooka",
+      "speaker": "Nhaily Mustapha",
+      "original_text": "سلم",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bd/Ar-%D8%B3%D9%84%D9%85.ogg/Ar-%D8%B3%D9%84%D9%85.ogg.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Ar-%D8%B3%D9%84%D9%85.ogg",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:Ar-%D8%B3%D9%84%D9%85.ogg",
+      "commons_artist": "Nhaily Mustapha, Vion Nicolas",
+      "commons_license": "CC BY 3.0 us",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+      "lexical_evidence": {
+        "url": "https://en.wiktionary.org/wiki/%D8%B3%D9%84%D9%85#Etymology_2",
+        "note": "Fichier explicitement rattaché au nom سُلَّم (ladder), distinct de سِلْم."
+      }
+    },
+    {
+      "text": "ظَبْي",
+      "audio": "audio/speech/wiki175/gazelle.mp3",
+      "source": "lingua-al-jahbadh",
+      "speaker": "Al-jahbaḏ",
+      "original_text": "ظبي",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ad/LL-Q13955_%28ara%29-Al-jahba%E1%B8%8F-%D8%B8%D8%A8%D9%8A.wav/LL-Q13955_%28ara%29-Al-jahba%E1%B8%8F-%D8%B8%D8%A8%D9%8A.wav.mp3",
+      "original_download": "https://upload.wikimedia.org/wikipedia/commons/a/ad/LL-Q13955_%28ara%29-Al-jahba%E1%B8%8F-%D8%B8%D8%A8%D9%8A.wav",
+      "commons_url": "https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Al-jahba%E1%B8%8F-%D8%B8%D8%A8%D9%8A.wav",
+      "commons_artist": "Speaker: Al-jahbaḏ\nRecorder: Al-jahbaḏ",
+      "commons_license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "lexical_evidence": {
+        "url": "https://en.wiktionary.org/wiki/%D8%B8%D8%A8%D9%8A",
+        "note": "Fichier rattaché à ظَبْي, avec transcription IPA explicite /ðˤɑbj/ et indication régionale Iraq."
+      }
     }
   ],
   "audit": {
@@ -4285,6 +4344,14 @@
       "recorded_images": 257,
       "missing_images": 90,
       "missing_names": 88
+    },
+    "images175": {
+      "new_bank_files": 3,
+      "recorded_images": 261,
+      "missing_images": 86,
+      "missing_names": 85,
+      "policy": "Compléments issus des enregistrements Wikimedia existants ; aucune génération payante.",
+      "lexical_evidence": "Wiktionnaire : sens nominal explicite et lien vers le fichier retenu, détaillés dans chaque nouvelle entrée."
     }
   }
 }

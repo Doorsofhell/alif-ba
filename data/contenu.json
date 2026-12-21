@@ -810,7 +810,7 @@
           "translitteration": "",
           "francais": "l'or",
           "image": "img/09_4.svg",
-          "audio": null
+          "audio": "audio/speech/wiki175/gold.mp3"
         },
         {
           "arabe": "ذَقَن",
@@ -1108,7 +1108,7 @@
           "translitteration": "",
           "francais": "l'échelle",
           "image": "img/12_6.svg",
-          "audio": null
+          "audio": "audio/speech/wiki175/ladder.mp3"
         },
         {
           "arabe": "سَفِينَة",
@@ -1566,7 +1566,7 @@
           "translitteration": "",
           "francais": "la gazelle",
           "image": "img/17_4.svg",
-          "audio": null
+          "audio": "audio/speech/wiki175/gazelle.mp3"
         },
         {
           "arabe": "ظَهْر",

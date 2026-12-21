@@ -238,7 +238,7 @@
       "letterId": 24,
       "audio": null,
       "bank": false,
-      "signAudio": null
+      "signAudio": "audio/speech/wiki175/gold.mp3"
     },
     {
       "id": "furniture",

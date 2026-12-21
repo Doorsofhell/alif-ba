@@ -46,3 +46,5 @@
 - Tous les exercices à réponse évaluée utilisent le moteur commun `scoreInit` / `scoreAnswer` / `scoreReject` / `scoreFinish` : neuf questions, étoile pleine par réponse juste, étoile vide par réponse fausse, puis question suivante. Écoute et touche ne possède plus de notation parallèle. Vérifier la première prononciation et le haut-parleur de chaque jeu ; ne jamais réactiver les anciens fichiers écartés.
 
 - Images pédagogiques interactives : inventorier le nom arabe exact et son enregistrement avec `tools/audit_image_audio.py`. Conserver les voyelles et la chadda ; ne jamais déduire une correspondance audio des seules consonnes en lecture. La ville prononce le nom de la pancarte à l’arrivée et en réécoute, sans couper le son par la question suivante.
+
+- Compléments des noms illustrés : utiliser les enregistrements libres existants de Wikimedia Commons, Lingua Libre et du Wiktionnaire. La génération payante de ces noms a été refusée. Vérifier le sens et la vocalisation des homographes avant toute association explicite.

@@ -1,3 +1,9 @@
+## 1.75 — 21 décembre 2026
+
+- Recherche complémentaire dans les titres arabes de Wikimedia Commons et les entrées des Wiktionnaires anglais/français.
+- Trois enregistrements libres supplémentaires associés explicitement aux noms ذَهَب (or), سُلَّم (échelle) et ظَبْي (gazelle), avec preuves lexicales, crédits et cache hors connexion.
+- Couverture : 261 images sur 347. 85 noms de 86 images restent à résoudre ; aucune génération payante engagée.
+
 ## 1.74 — 21 décembre 2026
 
 - 49 noms illustrés supplémentaires issus des banques Shtooka et Lingua Libre, avec fichiers locaux, correspondances explicites et crédits.

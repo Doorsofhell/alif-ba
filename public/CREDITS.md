@@ -50,3 +50,7 @@ Les noms de ت et ث utilisent deux fichiers générés avec ElevenLabs, voix ar
 ### Compléments de noms illustrés — 1.74
 
 Enregistrements Shtooka/Alis (Nhaily Mustapha et Vion Nicolas, CC BY 3.0 US) et Lingua Libre (Fenakhay, Fjmustak, Rashed Aljahdali et Zinou2go). Licence, auteur, fichier original, dérivé officiel et texte associé détaillés pour chaque fichier dans [le catalogue audio](audio/speech/credits.json). Conversion mono MP3 et harmonisation du volume ; vitesse et hauteur conservées.
+
+### Compléments Wiktionnaire / Wikimedia — 1.75
+
+Or et échelle : Nhaily Mustapha et Vion Nicolas, Shtooka/Alis, CC BY 3.0 US. Gazelle : Al-jahbaḏ, Lingua Libre, CC BY 4.0. Les fiches Commons, originaux, dérivés et entrées lexicales correspondantes figurent dans [le catalogue audio](audio/speech/credits.json). Conversion mono MP3 avec harmonisation du volume ; vitesse et hauteur conservées.

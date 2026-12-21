@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     for w,h in [(390,844),(844,390)]:
         page.set_viewport_size({'width':w,'height':h})
         for mode in ['mm','nb']:
-            for ident in (['home','airport','library'] if partial_audio else ['grocery','bakery','pharmacy','library']):
+            for ident in (['home','airport','library','jeweller'] if partial_audio else ['grocery','bakery','pharmacy','library']):
                 city(mode, ident)
             city(mode, 'library' if partial_audio else 'grocery', wrong=True)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
