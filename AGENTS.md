@@ -39,3 +39,5 @@
 - Ville et Où aller ? : afficher les bâtiments dès le premier rendu, sans attendre la fin audio ; seule la sélection attend la prononciation. Anticiper le chargement des atlas communs via `AlifPlaces.warm()` et préserver les clés de scores lors d’un changement de titre. La vignette « Où aller ? » a son asset dédié, sans badge ajouté sur le libellé.
 
 - Chemins validés 1.69 : sentier naturel (proposition 1) pour La ville des lettres ; pavés arrondis (proposition 2) pour Où aller ?. Utiliser `AlifPlaces.surface` pour leur finition ; garder les trajectoires de marche distinctes du décor visuel et dégager la jonction des pavés superposés.
+
+- Fin des quiz : réutiliser l’écran de résultat et les actions existantes. Afficher le prénom, un encouragement ou des félicitations adaptés au score, la synthèse étoiles/temps/record et Rejouer/Suivant selon les disponibilités existantes. Ne pas modifier le calcul des scores ni les règles de progression pour une amélioration visuelle.

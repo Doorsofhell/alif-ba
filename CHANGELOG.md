@@ -1,3 +1,10 @@
+## 1.72 — 21 décembre 2026
+
+- Complément ciblé des écrans de fin des quiz existants : prénom de l’enfant, encouragement ou félicitations selon le score, bilan étoiles/temps/record lisible.
+- Barre de score finale alignée sur le bilan : elle ne remplit plus visuellement les étoiles correspondant aux échecs.
+- Conservation de la vignette du jeu, des neuf étoiles pleines ou vides, des calculs de score, du temps mesuré et des sauvegardes. Les boutons existants Rejouer/Suivant gardent leurs actions et conditions de disponibilité.
+- Aucune refonte des activités, des sons, de la navigation ni des règles de progression.
+
 ## 1.71 — 21 décembre 2026
 
 - Notation commune : contour renforcé et contrasté de l’étoile vide après une réponse incorrecte ; questions restantes plus discrètes.

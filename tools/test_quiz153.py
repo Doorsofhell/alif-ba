@@ -43,6 +43,7 @@ with sync_playwright() as pw:
    if i<8:
     assert rail.locator('svg').evaluate_all('es=>es.map(e=>e.dataset.answer)')==['correct' if j%2 else 'incorrect' for j in range(i+1)]+['pending']*(8-i),(g,i,'answer history')
 
+  assert rail.locator('svg').evaluate_all('es=>es.map(e=>e.dataset.answer)')==['incorrect','correct']*4+['incorrect'],(g,'final header matches result')
   result=p.locator('#'+g+' .level-result:visible');stars=result.locator('.stars>svg');assert stars.count()==9,(g,stars.count())
   filled=stars.evaluate_all('es=>es.filter(e=>e.querySelector("path").getAttribute("fill")!=="none").length')
   assert filled==4,(g,filled)

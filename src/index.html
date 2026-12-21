@@ -1587,6 +1587,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.72",d:"21 décembre 2026",n:["Fin des quiz : encouragement ou félicitations avec le prénom de l’enfant, bilan étoiles et temps plus lisible, boutons Rejouer et Suivant conservés. Une étoile vide par échec et pleine par réussite."]},
  {v:"1.71",d:"21 décembre 2026",n:["Notation : neuf étoiles dans tous les quiz de même configuration, avec une étoile pleine par réussite et une étoile vide bien visible par échec, conservée dans le résultat."]},
  {v:"1.70",d:"21 décembre 2026",n:["Direction graphique harmonisée : îlots illustrés, sentier naturel du parcours, cartes et boutons aux reliefs doux.","Sélecteur Jeux / Histoires et comptines, catégories de jeux conservées et accès direct aux dix thèmes.","Consignes courtes avant chaque niveau, demande de lieu mieux lisible, réactions visuelles du personnage et récompenses discrètes. Progressions et sons conservés."]},
  {v:"1.69",d:"20 décembre 2026",n:["Les chemins choisis sont en place : sentier naturel dans La ville des lettres et pavés arrondis dans Où aller ?. Trident et voyage continu conservés."]},
@@ -2061,7 +2062,25 @@ function scoreNext(g){const q=g.score9;if(SCORE_ACTIVE.get(q.id)!==g||$(q.id).hi
  const handlers={am:[aRound,aEnd],fq:[tRound,tEnd],vm:[vRound,vEnd],mm:[mRound,mEnd],nb:[mRound,mEnd],pc:[kRound,kEnd],sl:[slRound,slEnd]};
  const index=q.id==='vm'?++g.r:++g.i,pair=handlers[q.id]||[xRound,xEnd];pair[index<g.t.length?0:1]()}
 function scoreReject(g,b,explain){if(!g?.score9)return false;scoreAnswer(g,false);g.busy=true;window.AlifUX?.react("error");b?.classList.add('quiz-wrong');explain?.();answerNext(()=>scoreNext(g),1700);return true}
-function scoreFinish(g,box){const q=g?.score9;if(!q)return;scorePause(g);const score=q.a.filter(Boolean).length,total=g.t.length,seconds=Math.round(q.ms/1000),key='score9.'+(PID||'x')+'.'+q.id+'.'+q.d+'.'+q.n,old=store.get(key,null);if(!old||old.total!==total||score>old.score||(score===old.score&&seconds<old.seconds))store.set(key,{score,total,seconds});const el=box.querySelector('.stars');el.innerHTML=gPilotStars(q.a,total);let p=box.querySelector('.score-nine-result');if(!p){p=document.createElement('p');p.className='score-nine-result';el.after(p)}p.textContent=`${score}/${total} étoiles · Temps : ${Math.floor(seconds/60)} min ${seconds%60} s · Record : ${store.get(key,null).score}/${total}`;}
+// Presentation only: keep scoring, records, replay and unlocking in their existing owners.
+function quizResult(box,score,total,seconds,record,summary,config){
+ const ratio=total?score/total:0,name=prof()?.nom||'',message=ratio>=.7?'Bravo':'Continue';
+ box.dataset.resultMood=ratio>=.7?'celebrate':'encourage';
+ summary.classList.add('result-summary');summary.innerHTML=`<span><small>Étoiles</small><b>${score}/${total}</b></span><span><small>Temps :</small><b>${Math.floor(seconds/60)} min ${seconds%60} s</b></span><span><small>Record</small><b>${record}/${total}</b></span>`;
+ const token={};box._resultPresentation=token;
+ queueMicrotask(()=>{
+  if(box._resultPresentation!==token)return;
+  const heading=box.querySelector('h2');if(heading)heading.textContent=message+(name?', '+name:'')+' !';
+  let encouragement=box.querySelector('.result-encouragement');if(!encouragement){encouragement=document.createElement('p');encouragement.className='result-encouragement';summary.before(encouragement)}
+  const context=box.querySelector('.lvm');if(context&&config)context.textContent=LVD[config.d-1].t+' · Niveau '+config.n;
+  encouragement.textContent=score===total?'Toutes les étoiles sont à toi !':ratio>=.7?'Une belle aventure, tu peux être fier de toi !':'Chaque essai te fait progresser. À toi de jouer !';
+  box.querySelectorAll('.row button').forEach(button=>{
+   const replay=button.matches('.again,.xag'),next=button.matches('.lvnx,.nxl')||/suivant/i.test(button.getAttribute('aria-label')||'');if(!replay&&!next)return;
+   const text=replay?'Rejouer':'Suivant';button.setAttribute('aria-label',text);let label=button.querySelector('.result-label');if(!label){label=document.createElement('span');label.className='result-label';button.append(label)}label.textContent=text;
+  });
+ })
+}
+function scoreFinish(g,box){const q=g?.score9;if(!q)return;scorePause(g);scoreDraw(g);const score=q.a.filter(Boolean).length,total=g.t.length,seconds=Math.round(q.ms/1000),key='score9.'+(PID||'x')+'.'+q.id+'.'+q.d+'.'+q.n,old=store.get(key,null);if(!old||old.total!==total||score>old.score||(score===old.score&&seconds<old.seconds))store.set(key,{score,total,seconds});const el=box.querySelector('.stars');el.innerHTML=gPilotStars(q.a,total);let p=box.querySelector('.score-nine-result');if(!p){p=document.createElement('p');p.className='score-nine-result';el.after(p)}quizResult(box,score,total,seconds,store.get(key,null).score,p,q);}
 document.addEventListener('visibilitychange',()=>{for(const g of SCORE_ACTIVE.values()){if(document.hidden)scorePause(g);else if(!$(g.score9.id).hidden&&!g.busy)g.score9.t=performance.now()}});
 function gPilotStars(a,n){return Array.from({length:n},(_,i)=>{
  const state=a[i]===true?'correct':a[i]===false?'incorrect':'pending';
@@ -2094,7 +2113,7 @@ function gEnd(){
   $("gpr").innerHTML=G.t.map(()=>`<i class="ok"></i>`).join("");$("gbody").hidden=true;$("gbody2").style.display="grid";$("gend").hidden=false;
   $("gsts").innerHTML=Array.from({length:G.stars},(_,k)=>STAR.replace("<svg",`<svg style="animation-delay:${k*.08}s"`)).join("");
   lvEnd("gm",G.first,$("gend"));
-  if(G.answers){const g=G,c=g.cf,sec=Math.round(g.elapsed/1000),key="score9."+(PID||"x")+".gm."+c.d+"."+c.n,old=store.get(key,null);if(!old||g.first>old.score||(g.first===old.score&&sec<old.seconds))store.set(key,{score:g.first,total:g.t.length,seconds:sec});$("gsts").innerHTML=gPilotStars(g.answers,g.t.length);let p=$("gpilot-result");if(!p){p=document.createElement("p");p.id="gpilot-result";$("gsts").after(p)}p.textContent=`${g.first} / ${g.t.length} étoiles · Temps : ${Math.floor(sec/60)} min ${sec%60} s · Record : ${store.get(key,null).score}/${g.t.length}`;}
+  if(G.answers){const g=G,c=g.cf;$("gpr").innerHTML=gPilotStars(g.answers,g.t.length);const sec=Math.round(g.elapsed/1000),key="score9."+(PID||"x")+".gm."+c.d+"."+c.n,old=store.get(key,null);if(!old||g.first>old.score||(g.first===old.score&&sec<old.seconds))store.set(key,{score:g.first,total:g.t.length,seconds:sec});$("gsts").innerHTML=gPilotStars(g.answers,g.t.length);let p=$("gpilot-result");if(!p){p=document.createElement("p");p.id="gpilot-result";$("gsts").after(p)}quizResult($("gend"),g.first,g.t.length,sec,store.get(key,null).score,p,c);}
   chime();confetti($("gend"));$("gag").focus();
 }
 $("gch").addEventListener("click",e=>{

@@ -346,3 +346,12 @@ body #nb.city-game>.persistent-title{max-width:calc(100% - 144px);text-align:cen
 .quiz-star[data-answer="incorrect"]>path{fill:none;stroke:currentColor;stroke-width:2;opacity:1}
 .quiz-star[data-answer="pending"]{color:light-dark(#b6aabf,#867992)}
 .quiz-star[data-answer="pending"]>path{fill:none;stroke:currentColor;stroke-width:1.25}
+
+/* The existing result card gains a personal message and a readable, compact summary. */
+.level-result .result-encouragement{max-width:35ch;color:var(--ink);font-size:clamp(16px,4vw,20px);line-height:1.4;margin:0;text-wrap:balance}
+.level-result[data-result-mood=celebrate] .result-art{background:color-mix(in srgb,var(--sun) 22%,var(--card))}
+.level-result[data-result-mood=encourage] .result-art{background:color-mix(in srgb,var(--leaf) 14%,var(--card))}
+.level-result .result-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,380px);margin:0}
+.result-summary>span{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 6px;border-radius:16px;background:color-mix(in srgb,var(--sun) 12%,var(--card));border:1px solid var(--line);min-width:0}
+.result-summary small{font-size:13px;font-weight:700;color:var(--soft)}.result-summary b{font-size:clamp(15px,4vw,21px);line-height:1.3;color:var(--ink)}
+@media(orientation:landscape) and (max-height:560px){.level-result .result-encouragement{font-size:15px}.level-result .result-summary{max-width:380px;gap:6px}.result-summary>span{padding:5px}.result-summary b{font-size:16px}.result-summary small{font-size:12px}}
