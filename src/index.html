@@ -790,7 +790,7 @@ header{padding-top:4px;padding-bottom:2px}header h1{font-size:28px}.pch{height:4
 #trd .tb.on{background:var(--sky);color:#fff;box-shadow:0 4px 0 #1f64bd}#trd .tb b{font-size:30px;line-height:1.8}#trd .tb img{width:40px;height:40px}
 #trd .tb i{position:absolute;bottom:-6px;right:-6px;font-style:normal;font-size:13px;min-width:24px;height:24px;border-radius:12px;background:#ff8a3d;color:#fff;display:grid;place-items:center;padding:0 4px}
 #trm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;min-height:48px;padding:4px;border-radius:18px;background:var(--card);box-shadow:0 3px 0 var(--line)}
-.bdg{aspect-ratio:1;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:clamp(16px,2.8dvh,24px);display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);min-width:0;width:100%;max-width:52px;max-height:7dvh;margin:auto;line-height:1}
+.bdg{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.5),rgba(255,255,255,0) 58%),var(--c);color:#fff;font-weight:800;font-size:clamp(16px,2.8dvh,24px);display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 0 3px rgba(255,255,255,.75),0 3px 6px rgba(42,31,61,.25);min-width:0;width:100%;max-width:52px;max-height:7dvh;margin:auto;line-height:1}
 .bdg.off{background:var(--line);color:var(--soft);box-shadow:none;opacity:.55}
 #trg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px;min-height:0}#trg[hidden],#trl[hidden]{display:none}
 #trg button,#trg span{border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);min-height:0;min-width:0;display:grid;place-items:center;padding:3px;overflow:hidden}
@@ -1589,6 +1589,7 @@ body.mas-ov #hsay{display:none}
 <script>
 {
 const VERSIONS=[
+ {v:"1.80",d:"22 décembre 2026",n:["Médailles en relief (reflet et anneau) ; mouffette et hyène redessinées."]},
  {v:"1.79",d:"22 décembre 2026",n:["Villes : toucher le décor ne relance plus la consigne ; protection contre les répétitions et les lectures bloquées.","Les commandes de réécoute répètent le contenu arabe sans reprendre l’explication française.","Dauphin : enregistrement signalé écarté ; synthèse vocale arabe conservée en attendant une autre voix libre validée."]},
  {v:"1.78",d:"22 décembre 2026",n:["Deux villes bilingues : mots français sous les lieux, titres et haut-parleurs harmonisés.","Où aller ? : besoin illustré, consigne vocale explicite et mots réécoutables au toucher.","Après une réussite, un mot illustré commençant par l’initiale du lieu enrichit l’association lettre-image."]},
  {v:"1.77",d:"21 décembre 2026",n:["Synthèse vocale arabe conservée pour tous les contenus sans enregistrement et les fichiers en échec.","Correction du silence lorsque la liste des voix est vide ou incomplète ; les enregistrements existants restent prioritaires."]},

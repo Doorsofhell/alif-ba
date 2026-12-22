@@ -283,6 +283,9 @@
 
 # Nouveautés
 
+## v1.80 — 22 décembre 2026
+- Médailles en relief ; mouffette et hyène redessinées.
+
 ## v1.37 — 18 décembre 2026
 - Double appui sur le renard : répétition du contenu arabe en cours, sans consignes vocales ; appui simple pour le menu.
 - Suppression des propositions automatiques d’aide, y compris après plusieurs erreurs.
