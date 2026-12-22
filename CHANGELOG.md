@@ -283,6 +283,9 @@
 
 # Nouveautés
 
+## v1.81 — 22 décembre 2026
+- Les mois de l'année : calendrier entièrement visible en portrait et en paysage.
+
 ## v1.80 — 22 décembre 2026
 - Médailles en relief ; mouffette et hyène redessinées.
 
