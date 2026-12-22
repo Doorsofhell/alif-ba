@@ -283,6 +283,9 @@
 
 # Nouveautés
 
+## v1.82 — 22 décembre 2026
+- Chasse aux points, Loto des sons : rien de coupé en paysage/bureau. Calendrier des mois : 4 colonnes en portrait, libre du renard.
+
 ## v1.81 — 22 décembre 2026
 - Les mois de l'année : calendrier entièrement visible en portrait et en paysage.
 

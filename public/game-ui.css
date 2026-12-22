@@ -378,3 +378,4 @@ body :is(#mm,#nb).city-game>.word-example.gtl small{font-size:14px;text-align:ce
 
 body :is(#mm,#nb).city-game>.persistent-title{height:auto;min-height:48px;gap:8px;justify-content:center}
 body :is(#mm,#nb).city-game>.persistent-title b{white-space:normal;overflow:visible;text-overflow:clip;text-align:center}
+@media(orientation:landscape){#pc.letter-pair-game #kup{flex:1 1 0;min-width:0;max-width:none}#pc.letter-pair-game #kch{flex:none}#lbody>.letter-pair{flex:1 1 0;min-width:0;width:auto}}
